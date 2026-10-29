@@ -17,6 +17,7 @@ next     sund.txt
 gate     bossdead
 ambience depths
 music    tiefen
+bossmusic boss_machine
 
 genrooms      9
 genside       3

@@ -521,7 +521,7 @@ public:
     bool        m_plasma = false;    ///< a river of star matter arcs through the sky
     // Acts III and IV.
     std::string        m_endCard = "act.2end";   ///< the white-out's words ("endcard key music flag")
-    std::string        m_endMusic = "act2end";   ///< ... its piece
+    std::string        m_endMusic = "act2end2";   ///< ... its piece
     std::string        m_endFlag = "act2done";   ///< ... what is known afterwards (a flag)
     std::string        m_epilogue;               ///< after this event the endings' and the epilogue's cards
     std::vector<Thing> m_things;                 ///< things by name ("thing r c name")

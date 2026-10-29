@@ -711,36 +711,37 @@ takes) into a WAV without playing it; `--dumpsound DIR` writes the synthesised e
 
 ## Music and sound
 
-**The music follows what happens.** Every place has its own piece in two layers that play in lockstep: calm while
-nobody is near, its busier layer fading in once an enemy or two are close and awake. With three or more (a champion
-counts two, or the hero badly hurt) the place's fight piece takes over, and five quiet seconds after the last enemy
-the calm piece comes back. Boss fights have their own piece (Mother Sevenfold hers) whose second layer comes in for
-the boss's second half: the press's tanks gone, the tug casting off, the masts down. Pieces cross-fade; a stinger
-marks a boss beaten or the hero down; the prologue's end and the end of Act I have pieces of their own; the title
-menu has the main theme. Each piece has two takes, which take turns every second time round. A level's pieces are
-decoded when it loads, so a fight's music is there when the fight begins. „Musik“, „Stimmen“ and „Effekte“ in the
-menus set the volumes of the music, the voices and the effects with the places' backgrounds (`settings.txt`); they
-apply at once, to a line being spoken too.
+**The music follows what happens.** It is a dark space opera (orchestra, deep choir, analog synthesizers, sub-bass
+drones), and every world has an exotic colour of its own (throat choir over Hallig's mudflats, bowed glass under Tamar's
+two suns, ritual frame drums on Lohe, a theremin under Skerra's aurora); the accordion belongs to the Hanse alone. Every
+place has its piece in three layers that play in lockstep: calm while nobody is near, tense with an enemy close and
+awake, its third layer with two. With three or more (a champion counts two), or any with the hero below 30 % of their
+health, the place's fight piece takes over; its fierce layer swells in from three enemies to seven, and five quiet
+seconds after the last enemy the calm piece comes back. Badly hurt, the hero hears the music run ahead of the fight
+(past the tense layer, most of the fierce one). Boss fights have a piece per kind of foe (`bossmusic`: a machine, a mob,
+a duel with someone known, the gentle fight, the last one) whose rage layer comes in for the boss's second half or with
+the hero near falling. Pieces cross-fade; stingers mark a boss beaten, a champion stepping out or the hero down; the
+acts' ends, the endings and the films have pieces of their own; the title menu has the main theme. Each piece has two
+takes, which take turns every second time round. A level's pieces are decoded when it loads, so a fight's music is there
+when the fight begins; `musicafter <flag> <piece>` lets a place change its piece later in the story. „Musik“, „Stimmen“
+and „Effekte“ in the menus set the volumes of the music, the voices and the effects with the places' backgrounds
+(`settings.txt`); they apply at once, to a line being spoken too.
 
 | Piece | Where | Layers |
 |---|---|---|
 | title | title menu, choice of hero | – |
-| prologue, prologue_fight | „Gute Hoffnung“ | calm, tense; fight |
-| velm | Station Velm | – |
-| kuehlgedaerme, knochenmarkt, tiefen, aussenhaut, ertrunken, kernbank (each with `_fight`) | the levels | calm, tense; fight |
-| boss | the press, the Taxator, the tug, the Hydrauliker, guardians | fight, rage |
-| mother | Mother Sevenfold | fight, rage |
-| victory, death | stingers | – |
-| loss, actend | the prologue's last scene, the end of Act I | – |
-| ship, ring | the ship (Acts II and IV), Ring Serenity | – |
-| seren, hesper, halden, arche, tesh, kael, wanderer, kuehltransport (each with `_fight`) | Act II | calm, tense; fight |
-| sterbegaerten, werft, rechenmond, verlies, velm2, brannt, erzstrom, muehle, leitwerk, netz (each with `_fight`) | Acts III and IV | calm, tense; fight |
-| klinik, anhoerung, anhoerung_fight | the clinic, the hearing | –; fight |
-| boss2, boss3, swarm, final | the machines, the men in frames, the swarms, the last fight | fight, rage |
-| hale, ysolde, ilka | while they talk | – |
-| act2end, act3end, end_a, end_b, end_c, epilogue | the acts' ends, the endings, the epilogue | – |
-| tale_corvin, tale_ione, tale_dorra, tale_unzu (each with `_fight`) | the companions' tales | calm, tense; fight |
-| tale_end | a tale's last card | – |
+| prolog2, prolog_klammer, prolog_frachter (each with `_fight`) | the prologue's three sides | calm, tense, threat; fight, fierce |
+| sund, sund_late, hansetag, annabrock, annabrock2 | the harbour, after the riot, the Hansetag, the coaster before and after the shutdown | – |
+| lotsenturm, speicherstadt, schauerhalle, spiegelfeld, archiv (each with `_fight`) | Act I | calm, tense, threat; fight, fierce |
+| hallig, tamar, brise, lohe, geschenk, kehr, saatstelle (each with `_fight`) | Act II | calm, tense, threat; fight, fierce |
+| hallig2, brandt, skerra, gruenderflotte, abwrack, muehle2 (each with `_fight`) | Act III | calm, tense, threat; fight, fierce |
+| sund2, pruefstelle, archiv2, schuetting, tiefen (each with `_fight`) | Act IV, the Depths | calm, tense, threat; fight, fierce |
+| erz_hedda, erz_kasimir, erz_malin, erz_lotse (each with `_fight`) | the tales | calm, tense, threat; fight, fierce |
+| boss_h, boss_machine, boss_mob, boss_kin, boss_gentle, boss_final | the boss fights (`bossmusic`; boss_h without one) | fight, rage |
+| victory, champion, death | stingers | – |
+| loss | the prologue's last scene | – |
+| act1end2, act2end2, act3end2, end_1 … end_4, epilogue | the acts' ends, the endings, the epilogue | – |
+| act2_start, act3_start, act4_start, tale_hedda, tale_kasimir, tale_malin, tale_lotse | the films (and those of the prologue and the acts' ends above) | – |
 
 **Backgrounds:** a recorded loop per place (`ambience` in the level file: ship, street, coolant, market, depths, suit,
 water, vault; Act II's shiphub, ice, clouds, dusk, ark, plasma, snow, transport, alien; Act III's and IV's ring,

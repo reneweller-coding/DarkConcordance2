@@ -1,116 +1,92 @@
 # Made by tools/make_audio.py from tools/music.json: piece, kind, takes, layers (calm to fierce).
 title loop 2 main
-prolog2 loop 2 low mid
-prolog2_fight loop 2 main
+prolog2 loop 2 low mid high
+prolog2_fight loop 2 fight rage
 sund loop 2 main
-lotsenturm loop 2 low mid
-lotsenturm_fight loop 2 main
-speicherstadt loop 2 low mid
-speicherstadt_fight loop 2 main
-schauerhalle loop 2 low mid
-schauerhalle_fight loop 2 main
-spiegelfeld loop 2 low mid
-spiegelfeld_fight loop 2 main
-archiv loop 2 low mid
-archiv_fight loop 2 main
+lotsenturm loop 2 low mid high
+lotsenturm_fight loop 2 fight rage
+speicherstadt loop 2 low mid high
+speicherstadt_fight loop 2 fight rage
+schauerhalle loop 2 low mid high
+schauerhalle_fight loop 2 fight rage
+spiegelfeld loop 2 low mid high
+spiegelfeld_fight loop 2 fight rage
+archiv loop 2 low mid high
+archiv_fight loop 2 fight rage
 boss_h loop 2 fight rage
 act1end2 oneshot 1 main
 annabrock loop 2 main
-hallig loop 2 low mid
-hallig_fight loop 2 main
-tamar loop 2 low mid
-tamar_fight loop 2 main
-brise loop 2 low mid
-brise_fight loop 2 main
-lohe loop 2 low mid
-lohe_fight loop 2 main
-geschenk loop 2 low mid
-geschenk_fight loop 2 main
-kehr loop 2 low mid
-kehr_fight loop 2 main
-saatstelle loop 2 low mid
-saatstelle_fight loop 2 main
-prologue loop 2 low mid
-prologue_fight loop 2 main
-velm loop 2 main
-kuehlgedaerme loop 2 low mid
-kuehlgedaerme_fight loop 2 main
-knochenmarkt loop 2 low mid
-knochenmarkt_fight loop 2 main
-tiefen loop 2 low mid
-tiefen_fight loop 2 main
-aussenhaut loop 2 low mid
-aussenhaut_fight loop 2 main
-ertrunken loop 2 low mid
-ertrunken_fight loop 2 main
-kernbank loop 2 low mid
-kernbank_fight loop 2 main
-boss loop 2 fight rage
-mother loop 2 fight rage
+hallig loop 2 low mid high
+hallig_fight loop 2 fight rage
+tamar loop 2 low mid high
+tamar_fight loop 2 fight rage
+brise loop 2 low mid high
+brise_fight loop 2 fight rage
+lohe loop 2 low mid high
+lohe_fight loop 2 fight rage
+geschenk loop 2 low mid high
+geschenk_fight loop 2 fight rage
+kehr loop 2 low mid high
+kehr_fight loop 2 fight rage
+saatstelle loop 2 low mid high
+saatstelle_fight loop 2 fight rage
+hallig2 loop 2 low mid high
+hallig2_fight loop 2 fight rage
+brandt loop 2 low mid high
+brandt_fight loop 2 fight rage
+skerra loop 2 low mid high
+skerra_fight loop 2 fight rage
+gruenderflotte loop 2 low mid high
+gruenderflotte_fight loop 2 fight rage
+abwrack loop 2 low mid high
+abwrack_fight loop 2 fight rage
+sund2 loop 2 low mid high
+sund2_fight loop 2 fight rage
+pruefstelle loop 2 low mid high
+pruefstelle_fight loop 2 fight rage
+archiv2 loop 2 low mid high
+archiv2_fight loop 2 fight rage
+schuetting loop 2 low mid high
+schuetting_fight loop 2 fight rage
+hansetag loop 2 main
+act2end2 oneshot 1 main
+act3end2 oneshot 1 main
+end_1 oneshot 1 main
+end_2 oneshot 1 main
+end_3 oneshot 1 main
+end_4 oneshot 1 main
+act2_start oneshot 1 main
+act3_start oneshot 1 main
+act4_start oneshot 1 main
+tale_hedda oneshot 1 main
+tale_kasimir oneshot 1 main
+tale_malin oneshot 1 main
+tale_lotse oneshot 1 main
 victory stinger 2 main
 death stinger 2 main
 loss oneshot 1 main
-actend oneshot 1 main
-ship loop 2 main
-seren loop 2 low mid
-seren_fight loop 2 main
-hesper loop 2 low mid
-hesper_fight loop 2 main
-halden loop 2 low mid
-halden_fight loop 2 main
-arche loop 2 low mid
-arche_fight loop 2 main
-kael loop 2 low mid
-kael_fight loop 2 main
-wanderer loop 2 low mid
-wanderer_fight loop 2 main
-kuehltransport loop 2 low mid
-kuehltransport_fight loop 2 main
-boss2 loop 2 fight rage
-hale loop 2 main
-act2end oneshot 1 main
-tesh loop 2 low mid
-tesh_fight loop 2 main
-ring loop 2 main
-klinik loop 2 main
-sterbegaerten loop 2 low mid
-sterbegaerten_fight loop 2 main
-boss3 loop 2 fight rage
-werft loop 2 low mid
-werft_fight loop 2 main
-anhoerung loop 2 main
-anhoerung_fight loop 2 main
-rechenmond loop 2 low mid
-rechenmond_fight loop 2 main
-verlies loop 2 low mid
-verlies_fight loop 2 main
-swarm loop 2 fight rage
-ysolde loop 2 main
-act3end oneshot 1 main
-velm2 loop 2 low mid
-velm2_fight loop 2 main
-brannt loop 2 low mid
-brannt_fight loop 2 main
-erzstrom loop 2 low mid
-erzstrom_fight loop 2 main
-muehle loop 2 low mid
-muehle_fight loop 2 main
-leitwerk loop 2 low mid
-leitwerk_fight loop 2 main
-netz loop 2 low mid
-netz_fight loop 2 main
-final loop 2 fight rage
-ilka loop 2 main
-end_a oneshot 1 main
-end_b oneshot 1 main
-end_c oneshot 1 main
 epilogue loop 2 main
-tale_corvin loop 2 low mid
-tale_corvin_fight loop 2 main
-tale_ione loop 2 low mid
-tale_ione_fight loop 2 main
-tale_dorra loop 2 low mid
-tale_dorra_fight loop 2 main
-tale_unzu loop 2 low mid
-tale_unzu_fight loop 2 main
-tale_end oneshot 1 main
+boss_machine loop 2 fight rage
+boss_mob loop 2 fight rage
+boss_kin loop 2 fight rage
+boss_gentle loop 2 fight rage
+boss_final loop 2 fight rage
+erz_hedda loop 2 low mid high
+erz_hedda_fight loop 2 fight rage
+erz_kasimir loop 2 low mid high
+erz_kasimir_fight loop 2 fight rage
+erz_malin loop 2 low mid high
+erz_malin_fight loop 2 fight rage
+erz_lotse loop 2 low mid high
+erz_lotse_fight loop 2 fight rage
+muehle2 loop 2 low mid high
+muehle2_fight loop 2 fight rage
+tiefen loop 2 low mid high
+tiefen_fight loop 2 fight rage
+prolog_klammer loop 2 low mid high
+prolog_klammer_fight loop 2 fight rage
+prolog_frachter loop 2 low mid high
+prolog_frachter_fight loop 2 fight rage
+sund_late loop 2 main
+annabrock2 loop 2 main
+champion stinger 2 main

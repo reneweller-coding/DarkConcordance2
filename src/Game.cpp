@@ -789,11 +789,7 @@ std::string Game::musicCue() const
     if ( m_card >= 0 ) return m_card == 0 ? "end_" + m_ending : "epilogue";
     if ( m_whiteT > 0.0f ) return m_level.m_endMusic;
     if ( m_talk && !m_level.m_peaceful && !m_level.m_talkMusic.empty() ) return m_level.m_talkMusic;
-    if ( ( m_progress.m_flags.count( "act2done" ) || m_fired.count( "act2done" ) ) && m_level.m_music == "ship" )
-        return "act2end";
-    if ( ( m_progress.m_flags.count( "act1done" ) || m_fired.count( "act1done" ) ) && m_level.m_music == "velm" )
-        return "actend";
-    if ( bossFight() ) return m_level.m_bossMusic.empty() ? "boss" : m_level.m_bossMusic;
+    if ( bossFight() ) return m_level.m_bossMusic.empty() ? "boss_h" : m_level.m_bossMusic;
     if ( m_fightMusic && !m_level.m_peaceful && !m_level.m_music.empty() ) return m_level.m_music + "_fight";
     return m_level.m_music;
 }
@@ -831,14 +827,13 @@ float Game::musicHeat() const
 std::vector<std::string> Game::musicPieces() const
 {
     std::vector<std::string> ids = { m_level.m_music, "victory", "death", "champion" };
-    if ( !m_level.m_peaceful ) ids.push_back( m_level.m_bossMusic.empty() ? "boss" : m_level.m_bossMusic );
+    if ( !m_level.m_peaceful ) ids.push_back( m_level.m_bossMusic.empty() ? "boss_h" : m_level.m_bossMusic );
     if ( !m_level.m_peaceful && !m_level.m_music.empty() ) ids.push_back( m_level.m_music + "_fight" );
     if ( !m_level.m_talkMusic.empty() ) ids.push_back( m_level.m_talkMusic );
     if ( !m_level.m_whiteout.empty() ) ids.push_back( m_level.m_endMusic );
     if ( !m_level.m_epilogue.empty() )
         for ( const char *id : { "end_1", "end_2", "end_3", "end_4", "epilogue" } ) ids.push_back( id );
     if ( m_level.m_thrust ) ids.push_back( "loss" );   // the prologue ends in the clinic
-    if ( m_level.m_peaceful ) ids.push_back( "actend" ), ids.push_back( "act2end" );
     return ids;
 }
 

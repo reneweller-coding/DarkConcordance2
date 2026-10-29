@@ -1120,7 +1120,7 @@ int runScoreTest( const std::string &path )
 {
     Score score;
     score.init( assetsDir() + "/music", true, false );
-    std::vector<std::string> ids = { "title", "kuehlgedaerme", "kuehlgedaerme_fight", "boss", "victory", "death" };
+    std::vector<std::string> ids = { "title", "hallig", "hallig_fight", "boss_h", "victory", "death" };
     score.keep( ids );
     for ( const std::string &id : ids )
         for ( int i = 0; i < 600 && !score.has( id ); ++i ) WaitTime( 0.05 );
@@ -1131,14 +1131,10 @@ int runScoreTest( const std::string &path )
         float       m_heat;
         const char *m_sting;
     };
-    const Step         steps[] = { { 0.0f, "title", 0.0f, nullptr },
-                                   { 10.0f, "kuehlgedaerme", 0.0f, nullptr },
-                                   { 30.0f, "kuehlgedaerme", 1.0f, nullptr },
-                                   { 45.0f, "kuehlgedaerme_fight", 1.0f, nullptr },
-                                   { 60.0f, "boss", 0.0f, nullptr },
-                                   { 75.0f, "boss", 1.0f, nullptr },
-                                   { 90.0f, "kuehlgedaerme", 0.0f, "victory" },
-                                   { 100.0f, "kuehlgedaerme", 0.0f, "death" },
+    const Step         steps[] = { { 0.0f, "title", 0.0f, nullptr },     { 10.0f, "hallig", 0.0f, nullptr },
+                                   { 30.0f, "hallig", 1.0f, nullptr },   { 45.0f, "hallig_fight", 1.0f, nullptr },
+                                   { 60.0f, "boss_h", 0.0f, nullptr },   { 75.0f, "boss_h", 1.0f, nullptr },
+                                   { 90.0f, "hallig", 0.0f, "victory" }, { 100.0f, "hallig", 0.0f, "death" },
                                    { 230.0f, "", 0.0f, nullptr } };
     const int          perFrame = 800;   // 1/60 s at 48 kHz
     const float        dt = 1.0f / 60.0f, length = 240.0f;
