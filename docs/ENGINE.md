@@ -929,7 +929,12 @@ gantry cranes over open yards (rails along the longer side), the load hunts the 
 the machines she brings down (`freezes`, GameMalin.cpp: what her takeover could take, not one burnt out after it, not
 in a tale): no burst, a frozen bomber stays cold, a memory block with a cold light stays on the floor, and a plaque
 flag `frozen.<n>.<the place's name key>` goes into the save; the epilogue's card "The Memorial Wall" lists them from
-no. 2301 with words chosen by the number (`wall.w.1..24`), and SIEL and COUNTER get a card per ending when met. `below clouds`: the herds of Treibende hang in the
+no. 2301 with words chosen by the number (`wall.w.1..24`), and SIEL and COUNTER get a card per ending when met.
+`winches <n>` with `genthing winch <rate> main` (GameHerds.cpp): up to n harvest winches at the decks' edges (the
+nearest edge within six cells of the thing), a usable of kind 3 whose line hangs into the haze; cut loose by half or
+more sets `herds.freed` (in the save: COUNTER's greeting `zf1`, the Losrat's pilot `hl5f`), and when the boss fight
+starts COUNTER's harvest drones take over up to three of the ship's machines for 25 s and cut 15 % off the ship
+(`zaehler.helps`), else `zaehler.away`. The autopilot leaves the winches alone. `below clouds`: the herds of Treibende hang in the
 haze below the decks over the abyss (they used to hang at the camera's height and could hide the hero). A stall in an autopilot run logs the level's seed and the boss (`--seed` repeats the map).
 
 ## Credits and licences

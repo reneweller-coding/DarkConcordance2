@@ -66,3 +66,5 @@ hl3s         = Eine Bergarbeiterin aus Tamar: Bei uns klingen die Kristalle wied
 hl3o         = Eine Bergarbeiterin aus Tamar: Abschalten, bevor es ganz wach ist. So haben wir es bei uns gemacht. Mauer.
 hl4j         = Ein Werftarbeiter aus Kehr, der mit Jens Brock gedient hat: Mauer. Dann sieht er zur Tribüne hinauf, wo Jens sitzt, und sagt nichts mehr.
 hl4x         = Ein Werftarbeiter aus Kehr: Mauer. Er sieht dabei niemanden an.
+hl5f         = Eine Luftschiffpilotin aus Brise: Jemand hat die Fangwinden gelöst, die Herden treiben wieder. Ich hab meine Arbeit verloren und weiß nicht, ob ich wütend sein soll. Freibrief.
+hl5n         = Eine Luftschiffpilotin aus Brise: Die Firma erntet wieder, als wäre nichts gewesen. Ich fliege, solange ich darf. Mauer.

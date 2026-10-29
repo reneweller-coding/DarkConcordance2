@@ -648,6 +648,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     loadElements();
     loadAct34();
     loadRides();
+    loadHerds();
     loadSwarm();
     loadVault();
     loadBreakables();
@@ -3457,6 +3458,7 @@ void Game::update( float dt, const GameInput &inRaw )
     updateThrust( dt );
     updateAct34( dt, in );
     updateRides( dt );
+    updateHerds( dt );
     useSkills( dt, in );
     updateHero( dt, in );
     updateBoreHoles();

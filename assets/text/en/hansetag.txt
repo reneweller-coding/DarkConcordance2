@@ -66,3 +66,5 @@ hl3s         = A miner from Tamar: the crystals ring again where I live, and som
 hl3o         = A miner from Tamar: switch it off before it's fully awake. That's what we did. The wall.
 hl4j         = A shipyard worker from Kehr who served with Jens Brock: the wall. Then he looks up to the gallery where Jens sits, and says nothing more.
 hl4x         = A shipyard worker from Kehr: the wall. He looks at nobody as he says it.
+hl5f         = An airship pilot from Brise: someone cut the harvest winches loose, the herds are drifting again. I lost my job and I don't know whether to be angry. Charter.
+hl5n         = An airship pilot from Brise: the company is harvesting again as if nothing happened. I'll fly as long as they let me. Wall.

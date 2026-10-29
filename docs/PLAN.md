@@ -145,7 +145,12 @@ While the GPU made the voices: the gaps against the outline closed without the G
 brings down instead of breaking them (a memory block stays, a plaque is counted), and the epilogue gets the memorial
 wall (`epi.t.wall`, the plaques listed from no. 2301 with their last words) and the cards for SIEL and COUNTER per
 ending. LOTSE takes over the gantry cranes like Hedda; its tale got a container yard with two cranes and a log line.
-Not tested in the game yet (no game runs while the GPU queue runs): the tale's new map, a freeze, the wall's card.
+Brise as the outline wants it: COUNTER "helps or stays out, depending on how the group treats the herds". The
+company's harvest winches stand at the decks' edges (`winches 5`); cut loose by half or more, COUNTER's drones take
+over the slaughter ship's machines when its fight begins and cut into the ship; COUNTER greets the group for it, and
+an airship pilot from Brise votes in the Losrat by it (charter or wall).
+Not tested in the game yet (no game runs while the GPU queue runs): the tale's new map, a freeze, the wall's card,
+Brise's winches and COUNTER's help.
 
 Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 

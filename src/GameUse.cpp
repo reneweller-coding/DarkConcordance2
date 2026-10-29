@@ -91,7 +91,7 @@ bool Game::updateUse( float dt, GameInput &in )
 {
     m_toastTimer -= dt;
     for ( Usable &u : m_usables )
-        if ( u.m_used && u.m_open < 1.0f )
+        if ( u.m_used && u.m_open < 1.0f && u.m_kind != 3 )
         {
             u.m_open = fminf( 1.0f, u.m_open + dt * ( u.m_kind == 0 ? 1.4f : 3.0f ) );
             if ( u.m_kind == 0 && u.m_open > 0.45f ) m_level.openDoor( u.m_row, u.m_col );
@@ -174,6 +174,8 @@ bool Game::updateUse( float dt, GameInput &in )
         // Often something more in it: a piece of gear.
         if ( ( h * 7u ) % 10 < 4 ) dropItem( Vector3Add( u.m_pos, { 0.0f, 1.0f, 0.0f } ), 1.2f );
     }
+    else if ( u.m_kind == 3 )
+        useWinch( u );
     else
     {
         // A terminal: its text, kept among the notes.
@@ -226,6 +228,11 @@ void Game::poseUsables( std::vector<Drawable> &out )
         }
         float  yaw = atan2f( u.m_out.x, u.m_out.z );
         Matrix place = MatrixMultiply( MatrixRotateY( yaw ), MatrixTranslate( u.m_at.x, u.m_at.y, u.m_at.z ) );
+        if ( u.m_kind == 3 )
+        {
+            poseWinch( u, place, out );
+            continue;
+        }
         if ( u.m_kind == 1 )
         {
             // A locker, its door swinging open once searched.
@@ -272,6 +279,7 @@ void Game::drawUseHud( int w, int h, float s )
         const char   *key = power           ? ( m_cells > 0 ? "use.cell" : "use.power" )
                             : u.m_kind == 0 ? ( locked ? "use.locked" : "use.open" )
                             : u.m_kind == 1 ? "use.search"
+                            : u.m_kind == 3 ? "use.winch"
                                             : "use.read";
         Vector3       at = u.m_kind == 0 ? Vector3Add( u.m_pos, { 0.0f, DoorHeight + 0.5f, 0.0f } )
                                          : Vector3Add( u.m_at, { 0.0f, 2.2f, 0.0f } );
