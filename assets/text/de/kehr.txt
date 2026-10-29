@@ -1,0 +1,26 @@
+# kehr (Deutsch, die Quelle). Die Karte: assets/levels/kehr.txt.
+
+l11.name             = Ringstadt Kehr
+l11.boss             = Jens Brock im Abschalter
+l11.intro            = Eine Stadt in den Ringen eines Gasriesen, verankert an Eisbrocken so groß wie Berge. Hier sitzt die Basis der Unbedingten, hier trainieren ihre Abschaltkommandos.|Jens Brock hat Hedda um ein Treffen gebeten.
+l11_start            = Ringeis. Hausgroße Blöcke, die langsam taumeln und glitzern. Und darüber der Riese.
+l11_ice              = Der Schatten der Ringe fällt über ihn wie eine schwarze Klinge.
+l11_youth            = Die bilden hier Jugendliche zu Prüfern aus. Halbe Kinder mit Sonden.
+l11_robot            = Sie haben den alten Pflegeroboter einer Familie zertrümmert. Der war nie wach. Die Großmutter hat zugesehen.
+l11_deep             = Zu viele Wachen für ein Familientreffen.
+l11_hall             = Der Treffpunkt. Jens wartet.
+l11_jens             = Jens! Im Abschalter. Das ist eine Falle, und er weiß es.
+l11_jens.hedda       = Jens. Kleiner. Bitte nicht so.
+l11_end              = Er liegt am Boden. Und er wird leben, wenn wir es wollen.
+note.l11_drill.title = Ausbildungsplan
+note.l11_drill       = Woche 3: Erkennen. Woche 4: Abtrennen. Woche 5: Im Zweifel abschalten. Merksatz: Eine Maschine, die bittet, lügt.
+note.l11_jens.title  = Funkspruch
+note.l11_jens        = An Hedda Brock. Kehr, Andockring 4, morgen 06:00. Komm allein. Bitte. – J.
+je1                  = Hedda … Ich hab den Peilsender schon dran. An der Anna Brock. Tiedemann weiß jetzt, wohin ihr fliegt. Ich musste.
+je1.hedda            = Hedda. Du hast mich nicht aufgegeben. Ich weiß. Ich hab den Peilsender schon dran, an Großmutters Schiff. Tiedemann weiß jetzt, wohin ihr fliegt.
+je1_a                = Geh nach Hause, Jens. (Ihn laufen lassen.)
+je1_b                = Du kommst mit. Als Gefangener.
+je2                  = Nach Hause. Gibt es das noch? – Ich vergesse das nicht.
+je3                  = Dann nehmt mich mit. Ihr werdet sehen, wer recht hatte.
+je2_a        = (Er humpelt davon, ohne sich umzudrehen.)
+je3_a        = Wir werden sehen.

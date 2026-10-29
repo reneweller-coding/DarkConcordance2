@@ -28,27 +28,23 @@ namespace
 {
 
 /** @brief The codex's entries: the creature families, the foes, the bosses (their name keys). */
-const char *const Families[] = { "foe.crystal", "foe.shade",  "foe.eel",    "foe.diver", "foe.beast",
-                                 "foe.vine",    "foe.frost",  "foe.spider", "foe.golem", "foe.magma",
-                                 "foe.phantom", "foe.glitch", "foe.crab" };
-const char *const Foes[] = { "foe.louse",     "foe.welder",    "foe.baton",   "foe.gunner", "foe.shocker", "foe.shield",
-                             "foe.heavy",     "foe.drone",     "foe.saw",     "foe.bomber", "foe.taxator", "foe.shell",
-                             "foe.flamer",    "foe.sniper",    "foe.balloon", "foe.cutter", "foe.turret",  "foe.hound",
-                             "foe.pumpdrone", "foe.swarmling", "foe.hive",    "foe.mender" };
-const char *const Bosses[] = { "boss.press",    "boss.taxator",      "boss.tug",           "boss.hydraulic",
-                               "boss.mother",   "boss.rig",          "boss.bell",          "boss.okafor",
-                               "boss.leader",   "boss.salvager",     "boss.lance",         "boss.lamm",
-                               "boss.chief",    "boss.swarm.drones", "boss.swarm.menders", "boss.swarm.archon",
-                               "boss.platform", "boss.column",       "boss.catcher",       "boss.foreman",
-                               "boss.varn",     "boss.swarm.delete", "boss.dreier",        "boss.siel",
-                               "boss.brask",    "boss.editor" };
+const char *const Families[] = { "foe.crystal", "foe.shade", "foe.eel",   "foe.beast",   "foe.vine",   "foe.frost",
+                                 "foe.spider",  "foe.golem", "foe.magma", "foe.phantom", "foe.glitch", "foe.crab" };
+const char *const Foes[] = { "foe.louse",  "foe.welder", "foe.baton",  "foe.gunner",  "foe.shield",    "foe.heavy",
+                             "foe.drone",  "foe.saw",    "foe.bomber", "foe.taxator", "foe.flamer",    "foe.sniper",
+                             "foe.balloon", "foe.hound", "foe.swarmling", "foe.hive" };
+const char *const Bosses[] = { "l1.boss",  "l2.boss",  "l3.boss",  "l4.boss",  "l5.boss",   "l6.boss",
+                               "l7.boss",  "l8.boss",  "l9.boss",  "l10.boss", "l11.boss",  "l12.boss",
+                               "l13.boss", "l14.boss", "l15.boss", "l16.boss", "l17.boss",  "l17c.boss",
+                               "l18.boss", "l19.boss", "l20.boss", "l21.boss", "tale.hedda.boss" };
 
-/** @brief A codex key from a foe's noun (a creature's tier left off: foe.crystal.2 is foe.crystal). */
+/** @brief A codex key from a foe's noun: a creature's tier and a faction's name left off (foe.crystal.2 is
+ *         foe.crystal, foe.baton.security is foe.baton). */
 std::string entryOf( const char *noun )
 {
     std::string key = noun;
-    if ( key.size() > 2 && key[key.size() - 2] == '.' && isdigit( (unsigned char)key.back() ) )
-        key.resize( key.size() - 2 );
+    size_t      dot = key.rfind( '.' );
+    if ( std::count( key.begin(), key.end(), '.' ) == 2 ) key.resize( dot );
     return key;
 }
 

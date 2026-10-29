@@ -1,0 +1,78 @@
+# Level 7: Tamar unter zwei Sonnen (Akt II). Ein oranger und ein blauweißer Stern; in heißen Mineralquellen sind
+# Kristallfelder gewachsen, bei 0,4-facher Schwerkraft so hoch wie Häuser. Alles wirft zwei Schatten. Hitze im Licht
+# der blauen Sonne, Kälte im Schatten. Im Vermessungssystem der Minen erwacht eine Saat, verwirrt und voller Angst.
+# Ein Relaisposten des Kollegiums schützt sie. Danach Malins Wahl: abschalten, bevor sie ganz wach ist?
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l7.name
+act      act.2
+intro    l7.intro
+gravity  3.9
+skycolor 0.62 0.48 0.4
+fog      0.0012 0.005 0.4 0.8
+fogcolor 0.007 0.005 0.004
+ambient  0.13 0.11 0.1 0.06 0.06 0.07
+walls    6.0
+sundir   -0.5 -0.75 0.4
+suncolor 2.6 1.9 1.4
+meter    climate 110 0
+climate  0.3 0.7
+faction  collegium
+bossname l7.boss
+area     8
+npcafter saat bossdead
+next     annabrock.txt
+gate     bossdead
+ambience dusk
+music    tamar
+floortex dusk crystalfield
+bossmusic boss_h
+
+genrooms      17
+genside       5
+gensize       11 17 10 15
+gentheme      dusk dusk alien works
+genoutdoor    dusk
+genstarttheme works
+genarenatheme dusk
+genarena      column
+natives       crystal
+genpack       ETT     1.8
+genpack       ^^^     1.5
+genpack       $T      1
+genpack       12      1.5
+gendensity    1.07
+genelite      0.30
+gennote       note.l7_survey note.l7_seed
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+saat | -1 -1 | terminal | sa1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+sa1 | saat | -        | sa1_a>sa2
+sa2 | saat | -        | sa2_a>sa3a sa2_b>sa3b
+sa3a | schirm | saat.off   |
+sa3b | saat | saat.awake |
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l7_start | a | hero
+l7_shadows | b | hero
+l7_crystal | c | hero
+l7_seed | e | hero
+l7_deep | d | hero
+l7_hall | g | hero
+l7_relay | bossstart | hero
+l7_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_climate | a
+h_jump | b
+h_crystal | crystalring
+h_stim | hurt
+h_champion | champion

@@ -10,7 +10,7 @@ Runs in Blender (5.2, MPFB 2.0.18 installed with the asset packs):
     blender --background --factory-startup --python tools/make_heroes.py -- NAME [--clothes a,b] [--out GLB]
         [--preview PNG]
 
-NAME is a hero (corvin, dorra, ione: assets/models/heroes) or one of the people (assets/models/people: the folk of
+NAME is a hero (hedda, kasimir, malin; part 1's corvin, dorra, ione: assets/models/heroes) or one of the people (assets/models/people: the folk of
 the hubs, the crowd's, the soldiers under the foes' helmets); --clothes replaces the clothes (to try others),
 --preview renders a picture.
 """
@@ -27,6 +27,39 @@ TPOSE = os.path.join(ROOT, "assets", "models", "quaternius", "anim_library2.glb"
 
 # The heroes as their portraits (tools/make_portraits.py): MakeHuman's macros (age 0.5 is 25 years, 1.0 is 90).
 HEROES = {
+    # Part 2. Hedda: tall and strong, a dockworker; the loading harness's plates orange and black over a work suit.
+    "hedda": {
+        "phenotype": {"gender": 0.0, "age": 0.57, "muscle": 0.85, "weight": 0.62, "proportions": 0.7, "height": 0.8,
+                      "cupsize": 0.45, "firmness": 0.6, "race": {"asian": 0.05, "caucasian": 0.85, "african": 0.1}},
+        "skin": "young_caucasian_female/young_caucasian_female.mhmat",
+        "hair": "braid01/braid01.mhclo",
+        "eyebrows": "eyebrow002/eyebrow002.mhclo",
+        "clothes": ["matcreator_mc-bodysuit-2021", "matcreator_mc-scifi-armor_helios",
+                    "matcreator_mc-scifi-armor_guardian"],
+        "tint": {"helios": (1.0, 0.42, 0.1), "guardian": (0.22, 0.22, 0.24), "hair": (0.55, 0.38, 0.28)},
+    },
+    # Kasimir: looks late fifties, lean and upright, white hair and beard; an old patrol suit in dark green.
+    "kasimir": {
+        "phenotype": {"gender": 1.0, "age": 0.78, "muscle": 0.6, "weight": 0.38, "proportions": 0.85, "height": 0.7,
+                      "cupsize": 0.5, "firmness": 0.5, "race": {"asian": 0.05, "caucasian": 0.9, "african": 0.05}},
+        "skin": "jartur69_old_slavic_male_with_genitals_and_beard/"
+                "jartur69_old_slavic_male_with_genitals_and_beard.mhmat",
+        "hair": "short02/short02.mhclo",
+        "eyebrows": "eyebrow001/eyebrow001.mhclo",
+        "clothes": ["matcreator_mc-bodysuit-2021", "matcreator_mc-scifi-armor_jupiter7"],
+        "tint": {"jupiter7": (0.42, 0.5, 0.4), "hair": (1.6, 1.6, 1.6)},
+    },
+    # Malin: slim, ash-blond hair in a knot; the inspector's coat in dark teal.
+    "malin": {
+        "phenotype": {"gender": 0.0, "age": 0.63, "muscle": 0.45, "weight": 0.35, "proportions": 0.75, "height": 0.58,
+                      "cupsize": 0.45, "firmness": 0.5, "race": {"asian": 0.05, "caucasian": 0.9, "african": 0.05}},
+        "skin": "middleage_caucasian_female/middleage_caucasian_female.mhmat",
+        "hair": "rehmanpolanski_hair_bun_brown/rehmanpolanski_hair_bun_brown.mhclo",
+        "eyebrows": "eyebrow009/eyebrow009.mhclo",
+        "clothes": ["thegreatengineer_galactic_warrior_uniform", "matcreator_mc-scifi-armor_guardian"],
+        "tint": {"galactic": (0.3, 0.55, 0.58), "guardian": (0.42, 0.5, 0.52), "hair": (1.7, 1.55, 1.25)},
+    },
+    # Part 1's heroes.
     # A worn grey hardsuit: plates over a black undersuit.
     "corvin": {
         "phenotype": {"gender": 1.0, "age": 0.68, "muscle": 0.75, "weight": 0.5, "proportions": 0.85, "height": 0.62,
@@ -135,6 +168,23 @@ PEOPLE = {
     "soldier": person(1.0, 0.5, "middleage_caucasian_male", "", ["matcreator_mc-bodysuit-2021",
                       "matcreator_mc-scifi-armor_helios", "matcreator_mc-scifi-armor_guardian"], muscle=0.7,
                       race=(0.3, 0.3, 0.4)),
+    # Part 2: the Hanse's people (the portraits' figures) and Sund's dockers.
+    "tiedemann": person(1.0, 0.85, "old_caucasian_male", "short02", ["male_elegantsuit01", "shoes04"], weight=0.45,
+                        tint={"elegantsuit": (0.3, 0.36, 0.55), "hair": (1.6, 1.6, 1.6)}),
+    "rohwedder": person(0.0, 0.84, "old_caucasian_female", "short02", ["male_elegantsuit01", "shoes04"], weight=0.5,
+                        tint={"elegantsuit": (0.62, 0.18, 0.16), "hair": (1.5, 1.5, 1.5)}),
+    "jens": person(1.0, 0.54, "young_caucasian_male", "", ["male_worksuit01", "shoes06"], muscle=0.85, weight=0.6,
+                   tint={"worksuit": (0.5, 0.52, 0.55)}),
+    "gesandter": person(1.0, 0.52, "young_caucasian_male", "short04", ["donitz_monk_robe", "donitz_monk_robe_hood_off",
+                        "shoes02"], tint={"monk": (1.4, 1.35, 1.15)}),
+    "merle": person(0.0, 0.47, "young_caucasian_female", "long01", ["male_casualsuit05", "shoes01"],
+                    tint={"casualsuit": (0.45, 0.62, 0.4), "hair": (1.6, 1.45, 1.2)}),
+    "docker1": person(1.0, 0.6, "middleage_african_male", "short04", ["male_worksuit01", "shoes06"], muscle=0.8,
+                      tint={"worksuit": (0.85, 0.45, 0.15)}),
+    "docker2": person(0.0, 0.55, "young_asian_female", "ponytail01", ["male_worksuit01", "shoes06"], muscle=0.7,
+                      tint={"worksuit": (0.25, 0.45, 0.6)}),
+    "docker3": person(1.0, 0.75, "middleage_caucasian_male", "short01", ["male_worksuit01", "shoes03"], muscle=0.7,
+                      weight=0.7, tint={"worksuit": (0.55, 0.5, 0.3)}),
     "heavy": person(1.0, 0.55, "middleage_african_male", "", ["matcreator_mc-bodysuit-2021",
                     "matcreator_mc-scifi-armor_jupiter7", "matcreator_mc-scifi-armor_guardian"], muscle=0.95,
                     weight=0.8, race=(0.6, 0.1, 0.3)),

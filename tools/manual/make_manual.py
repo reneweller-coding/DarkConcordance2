@@ -56,8 +56,8 @@ td { border-bottom: 1px solid #efe8dd; padding: 0.9mm 1.5mm; vertical-align: top
 """
 
 LANG = {
-    'de': {'file': 'DarkConcordance-Handbuch', 'title': 'Handbuch', 'version': 'Version', 'contents': 'Inhalt',
-           'facts': 'Drei Helden &middot; ein Prolog und vier Akte &middot; drei Enden &middot; die Tiefen',
+    'de': {'file': 'DarkConcordance2-Handbuch', 'title': 'Handbuch', 'version': 'Version', 'contents': 'Inhalt',
+           'facts': 'Drei Helden &middot; ein Prolog und vier Akte &middot; vier Erzählungen &middot; vier Enden &middot; die Tiefen',
            'controls': ('', 'Tastatur und Maus', 'Gamepad, Steam Deck'),
            'difficulty': ('Schwierigkeit', 'Zähigkeit der Gegner', 'Ihre Treffer', 'Der Ort liegt höchstens',
                           'Funde'),
@@ -74,8 +74,8 @@ LANG = {
                      ('Zoomen', 'Mausrad', 'rechter Stick auf und ab'), ('Pause', 'Esc', 'Start'),
                      ('Bildrate, Bildschirmfoto', 'F1, F12', '')],
            'walk': 'WASD oder Pfeiltasten'},
-    'en': {'file': 'DarkConcordance-Manual', 'title': 'Manual', 'version': 'version', 'contents': 'Contents',
-           'facts': 'Three heroes &middot; a prologue and four acts &middot; three endings &middot; the Depths',
+    'en': {'file': 'DarkConcordance2-Manual', 'title': 'Manual', 'version': 'version', 'contents': 'Contents',
+           'facts': 'Three heroes &middot; a prologue and four acts &middot; four tales &middot; four endings &middot; the Depths',
            'controls': ('', 'Keyboard and mouse', 'Gamepad, Steam Deck'),
            'difficulty': ('Difficulty', 'Foes\' toughness', 'Their blows', 'A place lies at most', 'Finds'),
            'below': '{} levels below the hero', 'below1': 'one level below the hero', 'below0': 'at the hero\'s level',
@@ -268,11 +268,11 @@ def find_browser():
 def build(lang):
     L = LANG[lang]
     toc, body = render(lang, read('tools/manual/chapters_%s.txt' % lang))
-    cover = f"""<div class="cover"><img class="logo" src="{logo()}" alt=""><h1>DARK CONCORDANCE</h1><p class="sub">{L['title']} &middot; {L['version']} {version()}</p>
+    cover = f"""<div class="cover"><img class="logo" src="{logo()}" alt=""><h1>DARK CONCORDANCE II</h1><p class="sub">{L['title']} &middot; {L['version']} {version()}</p>
 <img class="hero" src="{picture(lang, 'cover', 1600)}" alt="">
 <p class="facts">{L['facts']}</p></div>
 <div class="toc"><h2>{L['contents']}</h2><ol>{''.join(toc)}</ol></div>"""
-    page = f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>DARK CONCORDANCE {L['title']}</title>
+    page = f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>DARK CONCORDANCE II {L['title']}</title>
 <style>{CSS}</style></head><body>{cover}{''.join(body)}</body></html>"""
     os.makedirs(OUT, exist_ok=True)
     out_html = os.path.join(OUT, L['file'] + '.html')

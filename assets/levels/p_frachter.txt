@@ -1,0 +1,102 @@
+# Prolog, Kasimirs Seite: an Bord der Gesine Hartmann. Der Antrieb ist ausgefallen; was von den Steuerdüsen übrig
+# ist, zündet von selbst und kippt die Schwerkraft, lose Fracht rutscht. Das Passagierdeck im umgebauten Laderaum, der
+# Mannschaftsgang, die Maschinensektion: Die Schadenskontrolle hat Schott vier versiegelt, dahinter brennt es, und elf
+# Leute sind eingeschlossen. Die Ladeautomaten im Notbetrieb stehen im Weg. Kasimir schießt die Notentriegelung auf;
+# dann fängt die Klammer das Schiff. Danach: die Wahl der Figur, dann Sund.
+# Die Karte schreibt tools/maps/p_frachter.py.
+#
+#   #  Wand, Container   .  Boden   /  Tür   F  Wärmetauscher   V  Dampf   Q  lose Fracht
+#   P  Start   N  Passagiere   *  Ladeautomat   ^  Löschdrohne   C  Rettungskapsel   H  Stim   &  Spind   !  Terminal
+#   A  Arbeitslicht   R  Notlicht   a-d  Auslöser der Zeilen
+
+name     pf.name
+act      act.0
+intro    pf.intro
+teller   kasimir
+gravity  6.5
+thrust   1
+fog      0.004 0.014 0.8 1.6
+fogcolor 0.003 0.0022 0.002
+ambient  0.07 0.065 0.06 0.04 0.036 0.036
+walls    5.0
+sky      nebula
+ambience ship
+music    prolog2
+walltex  cargo containers
+zone     18 3 28 20 cargo
+zone     6 6 10 30 gangway
+zone     3 35 15 47 exchanger
+zone     17 37 24 46 cargo
+zone     0 0 31 49 gangway
+lock     16 42 override
+note     6 29 note.pf_manifest
+elite    13 46
+autotalk notsteuerung bootsfrau
+route    24 9  17 11  8 11  8 20  8 31  8 34  6 41  4 44  15 42  20 42
+
+[map]
+##################################################
+##################################################
+##################################################
+###################################A............##
+###################################.^.........^.##
+###################################.............##
+######A......................!.####...FF...F....##
+######........*.........^......####.............##
+######..............Q........../cc.......V......##
+######...H......*..........*...####.............##
+######&.......................A####...FF...F....##
+###########.#######################.............##
+###########.#######################......V......##
+###########.#######################..*........*.##
+###########.#######################.............##
+###########b#######################C...........R##
+###########b##############################/#######
+###########/#########################R...ddd...###
+###A................A################..........###
+###.NN....Q......N...################........N.###
+###...###....###.....################.N........###
+###...###....###.....################.N........###
+###...............N..################..........###
+###.N....a...........################...N....N.###
+###.....aPa.Q........################.........R###
+###......a...####....#############################
+###..........####....#############################
+###...N....Q......N..#############################
+###R...........H....A#############################
+##################################################
+##################################################
+##################################################
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...
+notsteuerung | 4 44  | terminal | pf1 | override:pf4
+bootsfrau    | 22 42 | docker2  | pf10
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+pf1  | notsteuerung | -        | pf1_a>pf2
+pf2  | notsteuerung | -        | pf2_a>pf3
+pf3  | durchsage    | override | pf3_a>-
+pf4  | notsteuerung | -        |
+pf10 | bootsfrau    | -        | pf10_a>pf11
+pf11 | schirm       | caught   | pf11_a>pf12
+pf12 | bootsfrau    | -        | pf12_a>pf13
+pf13 | bootsfrau    | -        | pf13_a>pf14
+pf14 | schirm       | go:choose sund |
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+pf_start | a | hero
+pf_drive | a | durchsage
+pf_tilt  | dodge1 | hero
+pf_bots  | b | hero
+pf_heat  | c | hero
+pf_door  | d | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_fire   | b
+h_strafe | c
+h_stim   | hurt
+h_talk   | override

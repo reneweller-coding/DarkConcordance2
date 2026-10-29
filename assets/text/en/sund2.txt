@@ -1,0 +1,17 @@
+# sund2 (English, from the German). The map: assets/levels/sund2.txt.
+
+l18.name                  = Sund in the Emergency
+l18.boss                  = Checkpoint with a Probe Arch
+l18.intro                 = Back in Sund. The ring lies in emergency light. Above it hang the Concordance's protection ships like white lanterns, offering power.|Some habitats have accepted and glow, others have refused and are dark. From outside, Sund is a chessboard of light and dark.|Tiedemann wants to destroy the archive before the vote. The speaker has called an extraordinary Hansetag and had a lot council drawn. Among the 101 names: Hedda Brock.
+l18_start                 = Sund. Dark, where it used to be loud.
+l18_chess                 = One habitat light, one dark. Whoever takes power from the Concordance has light.
+l18_queue                 = Queues outside the medical stations. They've been standing for hours. Nobody complains.
+l18_soup                  = The Last Shift is handing out soup. Cooked with power from a Concordance cable. Ottla said nothing about it.
+l18_deep                  = Checkpoints. Probe arches. If LOTSE walks through one, it goes off.
+l18_hall                  = The last checkpoint before the Prüfstelle.
+l18_arch                  = The probe arch! LOTSE, stay back!
+l18_end                   = Through. The Prüfstelle is waiting.
+note.l18_queue.title      = Slip in the queue
+note.l18_queue            = Number 4,112. Please wait, you will be called. Everyone will be treated. Everyone. – Your protection mission
+note.l18_checkpoint.title = Standing order
+note.l18_checkpoint       = Every device with a core of its own through the arch. From 40 per cent detain, from 70 shut down. When in doubt: shut down. Signed: Tiedemann.

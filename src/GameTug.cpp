@@ -273,10 +273,10 @@ void Game::hitPart( int i, float damage, Vector3 at )
 {
     BossPart &p = m_parts[i];
     if ( p.m_hp <= 0.0f || !partsLive() ) return;
-    // A machine's parts: the gear's bonus against machines counts. Ione's swarm is made for crowds, not for plate: it
-    // gets more of its way on a machine's parts (as Dorra's bolts do).
+    // A machine's parts: the gear's bonus against machines counts. Malin's swarm is made for crowds, not for plate: it
+    // gets more of its way on a machine's parts (as Hedda's bolts do).
     damage *= 1.0f + stat( StatE::VS_MACHINES ) / 100.0f;
-    if ( m_heroKind == HeroE::IONE ) damage *= 1.6f;
+    if ( m_heroKind == HeroE::MALIN ) damage *= 1.6f;
     p.m_hp -= damage;
     sparks( at, Vector3Normalize( Vector3Subtract( m_pos, at ) ), 8, { 255, 200, 130, 255 }, 3.0f );
     if ( p.m_hp > 0.0f ) return;
@@ -408,7 +408,7 @@ void Game::updateTug( float dt )
                 fireShot( bridge, Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ), 22.0f, 6.0f, 1.4f );
         m_tugPd = 3.4f;
     }
-    // The hangar: a drone or two now and then, never more than two in the air (Dorra has only her bolts for them).
+    // The hangar: a drone or two now and then, never more than two in the air (Hedda has only her bolts for them).
     m_tugDrone -= dt;
     if ( m_tugDrone <= 0.0f )
     {
@@ -508,7 +508,9 @@ void Game::drawTugHud( int w, int h, float s )
     // Its bar in three parts (engine, gun, engine) and a marker over each weak point still there.
     float pw = 640.0f * s, px = w * 0.5f - pw * 0.5f, py = 40.0f * s, gap = 10.0f * s;
     float part = ( pw - 2.0f * gap ) / 3.0f;
-    text( bossTitle( "boss." + m_level.m_machine ), w * 0.5f, py - 4.0f * s, 24, { 255, 210, 150, 240 } );
+    const std::string &own = m_level.word( "bossname" );
+    text( bossTitle( own.empty() ? "boss." + m_level.m_machine : own ), w * 0.5f, py - 4.0f * s, 24,
+          { 255, 210, 150, 240 } );
     for ( int i = 0; i < 3; ++i )
     {
         const BossPart &p = m_parts[i];

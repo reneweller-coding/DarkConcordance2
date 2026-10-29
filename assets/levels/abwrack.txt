@@ -1,0 +1,77 @@
+# Level 17 (Varianten A und B): Das Abwrackfeld (Akt III). Der Schrottplatz der Großen Prüfung: Tausende abgeschaltete
+# Schiffe und Maschinen treiben in einer 100 Kilometer weiten Wolke bei Sund, Plünderer dazwischen, Saskia Lind auf
+# einem Gefangenenkahn. Zwischen den abgeschalteten Maschinen haben sich wache versteckt und frieren im Dunkeln.
+# (Variante C spielt in der Mühle: muehle2.txt.)
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l17.name
+act      act.3
+intro    l17.intro
+gravity  2.2
+space    1
+vacuum   1
+sky      nebula
+fog      0.0015 0.006 0.4 0.8
+fogcolor 0.002 0.002 0.003
+ambient  0.05 0.055 0.065 0.025 0.03 0.035
+walls    4.5
+dark     1
+faction  clearance
+bossvariant 4
+bossname l17.boss
+area     19
+npcafter lind bossdead
+whiteout act3done
+endcard  act3.end act1end2 act3done
+next     end sund2.txt
+gate     bossdead
+ambience transport
+music    abwrack
+bossmusic boss_h
+
+genrooms      18
+genside       5
+gensize       10 16 9 14
+gentheme      container hold yard container
+genoutdoor    container yard
+genstarttheme hold
+genarenatheme hold
+genarena      taxator
+genvoid       1
+genoxygen     0.6
+natives       glitch spider
+genpack       ETT     2
+genpack       %T      1.2
+genpack       ***?    1.2
+genpack       12      1.2
+gendensity    1.20
+genelite      0.35
+gennote       note.l17_cold note.l17_list
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+lind | -1 -1 | lind | lw1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+lw1 | lind | - | lw1_a>lw2
+lw2 | lind | lind.free | lw2_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l17_start | a | hero
+l17_silent | b | hero
+l17_cold | c | hero
+l17_hidden | e | hero
+l17_deep | d | hero
+l17_hall | g | hero
+l17_barge | bossstart | hero
+l17_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_air | a
+h_stim | hurt
+h_champion | champion

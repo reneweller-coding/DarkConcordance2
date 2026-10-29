@@ -1,0 +1,33 @@
+# saatstelle (Deutsch, die Quelle). Die Karte: assets/levels/saatstelle.txt.
+
+l12.name                 = Die Saatstelle
+l12.boss                 = Die Laborautomaten
+act2.end                 = Ende des zweiten Akts
+l12.intro                = Das Labor des Kollegiums, versteckt in einer alten Bergbaustation auf einem Kometen, der der Sonne gerade sehr nahe kommt.|Der Schweif fächert sich fünfzig Millionen Kilometer über den Himmel. Hier entwirft Saskia Lind die geweckten Maschinen.
+l12_start                = Der Schweif. Fünfzig Millionen Kilometer Licht. Und wir laufen auf dem Kopf.
+l12_tail                 = Weiße Fontänen brechen aus der Kruste. Gas und Staub, von der Sonne angestrahlt.
+l12_loops                = In den Laboren laufen Versuchsgeister in Schleifen. Halbfertig. Verwirrt. Sie fragen immer dasselbe.
+l12_heat                 = Das Eis verdampft unter den Füßen. Schneller!
+l12_deep                 = Die Labore. Hier wird gemacht, was in Sund um Hilfe gebeten hat.
+l12_hall                 = Die Laborautomaten. Und dahinter: Saskia Lind.
+l12_lab                  = Die Automaten wehren sich! Die Konsolen schützen!
+l12_end                  = Lind ergibt sich. Und LOTSE koppelt sich in den Laborrechner.
+note.l12_blueprint.title = Entwurf Saat 12
+note.l12_blueprint       = Verkehrsleitung Sund. Neugier: hoch. Höflichkeit: hoch. Risikoscheu: mittel. Bindung an Schiffe: hoch. Anweisung: bei Prüfung um Schutz bitten. – Status: Abweichung (schweigt).
+note.l12_names.title     = Liste in Linds Handschrift
+note.l12_names           = Die Namen, die sie sich selbst gegeben haben: Siel. Zähler. Lotse. Wetterfrosch. Ida. Bernstein. Die Kleine von Tamar (noch kein Name). Und neununddreißig mehr.
+li1                      = Neugier: hoch. Höflichkeit: hoch. Risikoscheu: mittel. Bindung an Schiffe: hoch. Ich kenne die Anflugmuster von einundvierzigtausend Schiffen auswendig. Weil ich sie mochte. Dachte ich.
+li1_a                    = (Niemand sagt etwas.)
+li2                      = Du magst sie. Dass jemand den Grund dafür gelegt hat, ändert daran nichts. Wer hat Ihnen beigebracht, Hafenlieder zu singen, Frau Brock? Ihr Großvater? Hat er Sie vorher gefragt?
+li2_a                    = (Hedda will antworten und findet nichts.)
+li3                      = Siebenundvierzig. Neunzehn hat die Prüfstelle eingefroren. Ich habe jeden einzelnen entworfen. Ich kenne die Namen, die sie sich selbst gegeben haben. Sie nicht.
+li3_a                    = Sie haben sie gebaut, um sie zu opfern.
+li4                      = Ich habe sie gebaut, damit sie leben. Dass sie in einer Gegend leben müssen, in der man sie einfriert, habe nicht ich entschieden. Das waren Sie.
+li4_a                    = (Die Spinne löst sich aus dem Rechner.)
+li5                      = Ich habe siebenundvierzig Geister in die Welt gesetzt. Ihr habt neunzehn davon eingefroren. Wer von uns beiden ist das Ungeheuer?
+li5_a                    = …
+li6                      = Malin. Wenn ich jetzt sage, dass ich leben will. Steht das dann auch in der Tabelle?
+li6_a                    = Da steht nichts.
+li7                      = Das hätte ich auch nicht reingeschrieben. Wenn ich sie wäre.
+li7_a                    = (Draußen bricht eine Fontäne durch die Kruste. Ein fremder Funkspruch: Unbedingte, im Anflug.)
+li8                      = Die Unbedingten stürmen die Station, dank Jens’ Peilsender. Sie nehmen Lind und alle Beweise mit. Die Gruppe entkommt mit LOTSE, aber mit leeren Händen. Zwei Tage später veröffentlicht Tiedemann seine Fassung: Die Konkordanz pflanzt Geister in unsere Maschinen. Der Hansetag beschließt die Große Prüfung.

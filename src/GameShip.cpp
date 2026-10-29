@@ -163,6 +163,12 @@ void Game::loadShip( Gfx &gfx, const std::string &assets )
         m_star = Vector3Add( c, { m_level.m_starAt.x, m_level.m_starAt.y, m_level.m_starAt.z } ),
         m_starRadius = m_level.m_starAt.w;
     if ( m_level.m_glass.empty() || m_level.m_view == "planet" ) return;   // no ships braking in a chain
+    // A harbour's tower over its jump point: the lanes of ships circle it far below (drawPlumes).
+    if ( m_level.m_view == "harbour" )
+    {
+        m_jumpPoint = Vector3Add( c, { 0.0f, -1400.0f, -900.0f } );
+        return;
+    }
     for ( int i = 0; i < 12; ++i )
     {
         float d = 500.0f + 300.0f * i;
@@ -628,6 +634,51 @@ void Game::drawPlumes( Gfx &gfx )
     };
     float flicker = 0.92f + 0.08f * sinf( m_time * 37.0f );
     float d = Vector3Distance( m_cam.position, m_patrol );
+    if ( m_level.m_view == "harbour" )
+    {
+        // Sund's jump point: thousands of ships on lanes of light round it, in and out, like a necklace slowly
+        // turning; the jump point itself a pale ring. Each lane tilted a little, every other one the other way round.
+        gfx.beginParticles( 8.0f, false );
+        rlSetTexture( m_dot.id );
+        rlBegin( RL_QUADS );
+        float dj = Vector3Distance( m_cam.position, m_jumpPoint );
+        billboard( m_jumpPoint, dj * 0.05f, { 150, 190, 255, 60 } );
+        billboard( m_jumpPoint, dj * 0.012f, { 230, 240, 255, 200 } );
+        const int Lanes = 7, PerLane = 140;
+        for ( int k = 0; k < Lanes; ++k )
+        {
+            float   radius = 260.0f + 150.0f * k, tilt = 0.25f + 0.07f * k, turn = 0.6f * k;
+            float   speed = ( k % 2 ? -1.0f : 1.0f ) * ( 0.012f + 0.004f * ( Lanes - k ) );
+            Vector3 ax = { cosf( turn ), 0.0f, sinf( turn ) };
+            Vector3 az = { -sinf( turn ) * cosf( tilt ), sinf( tilt ), cosf( turn ) * cosf( tilt ) };
+            for ( int i = 0; i < PerLane; ++i )
+            {
+                // Ships come in convoys: gaps along the lane, a few bright freighters among the small lights.
+                float u = (float)i / PerLane;
+                if ( fmodf( u * 9.0f + 0.37f * k, 1.0f ) > 0.72f ) continue;
+                float   a = u * 2.0f * PI + m_time * speed;
+                Vector3 p = Vector3Add( m_jumpPoint, Vector3Add( Vector3Scale( ax, cosf( a ) * radius ),
+                                                                 Vector3Scale( az, sinf( a ) * radius ) ) );
+                float   dd = Vector3Distance( m_cam.position, p );
+                bool    big = ( i * 7 + k * 3 ) % 23 == 0;
+                Color   col = big ? Color{ 255, 230, 180, 255 }
+                                  : ( k % 2 ? Color{ 255, 205, 150, 220 } : Color{ 200, 225, 255, 220 } );
+                billboard( p, dd * ( big ? 0.0035f : 0.002f ), col );
+            }
+            // The lane itself: a faint ribbon of light.
+            for ( int i = 0; i < 64; ++i )
+            {
+                float   a = i / 64.0f * 2.0f * PI;
+                Vector3 p = Vector3Add( m_jumpPoint, Vector3Add( Vector3Scale( ax, cosf( a ) * radius ),
+                                                                 Vector3Scale( az, sinf( a ) * radius ) ) );
+                billboard( p, Vector3Distance( m_cam.position, p ) * 0.006f, { 120, 160, 255, 14 } );
+            }
+        }
+        rlEnd();
+        rlSetTexture( 0 );
+        gfx.endParticles();
+        return;
+    }
 
     gfx.beginParticles( 8.0f, false );
     rlSetTexture( m_streak.id );

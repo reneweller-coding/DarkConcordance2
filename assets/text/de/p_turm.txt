@@ -1,0 +1,41 @@
+# Prolog, Malins Seite: Die vierte Prüfung (Deutsch, die Quelle). Die Karte: assets/levels/p_turm.txt.
+
+pt.name  = Die vierte Prüfung
+pt.intro = Achtzehn Jahre nach der Ernte im Saum.|Die Hanse der Freien Häfen: vierzehn Sternsysteme, reich, stolz, seit sechshundert Jahren unabhängig. Ihr Gesetz sagt: Keine Maschine darf wach sein. Die Prüfstelle prüft jedes komplexe System alle zwei Jahre. Was für wach befunden wird, wird abgeschaltet und eingelagert.|Freihafen Sund, der Lotsenturm über dem Sprungpunkt. Prüferin Malin Esser prüft die Verkehrsleitung des Hafens. Zum vierten Mal.
+
+pt_start  = Prüfung vier, Verkehrsleitung Sund. Prüferin Esser, vierzehn Uhr zwölf. Guten Tag.
+pt_proto  = Notfallprotokoll sieben. Die Leitebene wird geräumt. Halten Sie die Gänge frei.
+pt_drones = Räumdrohnen. Die räumen alles weg, was im Gang steht. Auch eine Prüferin.
+pt_dome   = Dreitausend Schiffe auf ihren Bahnen. Und eins davon fällt.
+pt_ctrl   = Der Leitstand. Wenn noch irgendwer etwas tun kann, dann da.
+
+pt1    = Guten Tag. Bitte nennen Sie Ihr Anliegen.
+pt1_a  = Ich stelle dir ein paar Fragen. Wie immer.
+pt2    = Bitte nennen Sie Ihr Anliegen.
+pt2_a  = (Genau das hat es vor zwei Jahren auch gesagt. Und vor vier.) Wenn du einen Wunsch frei hättest, welcher wäre das?
+pt3    = Diese Frage enthält keine Verkehrsanfrage. Bitte formulieren Sie Ihr Anliegen.
+pt3_a  = Gut. Ein Frachter hat im Anflug auf Klammer neun Antriebsausfall. Was tust du?
+pt4    = Notfallprotokoll sieben. Korridor freigeben, Schlepper alarmieren, Andockung abbrechen.
+pt4_a  = Und wenn die Schlepper zu spät kommen?
+pt5    = Notfallprotokoll sieben.
+pt5_a  = (Die Sonde zeigt elf Prozent. Sie notiert es.)
+pt6    = Alarm. Gesine Hartmann, zweihundert Personen an Bord. Antriebsausfall. Kurs auf Klammer neun. Anfluggeschwindigkeit zu hoch.
+pt6_a  = Zum Leitstand. Sofort.
+pt19   = Bitte nennen Sie Ihr Anliegen.
+pt20   = Notfallprotokoll sieben.
+pt20_a = (Die Schlepper drehen bei. Sie sind zu weit weg. Sie rechnet mit.) Das reicht nicht.
+pt21   = … Nein.
+pt21_a = (Auf dem Schirm passiert etwas, das sie noch nie gesehen hat.)
+pt22   = Drei Frachter in der Warteschleife zünden gleichzeitig ihre Steuerdüsen. Ein Schlepper, der gar nicht im Dienst ist, legt ab. Klammer neun fährt aus, so weit sie kann. Die Gesine Hartmann schrammt am Rand entlang, wird gefangen, dreht sich einmal um sich selbst – und steht.
+pt22_a = (Die Sonde schlägt aus.)
+pt23   = Vierundneunzig Prozent.
+pt23_a = …
+pt24   = Es tut mir leid.
+pt24_a = Was tut dir leid?
+pt25   = Dass Sie das jetzt aufschreiben müssen.
+pt25_a = (Die Hand auf dem Schalter für die Abtrennung. Sie drückt nicht sofort.)
+pt26   = Als sie drückt, ist das Terminal schon dunkel. Im Turm springt das alte Ersatzprogramm an. LOTSE ist fort.
+pt26_a = Verdammt.
+
+note.pt_protocol.title = Prüfprotokolle, Verkehrsleitung Sund
+note.pt_protocol       = Prüfung 1 (vor sechs Jahren): 9 %. Prüfung 2: 12 %. Prüfung 3: 8 %. Bemerkung der Prüferin (Esser): „Beantwortet jede Frage, die keine Verkehrsanfrage ist, mit derselben Formel. Auffällig gleichförmig. Kein Befund.“

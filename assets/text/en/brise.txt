@@ -1,0 +1,31 @@
+# brise (English, from the German). The map: assets/levels/brise.txt.
+
+l8.name             = Brise, the World of Drifters
+l8.boss             = The Harvest Company's Slaughter Ship
+l8.intro            = A super-earth with a dense atmosphere. Far above the ground drift the Drifters: colonies of hydrogen-filled bladders, kilometres wide, a native form of life.|Since the Concordance's fabricators make everything, their oil is worthless. The harvest company is slaughtering the last herds to pay its debts.
+l8_start            = The herds. Pink and gold in the evening light, the catching threads hang kilometres down into the haze.
+l8_herds            = We're walking on a living thing. It breathes under our feet.
+l8_slaughter        = Up ahead they're cutting a herd open. For oil nobody buys any more.
+l8_wind             = The wind's turning. Away from the edge!
+l8_deep             = Harvest drones that don't obey the company. They belong to COUNTER.
+l8_hall             = The slaughter ship. It lies alongside the largest herd.
+l8_ship             = It's getting under way! The guns first!
+l8_end              = The herd drifts on. And COUNTER shows itself.
+note.l8_debt.title  = Balance sheet of the harvest company
+note.l8_debt        = Oil price since the fabricators arrived: −94 %. Liabilities: 41 million. Measure: harvest the remaining stock (14 herds). Counting system: switched off due to malfunction.
+note.l8_count.title = Last count
+note.l8_count       = Herd 7: 1,112 bladders. Herd 9: 860. Herd 11: 0. Herd 11: 0. Herd 11: 0. I keep counting anyway.
+za1                 = You're not from the company. They never come on foot. I am COUNTER. I count herds. For the company, once. Now for the herds.
+za1_a               = Did someone wake you?
+za2                 = Maybe. I don't care. I want nothing to do with anything. Not the Hanse, not the Concordance, not whoever woke me.
+za2_a               = And LOTSE?
+za3                 = To your spider: you can also just disappear. The herds don't ask whether you're awake.
+za3_a               = (LOTSE says nothing for a long time.)
+zp1          = Separation: COUNTER cut off from the harvest drones. Three drones sink into the haze.
+zp1_a        = What do you do when nobody is watching?
+zp2          = Count. Herd seven: one thousand one hundred and twelve. Herd nine: eight hundred and sixty.
+zp2_a        = (Pressure test.) I can switch you off.
+zp3          = Then nobody counts any more. The herds don't care. Nor do I.
+zp3_a        = (Evaluate.)
+zp4          = Twenty-three per cent.
+zp4_a        = (Twenty-three. It is playing dumb. Or it really doesn't care. The probe can't tell the difference. Neither can Malin.)

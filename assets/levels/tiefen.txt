@@ -1,17 +1,19 @@
-# Die Tiefen: die Wartungsebenen unter der Dritten Trommel. Bei jedem Besuch neu erzeugt, so tief wie der Held stark
-# ist ("area 0"); am Ende wartet ein Wächter vor dem Lastenaufzug. Zum Sammeln von Erfahrung und Ausrüstung.
-# Die gen...-Zeilen erklärt knochenmarkt.txt.
+# Die Kielräume (die Tiefen von Sund): die alten Wartungsräume unter den Habitaten des Rings, wo der Hafen hinwirft, was
+# er nicht mehr braucht. Schmuggler, verwilderte Wartungsmaschinen, Ratten aus Blech. Wiederholbar: jedes Mal anders,
+# so tief wie der Held stark ist (area 0), mit Anomalien; die Stufe wählt man an der Ringbahn.
+#
+#   Rezept wie die Level von Akt I (tools/maps/act1.py; Schlüssel in docs/ENGINE.md).
 
 name     d.name
 act      act.depths
-gravity  7.0
-fog      0.008 0.03 0.6 1.2
-fogcolor 0.0015 0.002 0.003
-ambient  0.02 0.022 0.026 0.014 0.015 0.018
+gravity  7.5
+fog      0.006 0.024 0.6 1.1
+fogcolor 0.002 0.0025 0.003
+ambient  0.04 0.042 0.048 0.022 0.024 0.028
 walls    4.5
 area     0
 anomalies 3
-next     velm.txt
+next     sund.txt
 gate     bossdead
 ambience depths
 music    tiefen
@@ -23,28 +25,23 @@ gentheme      service exchanger shaft coldstore works cargo gangway
 genarenatheme shaft
 genarena      guardian
 genguard      %$WT
-genpack       LLLL    3
-genpack       LLW     2
 genpack       ETT     2
 genpack       $$T     1.5
 genpack       %T      1
 genpack       ^^^^    1.5
 genpack       ******  1.5
 genpack       **??    1
-genpack       WW      0.8
-gendensity    1.35
+gendensity    1.3
 genelite      0.3
 gennote       note.depths1 note.depths2 note.depths3
 
 [lines]
-# Schlüssel | Auslöser | Sprecher
 d_start     | a           | hero
 d_champion  | champion    | hero
 d_guard     | g           | hero
 d_end       | bossdead    | hero
 
 [hints]
-# Schlüssel | Auslöser
 h_depths    | a
 h_shield    | shieldguard
 h_champion  | champion

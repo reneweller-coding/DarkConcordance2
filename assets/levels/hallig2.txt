@@ -1,0 +1,77 @@
+# Level 13: Hallig, Rückkehr (Akt III). Die Konkordanz schützt SIEL, also schalten die Unbedingten das Stromnetz der
+# Siele ab. In der Nacht läuft die Flut in die unteren Etagen von Ebbhafen; das leuchtende Plankton schwemmt durch die
+# Gassen. 3.400 Tote. Rettung unter Zeitdruck, Turm für Turm; LOTSE koppelt sich von Hand an ein dummes Siel. Ein
+# Prüfkommando der Unbedingten schießt auf die Rettungsdrohnen. Danach Szene 6: Nach der Flut.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l13.name
+act      act.3
+intro    l13.intro
+gravity  9.0
+sky      nebula
+fog      0.003 0.012 0.6 1.0
+fogcolor 0.002 0.004 0.005
+ambient  0.05 0.08 0.09 0.03 0.05 0.06
+walls    5.0
+dark     1
+faction  security
+bossvariant 3
+bossname l13.boss
+area     15
+npcafter lotse bossdead
+next     annabrock.txt
+gate     bossdead
+ambience rain
+music    hallig2
+bossmusic boss_h
+
+genrooms      18
+genside       4
+gensize       10 16 9 14
+gentheme      exchanger service works exchanger
+genstarttheme service
+genarenatheme works
+genarena      taxator
+genwater      0.6
+natives       eel crab
+genpack       ETT     2
+genpack       $T      1.3
+genpack       %T      1
+genpack       12      1.3
+gendensity    1.20
+genelite      0.27
+gennote       note.l13_tower note.l13_shoe
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+lotse | -1 -1 | spider | fl1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+fl1 | lotse | - | fl1_a>fl2
+fl2 | lotse | - | fl2_a>fl3
+fl3 | lotse | - | fl3_a>fl4
+fl4 | lotse | - | fl4_a>fl5
+fl5 | lotse | - | fl5_a>fl6
+fl6 | lotse | - | fl6_a>fl7
+fl7 | lotse | name.asked | fl7_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l13_start | a | hero
+l13_glow | b | hero
+l13_drones | c | hero
+l13_tower | e | hero
+l13_deep | d | hero
+l13_hall | g | hero
+l13_squad | bossstart | hero
+l13_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_water | a
+h_water | b
+h_stim | hurt
+h_champion | champion

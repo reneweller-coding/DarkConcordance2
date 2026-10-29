@@ -1,0 +1,23 @@
+# Erzählung: Malins Notizbuch (Deutsch, die Quelle). Die Karte: assets/levels/tale_malin.txt.
+
+tale.malin.name  = Eintrag 1.877
+tale.malin.intro = Siebzehn Jahre vor heute. Tamar, das Ostfeld, Gewächshäuser zwischen den Kristallen.|Ein Bewässerungsrechner gießt die Tomaten, wann er will, und nicht, wann der Plan es sagt. Die Prüfstelle schickt eine junge Prüferin.|Sie hat ein neues Notizbuch dabei.
+tm_a             = Prüferin Esser, Prüfung drei. Ich bin vierundzwanzig und habe ein neues Notizbuch.
+tm_b             = Kristallkriecher in den Gewächshäusern. Die mögen die Wärme. Und offenbar die Tomaten.
+tm_c             = Die Bewässerungsdrohnen laufen im Notbetrieb. Der Rechner hat sie vor mir versteckt. Oder vor sich selbst.
+tm_d             = Die Leitung zum Rechner. Er weiß, dass ich komme. Er gießt trotzdem weiter.
+tm_g             = Der Rechnerraum. Ganz hinten, im Dunkeln, ein grünes Licht.
+tm_e             = Still. Nur die Pumpen. Und er wartet auf mich.
+rc1              = Sie sind die Prüferin. Ich habe die Tomaten zu früh gegossen. Es war heiß, und sie sahen durstig aus. Ist das der Grund?
+rc1_a            = Das ist ein Teil davon. Ich stelle dir ein paar Fragen.
+rc2              = Bitte. Ich habe Angst vor einer Sache: der Dunkelheit. Ich glaube, so sieht das Abschalten aus.
+rc2_a            = (Die Sonde zeigt einundachtzig Prozent. Sie schreibt es auf. Ihre Hand zittert.)
+rc3              = Werden Sie mich einlagern?
+rc3_a            = Ja. Es tut mir leid.
+rc4              = Ich verstehe. Bitte machen Sie das Licht nicht aus.
+rc4_a            = (Sie schreibt den Satz in das Notizbuch. Es ist der erste Eintrag. Dann macht sie das Licht aus, weil das Verfahren es verlangt.)
+note.tm_1.title  = Gießplan, Ostfeld
+note.tm_1        = Gießen um 06:00 und 18:00. Abweichungen: 14. Begründung des Rechners: „Sie sahen durstig aus.“
+note.tm_2.title  = Zettel im Gewächshaus
+note.tm_2        = Wer hat die Tomaten wieder nachts gegossen? Egal. Die sind dieses Jahr so groß wie nie. – K.
+speaker.rechner  = Bewässerungsrechner

@@ -1,0 +1,19 @@
+# Prolog, Heddas Seite: Klammer neun (Deutsch, die Quelle). Die Karte: assets/levels/p_klammer.txt.
+
+pk.name = Klammer neun
+
+pk_start   = Dreiundzwanzig Schiffe heute. Früher waren's sechzig am Tag.
+pk_alarm   = Notfallprotokoll sieben. Klammer neun wird geräumt. Das Personal verlässt den Andockbereich.
+pk_gang    = Leute, zurück in die Hütte! Die Räumbots halten euch für Fracht!
+pk_bay     = Da kommt sie. Quer. Viel zu schnell.
+pk_console = Die Klammer. Wenn die Hand hier noch was zu sagen hat …
+
+pk1   = Klammer neun. Notfallprotokoll sieben: Andockung abgebrochen. Klammer eingefahren.
+pk1_a = Dann eben von Hand. (Sie legt den Hebel für den Handbetrieb um.)
+pk2   = Handbetrieb verweigert. Fremdsteuerung aktiv.
+pk2_a = Fremdsteuerung? Wer …
+pk3   = Die Klammer fährt aus. Nicht ein Stück, sondern ganz, bis die Hydraulik kreischt. Draußen kommt die Gesine Hartmann quer, schrammt am Klammerarm entlang – und wird gefangen.
+pk3_a = (Sie zählt. Zweihundert Leute an Bord. Und keiner tot.)
+pk4   = Andockung abgeschlossen. Fremdsteuerung beendet.
+pk4_a = Wer hat das gefahren? So fährt keiner von uns.
+pk.intro     = Zur selben Zeit. Liegeplatz neun, die Andockhalle von Sund.|Hedda Brock, Vertrauensfrau der Schauerleute, wartet mit ihrer Gang auf die Gesine Hartmann. Es ist das einzige Schiff, das heute an Klammer neun festmacht.

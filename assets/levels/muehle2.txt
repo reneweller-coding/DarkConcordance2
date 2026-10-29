@@ -1,0 +1,71 @@
+# Level 17 (Variante C): Die Mühle (Akt III). Eine gefälschte Drohnenattacke, scheinbar von der Nachtschicht, hat
+# die Unbedingten zum Angriff auf die Mühle gebracht; genau das wollte das Kollegium. Die Nachtschicht hat die Mühle in
+# zwölf Jahren umgebaut: Ihre kleine Schmelzsonne beleuchtet jetzt Gärten, auf der Außenhülle stehen die Namen aller
+# 40.000. Saskia Lind sitzt auf dem Flaggschiff der Unbedingten.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l17c.name
+act      act.3
+intro    l17c.intro
+gravity  6.0
+sky      nebula
+fog      0.002 0.008 0.5 0.9
+fogcolor 0.007 0.005 0.003
+ambient  0.12 0.1 0.08 0.06 0.05 0.04
+walls    5.0
+faction  security
+bossvariant 7
+bossname l17c.boss
+area     19
+npcafter lind bossdead
+whiteout act3done
+endcard  act3.end act1end2 act3done
+next     end sund2.txt
+gate     bossdead
+ambience furnace
+music    abwrack
+bossmusic boss_h
+
+genrooms      18
+genside       5
+gensize       10 16 9 14
+gentheme      furnace park net furnace
+genoutdoor    park
+genstarttheme net
+genarenatheme furnace
+genarena      taxator
+natives       golem
+genpack       ETT     2
+genpack       $$T     1.3
+genpack       %T      1.2
+genpack       1       1
+gendensity    1.20
+genelite      0.35
+gennote       note.l17c_names note.l17c_order
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+lind | -1 -1 | lind | lw1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+lw1 | lind | - | lw1_a>lw2
+lw2 | lind | lind.free | lw2_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l17c_start | a | hero
+l17c_gardens | b | hero
+l17c_names | c | hero
+l17c_fire | e | hero
+l17c_deep | d | hero
+l17c_hall | g | hero
+l17c_flag | bossstart | hero
+l17c_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_stim | hurt
+h_champion | champion

@@ -1,0 +1,32 @@
+# hallig2 (English, from the German). The map: assets/levels/hallig2.txt.
+
+l13.name             = Hallig, the Return
+l13.boss             = Inspection Squad of the Unbedingte
+l13.intro            = The Concordance protects SIEL. So the Unbedingte have cut the power to the sluices.|At night the spring tide runs into Ebbhafen's lower floors. The glowing plankton washes through alleys and stairwells. Above it swarms of Concordance rescue drones, like sparks.
+l13_start            = The water is glowing. It's climbing the towers, and it's glowing.
+l13_glow             = Stairwells full of light and water. Someone is screaming up there.
+l13_drones           = The Concordance's rescue drones are taking the upper floors. And someone is shooting at them.
+l13_tower            = Tower four. Everyone out, quickly! To the drones!
+l13_deep             = LOTSE is coupling itself by hand to a dumb sluice. If the probes notice …
+l13_hall             = The sluice dam. That's where they stand, shooting at the drones.
+l13_squad            = Union armbands. Those are people from Sund.
+l13_squad.hedda      = The one with the armband. He learnt from me. I showed him how to drive a crane.
+l13_end              = It's over. Tomorrow they'll count. And thank the Concordance.
+note.l13_tower.title = Radio call, tower 7
+note.l13_tower       = This is tower 7, lower floors, 61 persons. The water is at the stairs. The sluices don't answer. Please come.
+note.l13_shoe.title  = At the sluice dam
+note.l13_shoe        = A child's shoe, glowing green from the plankton. No name inside.
+fl1                  = In tower four everyone got out. In tower seven sixty-one did not. The Concordance took the upper floors. I do not know the total. The counters here are switched off.
+fl1_a                = (Below, a child's shoe drifts past, glowing green from the plankton.)
+fl2                  = He shot at the drones, not at people.
+fl2_a                = There were people hanging from the drones. – You could have run. They had probes with them.
+fl3                  = I know. I thought: if I am a thing, it makes no difference whether I hide. And if I am not, then this is my work.
+fl3_a                = My work. You talk like Hedda's grandfather.
+fl4                  = Is that good?
+fl4_a                = He was a stubborn old goat. Yes. It's good.
+fl5                  = You have been calling me "the thing" the whole time. I noticed. Until now it did not bother me.
+fl5_a                = And now?
+fl6                  = Now it does. I do not know why.
+fl6_a                = What should I call you?
+fl7                  = (A long pause. The sun comes up over the mudflats, and the plankton fades.) I do not know. Nobody has ever asked me that.
+fl7_a                = (A union pin on the spider's bent leg. It doesn't hold properly. It stays there anyway.)

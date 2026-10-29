@@ -2,8 +2,8 @@
  * @file GameTales.cpp
  * @brief The companions and their tales. In the hubs the two heroes one does not play sit at the tables and talk; a
  *        conversation can take everyone into a tale ("go:<level>"): a short level played as the one who tells it -
- *        Dorra's war chronicle, Corvin's confession, Ione's incident report, Unzu's survey log - in the tale's own
- *        light (a grade, rain), and then back to the table. What the real hero carries waits outside the tale; Unzu's
+ *        Hedda's war chronicle, Kasimir's confession, Malin's incident report, LOTSE's survey log - in the tale's own
+ *        light (a grade, rain), and then back to the table. What the real hero carries waits outside the tale; LOTSE's
  *        survey drone flies for his log.
  * @author Rene Weller
  */
@@ -29,16 +29,16 @@ using namespace play;
 namespace
 {
 
-constexpr float JamReach = 7.0f;      ///< Unzu's jammer: how far
+constexpr float JamReach = 7.0f;      ///< LOTSE's jammer: how far
 constexpr float JamCooldown = 7.0f;   ///< ... and how often
 constexpr float SeatReach = 14.0f;    ///< a companion sits on a free stool this near their place
 
 HeroE heroOf( const std::string &key )
 {
-    if ( key == "dorra" ) return HeroE::DORRA;
-    if ( key == "ione" ) return HeroE::IONE;
-    if ( key == "unzu" ) return HeroE::UNZU;
-    return HeroE::CORVIN;
+    if ( key == "hedda" ) return HeroE::HEDDA;
+    if ( key == "malin" ) return HeroE::MALIN;
+    if ( key == "lotse" ) return HeroE::LOTSE;
+    return HeroE::KASIMIR;
 }
 
 }   // namespace
@@ -57,7 +57,7 @@ void Game::loadTale()
     p.m_hero = m_heroKind;
     p.m_level = m_realProgress.m_level;
     p.m_heroLevel = m_realProgress.m_heroLevel;
-    p.m_points = m_heroKind == HeroE::UNZU ? 0 : m_realProgress.m_heroLevel;   // the drone learns nothing
+    p.m_points = m_heroKind == HeroE::LOTSE ? 0 : m_realProgress.m_heroLevel;   // the drone learns nothing
     p.m_weapon = m_realProgress.m_weapon;
     p.m_armor = m_realProgress.m_armor;
     p.m_flags = m_realProgress.m_flags;
@@ -110,7 +110,7 @@ void Game::spendPoints()
 
 bool Game::companion( const std::string &look )
 {
-    return look == "dorra" || look == "corvin" || look == "ione";
+    return look == "hedda" || look == "kasimir" || look == "malin";
 }
 
 void Game::seatCompanions( std::set<size_t> &taken )
@@ -141,8 +141,8 @@ void Game::seatCompanions( std::set<size_t> &taken )
 
 void Game::dressCompanion( NpcState &s, const std::string &look )
 {
-    // As the heroes look out of their suits: Dorra short, broad, red-haired in ochre; Corvin dark-haired in grey;
-    // Ione thin, black-haired, in her grey-blue coverall.
+    // As the heroes look out of their suits: Hedda short, broad, red-haired in ochre; Kasimir dark-haired in grey;
+    // Malin thin, black-haired, in her grey-blue coverall.
     struct Look
     {
         const char *m_key;
@@ -150,9 +150,9 @@ void Game::dressCompanion( NpcState &s, const std::string &look )
         Vector3     m_cloth;
         float       m_scale;
     };
-    static const Look looks[] = { { "dorra", 1, 2, 3, 1, { 0.55f, 0.42f, 0.16f }, 0.94f },
-                                  { "corvin", 0, 0, 1, 1, { 0.24f, 0.25f, 0.27f }, 1.0f },
-                                  { "ione", 1, 0, 0, 1, { 0.3f, 0.38f, 0.45f }, 0.97f } };
+    static const Look looks[] = { { "hedda", 1, 2, 3, 1, { 0.55f, 0.42f, 0.16f }, 0.94f },
+                                  { "kasimir", 0, 0, 1, 1, { 0.24f, 0.25f, 0.27f }, 1.0f },
+                                  { "malin", 1, 0, 0, 1, { 0.3f, 0.38f, 0.45f }, 0.97f } };
     for ( const Look &l : looks )
         if ( look == l.m_key )
         {
@@ -175,9 +175,11 @@ void Game::dressCompanion( NpcState &s, const std::string &look )
     s.m_seated = true;
 }
 
-void Game::buildUnzu()
+void Game::buildLotse()
 {
-    if ( m_heroKind != HeroE::UNZU ) return;
+    if ( m_heroKind != HeroE::LOTSE ) return;
+    // LOTSE walks in its maintenance spider; the blade arms of the old survey drone are its cutting arms.
+    m_spiderBot.build( S_HAZARD, S_METAL, S_GLOW, false, 1.7f );
     // The survey drone: a flat hull, a sensor eye in front, two blade arms folded at the sides, four rotor rings.
     MeshBuilder body;
     body.roundedBox( place( { 0.0f, 0.0f, 0.0f } ), { 0.42f, 0.12f, 0.5f }, 0.08f, 2 );
@@ -185,17 +187,17 @@ void Game::buildUnzu()
     for ( float sx : { -1.0f, 1.0f } )
         for ( float sz : { -1.0f, 1.0f } )
             body.lathe( place( { sx * 0.55f, 0.04f, sz * 0.52f } ), { { 0.18f, -0.02f }, { 0.2f, 0.02f } }, 16 );
-    m_unzuBody = body.build().front();
+    m_lotseBody = body.build().front();
     MeshBuilder eye;
     eye.roundedBox( place( { 0.0f, 0.02f, 0.5f } ), { 0.12f, 0.07f, 0.03f }, 0.03f, 2 );
-    m_unzuEye = eye.build().front();
+    m_lotseEye = eye.build().front();
     MeshBuilder blades;
     for ( float sx : { -1.0f, 1.0f } )
         blades.box( place( { sx * 0.5f, -0.06f, 0.2f }, { 0.0f, sx * 0.3f, 0.0f } ), { 0.025f, 0.05f, 0.42f } );
-    m_unzuBlades = blades.build().front();
+    m_lotseBlades = blades.build().front();
 }
 
-void Game::updateUnzu( float dt, const GameInput &in )
+void Game::updateLotse( float dt, const GameInput &in )
 {
     // The jammer: every machine and suit close by stands for a moment.
     m_boltTimer -= dt;
@@ -227,23 +229,27 @@ void Game::updateUnzu( float dt, const GameInput &in )
     fire( "jam" );
 }
 
-void Game::poseUnzu( std::vector<Drawable> &out )
+void Game::poseLotse( std::vector<Drawable> &out )
 {
     if ( m_dead && m_deadTimer > 0.4f ) return;
-    // It hovers a little above the floor, leans into where it flies, its eye amber.
-    float    bob = 0.08f * sinf( m_time * 2.3f );
-    float    lean = Clamp( Vector2Length( { m_vel.x, m_vel.z } ) * 0.05f, 0.0f, 0.3f );
-    Matrix   m = MatrixMultiply( MatrixMultiply( MatrixRotateX( lean ), MatrixRotateY( m_yaw ) ),
-                                 MatrixTranslate( m_pos.x, m_pos.y + 1.1f + bob, m_pos.z ) );
+    // The spider walks on six magnetic feet; the cutting arms ride at its front, the old eye amber above them.
+    LousePose sp;
+    sp.m_pos = m_pos;
+    sp.m_yaw = m_yaw;
+    sp.m_time = m_time;
+    sp.m_air = !m_ground;
+    sp.m_crouch = m_boltTimer > JamCooldown - 0.4f ? 0.6f : 0.0f;
+    sp.m_flash = m_hurtFlash;
+    m_spiderBot.stepLegs( m_lotseLegs, sp, m_vel, m_pos.y, fminf( GetFrameTime(), 0.05f ) );
+    m_spiderBot.draw( sp, m_lotseLegs, out );
+    Matrix m = MatrixMultiply( MatrixMultiply( MatrixScale( 0.8f, 0.8f, 0.8f ), MatrixRotateY( m_yaw ) ),
+                               MatrixTranslate( m_pos.x, m_pos.y + 0.75f, m_pos.z ) );
     Drawable d;
     d.m_transform = m;
-    d.m_mesh = m_unzuBody;
-    d.m_surface = S_METAL;
-    out.push_back( d );
-    d.m_mesh = m_unzuBlades;
+    d.m_mesh = m_lotseBlades;
     d.m_surface = S_DARK;
     out.push_back( d );
-    d.m_mesh = m_unzuEye;
+    d.m_mesh = m_lotseEye;
     d.m_surface = S_GLOW;
     float pulse = 0.8f + 0.2f * sinf( m_time * 5.0f );
     d.m_emissive = { 3.0f * pulse, 1.7f * pulse, 0.3f * pulse, 0.0f };
@@ -253,7 +259,7 @@ void Game::poseUnzu( std::vector<Drawable> &out )
 
 void Game::updateTale( float dt )
 {
-    // Unzu's census: everyone he flies close to is counted, once.
+    // LOTSE's census: everyone he flies close to is counted, once.
     int want = (int)m_level.num( "census" );
     if ( want > 0 && !m_fired.count( "census" ) )
     {

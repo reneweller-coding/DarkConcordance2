@@ -2,7 +2,7 @@
  * @file GameLoot.cpp
  * @brief The hero's numbers from gear, level and skills; hits with crits, burning, stuns and leech; experience and
  *        levels; items dropped on the floor and picked up by walking over them; equipping and salvaging; the active
- *        skills (Corvin's overcharge, grenade and roll, Dorra's quake and charge; her bolts are her own).
+ *        skills (Kasimir's overcharge, grenade and roll, Hedda's quake and charge; her bolts are her own).
  * @author Rene Weller
  */
 #include "Game.h"
@@ -100,7 +100,7 @@ void Game::refreshStats()
     if ( m_power[(int)PowerE::PIERCE] ) s.m_pierce += 2;
     s.m_splash *= 1.0f + s.m_add[(int)StatE::AREA] / 100.0f;
     s.m_armor += s.m_add[(int)StatE::ARMOR] + 5.0f * armorWork();
-    s.m_health = ( hero == 1 ? DorraHp : ( hero == 2 ? 95.0f : ( hero == 3 ? 120.0f : 100.0f ) ) ) +
+    s.m_health = ( hero == 1 ? HeddaHp : ( hero == 2 ? 95.0f : ( hero == 3 ? 120.0f : 100.0f ) ) ) +
                  20.0f * armorWork() + ( m_progress.m_heroLevel - 1 ) * ( hero == 1 ? 10.0f : 8.0f ) +
                  s.m_add[(int)StatE::HEALTH];
     m_stats = s;
@@ -117,6 +117,7 @@ float Game::armorCut() const
 void Game::dealHit( Foe &f, float damage, Vector3 dir, Vector3 at )
 {
     if ( !f.m_alive ) return;
+    roughness( at, 0.6f );
     // A critical hit: more, and a bright burst; then burning, a stun, and some of it back as health.
     damage *= hitScale( f );
     bool crit = rnd() * 100.0f < BaseCrit + stat( StatE::CRIT );
@@ -304,7 +305,7 @@ void Game::poseLoot( std::vector<Drawable> &out )
             switch ( i )
             {
             case (int)SlotE::WEAPON:
-            case (int)SlotE::COUNT:   // Corvin's rifle: body, barrel, scope, stock
+            case (int)SlotE::COUNT:   // Kasimir's rifle: body, barrel, scope, stock
                 b.roundedBox( place( { 0.0f, 0.08f, 0.0f } ), { 0.05f, 0.06f, 0.24f }, 0.02f, 2 );
                 b.m_color = dark;
                 b.cylinder( place( { 0.0f, 0.09f, 0.22f }, { PI * 0.5f, 0.0f, 0.0f } ), 0.022f, 0.3f, 8 );
@@ -313,7 +314,7 @@ void Game::poseLoot( std::vector<Drawable> &out )
                 b.m_color = trim;
                 b.box( place( { 0.0f, 0.03f, 0.04f } ), { 0.02f, 0.05f, 0.02f } );
                 break;
-            case (int)SlotE::COUNT + 1:   // Dorra's ram hammer: haft, head, its bolt chambers
+            case (int)SlotE::COUNT + 1:   // Hedda's ram hammer: haft, head, its bolt chambers
                 b.m_color = dark;
                 b.cylinder( place( { 0.0f, 0.04f, -0.3f }, { PI * 0.5f, 0.0f, 0.0f } ), 0.025f, 0.55f, 8 );
                 b.m_color = plate;
@@ -322,7 +323,7 @@ void Game::poseLoot( std::vector<Drawable> &out )
                 for ( float x : { -0.06f, 0.06f } )
                     b.cylinder( place( { x, 0.1f, 0.38f }, { PI * 0.5f, 0.0f, 0.0f } ), 0.025f, 0.05f, 8 );
                 break;
-            case (int)SlotE::COUNT + 2:   // Ione's swarm projector: a gauntlet, its emitter, drone pods
+            case (int)SlotE::COUNT + 2:   // Malin's swarm projector: a gauntlet, its emitter, drone pods
                 b.roundedBox( place( { 0.0f, 0.07f, 0.0f } ), { 0.08f, 0.06f, 0.14f }, 0.03f, 2 );
                 b.m_color = dark;
                 b.cylinder( place( { 0.0f, 0.13f, 0.08f } ), 0.05f, 0.03f, 12 );
@@ -330,7 +331,7 @@ void Game::poseLoot( std::vector<Drawable> &out )
                 for ( int k = 0; k < 3; ++k )
                     b.box( place( { -0.05f + k * 0.05f, 0.14f, -0.06f } ), { 0.018f, 0.018f, 0.018f } );
                 break;
-            case (int)SlotE::COUNT + 3:   // Unzu's blade module: a housing, two folded blades
+            case (int)SlotE::COUNT + 3:   // LOTSE's blade module: a housing, two folded blades
                 b.box( place( { 0.0f, 0.06f, 0.0f } ), { 0.1f, 0.06f, 0.1f } );
                 b.m_color = { 210, 214, 220, 255 };
                 for ( float x : { -0.07f, 0.07f } )
@@ -524,7 +525,7 @@ void Game::useSkills( float dt, const GameInput &in )
     int   hero = heroIndex();
     float cooldown = 1.0f - fminf( 0.6f, stat( StatE::COOLDOWN ) / 100.0f );
     float power = skillPower();
-    // B / F is Corvin's first skill; Dorra's is her blast bolt (thrown in updateMelee), Ione's the takeover (updateIone).
+    // B / F is Kasimir's first skill; Hedda's is her blast bolt (thrown in updateMelee), Malin's the takeover (updateMalin).
     bool pressed[4] = { false, hero == 0 && in.m_special, in.m_skill2, in.m_skill3 };
     for ( int slot = 1; slot <= 3; ++slot )
     {
@@ -553,7 +554,10 @@ void Game::useSkills( float dt, const GameInput &in )
             sparks( Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ), { 0.0f, 1.0f, 0.0f }, 30, { 140, 200, 255, 255 }, 3.0f );
         }
         else if ( key == "skill.grenade" )
+        {
             throwBolt( ( 50.0f + 25.0f * r ) * power, 3.0f + 0.2f * r );
+            m_bolts.back().m_mine = true;
+        }
         else if ( key == "skill.roll" || key == "skill.charge" )
         {
             // A roll goes where the stick points (or ahead), a charge straight ahead and through them.
@@ -571,13 +575,13 @@ void Game::useSkills( float dt, const GameInput &in )
         else if ( key == "skill.quake" )
             quake( r );
         else if ( key == "skill.repair" || key == "skill.storm" )
-            ioneSkill( key, r );
+            malinSkill( key, r );
     }
 }
 
 void Game::quake( int r )
 {
-    // Dorra drives the hammer into the deck: a ring that throws and stuns everything near.
+    // Hedda drives the hammer into the deck: a ring that throws and stuns everything near.
     float   damage = ( 40.0f + 20.0f * r ) * skillPower(), radius = ( 4.0f + 0.25f * r ) * areaScale();
     Vector3 at = { m_pos.x, m_pos.y + 0.05f, m_pos.z };
     for ( int i = 0; i < 48; ++i )
@@ -602,6 +606,19 @@ void Game::quake( int r )
         if ( !f.m_alive || f.m_hidden ) continue;
         Vector3 d = { f.m_pos.x - at.x, 0.0f, f.m_pos.z - at.z };
         float   dist = Vector3Length( d );
+        if ( dist > radius + foeRadius( f ) && dist < radius * 2.4f && fabsf( f.m_pos.y - at.y ) < 3.0f &&
+             f.m_kind != FoeE::TAXATOR && f.m_kind != FoeE::SHELL && f.m_elite < 2 && f.m_los )
+        {
+            // The magnet hooks: what stands just beyond the ring is pulled in, a moment dazed.
+            Vector3 in = Vector3Scale( d, -1.0f / dist );
+            float   pull = fminf( 14.0f, ( dist - radius * 0.6f ) * 2.2f );
+            f.m_vel = Vector3Add( f.m_vel, { in.x * pull, 2.2f, in.z * pull } );
+            f.m_ground = false;
+            f.m_stun = fmaxf( f.m_stun, 0.7f );
+            m_tracers.push_back( { Vector3Add( m_pos, { 0.0f, 1.1f, 0.0f } ),
+                                   Vector3Add( f.m_pos, { 0.0f, foeHeight( f ), 0.0f } ), 0.25f } );
+            continue;
+        }
         if ( dist > radius + foeRadius( f ) || fabsf( f.m_pos.y - at.y ) > 2.0f ) continue;
         Vector3 dir = dist > 1e-3f ? Vector3Scale( d, 1.0f / dist ) : Vector3{ 0.0f, 0.0f, 1.0f };
         dealHit( f, damage * ( 1.0f - 0.4f * fminf( 1.0f, dist / radius ) ), dir, f.m_pos );

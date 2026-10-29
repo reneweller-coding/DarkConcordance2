@@ -1,0 +1,152 @@
+# Hub von Akt I: der Freihafen Sund, ein Ring aus rotierenden Habitaten um den Sprungpunkt eines gelbweißen Sterns.
+# „Zur Letzten Schicht“ (die Bar der Saum-Auswanderer, die Abbautafel über dem Tresen, Ottla), der Platz vor der
+# Prüfstelle (Tiedemann gibt die Aufträge), die Hafenstraße mit Ständen und dem Geschenkstand der Schutzmission, Kiris
+# Werkstatt, die Promenade, die Ringbahn zu den Schauplätzen. Kein Kampf: {use} spricht.
+# Die Karte schreibt tools/maps/sund.py.
+#
+#   #  Haus   .  Boden   +  Tresen   _  Glas über den Bahnen des Sprungpunkts   /  Tür   O  Ringbahn
+#   N  Leute (sitzen)   J  Leute (stehen beisammen)   Z  Leute (gehen umher)   M  Marktstand
+#   A  Licht   V  Dampf   w  Auslöser
+#
+#   Ottla fragt, wie der Saum ausging, wenn kein Spielstand aus Teil 1 es sagt (var.a, var.b, var.c).
+
+name      sund.name
+act       act.1hub
+intro     sund.intro
+gravity   9.0
+fog       0.0008 0.003 0.4 0.75
+fogcolor  0.006 0.0055 0.005
+ambient   0.16 0.155 0.15 0.08 0.08 0.085
+walls     4.2
+peaceful  1
+skycolor  0.55 0.66 0.85
+view      ring
+vista     10
+sundir    0.35 -1.0 0.25
+suncolor  2.3 2.15 1.85
+ambience  market
+music     sund
+walltex   street kontor
+floortex  street harbourstone
+bunting   1
+ringstyle city
+menutitle tram.title
+back      done.lotsenturm
+autotalk  tiedemann
+exit      lotsenturm.txt job1
+exit      speicherstadt.txt job2
+exit      schauerhalle.txt job3
+exit      spiegelfeld.txt job4
+exit      archiv.txt job5
+exit      tiefen.txt done.lotsenturm again
+board     2 15 5
+zone      2 2 10 19 bar
+zone      22 2 29 28 park
+zone      18 32 25 44 works
+zone      0 0 31 61 street
+sign      11 9 sign_bar
+route     13 11  13 30  9 30  13 30  13 11  19 11  28 4
+
+[map]
+##############################################################
+##############################################################
+##.A..............A.#.A.###################.A.################
+##..................#...###################...################
+##...++++++++++.....#...###################...################
+##..................#...###################...################
+##..................#.Z.###################...################
+##................N.#...A........M.......A#....M....M....M..##
+##..N...............#.......JJ............#............Z....##
+##..............N...#..............Z......#......JJ.........##
+##A....JJ...........#.....................#................A##
+##########/##########...##...########...###...####......######
+##AM............M.......A......M...........................A##
+##.........P..........................Z.....................##
+##....Z...................................JJ.............Z..##
+##..................Z.....JJ...................Z............##
+##..M..........M......M.......M.....A........M..........M..A##
+##########...#########################/##########...##########
+##########...###################A............####...##########
+##########...###################.............####...##########
+##########...###################.............#A.............##
+##########...###################.............#.......J......##
+##A..........................###.............#..............##
+##......................JJ...###..V..........#....________..##
+##........Z..................###.............#..w.________..##
+##...........................###............A#..w.________..##
+##................Z..........#################..w.________..##
+##........................N..#################....________..##
+##..O........................#################..............##
+##.............A............A#################.............A##
+##############################################################
+##############################################################
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...  (das letzte zutreffende zählt)
+ottla2    | 3 9   | ottla     | ot0  | var.a:ot2 var.b:ot2 var.c:ot2
+tiedemann | 8 32  | tiedemann | ti1  | job1:ti4 done.lotsenturm:ti10 job2:ti12 done.speicherstadt:ti20 job3:ti21 done.schauerhalle:ti30 job4:ti31 done.spiegelfeld:ti40 job5:ti41 act1done:ti50
+kiri2     | 22 38 | kiri      | ki1
+ione2     | 8 52  | ione      | io0  | var.a:io1a var.b:io1b var.c:io1c
+gesandter | 13 50 | gesandter | ge1  | gift.1:ge5
+hedda     | 7 8   | hedda     | sh1
+kasimir   | 6 17  | kasimir   | sk1
+malin     | 8 13  | malin     | sm1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+ot0  | ottla2 | -     | ot0_a>ot0b
+ot0b | ottla2 | -     | ot0b_a>ot1a ot0b_b>ot1b ot0b_c>ot1c
+ot1a | ottla2 | var.a | ot1_a>ot2
+ot1b | ottla2 | var.b | ot1_a>ot2
+ot1c | ottla2 | var.c | ot1_a>ot2
+ot2  | ottla2 | -     | ot2_a>ot4 ot2_b>ot3 ot2_c>ot5a?var.a ot2_c>ot5b?var.b ot2_c>ot5c?var.c comp.bye>-
+ot3  | ottla2 | -     | ot2_a>ot4 comp.bye>-
+ot4  | ottla2 | shop  |
+ot5a | ottla2 | -     | ot2_a>ot4 comp.bye>-
+ot5b | ottla2 | -     | ot2_a>ot4 comp.bye>-
+ot5c | ottla2 | -     | ot2_a>ot4 comp.bye>-
+ti1  | tiedemann | -    | ti1_a>ti2
+ti2  | tiedemann | -    | ti2_a>ti3
+ti3  | tiedemann | job1 |
+ti4  | tiedemann | -    | ti4_a>- 
+ti10 | tiedemann | -    | ti10_a>ti11
+ti11 | tiedemann | job2 |
+ti12 | tiedemann | -    |
+ti20 | tiedemann | -    | ti20_a>ti21
+ti21 | tiedemann | job3 |
+ti30 | tiedemann | -    | ti30_a>ti31
+ti31 | tiedemann | job4 |
+ti40 | tiedemann | -    | ti40_a>ti41
+ti41 | tiedemann | job5 |
+ti50 | tiedemann | -    |
+io0  | ione2 | - | io0_a>io2 comp.bye>-
+io1a | ione2 | - | io0_a>io2 comp.bye>-
+io1b | ione2 | - | io0_a>io2 comp.bye>-
+io1c | ione2 | - | io0_a>io2 comp.bye>-
+io2  | ione2 | - | comp.bye>-
+ki1  | kiri2 | -        | ki1_a>ki2 ki1_b>ki3 comp.bye>-
+ki2  | kiri2 | workshop |
+ki3  | kiri2 | -        | ki1_a>ki2 comp.bye>-
+ge1  | gesandter | -    | ge1_a>ge2 ge1_b>ge3 ge1_c>-
+ge2  | gesandter | gift |
+ge3  | gesandter | -    | ge1_a>ge2 ge3_a>-
+ge5  | gesandter | -    | ge1_a>ge2 ge1_c>-
+sh1  | hedda   | - | sh1_a>sh2 comp.bye>-
+sh2  | hedda   | - | comp.bye>-
+sk1  | kasimir | - | sk1_a>sk2 comp.bye>-
+sk2  | kasimir | - | comp.bye>-
+sm1  | malin   | - | sm1_a>sm2 comp.bye>-
+sm2  | malin   | - | comp.bye>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+s_start | start | hero
+s_back  | back  | hero
+s_view  | w     | hero
+s_gift  | gift  | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_talk       | start
+h_exitlocked | exitlocked
+h_exitlater  | exitlater

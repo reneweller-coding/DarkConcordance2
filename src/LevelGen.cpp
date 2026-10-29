@@ -1170,6 +1170,22 @@ private:
             // Things by name: a free cell each, kept free (marked until the map is written).
             for ( const auto &th : m_rc.m_things )
             {
+                if ( th.m_where == "door" )
+                {
+                    // In the way in of a room on the way: a checkpoint one has to pass.
+                    if ( room.m_kind == SIDE || room.m_kind == START || !m_rng.chance( th.m_rate ) ) continue;
+                    static const int near[9][2] = { { 0, 0 },  { 0, 1 },  { 0, -1 }, { 1, 0 },  { -1, 0 },
+                                                    { 1, 1 },  { -1, -1 }, { 1, -1 }, { -1, 1 } };
+                    for ( const auto &d : near )
+                    {
+                        int y = (int)roundf( ir ) + d[0], x = (int)roundf( ic ) + d[1];
+                        if ( !free( y, x ) ) continue;
+                        m_g[y][x] = '\\';
+                        m_extra.push_back( "thing " + cellText( y, x ) + " " + th.m_name );
+                        break;
+                    }
+                    continue;
+                }
                 bool here =
                     th.m_where == "all" || ( th.m_where == "side" && room.m_kind == SIDE ) ||
                     ( th.m_where == "arena" && room.m_kind == ARENA ) ||

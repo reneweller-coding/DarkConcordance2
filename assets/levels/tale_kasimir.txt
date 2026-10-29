@@ -1,0 +1,48 @@
+# Erzählung: Kasimirs Briefe an Ebba. Neunzehn Jahre vor heute, das Patrouillenschiff Nicht Unsere Angelegenheit,
+# ein Jahr nach dem Überfall auf die Gute Hoffnung: Kasimir geht. Die Sicherheit des Schiffs hält ihn für einen Defekt
+# und will ihn zurücksetzen. Sein Weg zum Beiboot, durch weiße, saubere Gänge.
+
+name     tale.kasimir.name
+act      tale.title
+intro    tale.kasimir.intro
+teller   kasimir
+grade    0.45 1.0 0.08 0.2 0.95 1.0 1.08
+gravity  9.0
+fog      0.002 0.008 0.5 0.9
+fogcolor 0.004 0.0045 0.005
+ambient  0.12 0.125 0.13 0.06 0.065 0.07
+walls    4.2
+sky      nebula
+faction  collegium
+area     0
+next     annabrock.txt
+gate     bossdead
+ambience shiphub
+music    lotsenturm
+bossmusic boss_h
+
+genrooms      11
+genside       3
+gensize       9 14 8 12
+gentheme      clinic bridge gangway clinic
+genstarttheme gangway
+genarenatheme bridge
+genarena      guardian
+genguard      $T
+genpack       ETT     1.6
+genpack       $T      1.2
+genpack       ^^^     1.2
+gendensity    0.85
+genelite      0.2
+gennote       note.tk_1 note.tk_2 note.tk_3
+
+[lines]
+tk_a | a         | hero
+tk_b | b         | hero
+tk_c | c         | hero
+tk_d | d         | hero
+tk_g | g         | hero
+tk_e | bossdead  | hero
+
+[hints]
+h_stim | hurt

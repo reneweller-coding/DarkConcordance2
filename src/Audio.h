@@ -39,7 +39,7 @@ enum class SfxE : int
     STIM,       ///< a stim injected
     SWING,      ///< a hammer or baton cutting the air
     SMASH,      ///< the hammer landing
-    BLOCK,      ///< something on Dorra's shield
+    BLOCK,      ///< something on Hedda's shield
     ZAP,        ///< a boarder's carbine
     THRUST,     ///< the ship's dodge: the hull groans
     GUNSHOT,    ///< one heavy shot (the last scene)
@@ -47,7 +47,7 @@ enum class SfxE : int
     THROW,      ///< a blast bolt thrown
     DOOR,       ///< a door sliding open: a hiss, the servo, a clunk
     CRACKLE,    ///< a suit's power cell shorting out: sparks
-    SWARM,      ///< Ione's drones cutting: a whirr of many small rotors
+    SWARM,      ///< Malin's drones cutting: a whirr of many small rotors
     HACK,       ///< a machine taken over: a chirp down the maintenance line
     COUNT       ///< number of effects
 };

@@ -1,0 +1,22 @@
+# abwrack (English, from the German). The map: assets/levels/abwrack.txt.
+
+l17.name            = The Breakers' Field
+l17.boss            = The Looter King
+l17.intro           = The scrapyard of the Great Inspection: thousands of switched-off ships and machines drift in a cloud a hundred kilometres wide near Sund. Looters among them.|Somewhere here lies a prison barge of the Unbedingte. On it, Saskia Lind.
+l17_start           = A field of silent ships. Some still have emergency lights.
+l17_silent          = No radio call. No position light. Only the ticking of cooling metal.
+l17_cold            = Over there – a sign of life. Not a person. A machine that has hidden.
+l17_hidden          = Awake ones have hidden among the switched-off. And now they freeze in the dark.
+l17_deep            = Looters. They cut open anything that still has value.
+l17_hall            = The prison barge. And its guard squad.
+l17_barge           = The looter king has taken over the barge. He wants to sell Lind.
+l17_end             = Lind is free.
+note.l17_cold.title = Distress call, very quiet
+note.l17_cold       = This is Amber. I am a storage computer. I lay down among the switched-off. It is getting cold. Is there anyone out there who doesn't inspect?
+note.l17_list.title = The barge's cargo list
+note.l17_list       = Prisoners: 1 (Lind, S.). Evidence: 14 crates. Destination: Sund, Prüfstelle. Escort: squad Jens B. (withdrawn).
+lw1                 = You again. Did you free me or buy me?
+lw1_a               = We need a witness. In the Hansetag.
+lw2                 = I will testify. But not against my children.
+lw2_a               = (She means the woken machines.)
+act3.end            = End of the third act

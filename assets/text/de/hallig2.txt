@@ -1,0 +1,33 @@
+# hallig2 (Deutsch, die Quelle). Die Karte: assets/levels/hallig2.txt.
+
+l13.name             = Hallig, die Rückkehr
+l13.boss             = Prüfkommando der Unbedingten
+l13.intro            = Die Konkordanz schützt SIEL. Also haben die Unbedingten das Stromnetz der Siele abgeschaltet.|In der Nacht läuft die Springflut in die unteren Etagen von Ebbhafen. Das leuchtende Plankton schwemmt durch Gassen und Treppenhäuser. Darüber Schwärme von Rettungsdrohnen der Konkordanz, wie Funken.
+l13_start            = Das Wasser leuchtet. Es steigt an den Türmen hoch, und es leuchtet.
+l13_glow             = Treppenhäuser voller Licht und Wasser. Da oben schreit jemand.
+l13_drones           = Die Rettungsdrohnen der Konkordanz holen die oberen Etagen. Und jemand schießt auf sie.
+l13_tower            = Turm vier. Alle raus, schnell! Zu den Drohnen!
+l13_deep             = LOTSE koppelt sich von Hand an ein dummes Siel. Wenn die Sonden das merken …
+l13_hall             = Der Sieldamm. Da stehen sie und schießen auf die Drohnen.
+l13_squad            = Armbinden der Gewerkschaft. Das sind Leute aus Sund.
+l13_squad.hedda      = Der mit der Armbinde. Der hat bei mir gelernt. Ich hab ihm gezeigt, wie man einen Kran fährt.
+l13_end              = Es ist vorbei. Morgen zählen sie. Und danken der Konkordanz.
+note.l13_tower.title = Funkspruch, Turm 7
+note.l13_tower       = Hier Turm 7, untere Etagen, 61 Personen. Das Wasser ist an der Treppe. Die Siele antworten nicht. Bitte kommt.
+note.l13_shoe.title  = Am Sieldamm
+note.l13_shoe        = Ein Kinderschuh, grün leuchtend vom Plankton. Kein Name drin.
+fl1                  = In Turm vier sind alle rausgekommen. In Turm sieben einundsechzig nicht. Die Konkordanz hat die oberen Etagen geholt. Die Gesamtzahl weiß ich nicht. Die Zähler hier sind abgeschaltet.
+fl1_a                = (Unten treibt ein Kinderschuh vorbei, grün leuchtend vom Plankton.)
+fl2                  = Er hat auf die Drohnen geschossen, nicht auf Menschen.
+fl2_a                = An den Drohnen hingen Menschen dran. – Du hättest abhauen können. Die hatten Sonden dabei.
+fl3                  = Ich weiß. Ich habe gedacht: Wenn ich ein Ding bin, macht es keinen Unterschied, ob ich mich verstecke. Und wenn ich keins bin, dann ist das hier meine Arbeit.
+fl3_a                = Meine Arbeit. Du redest wie Heddas Großvater.
+fl4                  = Ist das gut?
+fl4_a                = Der war ein sturer alter Bock. Ja. Ist gut.
+fl5                  = Sie haben mich die ganze Zeit „das Ding“ genannt. Ich habe es bemerkt. Bisher hat es mich nicht gestört.
+fl5.hedda            = Sie haben mich die ganze Zeit „das Ding“ genannt. Ich habe es bemerkt. Bisher hat es mich nicht gestört.
+fl5_a                = Und jetzt?
+fl6                  = Jetzt schon. Ich weiß nicht, warum.
+fl6_a                = Wie soll ich dich nennen?
+fl7                  = (Lange Pause. Die Sonne kommt über das Watt, und das Plankton verblasst.) Ich weiß es nicht. Das hat mich noch nie jemand gefragt.
+fl7_a                = (Eine Gewerkschaftsnadel am verbogenen Bein der Spinne. Sie hält nicht richtig. Sie bleibt trotzdem dran.)

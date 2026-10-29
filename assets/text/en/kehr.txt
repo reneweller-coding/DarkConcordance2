@@ -1,0 +1,26 @@
+# kehr (English, from the German). The map: assets/levels/kehr.txt.
+
+l11.name             = Ring City Kehr
+l11.boss             = Jens Brock in the Shutdown Frame
+l11.intro            = A city in the rings of a gas giant, anchored to blocks of ice as big as mountains. The Unbedingte have their base here; their shutdown squads train here.|Jens Brock has asked Hedda for a meeting.
+l11_start            = Ring ice. Blocks the size of houses, slowly tumbling and glittering. And above it the giant.
+l11_ice              = The rings' shadow falls across him like a black blade.
+l11_youth            = They train teenagers here to be inspectors. Half children with probes.
+l11_robot            = They smashed a family's old care robot. It was never awake. The grandmother watched.
+l11_deep             = Too many guards for a family reunion.
+l11_hall             = The meeting place. Jens is waiting.
+l11_jens             = Jens! In the shutdown frame. It's a trap, and he knows it.
+l11_jens.hedda       = Jens. Little one. Please, not like this.
+l11_end              = He's down. And he'll live, if we want him to.
+note.l11_drill.title = Training plan
+note.l11_drill       = Week 3: recognise. Week 4: separate. Week 5: when in doubt, shut down. Remember: a machine that asks is lying.
+note.l11_jens.title  = Radio message
+note.l11_jens        = To Hedda Brock. Kehr, docking ring 4, tomorrow 06:00. Come alone. Please. – J.
+je1                  = Hedda … I've already put the tracker on. On the Anna Brock. Tiedemann knows where you're flying now. I had to.
+je1.hedda            = Hedda. You didn't give up on me. I know. I've already put the tracker on, on Grandmother's ship. Tiedemann knows where you're flying now.
+je1_a                = Go home, Jens. (Let him go.)
+je1_b                = You're coming with us. As a prisoner.
+je2                  = Home. Is there still such a thing? – I won't forget this.
+je3                  = Then take me with you. You'll see who was right.
+je2_a        = (He limps away without turning round.)
+je3_a        = We'll see.

@@ -1,0 +1,75 @@
+# Level 9: Lohe, der Schwefelmond (Akt II). Die Gezeiten des Gasriesen kochen den Mond von innen: Schwefelvulkane,
+# Lavaseen, eine Bergbaukolonie unter Hitzekuppeln; die Strahlung frisst sich durch jede Abschirmung. Die Bergleute sind
+# strahlenkrank, die Medizinstation der Konkordanz könnte sie heilen, aber ihr Arzt ist eine wache KI. Die Koloniärztin
+# schmuggelt nachts Patienten hinüber, mit Corvins Hilfe. Inspektor Oltmanns führt eine Razzia der Prüfstelle.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l9.name
+act      act.2
+intro    l9.intro
+gravity  5.5
+sky      nebula
+fog      0.002 0.008 0.5 0.9
+fogcolor 0.008 0.006 0.002
+ambient  0.13 0.1 0.05 0.07 0.05 0.03
+walls    5.0
+lava     1
+meter    dose 130 0
+faction  citizen
+bossvariant 3
+bossname l9.boss
+area     10
+npcafter corvin2 bossdead
+next     annabrock.txt
+gate     bossdead
+ambience furnace
+music    lohe
+floortex moon sulphur
+floortex furnace sulphur
+bossmusic boss_h
+
+genrooms      17
+genside       5
+gensize       10 16 9 14
+gentheme      furnace moon works
+genoutdoor    moon
+genstarttheme works
+genarenatheme furnace
+genarena      taxator
+natives       magma golem
+genpack       ETT     2
+genpack       $T      1.3
+genpack       %T      1
+genpack       12      1.4
+gendensity    1.12
+genelite      0.30
+gennote       note.l9_doctor note.l9_dose
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+corvin2 | -1 -1 | corvin | co1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+co1 | corvin2 | -          | co1_a>co2
+co2 | corvin2 | -          | co2_a>co3
+co3 | corvin2 | supplier   | co3_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l9_start | a | hero
+l9_fountain | b | hero
+l9_sick | c | hero
+l9_ebba | e | hero
+l9_deep | d | hero
+l9_hall | g | hero
+l9_raid | bossstart | hero
+l9_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_dose | a
+h_stim | hurt
+h_champion | champion

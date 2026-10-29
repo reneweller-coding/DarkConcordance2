@@ -4,7 +4,7 @@ the hero died (the maps the game put beside the log, "maps/<level>_<time>.txt").
 
     python tools/playlog_report.py [playlog.txt] [report.html]
 
-Without arguments: the log in the player's folder (%APPDATA%/SpaceOpera on Windows, ~/.local/share/SpaceOpera
+Without arguments: the log in the player's folder (%APPDATA%/DarkConcordance2 on Windows, ~/.local/share/DarkConcordance2
 elsewhere), the page beside it.
 """
 import base64
@@ -26,9 +26,9 @@ PIXELS = 6     # pixels per cell on the maps
 
 def default_log():
     if os.name == "nt":
-        return os.path.join(os.environ.get("APPDATA", "."), "SpaceOpera", "playlog.txt")
+        return os.path.join(os.environ.get("APPDATA", "."), "DarkConcordance2", "playlog.txt")
     base = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
-    return os.path.join(base, "SpaceOpera", "playlog.txt")
+    return os.path.join(base, "DarkConcordance2", "playlog.txt")
 
 
 class Visit:

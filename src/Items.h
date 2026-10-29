@@ -100,10 +100,10 @@ enum class PowerE : int
     SECOND_LIFE,     ///< once a level a deadly hit leaves one standing
     COOLDOWN_KILL,   ///< every kill: the skills come back sooner
     MAGNET,          ///< what lies about comes from far
-    TWIN_TAKEOVER,   ///< Ione: the takeover takes two machines, for longer
+    TWIN_TAKEOVER,   ///< Malin: the takeover takes two machines, for longer
     OVERHEAT_NOVA,   ///< running hot (or the swarm spent) lets out a fire ring
     RAGE,            ///< every blow that lands: harder, for a moment, stacking
-    STORM_SHIELD,    ///< Ione: what hits the screen comes back as sparks
+    STORM_SHIELD,    ///< Malin: what hits the screen comes back as sparks
     GHOST,           ///< now and then a hit goes through nothing
     COUNT
 };
@@ -120,10 +120,10 @@ struct ItemBase
 {
     const char *m_key;             ///< its name's text key (and "<key>.about")
     SlotE       m_slot;            ///< where it is worn
-    int         m_hero;            ///< -1 anyone, 0 Corvin, 1 Dorra, 2 Ione
+    int         m_hero;            ///< -1 anyone, 0 Kasimir, 1 Hedda, 2 Malin
     int         m_level;           ///< the first item level it drops at
     float       m_damage;          ///< weapons: damage per hit (pellet) at item level 1
-    float       m_interval;        ///< Corvin: seconds between shots; Dorra: how long a blow takes (1 = the hammer's)
+    float       m_interval;        ///< Kasimir: seconds between shots; Hedda: how long a blow takes (1 = the hammer's)
     float       m_heat;            ///< heat per shot
     int         m_pellets;         ///< pellets per shot
     float       m_spread;          ///< their spread (radians)
@@ -165,7 +165,7 @@ const std::vector<ItemBase> &itemBases();
 /**
  * @brief A new item: a kind fit for the hero and the level, its rarity by chance (luck raises it), its affixes.
  * @param[in]     level   item level
- * @param[in]     hero    0 Corvin, 1 Dorra, 2 Ione
+ * @param[in]     hero    0 Kasimir, 1 Hedda, 2 Malin
  * @param[in,out] seed    the random state
  * @param[in]     luck    1 normal, more for elites and bosses and item find
  * @param[in]     slot    only this slot (-1 any)
@@ -175,7 +175,7 @@ Item makeItem( int level, int hero, unsigned &seed, float luck, int slot = -1 );
 
 /**
  * @brief The base kind a hero starts with in a slot (the Gauss rifle, the ram hammer, the suit).
- * @param[in] hero  0 Corvin, 1 Dorra, 2 Ione
+ * @param[in] hero  0 Kasimir, 1 Hedda, 2 Malin
  * @param[in] slot  weapon or armour
  * @return the item
  */
@@ -183,7 +183,7 @@ Item startItem( int hero, SlotE slot );
 
 /**
  * @brief What a hero wears in a companion's tale: their kind (its second tier from level 9) at the real hero's level.
- * @param[in] hero   0 Corvin, 1 Dorra, 2 Ione, 3 Unzu
+ * @param[in] hero   0 Kasimir, 1 Hedda, 2 Malin, 3 LOTSE
  * @param[in] slot   the weapon or the armour
  * @param[in] level  the real hero's level
  * @return the item

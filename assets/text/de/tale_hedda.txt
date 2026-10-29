@@ -1,0 +1,16 @@
+# Erzählung: Heddas Hafenlied (Deutsch, die Quelle). Die Karte: assets/levels/tale_hedda.txt.
+
+tale.hedda.name  = Die Lange Grete
+tale.hedda.boss  = Die Lange Grete, losgerissen
+tale.hedda.intro = Achtzehn Jahre vor heute. Sund, die Speicherstadt, als sie noch voll war.|Hedda ist sechzehn und hat ihre erste Nachtschicht in der Gang ihres Großvaters. Ein geliehenes Ladegeschirr, zu groß.|Um Mitternacht reißt sich die Lange Grete los, der älteste Kran des Hafens. Und Diebe nutzen das Durcheinander.
+th_a             = Erste Schicht. Das Geschirr ist zu groß, und Opa sagt, das wächst sich aus.
+th_b             = Die Container waren damals alle voll. Man konnte riechen, woher sie kamen.
+th_c             = Diebe! Die schneiden die Container auf, solange alle zur Grete rennen.
+th_d             = Opa ruft. Die Grete schwingt auf die Hütte zu. Da sind noch Leute drin.
+th_g             = Da ist sie. Die Lange Grete, und keiner sitzt drin.
+th_s             = Opa sagt: Halt sie fest, Mädchen. Halt sie einfach fest.
+th_e             = Sie steht. Und Opa singt. Laut und falsch. Das ganze Lied, bis zum Ende. Seitdem singe ich es auch.
+note.th_1.title  = Schichtplan
+note.th_1        = Nachtschicht Speicherstadt, Gang Brock: Brock, H. (Vorarbeiter), 11 Mann, Brock, H. (Lehrling, erste Schicht).
+note.th_2.title  = Der Liedtext, mit Bleistift
+note.th_2        = Wir laden, was ihr bringt, wir bringen, was ihr braucht, und wenn die Grete singt, dann singt der ganze Hafen auch.

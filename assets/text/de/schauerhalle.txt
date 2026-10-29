@@ -1,0 +1,22 @@
+# Die Halle der Schauerleute (Deutsch, die Quelle). Die Karte: assets/levels/schauerhalle.txt.
+
+l3.name              = Die Halle der Schauerleute
+l3.intro             = Die Halle der Schauerleute ist aus der Rumpfpanzerung eines der vierzig Gründerschiffe gebaut. Unter der Decke hängen die Fahnen aller vierzehn Häfen aus sechshundert Jahren.|Heute halten die Unbedingten hier ihre Kundgebung, die Beitrittler ihre Gegendemonstration, und ein Gesandter der Konkordanz soll sprechen. LOTSE hat sich in der alten Signalanlage der Halle versteckt.
+l3.boss              = Ordnungsläufer der Hafenmiliz
+l3_start             = Zwei Kundgebungen in einer Halle. Das geht nicht lange gut.
+l3_start.hedda       = Meine Halle. Mein Großvater hat hier gestanden, als sie den Streik von Dreiundachtzig ausgerufen haben.
+l3_flags             = Die Fahnen aller vierzehn Häfen. Sechshundert Jahre. Und heute schreien sie sich darunter an.
+l3_riot      = Jetzt kippt es. Vorsicht – nicht auf die Leute! Die meisten wollen nur nach Hause.
+l3_boy               = Da liegt ein Junge. Zwölf, vielleicht. Er hat keine Abschrift. Keiner hier hat eine.
+l3_boy.hedda         = Ich hab gelacht. Ich hab dem Gesandten eine verpasst und gelacht, weil der ja wiederkommt. Und da liegt ein Kind, das nicht wiederkommt.
+l3_deep              = Die Signalanlage ist hinten, unter der alten Glocke.
+l3_hall              = Die Glockenhalle. Hier hat LOTSE gesteckt.
+l3_walker            = Ein Ordnungsläufer. Die Miliz hört nicht mehr auf den Hafenrat – die hört auf die Unbedingten.
+l3_end               = Die Signalanlage ist leer. LOTSE hat uns wieder abgehängt. Und draußen zählen sie die Verletzten.
+note.l3_flyer.title  = Flugblatt der Unbedingten
+note.l3_flyer        = BRANDT WAR KEIN UNFALL. Jede wache Maschine ist eine offene Tür. Wer heute ein Geschenk annimmt, unterschreibt morgen den Beitritt. GROSSE PRÜFUNG JETZT.
+note.l3_banner.title = Transparent der Beitrittler
+note.l3_banner       = Siebzehn Millionen Tote jedes Jahr. Für eure Freiheit. Fragt sie mal, ob sie die wollten.
+l3_rough       = Vorsicht! Nicht in die Leute – die kämpfen nicht!
+l3_rough.hedda = Verdammt, das waren meine Leute! Ruhiger, Hedda. Ruhiger.
+l3_harder    = Jetzt kommt die Miliz härter. Weil wir zu grob waren.

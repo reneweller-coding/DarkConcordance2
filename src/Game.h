@@ -1,13 +1,13 @@
 /**
  * @file Game.h
- * @brief A playable level: Corvin with the Gauss rifle (auto-aim as in Brotherhood of Steel, mouse aim on the PC) or
- *        Dorra with ram hammer, shield and blast bolts; a camera turning about the hero; gravity from spin or thrust,
+ * @brief A playable level: Kasimir with the Gauss rifle (auto-aim as in Brotherhood of Steel, mouse aim on the PC) or
+ *        Hedda with ram hammer, shield and blast bolts; a camera turning about the hero; gravity from spin or thrust,
  *        with jumps and recoil, and on a ship the tilts of its dodges; rust lice, welder lice and boarders; the drone
  *        press as boss; rescue capsules (and the hidden death counter); refugees, Ilka, the view through a window in
  *        the floor; scrap and stims; spoken lines, hints and scenes; the HUD; and an autopilot that plays the level
  *        for tests.
  *
- *        Game.cpp holds the level and Corvin, GameCrew.cpp Dorra and the boarders, GameShip.cpp the ship (dodges,
+ *        Game.cpp holds the level and Kasimir, GameCrew.cpp Hedda and the boarders, GameShip.cpp the ship (dodges,
  *        loose cargo, the people, the view, the last scene).
  * @author Rene Weller
  */
@@ -41,17 +41,17 @@ namespace spaceopera
 struct GameInput
 {
     Vector2 m_move = { 0.0f, 0.0f };    ///< wanted direction on screen (x right, y down), length up to 1
-    bool    m_fire = false;             ///< trigger held (Dorra: strike)
+    bool    m_fire = false;             ///< trigger held (Hedda: strike)
     bool    m_jump = false;             ///< jump pressed this frame
     bool    m_stim = false;             ///< stim pressed this frame
-    bool    m_special = false;          ///< special pressed this frame (Dorra: throw a blast bolt; menus: back)
+    bool    m_special = false;          ///< special pressed this frame (Hedda: throw a blast bolt; menus: back)
     bool    m_use = false;              ///< use pressed this frame (talk; A does it too where there is someone)
     bool    m_map = false;              ///< the map over the game toggled (M, Tab, the pad's up)
     bool    m_skill2 = false;           ///< the second skill (R, LB) pressed this frame
     bool    m_skill3 = false;           ///< the third skill (G, RB) pressed this frame
     bool    m_confirm = false;          ///< confirm pressed this frame (restart after the end)
     bool    m_mouseAim = false;         ///< the mouse aims (it moved or a button is held)
-    bool    m_strafe = false;           ///< keep facing where the hero looks (left trigger, Shift; Dorra: shield up)
+    bool    m_strafe = false;           ///< keep facing where the hero looks (left trigger, Shift; Hedda: shield up)
     bool    m_cameraReset = false;      ///< camera back behind the start's view (right stick click)
     bool    m_dodge = false;            ///< a dodge roll (left stick click, Ctrl) pressed this frame
     int     m_navStep = 0;              ///< the pad's cross up (-1) or down (1) pressed: a step in the game's menus
@@ -73,17 +73,17 @@ enum class DifficultyE : int
 /** @brief Who is played. */
 enum class HeroE : int
 {
-    CORVIN,   ///< ranged: the Gauss rifle
-    DORRA,    ///< melee: ram hammer, shield, blast bolts
-    IONE,     ///< drones: a cutting swarm, a screen, the takeover of machines
-    UNZU,     ///< the ship's survey drone (only in his log)
+    KASIMIR,   ///< ranged: the Gauss rifle
+    HEDDA,    ///< melee: ram hammer, shield, blast bolts
+    MALIN,     ///< drones: a cutting swarm, a screen, the takeover of machines
+    LOTSE,     ///< the ship's survey drone (only in his log)
     COUNT     ///< number of heroes
 };
 
 /** @brief What carries over from level to level, and into the save. */
 struct Progress
 {
-    HeroE                 m_hero = HeroE::CORVIN;    ///< who is played
+    HeroE                 m_hero = HeroE::KASIMIR;    ///< who is played
     std::string           m_level;                   ///< the level to play (next)
     int                   m_scrap = 0;               ///< scrap
     int                   m_stims = 1;               ///< stims
@@ -115,7 +115,7 @@ struct Progress
 const char *difficultyName( DifficultyE d );
 
 /**
- * @brief A hero's key in the texts (corvin, dorra, ione).
+ * @brief A hero's key in the texts (kasimir, hedda, malin).
  * @param[in] h  the hero
  * @return the key
  */
@@ -358,9 +358,10 @@ public:
     float       m_camYaw = 0.0f;       ///< camera turned about the hero (radians, 0 = looking north)
     float       m_camRise = 11.5f;     ///< tests: the camera's height over its distance of 8.1 (lower: flatter)
     DifficultyE m_difficulty = DifficultyE::NORMAL;   ///< how hard
-    HeroE       m_heroKind = HeroE::CORVIN;           ///< who is played (set before load)
+    HeroE       m_heroKind = HeroE::KASIMIR;           ///< who is played (set before load)
     Progress    m_progress;                           ///< what the level starts with (set before load)
     unsigned    m_genSeed = 0;                        ///< a generated level's seed (0: from the progress and the level)
+    unsigned    m_levelSeed = 0;                      ///< the seed the level was built with (tests: --seed repeats it)
 
 private:
     enum class FoeE : uint8_t
@@ -436,7 +437,7 @@ private:
         float m_spin = 0.0f;     ///< a saw's blade, a drone's rotors
         int   m_stage = 0;       ///< the Taxator: 0 .. 2 as he weakens
         int   m_body = -1;       ///< a shell's figure (m_shellBodies)
-        float m_hacked = 0.0f;   ///< seconds it still fights for Ione (taken over)
+        float m_hacked = 0.0f;   ///< seconds it still fights for Malin (taken over)
         float m_zapT = 0.0f;     ///< until a taken machine fires at its own again
         int m_variant = 0;   ///< a kind's other shape: the Taxator's kind as the Hydrauliker, a gunner with a shock gun
         // The places' own creatures, the later gifts, the leaders (GameFamilies.cpp).
@@ -526,13 +527,15 @@ private:
         int     m_index = -1;
         Vector3 m_point = { 0, 0, 0 };
     };
-    /** @brief Dorra's blast bolt in flight. */
+    /** @brief Hedda's blast bolt in flight. */
     struct Bolt
     {
         Vector3 m_pos, m_vel;
         float   m_life;
         float   m_damage = 0.0f;   ///< at the middle of the blast (0: a blast bolt's own)
         float   m_radius = 0.0f;   ///< the blast's reach (0: a blast bolt's own)
+        bool    m_mine = false;    ///< Kasimir's sticky mine: it stays where it lands until someone comes near
+        bool    m_stuck = false;   ///< a mine on the ground (m_life: how long it waits)
     };
     /** @brief A carbine's bolt in flight. */
     struct Shot
@@ -713,6 +716,7 @@ private:
     float damageScale( Foe &f, DamageE kind, Vector3 at );
     bool hasGift( const Foe &f, int gift ) const { return f.m_affix == gift || f.m_affix2 == gift; }
     void updateGifts( Foe &f, int index, float dt, float dist, Vector3 dir );
+    float wardMax( const Foe &f ) const;
     bool wardTakes( Foe &f, float &amount );
     void giftsOnDeath( Foe &f );
     void assignEscorts();
@@ -762,12 +766,12 @@ private:
     float foeRadius( const Foe &f ) const;
     float foeHeight( const Foe &f ) const;
     bool shielded( Vector3 from ) const;
-    /** @return 0 Corvin, 1 Dorra, 2 Ione (how items and skills name the heroes) */
+    /** @return 0 Kasimir, 1 Hedda, 2 Malin (how items and skills name the heroes) */
     int heroIndex() const;
     /** @brief Builds the hero's figure as the gear shows (again when it changes). */
     void dressHero();
 
-    // GameCrew.cpp: Dorra, the boarders, their bolts and shots.
+    // GameCrew.cpp: Hedda, the boarders, their bolts and shots.
     void buildCrew( const std::string &assets );
     void updateMelee( float dt, const GameInput &in, Vector2 move );
     void strike( int swing );
@@ -1067,7 +1071,7 @@ private:
         float m_health = 100.0f;               ///< maximum health
         float m_armor = 0.0f;                  ///< armour
         float m_damage = 20.0f;                ///< per hit (a pellet, a blow)
-        float m_interval = 0.16f;              ///< Corvin: seconds between shots; Dorra: how long a blow takes
+        float m_interval = 0.16f;              ///< Kasimir: seconds between shots; Hedda: how long a blow takes
         float m_heat = 7.5f;                   ///< heat per shot
         float m_spread = 0.012f, m_splash = 0.0f, m_range = 30.0f;
         int   m_pellets = 1, m_pierce = 0, m_chain = 0;
@@ -1147,10 +1151,10 @@ private:
     bool                             m_secondUsed = false;               ///< the second life is spent (this level)
     bool                             m_inPower = false;         ///< a power is running (no powers from its own hits)
     Vector3                          m_compPos = { 0, 0, 0 };   ///< the companion drone
-    Mesh          m_lootMesh[(int)SlotE::COUNT + 4] = {};   ///< per slot, then the weapons of Corvin, Dorra, Ione, Unzu
+    Mesh          m_lootMesh[(int)SlotE::COUNT + 4] = {};   ///< per slot, then the weapons of Kasimir, Hedda, Malin, LOTSE
     Mesh          m_beamMesh = {};
     float         m_cool[4] = {};        ///< the active skills' cooldowns, by button
-    float         m_overcharge = 0.0f;   ///< Corvin's overcharge still running
+    float         m_overcharge = 0.0f;   ///< Kasimir's overcharge still running
     float         m_dash = 0.0f;         ///< a roll or a charge still running
     float         m_dashLen = 0.3f;      ///< how long it runs in all
     float         m_dodgeCool = 0.0f;    ///< until the next dodge roll
@@ -1288,7 +1292,14 @@ private:
         Vector3 m_pos;
         float   m_yaw, m_timer;
     };
+    struct Arch
+    {
+        Vector3 m_pos;
+        bool    m_alongX;      ///< it spans x (one walks through it along z)
+        int     m_state = 0;   ///< 0 waiting, 1 it sounded the alarm, 2 Malin's probe fooled it
+    };
     Mesh                  m_ringMesh = {}, m_cutMesh = {}, m_spinMesh = {}, m_lavaMesh = {};
+    Mesh                  m_archMesh = {}, m_archBand = {};
     Texture2D             m_ringTex = {};
     float                 m_vistaT = 0.0f, m_vistaMax = 0.0f;   ///< the look up at the sky when one arrives
     float                 m_fuel = 0.0f, m_fuelMax = 0.0f;      ///< the jets' bursts
@@ -1303,6 +1314,7 @@ private:
     std::vector<Cut>      m_cuts;
     std::vector<Ally>     m_allies;
     std::vector<Vector3>  m_spinners, m_falls;
+    std::vector<Arch>     m_arches;
     struct Regrow
     {
         int   m_r, m_c;
@@ -1435,29 +1447,29 @@ private:
     Vector3 m_respawn = { 0, 0, 0 };
     Target  m_target;
     Vector3 m_aimDir = { 0, 0, 1 };
-    // Dorra.
+    // Hedda.
     int   m_swing = -1;          ///< the blow under way (0 forehand, 1 backhand, 2 overhead)
     float m_swingT = 0.0f;       ///< how far through it
     bool  m_comboNext = false;   ///< the next blow follows
     float m_block = 0.0f;        ///< the shield raised
     float m_boltTimer = 0.0f;    ///< until the next blast bolt
     bool  m_fireWas = false;     ///< the trigger was held last frame
-    // GameIone.cpp: Ione's cloud of drones.
+    // GameMalin.cpp: Malin's cloud of drones.
     struct Mote
     {
         Vector3 m_pos = { 0, 0, 0 };   ///< where the drone is
         float   m_phase = 0.0f;        ///< its place in the cloud
         float   m_speed = 1.0f;        ///< how quickly it follows (drones differ)
     };
-    void buildIone();
-    void updateIone( float dt, const GameInput &in );
+    void buildMalin();
+    void updateMalin( float dt, const GameInput &in );
     bool hackable( int i ) const;
     void hack();
     Vector3 hackedWant( const Foe &f, float &faceYaw ) const;
     void updateHacked( float dt );
-    void ioneSkill( const std::string &key, int r );
-    void poseIone( std::vector<Drawable> &out );
-    void autoIone( GameInput &in, const Target &best, float bestDist );
+    void malinSkill( const std::string &key, int r );
+    void poseMalin( std::vector<Drawable> &out );
+    void autoMalin( GameInput &in, const Target &best, float bestDist );
     float screenCut() const;
     std::vector<Mote> m_motes;                   ///< the cloud
     Mesh              m_moteMesh = {};           ///< one drone
@@ -1505,6 +1517,18 @@ private:
     Mesh              m_sphere = {}, m_glassMesh = {};
     std::vector<Ship> m_ships;
     Vector3           m_star = { 0, 0, 0 }, m_ownPlume = { 0, 0, 0 }, m_patrol = { 0, 0, 0 };
+    Vector3           m_jumpPoint = { 0, 0, 0 };   ///< "view harbour": the jump point the ships' lanes circle
+    Vector3           m_lockPos = { 0, 0, 0 };     ///< "gentle 1": where the drones carry a fallen hero (the start)
+    int               m_rough = 0;                 ///< "riot 1": attacks that landed among the crowd
+    float             m_roughAt = -100.0f;         ///< ... the last one's time (one per moment)
+    /**
+     * @brief In a riot ("riot 1", the crowd standing about): an attack landing among the people startles them and
+     *        worsens the mood; every third brings more of the militia.
+     * @param[in] at      where it landed
+     * @param[in] radius  how far it reached
+     */
+    void roughness( Vector3 at, float radius );
+    void summonSquad();
     float             m_starRadius = 0.0f;
     int               m_ilka = -1;      ///< Ilka among the people (in her nook)
     int               m_ilkaRun = -1;   ///< Ilka at the start, who runs back to her container
@@ -1521,33 +1545,36 @@ private:
         int     m_def;              ///< its line in the level
         Vector3 m_pos;              ///< where it stands
         float   m_yaw;              ///< where it looks
-        int     m_look;             ///< which figure (-1: the terminal)
+        int     m_look;             ///< which figure (-1: the terminal, -2: a maintenance spider, LOTSE)
         Person  m_figure;           ///< drawn as a skinned figure when its m_body >= 0
+        LouseLegs m_legs;           ///< the spider's feet
         bool    m_hidden = false;   ///< not there yet (see Level::m_npcAfter)
         bool    m_seated = false;   ///< on a stool at a table (does not turn to the hero)
     };
     std::vector<NpcState> m_npcs;
-    // GameTales.cpp: the companions at the tables, the tales played as their tellers, Unzu's drone.
+    LouseModel            m_spiderBot;   ///< LOTSE's maintenance spider (yellow enamel, magnetic feet)
+    LouseLegs             m_lotseLegs;   ///< its feet when LOTSE is played
+    // GameTales.cpp: the companions at the tables, the tales played as their tellers, LOTSE's drone.
     void loadTale();
     Progress taleProgress( const Progress &tale ) const;
     void spendPoints();
     static bool companion( const std::string &look );
     void seatCompanions( std::set<size_t> &taken );
     void dressCompanion( NpcState &s, const std::string &look );
-    void buildUnzu();
-    void updateUnzu( float dt, const GameInput &in );
-    void poseUnzu( std::vector<Drawable> &out );
+    void buildLotse();
+    void updateLotse( float dt, const GameInput &in );
+    void poseLotse( std::vector<Drawable> &out );
     void updateTale( float dt );
     void gradeFor( Gfx &gfx ) const;
     void drawTaleHud( int w, int h, float s );
-    std::set<size_t>           m_counted;                    ///< people Unzu has counted
+    std::set<size_t>           m_counted;                    ///< people LOTSE has counted
     bool                       m_tale = false;               ///< this level is a companion's tale
-    HeroE                      m_realHero = HeroE::CORVIN;   ///< who is really played (outside the tale)
+    HeroE                      m_realHero = HeroE::KASIMIR;   ///< who is really played (outside the tale)
     Progress                   m_realProgress;               ///< what they carry, waiting
     int                        m_taleXp = 0;                 ///< experience gained in the tale
     float                      m_rainT = 0.0f;               ///< rain drops owed
     std::map<std::string, int> m_companionSeat;              ///< a companion's stool (m_level.m_seats)
-    Mesh                       m_unzuBody = {}, m_unzuEye = {}, m_unzuBlades = {};
+    Mesh                       m_lotseBody = {}, m_lotseEye = {}, m_lotseBlades = {};
     const TalkNode            *m_talk = nullptr;   ///< the conversation's step on screen
     int                        m_talkNpc = -1, m_choice = 0;
     int                        m_menu = 0, m_menuChoice = 0;   ///< 1 Ottla's stims, 2 Kiri's workshop, 3 the lift
@@ -1642,7 +1669,7 @@ private:
     std::set<int>     m_noJump;                  ///< cells it jumped from and fell: no jumps from there
     double            m_stallMark = 0.0;         ///< what progress looked like then
     int               m_stalls = 0;              ///< how often the hero was put on
-    int               m_meleeFoe = -1;           ///< the foe Dorra's autopilot goes for
+    int               m_meleeFoe = -1;           ///< the foe Hedda's autopilot goes for
     float             m_meleeHp = 0.0f;          ///< its health when she last hurt it
     float             m_meleeSince = 0.0f;       ///< since when no blow of hers has landed on it
     std::map<int, float> m_meleeSkip;            ///< foes she cannot get at, left to the bolts until then

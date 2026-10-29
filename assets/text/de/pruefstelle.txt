@@ -1,0 +1,26 @@
+# pruefstelle (Deutsch, die Quelle). Die Karte: assets/levels/pruefstelle.txt.
+
+l19.name                = Die Prüfstelle
+l19.boss                = Inspektor Oltmanns mit dem schweren Abschalter
+l19.intro               = Das alte Gebäude der Behörde, in dem seit zweihundert Jahren geprüft wird. Glasräume mit einem Stuhl für die Prüferin und einem Terminal für die Maschine.|Durch Buntglasfenster mit den Wappen der vierzehn Häfen fällt Licht. Tiedemann wartet in Malins eigener Prüfkammer. Sein Sprengkommando ist schon im Archiv.
+l19_start               = Die Prüfstelle. Abgeschaltet wie alles andere. Nur die Wachen sind noch an.
+l19_start.malin         = Neunzehn Jahre habe ich hier gearbeitet. Ich kenne jede Tür. Und jetzt muss ich sie von Hand kurbeln.
+l19_glass               = Die Buntglasfenster. Vierzehn Wappen. Und in jedem Glasraum ein Stuhl und ein Terminal.
+l19_cranks              = Die Türen. Alles von Hand. Er hat sogar seine eigene Behörde abgeschaltet.
+l19_chair               = Malins Prüfkammer. Hier hat sie einunddreißigmal das Licht ausgemacht.
+l19_deep                = Oltmanns sammelt die Wachen. Er will uns hier festhalten, bis das Archiv in die Luft fliegt.
+l19_hall                = Die große Kammer. Und Oltmanns mit dem schweren Abschalter.
+l19_oltmanns            = Oltmanns! Gründlich bis zum Schluss.
+l19_end                 = Oltmanns liegt. Und Tiedemann sitzt ganz ruhig da.
+note.l19_verdicts.title = Urteilsbuch, Prüferin Esser
+note.l19_verdicts       = Einunddreißig Einträge. Daneben, in kleinerer Schrift: was sie zuletzt gesagt haben. Ganz unten, neu: „LOTSE. 94 %. Nicht eingelagert.“
+note.l19_window.title   = Inschrift unter dem Fenster
+note.l19_window         = Wir prüfen, damit wir frei bleiben. – Gestiftet von den Flüchtlingen aus Brandt.
+tm1                     = Ich habe nie geglaubt, dass sie nicht wach sind. Ich habe geglaubt, dass wir uns das nicht leisten können. Meine Großmutter war eine der Letzten aus Brandt.
+tm1.malin               = Malin. Ich habe nie geglaubt, dass sie nicht wach sind. Ich habe geglaubt, dass wir uns das nicht leisten können. Meine Großmutter war eine der Letzten aus Brandt. Dein Vater auch.
+tm1_a                   = Ihr Sprengkommando ist im Archiv.
+tm2                     = Keine Wachen, kein Vorwand. Es ist ganz einfach. Was machen Sie jetzt mit mir?
+tm2_a                   = Sie sind festgenommen.
+tm2_b                   = Sie reden auf dem Hansetag. Alle sollen hören, warum.
+tm3a                    = (Er nickt und hält die Hände hin. Er wirkt erleichtert.)
+tm3b                    = Gut. Ich habe keine Angst vor dem Saal. Nur vor dem, was danach kommt.

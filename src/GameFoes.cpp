@@ -129,7 +129,7 @@ void Game::makeElite( Foe &f, int elite )
     if ( hasGift( f, 1 ) ) more *= 0.75f;    // it halves what hits it anyway
     f.m_hp *= more;
     f.m_hpMax = f.m_hp;
-    if ( hasGift( f, 7 ) ) f.m_ward = f.m_hpMax * 0.35f;   // shielded
+    if ( hasGift( f, 7 ) ) f.m_ward = wardMax( f );   // shielded
     if ( elite == 3 ) f.m_title = (int)( rnd() * 24.0f ) % 24;
 }
 
@@ -809,7 +809,7 @@ void Game::drawFoeHud( int w, int h, float s )
                                                      : f.m_variant == 8 ? "boss.varn"
                                                                         : "boss.taxator" ) )
                            : std::string( TextFormat( tr( "boss.guardian" ), foeName( f ).c_str() ) );
-    if ( !m_level.word( "bossname" ).empty() ) name = tr( m_level.word( "bossname" ) );   // a tale's own
+    if ( !m_level.word( "bossname" ).empty() ) name = bossTitle( m_level.word( "bossname" ) );   // a place's own
     float pw = 640.0f * s, px = w * 0.5f - pw * 0.5f, py = 40.0f * s;
     text( name.c_str(), w * 0.5f, py - 4.0f * s, 24, { 255, 210, 150, 240 } );
     DrawRectangle( (int)px, (int)( py + 26 * s ), (int)pw, (int)( 12 * s ), { 30, 10, 0, 200 } );
@@ -831,7 +831,7 @@ void Game::autoSkills( GameInput &in, const Target &best, float bestDist )
     int              hero = heroIndex();
     if ( hero == 3 )
     {
-        // Unzu's drone has no skills to learn: the jammer once two come close.
+        // LOTSE's drone has no skills to learn: the jammer once two come close.
         int close = 0;
         for ( const Foe &f : m_foes )
             if ( f.m_alive && !f.m_hidden && f.m_awake && Vector3Distance( f.m_pos, m_pos ) < 5.0f ) ++close;
@@ -854,7 +854,7 @@ void Game::autoSkills( GameInput &in, const Target &best, float bestDist )
     }
     if ( hero == 2 )
     {
-        autoIone( in, best, bestDist );
+        autoMalin( in, best, bestDist );
         return;
     }
     if ( best.m_kind != 0 ) return;

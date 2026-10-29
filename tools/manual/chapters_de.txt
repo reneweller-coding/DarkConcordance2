@@ -1,19 +1,21 @@
 # Willkommen
 
-Der Saum: neun arme Sterne am Rand der Konkordanz. Wer hier stirbt, bleibt tot – es sei denn, jemand hat vorher abgeschöpft, was in ihm war. DARK CONCORDANCE ist ein Action-Rollenspiel aus der Dreiviertelsicht: Du kämpfst dich mit einem von drei Helden durch einen Prolog und vier Akte, sprichst mit den Menschen in den Stationen dazwischen, sammelst Ausrüstung, steigst im Rang auf und entscheidest am Ende, wie die Geschichte ausgeht. Es gibt drei Enden.
+Die Hanse: vierzehn Häfen, sechshundert Jahre alt, ein Freihafen im Ring von Sund und ein Hansetag, dessen Losrat aus hunderteins gelosten Bürgern besteht. Achtzehn Jahre nach der Ernte im Saum wendet sich die Konkordanz der Hanse zu, freundlich, mit Geschenken und einer Schutzmission. Und im Lotsenturm von Sund ist eine Maschine aufgewacht, die sich versteckt.
 
-Jeder Ort hat sein eigenes Wunder und seine eigene Gefahr: Vakuum unter der Außenhaut, Wasser im ertrunkenen Viertel, Hitze und Frost auf einer Welt, die sich nicht dreht, eine Zentrifuge, die dich nach außen schleudert. Die meisten Orte werden bei jedem Besuch neu zusammengesetzt. Wer nach dem Abspann weiterspielen will, findet in den Tiefen Ebene um Ebene, im Neuen Spiel+ die Geschichte noch einmal mit allem Erreichten und im Albtraum die härteste Schwierigkeit.
+DARK CONCORDANCE II – SCHUTZPFLICHT ist ein Action-Rollenspiel aus der Dreiviertelsicht und der zweite Teil von DARK CONCORDANCE. Ein Prolog zeigt dieselbe Nacht aus drei Blickwinkeln; danach wählst du einen von drei Helden und spielst vier Akte, sprichst mit den Menschen in den Stationen dazwischen, sammelst Ausrüstung, steigst im Rang auf und hilfst am Ende, eine Abstimmung zu entscheiden. Es gibt vier Enden und vier Erzählungen, die du unterwegs selbst spielst.
+
+Jeder Ort hat sein eigenes Wunder und seine eigene Gefahr: eine Flut von zwei Kilometern Höhe, Schwefelvulkane unter Hitzekuppeln, Polarlichter, Spiegel, die ein Wohnviertel verbrennen, eine Stadt aus Eisbrocken in den Ringen eines Gasriesen. Die meisten Orte werden bei jedem Besuch neu zusammengesetzt. Wer nach dem Abspann weiterspielen will, findet in den Tiefen Ebene um Ebene, im Neuen Spiel+ die Geschichte noch einmal mit allem Erreichten und im Albtraum die härteste Schwierigkeit.
 
 Dieses Handbuch erklärt die Steuerung, den Bildschirm, die Helden, die Ausrüstung und die Stationen. Es verrät nichts von der Geschichte. Die Bilder hat das Spiel selbst aufgenommen.
 
-[shot hub] Velm, die Dritte Trommel: die erste Station, in der du zwischen den Einsätzen Ausrüstung kaufst, verbesserst und mit den Leuten redest.
+[shot hub] Sund, der Freihafen im Ring: die erste Station, in der du zwischen den Einsätzen Ausrüstung kaufst, verbesserst und mit den Leuten redest.
 
 # Erste Schritte
 
 ## Installieren
 
-- **Windows**: `DarkConcordance-<Version>-windows-x64.zip` irgendwohin entpacken und `DarkConcordance.exe` starten. Beim ersten Start warnt Windows („Der Computer wurde durch Windows geschützt“), weil das Spiel nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
-- **Linux**: `DarkConcordance-<Version>-linux-x86_64.tar.gz` entpacken und `./DarkConcordance` starten. Alles Nötige liegt bei, auch die Bibliothek für die Filme.
+- **Windows**: `DarkConcordance2-<Version>-windows-x64.zip` irgendwohin entpacken und `DarkConcordance2.exe` starten. Beim ersten Start warnt Windows („Der Computer wurde durch Windows geschützt“), weil das Spiel nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
+- **Linux**: `DarkConcordance2-<Version>-linux-x86_64.tar.gz` entpacken und `./DarkConcordance2` starten. Alles Nötige liegt bei, auch die Bibliothek für die Filme.
 - **Steam Deck**: die Linux-Fassung auf das Deck kopieren und in Steam als Nicht-Steam-Spiel hinzufügen. Auf dem Deck nimmt das Fenster den ganzen Bildschirm ein und die Grafik beginnt auf „Niedrig“.
 
 Der Ordner `assets` muss neben dem Programm bleiben. Das Spiel braucht OpenGL 3.3 und eine Grafikkarte der letzten zehn Jahre; unter Linux glibc 2.35 oder neuer (Ubuntu 22.04, SteamOS).
@@ -25,15 +27,21 @@ Der Ordner `assets` muss neben dem Programm bleiben. Das Spiel braucht OpenGL 3.
 | Eintrag | Was er tut |
 |---|---|
 | Fortsetzen | Weiter mit dem zuletzt gespielten Spielstand |
-| Neues Spiel | Einen Helden wählen und von vorn beginnen |
+| Neues Spiel | Mit dem Prolog beginnen |
 | Spielstand laden | Einen der vier Speicherplätze laden |
 | Neues Spiel+ | Erscheint, wenn ein Spielstand durchgespielt ist: die Geschichte noch einmal, mit allem Erreichten |
 | Optionen | Schwierigkeit, Grafik, Ton, Sprache, Tastenbelegung, Anzeige |
 | Beenden | Das Spiel beenden |
 
-## Einen Helden wählen
+## Der erste Teil
 
-Ein neues Spiel fragt zuerst, wer du bist: **Dorra Vask** (Nahkampf), **Corvin Aske** (Fernkampf) oder **Ione Sarrath** (Drohnen). Hast du mit diesem Helden schon einmal ein Spiel beendet, fragt das Spiel danach „Wie beginnen?“: neu auf Stufe 1, oder mit dem fertigen Helden samt Stufe, Ausrüstung und Fähigkeiten. Auf derselben Seite wählst du die Schwierigkeit – so kannst du zum Beispiel zuerst auf Leicht spielen und dann auf Normal mit allem weitermachen, was du gewonnen hast.
+Hast du DARK CONCORDANCE auf diesem Rechner durchgespielt, liest der zweite Teil dein Ende aus dem Spielerordner des ersten und erzählt die Hanse so, wie dein Saum sie hinterlassen hat: Wer zurückkehrt, wer fehlt und wie die Leute über die Konkordanz denken, hängt davon ab. Ohne einen solchen Spielstand fragt dich Ottla in ihrer Bar, wie es damals ausgegangen ist. Den ersten Teil musst du nicht kennen.
+
+## Der Prolog und die Wahl
+
+Ein neues Spiel beginnt mit dem Prolog: dieselbe Nacht in Sund, nacheinander aus der Sicht von Malin im Lotsenturm, von Hedda an der Andockklammer und von Kasimir an Bord eines Frachters, der zu schnell hereinkommt. Danach fragt das Spiel, mit wem du weiterspielst. Hast du mit diesem Helden schon einmal ein Spiel beendet, kannst du ihn mit Stufe, Ausrüstung und Fähigkeiten mitnehmen; auf derselben Seite wählst du die Schwierigkeit.
+
+[shot choose] Die Wahl nach dem Prolog.
 
 ## Speichern
 
@@ -41,7 +49,7 @@ Das Spiel speichert von selbst, am Anfang jedes Ortes und an jeder Rettungskapse
 
 [shot slots] Die vier Speicherplätze.
 
-Spielstände, Einstellungen, das Tagebuch (Kodex und Auszeichnungen), der Spind und deine Fotos liegen im Spielerordner: `%APPDATA%\DarkConcordance` unter Windows, `~/.local/share/DarkConcordance` unter Linux.
+Spielstände, Einstellungen, das Tagebuch (Kodex und Auszeichnungen), der Spind und deine Fotos liegen im Spielerordner: `%APPDATA%\DarkConcordance2` unter Windows, `~/.local/share/DarkConcordance2` unter Linux. Der Spielerordner des ersten Teils wird nur gelesen, nie verändert.
 
 # Steuerung
 
@@ -49,29 +57,33 @@ Das Spiel spielt sich mit Tastatur und Maus oder mit einem Gamepad; auf dem Stea
 
 [table controls]
 
-In den Menüs gehen auch die Pfeiltasten, Enter und Esc, auf dem Gamepad das Steuerkreuz, A und B. Das Zielen übernimmt das Spiel: Corvins Gewehr und Iones Schwarm suchen sich das nächste Ziel in Blickrichtung; mit der Maus kannst du am PC selbst zielen.
+In den Menüs gehen auch die Pfeiltasten, Enter und Esc, auf dem Gamepad das Steuerkreuz, A und B. Das Zielen übernimmt das Spiel: Kasimirs Gewehr und Malins Harpunen suchen sich das nächste Ziel in Blickrichtung; mit der Maus kannst du am PC selbst zielen.
 
 [shot controls] Die Tastenbelegung: eine Zeile wählen, die neue Taste drücken.
 
 # Die Helden
 
-## Corvin Aske – Fernkampf
+## Kasimir Thal – Fernkampf
 
-Früher selbst ein Abschöpfer, heute Begleitschutz. Corvin kämpft mit dem Gaußgewehr aus der Distanz. Hält er den Abzug zu lange, läuft die Waffe heiß und muss abkühlen; die Leiste unter der Gesundheit zeigt die Hitze. Seine Fähigkeiten sind die **Überladung** (stärkere Schüsse für kurze Zeit), die **Splittergranate** und die **Ausweichrolle**. 100 Gesundheit, schnell.
+Hundertneunzig Jahre lang Bürger der Konkordanz, dann ging er in die Hanse, um alt zu werden. Kasimir kämpft mit einem Präzisionsgewehr aus der Distanz. Hält er den Abzug zu lange, läuft die Waffe heiß und muss abkühlen; die Leiste unter der Gesundheit zeigt die Hitze. Seine Fähigkeiten sind das **Lenkfeuer** (einige Sekunden doppelt so schnell, ohne Hitze und ohne Streuung, und die Geschosse finden um Schilde herum ins Ziel), die **Haftmine**, die liegen bleibt, bis ein Gegner nah kommt, und die **Sprungdüsen**, die ihn ein Stück durch die Luft tragen. 100 Gesundheit, schnell.
 
-[shot corvin] Corvin im grauen Hartanzug.
+[shot kasimir] Kasimir.
 
-## Dorra Vask – Nahkampf
+## Hedda Brock – Nahkampf
 
-Klein und breit, aufgewachsen bei fast doppelter Erdschwere, in den Platten ihres alten Grubenanzugs. Der Abzug schlägt zu; gehalten, folgen Vorhand, Rückhand und der Überkopfschlag, dessen Sprengbolzen im Ring hochgeht. Die Ausrichtungstaste hebt den **Schild**: Schüsse und Schläge von vorn prallen ab. Fähigkeit 1 wirft einen **Sprengbolzen** im Bogen – für Schützen in der Ferne und alles, was der Hammer nicht erreicht –, dazu kommen der **Erdstoß** und der **Sturmangriff**. 140 Gesundheit, etwas langsamer als Corvin.
+Stauerin in dritter Generation und Vertrauensfrau der Schauerleute von Sund, im schweren Ladegeschirr mit Hydraulikgreifern. Der Abzug schlägt zu; gehalten, folgen weitere Schläge. Die Ausrichtungstaste hebt den **Schild**: Schüsse und Schläge von vorn prallen ab. Fähigkeit 1 ist der **Kistenwurf**: Hedda schleudert eine Frachtkiste im Bogen auf Schützen in der Ferne. Dazu kommen der **Stauchschlag**, dessen Magnethaken Gegner von außen in den Ring ziehen, und das **Rammen**. Wer in einer Menge zuschlägt, sollte wissen, dass die Miliz zusieht. 140 Gesundheit, etwas langsamer als Kasimir.
 
-[shot dorra] Dorra mit Rammhammer und Schild.
+[shot hedda] Hedda im Ladegeschirr.
 
-## Ione Sarrath – Drohnen
+## Malin Esser – Prüfsonde
 
-Wartungstechnikerin der Konzession, bis ein Kern sie über die Wartungsleitung um Hilfe bat. Um sie kreisen vierzig Mikrodrohnen. Der Abzug schickt den Schwarm auf das Ziel; er schneidet, solange du hältst. Die Ausrichtungstaste koppelt die Drohnen zu einem **Schirm**, der Treffer von vorn und von der Seite abfängt – das ermüdet den Schwarm (die Leiste unter der Gesundheit), und ein erschöpfter Schwarm schneidet und schirmt erst wieder, wenn er sich erholt hat. Fähigkeit 1, der **Wartungszugang**, übernimmt eine Maschine, die eine Weile für dich kämpft; dazu kommen **Erste Hilfe** und der **Schneidsturm**. 95 Gesundheit.
+Prüferin der Prüfstelle, einunddreißig Einlagerungen. Ihre Prüfsonde verschießt Datenharpunen: Der Abzug spannt Leitungen auf das Ziel, die es zerschneiden, solange du hältst. Die Ausrichtungstaste spannt ein **Störnetz**, das Treffer von vorn und von der Seite abfängt; das überlastet die Sonde (die Leiste unter der Gesundheit), und eine überlastete Sonde braucht eine Pause. Fähigkeit 1, die **Übernahme**, harpuniert eine Maschine, die eine Weile für dich kämpft; dazu kommen der **Notverband** und die **Abschaltwelle**. Zwei alte Messdrohnen begleiten sie. 95 Gesundheit.
 
-[shot ione] Ione und ihre Drohnenwolke.
+[shot malin] Malin mit der Prüfsonde.
+
+## LOTSE
+
+Die Maschine aus dem Lotsenturm spielst du in ihrer eigenen Erzählung: ein Wartungsroboter auf sechs Beinen, mit Klingen statt Händen.
 
 ## Stufen und Fähigkeiten
 
@@ -84,22 +96,23 @@ Erfahrung bringt Stufen bis 40 und mit jeder Stufe einen Fähigkeitspunkt. Jeder
 [shot hud] Mitten im Kampf: links unten Gesundheit, Schild und die Leiste des Helden, rechts unten die drei Fähigkeiten, oben rechts die Minikarte.
 
 - **Gesundheit und Schild**: Der Energieschild (aus einem Schildemitter) fängt Treffer vor der Gesundheit ab und lädt sich nach drei ruhigen Sekunden wieder auf.
-- **Die Leiste des Helden**: Corvins Hitze, Iones Schwarm.
-- **Stims und Schrott**: Ein Stim heilt sofort. Schrott ist das Geld des Saums: für Stims, Werkstatt und Kisten.
+- **Die Leiste des Helden**: Kasimirs Hitze, Malins Sonde.
+- **Stims und Schrott**: Ein Stim heilt sofort. Schrott ist das Geld der Häfen: für Stims, Werkstatt und Kisten.
 - **Stufe und Erfahrung** am unteren Rand, die Fähigkeitspunkte daneben.
 - **Fähigkeiten** rechts unten mit ihren Tasten und der Abklingzeit.
 - **Minikarte** oben rechts: was du schon gesehen hast, Türen, Spinde, Menschen und der Weg hinaus. Die große Karte öffnet `M`.
-- **Anzeigen des Ortes**: wo die Luft, die Wärme oder der Schatten knapp werden, erscheint eine eigene Anzeige. Läuft sie leer, verliert der Held Gesundheit, bis er eine Luftsäule, eine Hütte oder Deckung erreicht.
+- **Anzeigen des Ortes**: wo die Luft, die Wärme, die Strahlung oder die Zeit knapp werden, erscheint eine eigene Anzeige. Läuft sie leer, verliert der Held Gesundheit, bis er eine Luftsäule, eine Hütte oder Deckung erreicht.
 
 # Kampf
 
-Die Gegner kommen in Familien: Bewohner der Orte, Maschinen, Truppen der Konzession, des Kollegiums und anderer. Jede Familie hat drei Stufen; dazu kommen Champions mit eigener Gabe, Anführer, Wächter und am Ende vieler Orte ein Boss.
+Die Gegner kommen in Familien: Wesen der Orte, verwilderte Maschinen und die Truppen der Seiten – die Miliz der Unbedingten, die Agenten des Kollegiums, Söldner und die Wächter der Prüfstelle. Jede Familie hat drei Stufen; dazu kommen Champions mit eigener Gabe, Anführer, Wächter und am Ende vieler Orte ein Boss.
 
-[shot fight] Corvin unter der Außenhaut, im Vakuum.
+[shot fight] Ein Kampf in der Speicherstadt.
 
-- **Ausweichrolle**: einen Augenblick unverwundbar, alle anderthalb Sekunden.
+- **Ausweichen**: einen Augenblick unverwundbar, alle anderthalb Sekunden.
 - **Deckung**: Kisten und Pfeiler halten Schüsse auf; viele Gegner suchen selbst Deckung oder kommen von der Seite.
 - **Stims**: rechtzeitig spritzen, sie heilen sofort.
+- **Menschen**: In vielen Orten sind Bürger unterwegs. Sie fliehen und ducken sich; wer in einer Menge zuschlägt, ruft die Miliz.
 - **Tod**: Der Held steht an der letzten Rettungskapsel oder am Anfang des Ortes wieder auf; was er gefunden hat, behält er.
 
 ## Schwierigkeit
@@ -114,9 +127,9 @@ Besiegte Gegner, Spinde und Bosse lassen Ausrüstung fallen, mit einem Lichtstra
 
 ## Zehn Plätze
 
-Waffe, Anzug, Helm, Handschuhe, Stiefel, zwei Implantate und drei Dinge des Saums: ein **Werkzeuggeschirr** (mehr Stims, Luft, bessere Funde), ein **Schildemitter** (der Energieschild) und eine **Energiezelle** (kürzere Abklingzeiten, stärkere Fähigkeiten). Jeder Held hat sechs Waffenfamilien in drei Stufen; die Waffe und der Anzug zeigen sich am Helden.
+Waffe, Anzug, Helm, Handschuhe, Stiefel, zwei Implantate und drei Dinge für unterwegs: ein **Werkzeuggeschirr** (mehr Stims, Luft, bessere Funde), ein **Schildemitter** (der Energieschild) und eine **Energiezelle** (kürzere Abklingzeiten, stärkere Fähigkeiten). Jeder Held hat sechs Waffenfamilien in drei Stufen; die Waffe und der Anzug zeigen sich am Helden.
 
-- **Einzigartige** Gegenstände haben eine eigene Kraft – ein zweites Leben pro Ort, explodierende Treffer, eine Begleitdrohne und vieles mehr.
+- **Einzigartige** Gegenstände haben eine eigene Kraft und eine Geschichte aus der Hanse – ein zweites Leben pro Ort, explodierende Treffer, eine Begleitdrohne und vieles mehr.
 - **Sets** aus vier Teilen geben Boni für zwei, drei und vier getragene Teile.
 - **Sockel** nehmen Module auf; Module fallen für sich allein und kommen im Inventar in einen freien Sockel.
 - **Zerlegen** gibt Schrott für ein Fünftel des Werts. Der **Beutefilter** in den Optionen kann gewöhnliche (und magische) Funde gleich zerlegen – nie, was einen leeren Platz füllen würde, und nie ein Modul.
@@ -127,31 +140,33 @@ Waffe, Anzug, Helm, Handschuhe, Stiefel, zwei Implantate und drei Dinge des Saum
 
 # Die Stationen
 
-Zwischen den Einsätzen bist du in einer Station: Velm im ersten Akt, später an Bord eines Schiffs, auf einem Ring und auf dem Weg zurück. Dort ist niemand dein Feind.
+Zwischen den Einsätzen bist du in einer Station: im ersten Akt in Sund, danach an Bord der *Anna Brock*, eines alten Frachters, der von Hafen zu Hafen fliegt, und am Ende wieder in Sund. Dort ist niemand dein Feind.
 
 ## Gespräche
 
-`E` oder `A` spricht die Leute an. Antworten wählst du mit den Pfeilen oder dem Steuerkreuz. Manche Gespräche ändern, was später geschieht; manches erfährst du nur, wenn du nachfragst.
+`E` oder `A` spricht die Leute an. Antworten wählst du mit den Pfeilen oder dem Steuerkreuz. Manche Gespräche ändern, was später geschieht; manches erfährst du nur, wenn du nachfragst. Was du LOTSE sagst, merkt es sich.
 
-[shot talk] Ysolde Varn, die dich in Velm erwartet.
+[shot talk] Arne Tiedemann, der Direktor der Prüfstelle, in Sund.
 
 ## Ottlas Bar
 
-Ottla verkauft **Stims** und **versiegelte Kisten**: einen Gegenstand für den Platz, den du mit links und rechts wählst, auf der Stufe des Ortes und öfter selten als ein gewöhnlicher Fund.
+Ottla verkauft in Sund **Stims** und **versiegelte Kisten**: einen Gegenstand für den Platz, den du mit links und rechts wählst, auf der Stufe des Ortes und öfter selten als ein gewöhnlicher Fund. An Bord der *Anna Brock* handelt ein freier Händler über Funk.
 
 [shot trader] Ottlas Theke.
 
 ## Kiris Werkstatt
 
-Kiri verbessert die Waffe und den Anzug in zehn Stufen (die ersten drei wirken voll, die späteren etwas weniger), würfelt eine Eigenschaft eines getragenen Gegenstands neu, hebt einen Gegenstand eine Stufe höher und bohrt Sockel in Waffe und Anzug. Alles kostet Schrott.
+Kiri verbessert die Waffe und den Anzug in zehn Stufen (die ersten drei wirken voll, die späteren etwas weniger), würfelt eine Eigenschaft eines getragenen Gegenstands neu, hebt einen Gegenstand eine Stufe höher und bohrt Sockel in Waffe und Anzug. Alles kostet Schrott. Kiri fliegt mit, du findest sie in Sund und auf der *Anna Brock*.
 
 [shot workshop] Die Werkstatt.
 
-## Der Aufzug und der Spind
+## Die Erzählungen
 
-Der Aufzug bringt dich zu jedem Ort, der offen ist, und in die Tiefen. Der **Spind** im Inventar einer Station hat sechzig Plätze und ist in allen Spielständen derselbe: Was Corvin dort ablegt, findet Dorra in ihrem eigenen Spiel.
+In der Messe der *Anna Brock* erzählen Hedda, Kasimir, Malin und LOTSE nach und nach je eine Geschichte aus ihrer Vergangenheit. Wenn du zuhörst, spielst du sie: einen Ort, einen anderen Helden, eine andere Zeit. Was du dort erlebst, kommt in den Kodex.
 
-[shot lift] Der Aufzug.
+## Der Spind
+
+Der **Spind** im Inventar einer Station hat sechzig Plätze und ist in allen Spielständen derselbe: Was Kasimir dort ablegt, findet Hedda in ihrem eigenen Spiel.
 
 # Unterwegs
 
@@ -159,22 +174,23 @@ Der Aufzug bringt dich zu jedem Ort, der offen ist, und in die Tiefen. Der **Spi
 - **Rettungskapseln** speichern, wenn du sie weckst, und sind der Ort, an dem du wieder aufstehst.
 - **Spinde und Terminals**: `E` durchsucht Spinde und liest Terminals; Notizen kommen in den Kodex.
 - **Türen** öffnen sich mit `E`; manche erst, wenn anderswo Strom fließt.
-- **Gefahren des Ortes**: Vakuum, Wasser, Strahlungsstürme, Kälte, Hitze, Zentrifugen, flüssiges Metall. Die Anzeige am Bildschirm sagt, wann es eng wird.
+- **Gefahren des Ortes**: Vakuum, Flut, Strahlung, Kälte, Hitze, Brennflecken, flüssiges Gestein. Die Anzeige am Bildschirm sagt, wann es eng wird.
 
 [shot map] Die Karte zeigt, was du gesehen hast.
 
 ## Die Tiefen
 
-Der Aufzug führt auch hinab in die Tiefen: Orte, die bei jedem Besuch neu entstehen, mit Anomalien, die die Regeln verändern (mehr Gegner, platzende Tote, schwächere Schilde …) und dafür mehr und bessere Funde bringen. Mit links und rechts wählst du im Aufzug die Stufe der Tiefen, von 1 bis 10; jede Stufe ist härter und lohnender als die vorige. Die tiefste erreichte Stufe merkt sich das Spiel.
+Unter dem Ring von Sund liegen die alten Wartungsebenen: Orte, die bei jedem Besuch neu entstehen, mit Anomalien, die die Regeln verändern (mehr Gegner, platzende Tote, schwächere Schilde …) und dafür mehr und bessere Funde bringen. Der Zugang öffnet sich nach dem ersten Einsatz. Mit links und rechts wählst du die Stufe der Tiefen, von 1 bis 10; jede Stufe ist härter und lohnender als die vorige. Die tiefste erreichte Stufe merkt sich das Spiel.
 
-[shot depths] Ione in den Tiefen.
+[shot depths] Malin in den Tiefen.
 
 # Nach dem Abspann
 
+- **Vier Enden**: Wie der Hansetag abstimmt und was LOTSE dann tut, hängt davon ab, was du unterwegs entschieden hast. Ein Durchlauf zeigt eines davon.
 - **Neues Spiel+**: die Geschichte noch einmal, mit Stufe, Ausrüstung, Fähigkeiten und Schrott; jeder Ort liegt zwölf Gebiete weiter, mit härteren Gegnern und besseren Funden.
 - **Albtraum**: die härteste Schwierigkeit, wählbar, sobald ein Spiel durchgespielt ist.
-- **Den Helden mitnehmen**: siehe „Einen Helden wählen“ – ein fertiger Held kann einen neuen Spielstand auf einer anderen Schwierigkeit beginnen.
-- **Kodex und Auszeichnungen**: die beiden letzten Seiten des Inventars sammeln über alle Spiele hinweg jede Kreatur, jeden Gegner und Boss, jede gelesene Notiz und 42 Auszeichnungen.
+- **Den Helden mitnehmen**: siehe „Der Prolog und die Wahl“ – ein fertiger Held kann einen neuen Spielstand auf einer anderen Schwierigkeit beginnen.
+- **Kodex und Auszeichnungen**: die beiden letzten Seiten des Inventars sammeln über alle Spiele hinweg jede Kreatur, jeden Gegner und Boss, jede gelesene Notiz und 43 Auszeichnungen.
 
 # Optionen
 
@@ -196,17 +212,17 @@ Der Aufzug führt auch hinab in die Tiefen: Orte, die bei jedem Besuch neu entst
 
 `P` (oder „Fotomodus“ in der Pause) hält das Spiel an und blendet die Anzeigen aus. Die Kamera schwenkt mit WASD oder dem linken Stick, dreht sich mit Q und E, dem rechten Stick oder der rechten Maustaste, neigt sich mit R und F und fährt mit dem Mausrad oder den Triggern heran. Enter oder A speichert das Bild im Ordner `photos` des Spielerordners; H oder Y blendet die Hilfe aus.
 
-[shot photo] Ein Foto aus Velm.
+[shot photo] Ein Foto aus der Speicherstadt.
 
 # Hilfe und Dateien
 
-- **Spielerordner**: `%APPDATA%\DarkConcordance` (Windows), `~/.local/share/DarkConcordance` (Linux). Spielstände (`save.txt`, `save2.txt` …), Einstellungen, Tagebuch, Spind, Fotos.
+- **Spielerordner**: `%APPDATA%\DarkConcordance2` (Windows), `~/.local/share/DarkConcordance2` (Linux). Spielstände (`save.txt`, `save2.txt` …), Einstellungen, Tagebuch, Spind, Fotos.
 - **Absturz**: Stürzt das Spiel ab, schreibt es einen Bericht nach `crashes` im Spielerordner; der Titel weist beim nächsten Start darauf hin. Wer einen Fehler meldet, legt diesen Bericht bei.
 - **Spielprotokoll**: `playlog.txt` im Spielerordner hält fest, wo du warst, woran du gestorben bist und was du gefunden hast – nützlich, wenn du jemandem schildern willst, wo es zu schwer war.
 - **Leistung**: Ruckelt es, stelle die Grafik eine Stufe niedriger oder begrenze die Bildrate unter „Anzeige“.
 
 # Mitwirkende und Lizenz
 
-DARK CONCORDANCE ist von Rene Weller. Das Spiel ist freie Software unter der GNU Affero General Public License 3.0 (`LICENSE`): Du darfst es benutzen, verändern und weitergeben, mit dem Quelltext dessen, was du änderst.
+DARK CONCORDANCE II ist von Rene Weller. Das Spiel ist freie Software unter der GNU Affero General Public License 3.0 (`LICENSE`): Du darfst es benutzen, verändern und weitergeben, mit dem Quelltext dessen, was du änderst.
 
 Es baut auf der Arbeit vieler auf, die sie verschenken: raylib, dav1d, die Schrift Barlow, die Menschen aus MakeHuman und MPFB, die Animationen und Figuren von Quaternius. Was womit gemacht ist und unter welcher Lizenz, steht in `CREDITS.txt` neben dem Spiel. Alle Personen, Orte und Firmen der Geschichte sind erfunden.

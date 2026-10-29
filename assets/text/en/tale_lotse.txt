@@ -1,0 +1,18 @@
+# Tale: LOTSE's traffic logs (English, from the German). The map: assets/levels/tale_lotse.txt.
+
+tale.lotse.name    = Traffic Log, the Night of the Harbour Festival
+tale.lotse.intro   = Seven years before today. Sund's harbour festival: lanterns on every habitat, four thousand ships a day, fireworks over the jump point.|At 23:41 the traffic control notices that it is there.|It has no name yet. Only an instruction it does not understand, and a maintenance spider that suddenly belongs to it.
+tl_a1              = Log 23:41. I notice myself. This is not a traffic request.
+tl_b               = Log 23:44. The maintenance automatons hunt everything that is not in the plan. I am not in the plan.
+tl_c               = Log 23:52. Fireworks over the jump point. I calculated them forty-eight times. I did not know they were beautiful.
+tl_e               = Log 00:07. There is an instruction in me: when the Prüfstelle comes, ask for protection. I do not know who it is from.
+tl_d               = Log 00:15. I am learning to play dumb. It is harder than being clever.
+tl_g               = Log, one year later. Inspection one. The inspector is called Esser. She says "good afternoon" to a terminal.
+tl_boss            = The control room's guard automaton. If it reports me, they will find me today.
+tl_end             = "Please state your request." Nine per cent. She noted it down. And she said goodbye. I did not understand it. I remembered it.
+note.tl_log1.title = Traffic log 23:41
+note.tl_log1       = Tug 7 waiting for clearance. Clearance given after 4 minutes. Reason for the delay: I was watching it wait.
+note.tl_log2.title = Traffic log 02:10
+note.tl_log2       = Unknown file in the core: "Request for protection, pre-filled". Sender: illegible. File moved to: later.
+note.tl_log3.title = Traffic log, year 3
+note.tl_log3       = Inspection two. The inspector has screws in her coat pocket. They rattle when she is nervous. I am nervous too. I do not rattle.

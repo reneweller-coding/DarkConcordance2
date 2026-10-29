@@ -1,0 +1,30 @@
+# Prologue, Kasimir's side: aboard the Gesine Hartmann (English, from the German). The map: assets/levels/p_frachter.txt.
+
+pf.name = The Gesine Hartmann
+
+pf_start = Two hundred people aboard. And hardly one of them has a copy. Whoever dies here is dead.
+pf_drive = Attention, attention. The main drive has failed. Please stay in your seats and hold on.
+pf_tilt  = The thrusters are firing by themselves. Hold on, or you'll slide with the cargo!
+pf_bots  = The cargo handlers are in emergency mode. They clear everything out of the way. People too.
+pf_heat  = Something's burning somewhere. And someone has sealed the bulkheads.
+pf_door  = Out, everyone! Towards the hold, and hold on to the straps!
+
+pf1   = Bulkhead four sealed. Fire in the section. Eleven persons.
+pf1_a = Then open it.
+pf2   = Fire safety takes precedence. Bulkhead remains sealed.
+pf2_a = (He draws his pistol and shoots the override's housing open.)
+pf3   = Bulkhead four open. Bulkhead four open.
+pf3_a = There we go.
+pf4   = Emergency override damaged. Please notify maintenance.
+
+pf10   = You … you shot the door open? We thought that was it.
+pf10_a = Not yet. Hold on, we're almost at the clamp.
+pf11   = A jolt runs through the whole ship. Metal screams along the hull. The Gesine Hartmann turns once about itself – and stands still.
+pf11_a = (He listens. No more alarm. Only the people breathing.)
+pf12   = We've stopped. The captain says the clamp caught us. With tugs that weren't even on duty.
+pf12_a = That was no program. No program flies like that.
+pf13   = What else would it have been?
+pf13_a = Someone who knew what they were doing.
+note.pf_manifest.title = Passenger list, Gesine Hartmann
+note.pf_manifest       = Passengers: 186. Crew: 14. Copies on deposit: 3 (cabins 1, 2 and 5). Cargo: copper wire from Brandt, seed for Hallig, a piano (addressee: Mrs E. Thal – returned, addressee deceased).
+pf.intro     = At the same time. Aboard the Gesine Hartmann, an old freighter approaching Sund. Two hundred people on the converted passenger deck.|One of them is Kasimir Thal. He sits with his back to the wall, as always, an old doctor's bag on his knees.

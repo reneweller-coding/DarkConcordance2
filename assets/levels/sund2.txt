@@ -1,0 +1,68 @@
+# Level 18: Sund im Ausnahmezustand (Akt IV). Der Ring im Notlicht; über ihm hängen die Schutzschiffe der Konkordanz
+# wie weiße Laternen und bieten Strom an. Manche Habitate leuchten, andere sind dunkel: ein Schachbrett aus Hell und
+# Dunkel. Schlangen vor den Medizinstationen. Durch Barrikaden zur Prüfstelle; die Unbedingten suchen an Kontroll-
+# punkten mit Sondenbögen nach wachen Maschinen, LOTSE muss unentdeckt bleiben.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l18.name
+bossname l18.boss
+act      act.4
+intro    l18.intro
+gravity  9.0
+skycolor 0.08 0.1 0.14
+view     ring
+vista    10
+fog      0.002 0.008 0.5 0.9
+fogcolor 0.003 0.003 0.004
+ambient  0.07 0.07 0.08 0.035 0.035 0.04
+walls    4.2
+faction  security
+crowd    24
+area     21
+arches   4
+next     pruefstelle.txt
+gate     bossdead
+ambience street
+music    sund2
+bunting  1
+ringstyle city
+walltex  street kontor
+floortex street harbourstone
+bossmusic boss_h
+
+genrooms      17
+genside       5
+gensize       10 16 9 14
+gentheme      street street bar works
+genstarttheme street
+genarenatheme street
+genarena      guardian
+genguard      %$T
+genpack       ETT     2
+genpack       $$T     1.5
+genpack       %T      1.2
+genpack       EEE     1
+gendensity    1.20
+genelite      0.35
+genthing      arch 0.5 door
+gennote       note.l18_queue note.l18_checkpoint
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l18_start | a | hero
+l18_chess | b | hero
+l18_queue | c | hero
+l18_soup | e | hero
+l18_deep | d | hero
+l18_hall | g | hero
+l18_arch | bossstart | hero
+l18_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_crowd | a
+h_arch | archnear
+h_stim | hurt
+h_champion | champion

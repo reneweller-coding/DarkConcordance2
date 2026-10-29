@@ -1,0 +1,19 @@
+# Die Speicherstadt (Deutsch, die Quelle). Die Karte: assets/levels/speicherstadt.txt.
+
+l2.name                = Die Speicherstadt
+l2.intro               = Der Lagerbezirk an der Achse des Rings: fast schwerelos, kilometerweit, ein Labyrinth aus gestapelten Containern in den Farben ihrer Herkunftshäfen.|Nachts bewegen sich hier die Kräne, ohne dass jemand sie fährt. LOTSE versteckt sich in ihrem Netz.
+l2.boss                = Portalkran Nr. 4
+l2_start               = Die Speicherstadt. Ocker aus Lohe, Türkis aus Hallig, Kupfer aus Brandt. Früher hat man hier jeden Hafen riechen können.
+l2_start.hedda         = Ich kenn jeden Kran hier beim Namen. Die Lange Grete, der Bucklige, Nummer Vier. Nummer Vier war immer schon zickig.
+l2_canyon              = Pass auf, wo du hinspringst. Zwischen den Stapeln geht es tief runter, und hier fällt man langsam.
+l2_homes               = In den Containern brennt Licht. Vorhänge, Kochplatten. Hier wohnen Leute.
+l2_homes.hedda         = Das sind meine Leute. Schauerleute ohne Schicht. Die wohnen jetzt in der Fracht, die keiner mehr braucht.
+l2_cranes              = Der Kran da drüben hat sich gerade bewegt. Ohne Fahrer.
+l2_deep                = Weiter rein. Die Kranschienen laufen alle zur Mitte.
+l2_hall                = Die Hauptschiene. Wenn LOTSE die Kräne fährt, sitzt es hier irgendwo im Netz.
+l2_crane               = Nummer Vier! Das ist nicht LOTSE, das fährt jemand von außen – Hacker!
+l2_end                 = Eine dumme Maschine, gelenkt von klugen Leuten. Und LOTSE hat uns die ganze Zeit zugesehen.
+note.l2_letter.title   = Zettel an einer Containertür
+note.l2_letter         = Liebe Mama, wir wohnen jetzt in Nummer 4471, der mit den blauen Streifen. Es ist warm, und Papa sagt, nächste Woche gibt es wieder Schichten. Komm uns besuchen. Bring Brot mit.
+note.l2_manifest.title = Frachtliste
+note.l2_manifest       = Container 4471: Hallig, Konserven (leer). Container 4472: Lohe, Schwefelsalze (leer). Container 4473: Brandt, Kupferdraht (leer). Lagerdauer: 14 Monate. Eigentümer: unbekannt.

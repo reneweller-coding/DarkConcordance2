@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
-    Packs DARK CONCORDANCE for handing out: dist\DarkConcordance-<version>-windows-x64.zip and, through WSL, the
+    Packs DARK CONCORDANCE II for handing out: dist\DarkConcordance2-<version>-windows-x64.zip and, through WSL, the
     Linux archive.
 
 .DESCRIPTION
     .\Deploy\build_release.ps1 [-NoBuild] [-NoLinux]
 
-    Builds the Release (build.ps1), stages the game as DarkConcordance.exe with its assets (without assets\raw, the
+    Builds the Release (build.ps1), stages the game as DarkConcordance2.exe with its assets (without assets\raw, the
     sources the textures were made from), the player's readme, the manual (Handbuch.pdf, Manual.pdf), the licence
     and the credits in work\release and zips them into dist. The Linux archive comes from Deploy/build_linux.sh in WSL (GCC 12, glibc 2.35 and newer, the
     Steam Deck included; dav1d travels along in lib/); without WSL it is skipped.
@@ -24,7 +24,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 $version = (Select-String -Path (Join-Path $root "CMakeLists.txt") -Pattern 'project\( SpaceOpera VERSION ([0-9.]+)').Matches[0].Groups[1].Value
-Write-Host "DARK CONCORDANCE $version"
+Write-Host "DARK CONCORDANCE II $version"
 
 if (-not $NoBuild) {
     & (Join-Path $root "build.ps1")
@@ -32,17 +32,17 @@ if (-not $NoBuild) {
 }
 
 # Windows: the exe (static runtime, dav1d inside) and the assets beside it.
-$name = "DarkConcordance-$version-windows-x64"
+$name = "DarkConcordance2-$version-windows-x64"
 $stage = Join-Path $root "work\release\$name"
 if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force $stage | Out-Null
-Copy-Item (Join-Path $root "bin\msvc\SpaceOpera.exe") (Join-Path $stage "DarkConcordance.exe")
+Copy-Item (Join-Path $root "bin\msvc\SpaceOpera.exe") (Join-Path $stage "DarkConcordance2.exe")
 & robocopy (Join-Path $root "assets") (Join-Path $stage "assets") /E /XD (Join-Path $root "assets\raw") /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "copying the assets failed" }
 Copy-Item (Join-Path $root "docs\README-player.txt") (Join-Path $stage "README.txt")
 foreach ($doc in "LICENSE", "docs\CREDITS.txt") { Copy-Item (Join-Path $root $doc) $stage }
 # The manual in both languages (tools/manual/make_manual.py), where it is made.
-foreach ($pair in @(@("DarkConcordance-Handbuch.pdf", "Handbuch.pdf"), @("DarkConcordance-Manual.pdf", "Manual.pdf"))) {
+foreach ($pair in @(@("DarkConcordance2-Handbuch.pdf", "Handbuch.pdf"), @("DarkConcordance2-Manual.pdf", "Manual.pdf"))) {
     $pdf = Join-Path $root "docs\manual\$($pair[0])"
     if (Test-Path $pdf) { Copy-Item $pdf (Join-Path $stage $pair[1]) }
 }
@@ -65,7 +65,7 @@ if (-not $NoLinux) {
         $wslRoot = "/mnt/$drive" + ($root.Substring(2) -replace '\\', '/')
         & wsl.exe -- bash "$wslRoot/Deploy/build_linux.sh"
         if ($LASTEXITCODE -ne 0) { throw "Linux build failed" }
-        $tgz = Join-Path $dist "DarkConcordance-$version-linux-x86_64.tar.gz"
+        $tgz = Join-Path $dist "DarkConcordance2-$version-linux-x86_64.tar.gz"
         Write-Host ("{0}  {1:N0} MB" -f $tgz, ((Get-Item $tgz).Length / 1MB))
     }
 }

@@ -1,0 +1,33 @@
+# skerra (Deutsch, die Quelle). Die Karte: assets/levels/skerra.txt.
+
+l15.name             = Skerra, die Polarlichtwelt
+l15.boss             = Ysolde Varn
+l15.intro            = Ein Planet mit starkem Magnetfeld um einen jungen, unruhigen Stern. Polarlichter am helllichten Tag, grüne, rote und violette Vorhänge von Horizont zu Horizont, gespiegelt in Ebenen aus schwarzem Vulkanglas.|Im ständigen Funkrauschen liegt ein Horchposten des Kollegiums. Dort liegen die Akten der ganzen Operation. Und dort ist Ysolde Varn.
+l15_start            = Polarlichter am Mittag. Und der Boden spiegelt sie zurück.
+l15_aurora           = Das Rauschen im Funk ist so laut, dass man seine eigenen Gedanken nicht hört.
+l15_storm            = Sturm! Die Elektronik fällt aus – in die Hütten!
+l15_noise            = Malins Drohnen sind vom Himmel gefallen. LOTSE sitzt in einer abgeschirmten Kiste und zählt die Sekunden.
+l15_deep             = Der Horchposten. Hier laufen die Fäden zusammen.
+l15_hall             = Ein Unterstand aus schwarzem Glas. Und an einem Tisch sitzt jemand.
+l15_ysolde           = Ysolde Varn. Sie hat ihren Einsatztrupp mitgebracht.
+l15_end              = Die Akten. Kein Grund Zur Sorge hat es angeordnet. Und Gewaltlos Bis Zum Schluss wurde nie eingeweiht.
+note.l15_files.title = Operationsakte „Schutzpflicht“
+note.l15_files       = Anordnung: Kein Grund Zur Sorge. Ziel: Eingliederung der Hanse binnen 30 Jahren ohne sichtbaren Zwang. Phase 1: Saaten. Phase 2: Ersuchen. Phase 3: Große Prüfung auslösen. Phase 4: Rettung. Gewaltlos Bis Zum Schluss: nicht informieren.
+note.l15_order.title = Randnotiz
+note.l15_order       = Ein langsamer Anschluss kostet mehr Leben als ein schneller. Rechnen Sie nach. – K. G. Z. S.
+ys1                  = Du bist alt geworden.
+ys1_a                = (Kasimir:) Das war der Plan.
+ys2                  = Ich habe dich auf der Nicht Unsere Angelegenheit kennengelernt. Du warst der Einzige an Bord, der nach dem Einsatz Fragen gestellt hat.
+ys2_a                = (Kasimir:) Eine Frage. Ob wir nicht wenigstens die Kinder hätten holen können.
+ys3                  = Und ich habe dir gesagt, dass das nicht unsere Angelegenheit ist. – Deine Abschrift. Stand vor neunzehn Jahren, gesund, gesichert. Du könntest morgen in einem neuen Körper aufwachen und hättest noch ein paar Jahrhunderte.
+ys3_a                = (Kasimir:) Und Ebba?
+ys4                  = Der Mann auf diesem Block hat Ebba nie getroffen.
+ys4_a                = (Kasimir:) Dann wäre ich nicht ich.
+ys5                  = Du wärst der, der du warst, bevor du sie getroffen hast. Ist der so schlecht?
+ys5_a                = (Kasimir:) Der hat durch ein Zielfernrohr zugesehen, wie Leute sterben, und ist danach zum Essen gegangen.
+ys6                  = Und ein Jahr später ist er gegangen. Das steckt auch in dem Block. Der Zweifel war schon da. – Ich gebe ihn dir, weil ich will, dass du lebst. Und weil ich will, dass du mir aus dem Weg gehst. Beides stimmt.
+ys6_a                = (Kasimir:) Ebba ist an Nierenversagen gestorben. Eure Station lag zwei Sprünge entfernt. Sie wollte nicht hin. Sie hat gesagt, wenn sie sich von euch retten lässt, war unser ganzes Leben nur ein Umweg.
+ys7                  = Und? War es einer?
+ys7_a                = (Kasimir antwortet nicht. Er steckt den Block in Ebbas Arzttasche.)
+ys8                  = Die Akten nimm auch. Kein Grund Zur Sorge wird das nicht gefallen. Mir gefällt schon lange nichts mehr.
+ys8_a                = Danke, Ysolde.

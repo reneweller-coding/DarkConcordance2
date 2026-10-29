@@ -252,6 +252,34 @@ void Game::hitBreakable( int i, float damage, Vector3 at, Vector3 dir )
     }
     else
         sparks( mid, { 0.0f, 1.0f, 0.0f }, 14, { 200, 190, 170, 255 }, 3.0f );
+    if ( b.m_kind == BreakE::CRYSTAL )
+    {
+        // A crystal breaking rings: whatever stands near is shaken and dazed (the hero is not).
+        float ring = BoltDamage * weaponBoost() * 0.8f, radius = 5.0f * areaScale();
+        for ( Foe &f : m_foes )
+        {
+            if ( !f.m_alive || f.m_hidden ) continue;
+            Vector3 d = { f.m_pos.x - b.m_pos.x, 0.0f, f.m_pos.z - b.m_pos.z };
+            float   dist = Vector3Length( d );
+            if ( dist > radius ) continue;
+            dealHit( f, ring * ( 1.0f - 0.5f * dist / radius ),
+                     dist > 1e-3f ? Vector3Scale( d, 1.0f / dist ) : Vector3{ 0.0f, 0.0f, 1.0f }, f.m_pos );
+            f.m_stun = fmaxf( f.m_stun, 1.0f );
+        }
+        for ( int k = 0; k < 40; ++k )
+        {
+            float a = k * PI * 2.0f / 40.0f;
+            m_particles.push_back( { Vector3Add( b.m_pos, { 0.0f, 0.4f, 0.0f } ),
+                                     { cosf( a ) * radius * 1.8f, 0.2f, sinf( a ) * radius * 1.8f },
+                                     0.5f,
+                                     0.5f,
+                                     0.12f,
+                                     { 170, 220, 255, 200 },
+                                     0 } );
+        }
+        m_audio.play( SfxE::ZAP, mid, m_camTarget, 0.9f );
+        fire( "crystalring" );
+    }
     // Now and then something in it: scrap mostly, a stim, rarely a find.
     float   r = rnd();
     Vector3 up = { ( rnd() - 0.5f ) * 1.5f, 3.0f, ( rnd() - 0.5f ) * 1.5f };

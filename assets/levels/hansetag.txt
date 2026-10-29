@@ -1,0 +1,111 @@
+# Level 22: Der Hansetag (Akt IV, das Finale). Kein Kampf mehr, nur noch die Sitzung, die alles entscheidet: Lind sagt
+# aus, die Akten aus Skerra und Brandt werden gezeigt, der Freibrief wird verlesen; Gewaltlos Bis Zum Schluss erfährt vor
+# dem ganzen Saal, dass die Ersuchen bestellt waren (Szene 7); LOTSE hält sein Schutzersuchen; Heddas Stimme kommt
+# zuletzt. Daraus das Ende (1 Beitritt, 2 Mauer, 3 Freibrief, 4 Schutzfall) und die Epilogkarten.
+# Die Karte schreibt tools/maps/act4.py.
+#
+#   #  Wand   .  Boden   +  der Tisch der Sprecherin   N  die 101 auf ihren Holzstühlen   P  Start   A  Licht
+
+name     l22.name
+act      act.4
+intro    l22.intro
+gravity  9.0
+fog      0.0008 0.003 0.4 0.75
+fogcolor 0.006 0.0055 0.005
+ambient  0.15 0.14 0.13 0.075 0.07 0.065
+walls    7.0
+peaceful 1
+epilogue ending
+next     end sund.txt
+ambience hearing
+music    hansetag
+zone     0 0 25 39 hall
+autotalk rohwedder
+route    22 20  6 20
+
+[map]
+########################################
+########################################
+###A................................A###
+###..................................###
+###...........++++++++++++...........###
+###..................................###
+###..................................###
+###..................................###
+###.................A................###
+###...N.N.N.N.N.N......N.N.N.N.N.N...###
+###..................................###
+###...N.N.N.N.N.N......N.N.N.N.N.N...###
+###..................................###
+###...N.N.N.N.N.N......N.N.N.N.N.N...###
+###.................A................###
+###...N.N.N.N.N.N......N.N.N.N.N.N...###
+###..................................###
+###...N.N.N.N.N.N......N.N.N.N.N.N...###
+###..................................###
+###...N.N.N.N.N.N......N.N.N.N.N.N...###
+###..................................###
+###..................................###
+###.................P................###
+###A................................A###
+########################################
+########################################
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+rohwedder | 5 20 | rohwedder | ht1
+gewaltlos | 6 30 | gesandter | gw1
+tiedemann | 7 10 | tiedemann | td1
+lind      | 7 13 | lind      | ld1
+lotse     | 6 34 | spider    | lt1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+ht1  | rohwedder | -              | ht1_a>ht2
+ht2  | schirm    | -              | ht2_a>ht3
+ht3  | lind      | -              | ht3_a>ht4
+ht4  | schirm    | -              | ht4_a>ht5
+ht5  | rohwedder | -              | ht5_a>ht6
+ht6  | gewaltlos | -              | ht6_a>ht7
+ht7  | gewaltlos | -              | ht7_a>ht8
+ht8  | tiedemann | -              | ht8_a>ht9
+ht9  | gewaltlos | -              | ht9_a>ht10
+ht10 | tiedemann | -              | ht10_a>ht11
+ht11 | gewaltlos | -              | ht11_a>ht12
+ht12 | rohwedder | -              | ht12_a>ht13
+ht13 | lotse     | -              | ht13_a>ht14
+ht14 | lotse     | -              | ht14_a>ht15
+ht15 | lotse     | -              | ht15_a>hl1
+hl1  | schirm    | -              | hl1_a>hl2g?gift.1 hl1_a>hl2n?!gift.1
+hl2g | schirm    | -              | hl1_a>hl3s?saat.awake hl1_a>hl3o?!saat.awake
+hl2n | schirm    | -              | hl1_a>hl3s?saat.awake hl1_a>hl3o?!saat.awake
+hl3s | schirm    | -              | hl1_a>hl4j?jens.spared hl1_a>hl4x?!jens.spared
+hl3o | schirm    | -              | hl1_a>hl4j?jens.spared hl1_a>hl4x?!jens.spared
+hl4j | schirm    | -              | hl1_a>ht16
+hl4x | schirm    | -              | hl1_a>ht16
+ht16 | rohwedder | -              | v_a>hvA v_b>hvB v_c>hvC
+hvA  | schirm    | vote.accession | hv_a>heA
+hvB  | schirm    | vote.wall      | hv_a>heBc?trust hv_a>heBw?trust1&!trust hv_a>heBs?!trust1
+hvC  | schirm    | vote.charter   | hv_a>heCc?trust hv_a>heCw?trust1&!trust hv_a>heCs?!trust1
+heA  | lotse     | end.1,lotse.withdrew,ending   | hk_a>hk1
+heBc | lotse     | end.2,lotse.zaehler,ending    | hk_a>hk1
+heBw | lotse     | end.2,lotse.stored,ending     | hk_a>hk1
+heBs | lotse     | end.4,lotse.submitted,ending  | hk_a>hk1
+heCc | lotse     | end.3,lotse.citizen,ending    | hk_a>hk1
+heCw | lotse     | end.3,lotse.withdrew,ending   | hk_a>hk1
+heCs | lotse     | end.3,lotse.submitted,station,ending | hk_a>hk1
+hk1  | schirm    | -         | hk1_a>hk2u hk1_b>hk2k
+hk2u | schirm    | copy.used |
+hk2k | schirm    | copy.kept |
+gw1  | gewaltlos | - | comp.bye>-
+td1  | tiedemann | - | comp.bye>-
+ld1  | lind      | - | comp.bye>-
+lt1  | lotse     | - | comp.bye>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l22_start | start | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_talk | start

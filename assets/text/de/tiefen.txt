@@ -1,20 +1,16 @@
-# Die Tiefen (Deutsch): die Wartungsebenen unter der Dritten Trommel, bei jedem Besuch neu erzeugt.
+# Die Kielräume, die Tiefen von Sund (Deutsch, die Quelle). Die Karte: assets/levels/tiefen.txt.
 
-d.name         = Die Tiefen
-act.depths     = Velm · Wartungsebenen
-
-d_start        = Die Wartungsebenen. Die Gänge stimmen nie mit dem Plan überein. HAUSMEISTER sagt, das liege am Plan.
-d_champion     = Einer mit Ring. Die hier unten werden alt, und wer alt wird, wird gefährlich.
-d_guard        = Da vorn wacht etwas. Etwas, das nicht auf dem Plan steht.
-d_end          = Der Aufzug fährt wieder hoch. Beim nächsten Mal sieht hier unten alles anders aus.
-d_start.dorra  = Die Wartungsebenen. Erinnert mich an die Stollen auf Kalvar. Nur dass die Stollen dort stillhielten.
-d_start.ione   = Die Wartungsebenen. Die Gänge stimmen nie mit dem Plan überein. HAUSMEISTER sagt, das liege am Plan. Ich sage: am Wartungsbudget.
-
-h_depths       = Die Tiefen: jedes Mal neu angelegt, die Gegner so stark wie du. Am Ende wartet ein Wächter vor dem Lastenaufzug.
-
-note.depths1.title = Wartungsprotokoll, abgebrochen
-note.depths1       = Ebene 4: Gang 12 endet in einer Wand, die gestern noch nicht da war. Gang 13 führt jetzt nach Ebene 6. | Bitte um Vermessung. Bitte um Ablösung. Bitte um irgendwen.
-note.depths2.title = Kritzelei an der Wand
-note.depths2       = Wer hier unten wohnt, zahlt keine Miete. Wer hier unten wohnt, wohnt nicht lange.
-note.depths3.title = Nachricht von HAUSMEISTER
-note.depths3       = Diese Ebene ist gesperrt. Diese Ebene war schon immer gesperrt. Wenn Sie diese Nachricht lesen, befinden Sie sich nicht hier.
+d.name             = Die Kielräume
+act.depths         = Die Tiefen von Sund
+d_start            = Die Kielräume. Hier unten wirft der Hafen hin, was er nicht mehr braucht. Und manchmal auch, wen.
+d_start.hedda      = Die Kielräume. Mein Großvater hat gesagt, hier unten liegt der halbe Hafen, den keiner mehr zählt.
+d_champion         = Der da ist anders. Vorsicht.
+d_guard            = Da hinten sitzt etwas Großes. Es wartet.
+d_end              = Erledigt. Zurück nach oben, bevor uns der Hafen vergisst.
+h_depths           = Die Kielräume sind jedes Mal anders und so gefährlich, wie du stark bist. An der Ringbahn wählst du die Stufe.
+note.depths1.title = Ladeliste ohne Absender
+note.depths1       = Zwölf Kisten Fertigerteile, Konkordanzware, umetikettiert als Kupferdraht. Abholung: Kielraum 9, Freitag, nach Schichtende.
+note.depths2.title = Wartungsprotokoll
+note.depths2       = Reinigungsautomat 31 seit vier Jahren nicht zurückgemeldet. Wird weiter als einsatzbereit geführt.
+note.depths3.title = Gekritzel an der Wand
+note.depths3       = Hier unten fragt keiner, ob du eine Abschrift hast. Hier unten fragt keiner was.

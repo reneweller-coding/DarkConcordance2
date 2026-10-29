@@ -1,0 +1,17 @@
+# muehle2 (Deutsch, die Quelle). Die Karte: assets/levels/muehle2.txt.
+
+l17c.name             = Die Mühle
+l17c.boss             = Das Flaggschiff der Unbedingten
+l17c.intro            = Eine gefälschte Drohnenattacke, scheinbar von der Nachtschicht, hat die Unbedingten zum Angriff auf die Mühle gebracht. Genau das wollte das Kollegium.|Die Nachtschicht hat die Mühle in zwölf Jahren umgebaut: Ihre kleine Schmelzsonne beleuchtet jetzt Gärten, und auf der Außenhülle stehen die Namen aller vierzigtausend.
+l17c_start            = Die Mühle. Wo früher Köpfe gemahlen wurden, wachsen jetzt Tomaten.
+l17c_gardens          = Die Schmelzsonne über den Gärten. Sie haben aus einer Hölle einen Hof gemacht.
+l17c_names            = Vierzigtausend Namen auf der Hülle. Ilka ist irgendwo dabei.
+l17c_fire             = Hanseaten schießen auf ein Schiff voller ehemaliger Menschen.
+l17c_deep             = Die Unbedingten sind durch die Gärten gekommen. Alles brennt.
+l17c_hall             = Der Andockring. Dahinter das Flaggschiff.
+l17c_flag             = Das Flaggschiff legt an! Lind ist an Bord!
+l17c_end              = Lind ist frei. Und die Mühle steht noch.
+note.l17c_names.title = Auf der Außenhülle
+note.l17c_names       = Vierzigtausend Namen, eingraviert. Darüber: Wir haben weitergedacht.
+note.l17c_order.title = Einsatzbefehl der Unbedingten
+note.l17c_order       = Drohnenangriff auf Lohe-Werft bestätigt (Kennung: Nachtschicht). Vergeltung genehmigt. Ziel: die Mühle. Gefangene Lind an Bord des Flaggschiffs halten.

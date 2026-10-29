@@ -1,81 +1,93 @@
 # Welcome
 
-The Fringe: nine poor stars at the edge of the Concordance. Whoever dies here stays dead – unless someone harvested what was in them first. DARK CONCORDANCE is an action role-playing game seen from three quarters above: with one of three heroes you fight your way through a prologue and four acts, talk to the people in the stations between them, gather gear, rise in rank and decide in the end how the story goes. There are three endings.
+The Hanse: fourteen ports, six hundred years old, a free port in the ring of Sund and a Hansetag whose lot council is made of a hundred and one citizens drawn by lot. Eighteen years after the Harvest in the Fringe, the Concordance turns to the Hanse, kindly, with gifts and a protection mission. And in Sund's pilot tower a machine has woken up and is hiding.
 
-Every place has its own wonder and its own danger: vacuum under the outer hull, water in the drowned quarter, heat and frost on a world that does not turn, a centrifuge that flings you outward. Most places are put together anew on every visit. Whoever wants to play on after the credits finds level after level in the Depths, the story once more with everything gained in New Game+, and the hardest difficulty in Nightmare.
+DARK CONCORDANCE II – DUTY OF PROTECTION is an action role-playing game seen from three quarters above and the second part of DARK CONCORDANCE. A prologue shows the same night from three sides; then you choose one of three heroes and play four acts, talk to the people in the stations between them, gather gear, rise in rank and in the end help decide a vote. There are four endings, and four tales you play yourself on the way.
 
-This manual explains the controls, the screen, the heroes, the gear and the stations. It gives nothing of the story away. The pictures are taken by the game itself.
+Every place has its own wonder and its own danger: a tide two kilometres high, sulphur volcanoes under heat domes, aurorae, mirrors that burn a housing quarter, a town of ice blocks in a gas giant's rings. Most places are put together anew on every visit. Whoever wants to play on after the credits finds the Depths level after level, New Game+ with the story once more and everything gained, and Nightmare, the hardest difficulty.
 
-[shot hub] Velm, the Third Drum: the first station, where between missions you buy and improve gear and talk to the people.
+This manual explains the controls, the screen, the heroes, the gear and the stations. It gives away nothing of the story. The game took the pictures itself.
+
+[shot hub] Sund, the free port in the ring: the first station, where between missions you buy gear, improve it and talk to people.
 
 # Getting started
 
 ## Installing
 
-- **Windows**: unpack `DarkConcordance-<version>-windows-x64.zip` anywhere and start `DarkConcordance.exe`. On the first start Windows warns ("Windows protected your PC") because the game is not signed: "More info", then "Run anyway".
-- **Linux**: unpack `DarkConcordance-<version>-linux-x86_64.tar.gz` and start `./DarkConcordance`. Everything it needs comes along, the library for the films too.
-- **Steam Deck**: copy the Linux version onto the Deck and add it to Steam as a non-Steam game. On the Deck the window takes the whole screen and the graphics start at "Low".
+- **Windows**: unpack `DarkConcordance2-<version>-windows-x64.zip` anywhere and start `DarkConcordance2.exe`. On the first start Windows warns ("Windows protected your PC") because the game is not signed: "More info", then "Run anyway".
+- **Linux**: unpack `DarkConcordance2-<version>-linux-x86_64.tar.gz` and start `./DarkConcordance2`. Everything needed comes along, the library for the films too.
+- **Steam Deck**: copy the Linux version to the Deck and add it in Steam as a non-Steam game. On the Deck the window fills the whole screen and the graphics start on "Low".
 
-The `assets` folder must stay beside the program. The game needs OpenGL 3.3 and a graphics card of the last ten years; on Linux glibc 2.35 or newer (Ubuntu 22.04, SteamOS).
+The `assets` folder must stay next to the program. The game needs OpenGL 3.3 and a graphics card from the last ten years; on Linux glibc 2.35 or newer (Ubuntu 22.04, SteamOS).
 
 ## The title menu
 
-[shot title] The title menu. "Continue" goes on where you last saved.
+[shot title] The title menu. "Continue" carries on where you last saved.
 
 | Entry | What it does |
 |---|---|
-| Continue | Go on with the save played last |
-| New game | Choose a hero and begin from the start |
+| Continue | On with the last save played |
+| New game | Begin with the prologue |
 | Load game | Load one of the four save slots |
-| New Game+ | Appears once a save is through: the story again, with everything gained |
-| Options | Difficulty, graphics, sound, language, controls, display |
+| New Game+ | Appears once a save is finished: the story once more, with everything gained |
+| Options | Difficulty, graphics, sound, language, key bindings, display |
 | Quit | Leave the game |
 
-## Choosing a hero
+## The first part
 
-A new game first asks who you are: **Dorra Vask** (melee), **Corvin Aske** (ranged) or **Ione Sarrath** (drones). If you have finished a game with that hero before, the game then asks "How to begin?": anew at level 1, or with the finished hero and their level, gear and skills. The difficulty is chosen on the same page – play on Easy first, say, and then go on with everything gained on Normal.
+If you finished DARK CONCORDANCE on this computer, the second part reads your ending from the first part's player folder and tells the Hanse the way your Fringe left it: who returns, who is missing and what people think of the Concordance depend on it. Without such a save Ottla asks you in her bar how it ended back then. You need not know the first part.
+
+## The prologue and the choice
+
+A new game begins with the prologue: the same night in Sund, one after another from Malin's side in the pilot tower, Hedda's at the docking clamp and Kasimir's aboard a freighter coming in too fast. Then the game asks whom you play on with. If you have finished a game with that hero before, you can take them along with level, gear and skills; on the same page you choose the difficulty.
+
+[shot choose] The choice after the prologue.
 
 ## Saving
 
-The game saves by itself, at the start of every place and at every rescue capsule you wake. There are four save slots: "New game" asks where to save, "Load game" shows them with hero, place and time. A slot in use is overwritten only after a second confirmation.
+The game saves by itself, at the start of every place and at every rescue capsule you wake. There are four save slots: "New game" asks where to save, "Load game" shows them with hero, place and time. A used slot is only overwritten after a second confirmation.
 
 [shot slots] The four save slots.
 
-Saves, settings, the journal (codex and awards), the locker and your photos are in the player's folder: `%APPDATA%\DarkConcordance` on Windows, `~/.local/share/DarkConcordance` on Linux.
+Saves, settings, the journal (codex and awards), the locker and your photos are in the player folder: `%APPDATA%\DarkConcordance2` on Windows, `~/.local/share/DarkConcordance2` on Linux. The first part's player folder is only read, never changed.
 
 # Controls
 
-The game plays with keyboard and mouse or with a gamepad; on the Steam Deck everything goes with the Deck's buttons. The texts in the game show the button of the device you are using. Under "Options > Controls" every action can be rebound; "As they came" brings everything back.
+The game plays with keyboard and mouse or with a gamepad; on the Steam Deck everything works with the Deck's buttons. The texts in the game show the button of the device you are using. Under "Options > Key bindings" you can rebind every action; "Factory settings" puts everything back.
 
 [table controls]
 
-In the menus the arrows, Enter and Esc work too, on a gamepad the d-pad, A and B. The game does the aiming: Corvin's rifle and Ione's swarm pick the nearest target in the direction you face; on a PC you can aim yourself with the mouse.
+In the menus the arrow keys, Enter and Esc work too, on the gamepad the d-pad, A and B. The game does the aiming: Kasimir's rifle and Malin's harpoons pick the nearest target in the direction you face; on a PC you can aim yourself with the mouse.
 
-[shot controls] The controls: choose a row, press the new button.
+[shot controls] The key bindings: choose a line, press the new key.
 
 # The heroes
 
-## Corvin Aske – ranged
+## Kasimir Thal – ranged
 
-Once a harvester himself, now an escort for hire. Corvin fights from afar with the Gauss rifle. Held too long, the trigger runs the gun hot and it has to cool down; the bar under his health shows the heat. His skills are **Overcharge** (stronger shots for a while), the **Frag grenade** and the **Evasive roll**. 100 health, quick.
+A citizen of the Concordance for a hundred and ninety years, then he went to the Hanse to grow old. Kasimir fights from a distance with a precision rifle. Hold the trigger too long and the weapon runs hot and must cool down; the bar under the health shows the heat. His skills are **Guided Fire** (for a few seconds twice as fast, without heat or spread, and the rounds find their way round shields), the **Sticky Mine**, which lies in wait until an enemy comes near, and the **Jump Jets**, which carry him a stretch through the air. 100 health, fast.
 
-[shot corvin] Corvin in his grey hardsuit.
+[shot kasimir] Kasimir.
 
-## Dorra Vask – melee
+## Hedda Brock – melee
 
-Short and broad, grown up at almost twice Earth's gravity, in the plates of her old mining suit. The trigger strikes; held, forehand, backhand and the overhead slam follow, whose blast bolt goes off in a ring. The facing button raises the **shield**: shots and blows from the front glance off. Skill 1 throws a **blast bolt** in an arc – for gunners far off and whatever the hammer cannot reach – and then there are the **Earthquake** and the **Charge**. 140 health, a little slower than Corvin.
+A stevedore in the third generation and the shop steward of Sund's dockers, in a heavy loading harness with hydraulic grabbers. The trigger strikes; held, more blows follow. The facing key raises the **shield**: shots and blows from the front glance off. Skill 1 is the **Crate Throw**: Hedda hurls a cargo crate in an arc at gunners far away. Then there are the **Upset Blow**, whose magnet hooks pull enemies from outside into the ring, and the **Ram**. Whoever strikes in a crowd should know the militia is watching. 140 health, a little slower than Kasimir.
 
-[shot dorra] Dorra with ram hammer and shield.
+[shot hedda] Hedda in her loading harness.
 
-## Ione Sarrath – drones
+## Malin Esser – inspection probe
 
-A maintenance technician of the Concession until a core asked her for help over the maintenance line. Forty micro-drones circle her. The trigger sends the swarm at the target; it cuts as long as you hold it. The facing button couples the drones into a **screen** that catches hits from the front and the sides – it tires the swarm (the bar under her health), and a spent swarm neither cuts nor screens until it has recovered. Skill 1, **Maintenance Access**, takes over a machine, which fights for you for a while; then there are **First Aid** and the **Cutting Storm**. 95 health.
+An inspector of the Prüfstelle, thirty-one storages. Her inspection probe fires data harpoons: the trigger strings lines onto the target that cut it as long as you hold. The facing key spreads a **jamming net** that catches hits from the front and the side; that overloads the probe (the bar under the health), and an overloaded probe needs a rest. Skill 1, the **Takeover**, harpoons a machine that fights for you a while; then there are the **Field Dressing** and the **Shutdown Wave**. Two old survey drones go with her. 95 health.
 
-[shot ione] Ione and her cloud of drones.
+[shot malin] Malin with the inspection probe.
+
+## LOTSE
+
+You play the machine from the pilot tower in its own tale: a maintenance robot on six legs, with blades for hands.
 
 ## Levels and skills
 
-Experience brings levels up to 40 and a skill point with each. Every hero has five passive skills and three active ones; the "Skills" page of the inventory shows what a rank brings.
+Experience brings levels up to 40 and a skill point with each. Every hero has five passive skills and three active ones; the "Skills" page in the inventory shows what a rank brings.
 
 [shot skills] The skills.
 
@@ -83,43 +95,44 @@ Experience brings levels up to 40 and a skill point with each. Every hero has fi
 
 [shot hud] In the middle of a fight: bottom left health, shield and the hero's bar, bottom right the three skills, top right the minimap.
 
-- **Health and shield**: the energy shield (from a shield emitter) takes hits before the health and fills again after three quiet seconds.
-- **The hero's bar**: Corvin's heat, Ione's swarm.
-- **Stims and scrap**: a stim heals at once. Scrap is the Fringe's money: for stims, the workshop and crates.
+- **Health and shield**: the energy shield (from a shield emitter) catches hits before the health and recharges after three quiet seconds.
+- **The hero's bar**: Kasimir's heat, Malin's probe.
+- **Stims and scrap**: a stim heals at once. Scrap is the ports' money: for stims, the workshop and crates.
 - **Level and experience** along the bottom edge, the skill points beside them.
-- **Skills** bottom right with their buttons and their cooldown.
+- **Skills** bottom right with their keys and cooldowns.
 - **Minimap** top right: what you have seen, doors, lockers, people and the way out. `M` opens the big map.
-- **The place's meters**: where air, warmth or shade run short, a meter of its own appears. When it runs empty the hero loses health until they reach an air post, a hut or cover.
+- **The place's gauges**: where air, warmth, radiation or time run short, a gauge of its own appears. When it runs empty the hero loses health until reaching an air column, a hut or cover.
 
 # Combat
 
-Foes come in families: the places' own creatures, machines, the troops of the Concession, of the Collegium and others. Every family has three grades; then there are champions with a gift of their own, leaders, guardians and at the end of many places a boss.
+The enemies come in families: the creatures of the places, machines gone wild and the troops of the sides – the Unconditionals' militia, the Collegium's agents, mercenaries and the Prüfstelle's guards. Each family has three tiers; then there are champions with a gift of their own, leaders, guardians and at the end of many places a boss.
 
-[shot fight] Corvin under the outer hull, in vacuum.
+[shot fight] A fight in the Speicherstadt.
 
-- **Dodge roll**: a moment untouchable, every one and a half seconds.
-- **Cover**: crates and pillars stop shots; many foes take cover themselves or come from the side.
-- **Stims**: inject them in time, they heal at once.
-- **Death**: the hero gets up again at the last rescue capsule or at the place's start; what they found they keep.
+- **Dodging**: a moment of invulnerability, every second and a half.
+- **Cover**: crates and pillars stop shots; many enemies look for cover themselves or come from the side.
+- **Stims**: inject in time, they heal at once.
+- **People**: citizens are about in many places. They flee and duck; whoever strikes in a crowd calls the militia.
+- **Death**: the hero gets up again at the last rescue capsule or at the start of the place, and keeps what was found.
 
 ## Difficulty
 
-The difficulty can be changed in the options at any time. The places keep up with the hero: a place lies at most as far below your level as the table says, so that foes and finds do not fall behind you. In the first act of a first run it lies one level lower, while you get to know the game.
+The difficulty can be changed at any time in the options. The places grow with the hero: a place lies at most as far below your level as the table says, so that enemies and finds don't fall behind you. In the first act of a first run it lies one level lower while you get to know the game.
 
 [table difficulty]
 
 # Gear
 
-Felled foes, lockers and bosses drop gear, with a beam of light and a label in the colour of its rarity: common, magic, rare, set and unique. Walking over it picks it up; if its slot is empty the hero puts it on at once.
+Defeated enemies, lockers and bosses drop gear, with a beam of light and a label in the colour of its rarity: common, magic, rare, set and unique. Walking over it picks it up; if the slot is empty, the hero puts it on straight away.
 
 ## Ten slots
 
-Weapon, suit, helmet, gloves, boots, two implants and three things of the Fringe: a **utility harness** (more stims, air, better finds), a **shield emitter** (the energy shield) and a **power cell** (shorter cooldowns, stronger skills). Every hero has six weapon families in three tiers; the weapon and the suit show on the hero.
+Weapon, suit, helmet, gloves, boots, two implants and three things for the road: a **tool harness** (more stims, air, better finds), a **shield emitter** (the energy shield) and an **energy cell** (shorter cooldowns, stronger skills). Every hero has six weapon families in three tiers; the weapon and the suit show on the hero.
 
-- **Unique** items have a power of their own – a second life per place, exploding hits, a companion drone and many more.
+- **Unique** items have a power of their own and a story from the Hanse – a second life per place, exploding hits, a companion drone and much more.
 - **Sets** of four pieces give bonuses for two, three and four pieces worn.
-- **Sockets** take modules; modules drop on their own and go into a free socket from the inventory.
-- **Salvaging** gives scrap for a fifth of the worth. The **loot filter** in the options can salvage common (and magic) finds at once – never what would fill an empty slot, never a module.
+- **Sockets** take modules; modules drop on their own and go into a free socket in the inventory.
+- **Dismantling** gives scrap for a fifth of the value. The **loot filter** in the options can dismantle common (and magic) finds at once – never what would fill an empty slot, and never a module.
 
 [shot inventory] The inventory: on the left the slots worn, on the right the bag, below the comparison with what you wear.
 
@@ -127,54 +140,57 @@ Weapon, suit, helmet, gloves, boots, two implants and three things of the Fringe
 
 # The stations
 
-Between missions you are in a station: Velm in the first act, later aboard a ship, on a ring and on the way back. Nobody there is your enemy.
+Between missions you are in a station: in the first act in Sund, then aboard the *Anna Brock*, an old freighter that flies from port to port, and in the end in Sund again. Nobody there is your enemy.
 
-## Conversations
+## Talking
 
-`E` or `A` speaks to people. Answers are chosen with the arrows or the d-pad. Some conversations change what happens later; some things you only learn if you ask.
+`E` or `A` speaks to people. You choose answers with the arrows or the d-pad. Some talks change what happens later; some things you only learn if you ask. LOTSE remembers what you tell it.
 
-[shot talk] Ysolde Varn, who awaits you in Velm.
+[shot talk] Arne Tiedemann, the director of the Prüfstelle, in Sund.
 
 ## Ottla's bar
 
-Ottla sells **stims** and **sealed crates**: an item for the slot you choose with left and right, at the place's level and rare more often than a common find.
+In Sund Ottla sells **stims** and **sealed crates**: an item for the slot you pick with left and right, at the place's level and more often rare than a common find. Aboard the *Anna Brock* a free trader deals over the radio.
 
 [shot trader] Ottla's counter.
 
 ## Kiri's workshop
 
-Kiri improves the weapon and the suit in ten levels (the first three count fully, the later ones a little less), rolls one property of a worn item anew, raises an item one level and drills sockets into weapon and suit. Everything costs scrap.
+Kiri improves the weapon and the suit in ten steps (the first three work fully, the later ones a little less), rerolls one property of an item worn, raises an item a level and drills sockets into weapon and suit. Everything costs scrap. Kiri flies along; you find her in Sund and aboard the *Anna Brock*.
 
 [shot workshop] The workshop.
 
-## The lift and the locker
+## The tales
 
-The lift takes you to every place that is open, and into the Depths. The **locker** in a station's inventory has sixty places and is the same in every save: what Corvin leaves there, Dorra finds in her own game.
+In the *Anna Brock*'s mess Hedda, Kasimir, Malin and LOTSE each tell a story from their past, one by one. If you listen, you play it: another place, another hero, another time. What you live through there goes into the codex.
 
-[shot lift] The lift.
+## The locker
+
+The **locker** in a station's inventory has sixty slots and is the same in all saves: what Kasimir leaves there, Hedda finds in her own game.
 
 # On the way
 
 - **Map**: `M` shows everything you have seen; the minimap shows the surroundings.
-- **Rescue capsules** save when you wake them, and are where you get up again.
+- **Rescue capsules** save when you wake them and are where you get up again.
 - **Lockers and terminals**: `E` searches lockers and reads terminals; notes go into the codex.
 - **Doors** open with `E`; some only once power flows somewhere else.
-- **The places' dangers**: vacuum, water, radiation storms, cold, heat, centrifuges, molten metal. The meter on the screen tells you when it gets tight.
+- **The place's dangers**: vacuum, flood, radiation, cold, heat, burning focus spots, molten rock. The gauge on the screen says when it gets tight.
 
 [shot map] The map shows what you have seen.
 
 ## The Depths
 
-The lift also goes down into the Depths: places made anew on every visit, with anomalies that change the rules (more foes, bursting dead, weaker shields …) and bring more and better finds for it. Left and right in the lift choose the Depths' tier, from 1 to 10; each tier is harder and richer than the one before. The game remembers the deepest tier reached.
+Under the ring of Sund lie the old maintenance levels: places made anew on every visit, with anomalies that change the rules (more enemies, bursting dead, weaker shields …) and bring more and better finds in return. The way down opens after the first mission. With left and right you choose the Depths' tier, from 1 to 10; each tier is harder and more rewarding than the one before. The game remembers the deepest tier reached.
 
-[shot depths] Ione in the Depths.
+[shot depths] Malin in the Depths.
 
 # After the credits
 
-- **New Game+**: the story once more, with level, gear, skills and scrap; every place lies twelve areas further on, with tougher foes and better finds.
-- **Nightmare**: the hardest difficulty, to be chosen once a game is through.
-- **Carrying the hero over**: see "Choosing a hero" – a finished hero can begin a new save on another difficulty.
-- **Codex and awards**: the inventory's last two pages gather, across all games, every creature, every foe and boss, every note read and 42 awards.
+- **Four endings**: how the Hansetag votes and what LOTSE does then depend on what you decided on the way. A run shows one of them.
+- **New Game+**: the story once more, with level, gear, skills and scrap; every place lies twelve areas further on, with harder enemies and better finds.
+- **Nightmare**: the hardest difficulty, to be chosen once a game is finished.
+- **Taking the hero along**: see "The prologue and the choice" – a finished hero can begin a new save on another difficulty.
+- **Codex and awards**: the inventory's last two pages collect, across all games, every creature, every enemy and boss, every note read and 43 awards.
 
 # Options
 
@@ -188,25 +204,25 @@ The lift also goes down into the Depths: places made anew on every visit, with a
 | Colour vision | For red-green or blue-yellow weakness: what the eye cannot tell apart is moved into colours it can |
 | Camera shake | Off, half, full |
 | Vibration | Off, weak, strong |
-| Loot filter | Keep everything, salvage common finds, salvage common and magic ones |
-| Controls | Rebind every action (see "Controls") |
-| Display | Window or borderless, window size, vertical sync, frame rate cap, size of the HUD (80 to 140 %), minimap |
+| Loot filter | Keep everything, dismantle common finds, dismantle common and magic |
+| Key bindings | Rebind every action (see "Controls") |
+| Display | Window or borderless, window size, vertical sync, frame rate limit, size of the gauges (80 to 140 %), minimap |
 
 # Photo mode
 
-`P` (or "Photo mode" in the pause) holds the game and hides the HUD. The camera pans with WASD or the left stick, turns with Q and E, the right stick or the right mouse button, tilts with R and F and moves in and out with the mouse wheel or the triggers. Enter or A saves the picture into `photos` in the player's folder; H or Y hides the help.
+`P` (or "Photo mode" in the pause) stops the game and hides the gauges. The camera pans with WASD or the left stick, turns with Q and E, the right stick or the right mouse button, tilts with R and F and moves in with the mouse wheel or the triggers. Enter or A saves the picture into the `photos` folder of the player folder; H or Y hides the help.
 
-[shot photo] A photo from Velm.
+[shot photo] A photo from the Speicherstadt.
 
 # Help and files
 
-- **Player's folder**: `%APPDATA%\DarkConcordance` (Windows), `~/.local/share/DarkConcordance` (Linux). Saves (`save.txt`, `save2.txt` …), settings, journal, locker, photos.
-- **Crash**: if the game crashes it writes a report into `crashes` in the player's folder; the title says so on the next start. Whoever reports a bug adds this report.
-- **Play log**: `playlog.txt` in the player's folder records where you were, what killed you and what you found – useful when you want to tell someone where it was too hard.
-- **Performance**: if it stutters, set the graphics a step lower or cap the frame rate under "Display".
+- **Player folder**: `%APPDATA%\DarkConcordance2` (Windows), `~/.local/share/DarkConcordance2` (Linux). Saves (`save.txt`, `save2.txt` …), settings, journal, locker, photos.
+- **Crash**: if the game crashes it writes a report into `crashes` in the player folder; the title points to it on the next start. Whoever reports a bug adds this report.
+- **Play log**: `playlog.txt` in the player folder records where you were, what killed you and what you found – useful if you want to tell someone where it was too hard.
+- **Performance**: if it stutters, set the graphics one step lower or limit the frame rate under "Display".
 
 # Credits and licence
 
-DARK CONCORDANCE is by Rene Weller. The game is free software under the GNU Affero General Public License 3.0 (`LICENSE`): you may use it, change it and pass it on, with the source of what you change.
+DARK CONCORDANCE II is by Rene Weller. The game is free software under the GNU Affero General Public License 3.0 (`LICENSE`): you may use, change and pass it on, with the source of what you change.
 
-It builds on the work of many who give it away: raylib, dav1d, the Barlow font, the people of MakeHuman and MPFB, Quaternius' characters and animations. What is made with what and under which licence is in `CREDITS.txt` beside the game. All persons, places and companies of the story are fictional.
+It builds on the work of many who give it away: raylib, dav1d, the Barlow typeface, the people from MakeHuman and MPFB, the animations and figures by Quaternius. What is made with what and under which licence is in `CREDITS.txt` next to the game. All persons, places and companies of the story are invented.

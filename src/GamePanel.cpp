@@ -645,14 +645,14 @@ void Game::drawPanel( int w, int h, int tab, int sel )
             y += 30.0f * s;
         }
         y += 20.0f * s;
-        bool dorra = m_heroKind == HeroE::DORRA;
+        bool hedda = m_heroKind == HeroE::HEDDA;
         auto stat2 = [&]( const char *key, const std::string &value )
         {
             label( font, tr( key ), x, y, 24.0f * s, { 255, 190, 120, 235 } );
             label( font, value.c_str(), right, y, 24.0f * s, { 235, 230, 220, 255 }, 2 );
             y += 34.0f * s;
         };
-        float perSecond = dorra ? 1.0f / ( 0.55f * m_stats.m_interval ) : 1.0f / m_stats.m_interval;
+        float perSecond = hedda ? 1.0f / ( 0.55f * m_stats.m_interval ) : 1.0f / m_stats.m_interval;
         stat2( "stat.health", TextFormat( "%d / %d", (int)ceilf( m_hp ), (int)hpMax() ) );
         stat2( "stat.armor", TextFormat( "%d  (-%d %%)", (int)m_stats.m_armor, (int)( armorCut() * 100.0f ) ) );
         if ( m_stats.m_shield > 0.0f )

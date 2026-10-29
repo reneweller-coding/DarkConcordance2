@@ -1,0 +1,70 @@
+# Level 21: Der Schütting (Akt IV). Das Haus des Hansetags, 600 Jahre alt; der Losrat tritt zusammen, draußen
+# protestieren Tausende, drinnen sitzt eine Delegation der Konkordanz. Das Haus halten, während die Sitzung läuft: Das
+# Kollegium tarnt einen Angriff so, als kämen geweckte Maschinen, die Unbedingten wollen die Sitzung sprengen. Hedda
+# sitzt im Losrat. Danach der Hansetag.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l21.name
+bossname l21.boss
+act      act.4
+intro    l21.intro
+gravity  9.0
+fog      0.0015 0.006 0.5 0.9
+fogcolor 0.005 0.0045 0.004
+ambient  0.11 0.1 0.09 0.055 0.05 0.05
+walls    6.0
+faction  collegium
+crowd    30
+area     24
+npcafter jens bossdead
+next     hansetag.txt
+gate     bossdead
+ambience hearing
+music    schuetting
+bunting  1
+walltex  street kontor
+floortex street harbourstone
+bossmusic boss_h
+
+genrooms      16
+genside       5
+gensize       11 17 10 15
+gentheme      hall street hall bar
+genstarttheme street
+genarenatheme hall
+genarena      guardian
+genpack       ^^^     2
+genpack       ETT     1.6
+genpack       $$T     1.2
+genpack       ***     1
+gendensity    1.20
+genelite      0.35
+gennote       note.l21_seats note.l21_drum
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...
+jens | -1 -1 | jens | sj1 | jens.spared:sj2
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+sj1 | jens | - | sj1_a>-
+sj2 | jens | - | sj2_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l21_start | a | hero
+l21_crowd | b | hero
+l21_fake | c | hero
+l21_bomb | e | hero
+l21_deep | d | hero
+l21_hall | g | hero
+l21_swarm | bossstart | hero
+l21_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_crowd | a
+h_stim | hurt
+h_champion | champion

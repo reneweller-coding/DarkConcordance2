@@ -142,7 +142,22 @@ void Game::updateWorld( float dt )
         }
         else if ( m_flareState == 2 )
         {
-            if ( exposed( m_pos ) ) m_hurtBy = "storm", drainHero( 9.0f * harm( m_difficulty ) * dt );
+            // A flood tide's breakers: spray over the open decks round the hero.
+            if ( m_level.num( "tide" ) > 0.0f )
+                for ( int k = 0; k < 6; ++k )
+                {
+                    Vector3 p = { m_pos.x + ( rnd() - 0.5f ) * 28.0f, m_pos.y, m_pos.z + ( rnd() - 0.5f ) * 28.0f };
+                    if ( !exposed( p ) ) continue;
+                    m_particles.push_back( { p,
+                                             { ( rnd() - 0.5f ) * 3.0f, 3.0f + rnd() * 4.0f, ( rnd() - 0.5f ) * 3.0f },
+                                             0.9f,
+                                             0.9f,
+                                             0.35f + rnd() * 0.3f,
+                                             { 190, 240, 235, 90 },
+                                             1 } );
+                }
+            if ( exposed( m_pos ) )
+                m_hurtBy = m_level.num( "tide" ) > 0.0f ? "tide" : "storm", drainHero( 9.0f * harm( m_difficulty ) * dt );
             for ( Foe &f : m_foes )
                 if ( f.m_alive && !f.m_hidden && exposed( f.m_pos ) )
                 {
@@ -280,18 +295,24 @@ void Game::drawWorldHud( int w, int h, float s )
         DrawRectangle( (int)x, (int)y, (int)bw, (int)( 9 * s ), { 10, 20, 35, 200 } );
         DrawRectangle( (int)x, (int)y, (int)( bw * f ), (int)( 9 * s ), c );
     }
+    // "tide": the same cycle as the breakers of a flood tide over the open decks (Hallig), blue-green instead of red.
+    bool tide = m_level.num( "tide" ) > 0.0f;
     if ( m_flareState == 1 )
     {
         int left = (int)ceilf( 8.0f - m_flareT );
-        text( TextFormat( tr( "hud.flarewarn" ), left ), w * 0.5f, h * 0.16f, 34, { 255, 170, 70, 255 }, true );
+        text( TextFormat( tr( tide ? "hud.tidewarn" : "hud.flarewarn" ), left ), w * 0.5f, h * 0.16f, 34,
+              tide ? Color{ 110, 230, 215, 255 } : Color{ 255, 170, 70, 255 }, true );
     }
     else if ( m_flareState == 2 )
     {
         // The storm: the light turns hard and red, and the screen with it where one stands in it.
-        bool open = exposed( m_pos );
-        DrawRectangle( 0, 0, w, h, { 255, 90, 40, (unsigned char)( open ? 50 + 30 * sinf( m_time * 19.0f ) : 18 ) } );
-        text( tr( open ? "hud.flare" : "hud.sheltered" ), w * 0.5f, h * 0.16f, 34,
-              open ? Color{ 255, 90, 60, 255 } : Color{ 200, 220, 255, 230 }, true );
+        bool          open = exposed( m_pos );
+        unsigned char a = (unsigned char)( open ? 50 + 30 * sinf( m_time * 19.0f ) : 18 );
+        DrawRectangle( 0, 0, w, h, tide ? Color{ 30, 190, 170, a } : Color{ 255, 90, 40, a } );
+        text( tr( open ? ( tide ? "hud.tide" : "hud.flare" ) : ( tide ? "hud.tidesafe" : "hud.sheltered" ) ), w * 0.5f,
+              h * 0.16f, 34,
+              open ? ( tide ? Color{ 90, 240, 220, 255 } : Color{ 255, 90, 60, 255 } ) : Color{ 200, 220, 255, 230 },
+              true );
     }
 }
 

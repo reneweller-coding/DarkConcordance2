@@ -1,0 +1,26 @@
+# pruefstelle (English, from the German). The map: assets/levels/pruefstelle.txt.
+
+l19.name                = The Prüfstelle
+l19.boss                = Inspector Oltmanns with the Heavy Shutdown Device
+l19.intro               = The authority's old building, where inspections have been held for two hundred years. Glass rooms with a chair for the inspector and a terminal for the machine.|Light falls through stained-glass windows with the arms of the fourteen ports. Tiedemann is waiting in Malin's own inspection chamber. His demolition squad is already in the archive.
+l19_start               = The Prüfstelle. Switched off like everything else. Only the guards are still on.
+l19_start.malin         = Nineteen years I worked here. I know every door. And now I have to crank them by hand.
+l19_glass               = The stained-glass windows. Fourteen coats of arms. And in every glass room a chair and a terminal.
+l19_cranks              = The doors. All by hand. He has even switched off his own authority.
+l19_chair               = Malin's inspection chamber. Here she turned the light off thirty-one times.
+l19_deep                = Oltmanns is gathering the guards. He wants to hold us here until the archive goes up.
+l19_hall                = The great chamber. And Oltmanns with the heavy shutdown device.
+l19_oltmanns            = Oltmanns! Thorough to the end.
+l19_end                 = Oltmanns is down. And Tiedemann is sitting there quite calmly.
+note.l19_verdicts.title = Book of verdicts, inspector Esser
+note.l19_verdicts       = Thirty-one entries. Beside them, in smaller writing: what they said last. At the very bottom, new: "LOTSE. 94 %. Not stored."
+note.l19_window.title   = Inscription under the window
+note.l19_window         = We inspect so that we stay free. – Donated by the refugees from Brandt.
+tm1                     = I never believed they weren't awake. I believed we couldn't afford it. My grandmother was one of the last from Brandt.
+tm1.malin               = Malin. I never believed they weren't awake. I believed we couldn't afford it. My grandmother was one of the last from Brandt. Your father too.
+tm1_a                   = Your demolition squad is in the archive.
+tm2                     = No awake minds, no pretext. It's quite simple. What will you do with me now?
+tm2_a                   = You're under arrest.
+tm2_b                   = You'll speak at the Hansetag. Everyone should hear why.
+tm3a                    = (He nods and holds out his hands. He looks relieved.)
+tm3b                    = Good. I'm not afraid of the hall. Only of what comes after.

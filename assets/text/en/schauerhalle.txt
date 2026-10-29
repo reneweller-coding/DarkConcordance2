@@ -1,0 +1,22 @@
+# The Dockers' Hall (English, from the German). The map: assets/levels/schauerhalle.txt.
+
+l3.name              = The Dockers' Hall
+l3.intro             = The dockers' hall is built from the hull armour of one of the forty founding ships. Under its roof hang the flags of all fourteen ports from six hundred years.|Today the Unbedingte hold their rally here, the Accessionists their counter-demonstration, and an envoy of the Concordance is to speak. LOTSE has hidden in the hall's old signal system.
+l3.boss              = Port Militia Enforcer Walker
+l3_start             = Two rallies in one hall. That won't go well for long.
+l3_start.hedda       = My hall. My grandfather stood here when they called the strike of eighty-three.
+l3_flags             = The flags of all fourteen ports. Six hundred years. And today they shout at each other underneath them.
+l3_riot      = Now it's turning. Careful – not the people! Most of them just want to go home.
+l3_boy               = There's a boy lying there. Twelve, maybe. He has no copy. Nobody here has one.
+l3_boy.hedda         = I laughed. I hit the envoy and laughed, because he comes back anyway. And there lies a child who won't come back.
+l3_deep              = The signal system is at the back, under the old bell.
+l3_hall              = The bell hall. This is where LOTSE was.
+l3_walker            = An enforcer walker. The militia doesn't listen to the port council any more – it listens to the Unbedingte.
+l3_end               = The signal system is empty. LOTSE has given us the slip again. And outside they're counting the injured.
+note.l3_flyer.title  = Leaflet of the Unbedingte
+note.l3_flyer        = BRANDT WAS NO ACCIDENT. Every awake machine is an open door. Whoever accepts a gift today signs the accession tomorrow. THE GREAT INSPECTION NOW.
+note.l3_banner.title = Banner of the Accessionists
+note.l3_banner       = Seventeen million dead every year. For your freedom. Ask them whether they wanted it.
+l3_rough       = Careful! Not into the people – they aren't fighting!
+l3_rough.hedda = Damn, those were my people! Easy, Hedda. Easy.
+l3_harder    = Now the militia comes in harder. Because we were too rough.

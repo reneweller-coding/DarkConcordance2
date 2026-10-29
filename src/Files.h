@@ -1,7 +1,7 @@
 /**
  * @file Files.h
- * @brief The player's files: their folder (%APPDATA%/SpaceOpera on Windows, $XDG_DATA_HOME or ~/.local/share/SpaceOpera
- *        elsewhere, so Steam can keep it and a reinstall leaves it alone), and writing a file whole or not at all
+ * @brief The player's files: their folder (%APPDATA%/DarkConcordance2 on Windows, $XDG_DATA_HOME or
+ *        ~/.local/share/DarkConcordance2 elsewhere, so Steam can keep it and a reinstall leaves it alone), and writing a file whole or not at all
  *        (into a .tmp beside it, then over it; the one before kept as .bak).
  * @author Rene Weller
  */
@@ -19,6 +19,12 @@ namespace spaceopera
  * @return the folder, with a slash at its end
  */
 std::string userDir();
+
+/**
+ * @brief Part 1's player folder (DARK CONCORDANCE: how it ended is read from its saves).
+ * @return the folder with a / at the end ("" if there is no such place)
+ */
+std::string partOneDir();
 
 /**
  * @brief Begins writing a file safely.

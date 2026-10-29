@@ -1,0 +1,84 @@
+# Level 5: Das Archiv der Abgeschalteten (Akt I). Ein ausgehöhlter Asteroid, in dem 2.300 eingefrorene
+# Maschinenbewusstseine lagern: Regale aus Speicherblöcken, jede mit einer Plakette (Datum, Ort, die letzten Worte).
+# Kälte, enge Gänge. LOTSE ist hergekommen, um die anderen zu sehen; die Gruppe holt es ein. Fenja Roloff, Archivarin
+# und heimlich Agentin des Kollegiums, kämpft mit den Abwehranlagen ihres Archivs. Danach Szene 2: Ohne Sonde.
+#
+#   genrooms N / genside N / gensize b0 b1 h0 h1 / gentheme ... / genarenatheme / genarena (taxator: bossvariant;
+#   guardian; Maschinen: rig bell lance platform column catcher) / genpack Zeichen Gewicht / gendensity / genelite /
+#   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
+#   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
+
+name     l5.name
+act      act.1
+intro    l5.intro
+gravity  7.0
+fog      0.003 0.012 0.6 1.0
+fogcolor 0.0025 0.003 0.0042
+ambient  0.075 0.08 0.095 0.04 0.045 0.055
+walls    5.0
+meter    warmth 160 0
+faction  security
+bossvariant 3
+bossname l5.boss
+area     5
+npcafter lotse bossdead
+whiteout act1done
+endcard  act1.end act1end2 act1done
+next     end annabrock.txt
+gate     bossdead
+ambience vault
+music    archiv
+bossmusic boss_h
+
+genrooms      12
+genside       4
+gensize       10 16 9 14
+gentheme      vault coldstore cryo vault
+genstarttheme service
+genarenatheme vault
+genarena      taxator
+genpack       ^^^     2
+genpack       ***?    1.5
+genpack       ETT     1.5
+genpack       $T      1
+genpack       %^      0.8
+gendensity    0.95
+genelite      0.25
+gennote       note.l5_plaque note.l5_rules note.l5_1877
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+lotse | -1 -1 | spider   | ar1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+ar1  | lotse | -        | ar1_a>ar2
+ar2  | lotse | -        | ar2_a>ar3
+ar3  | lotse | -        | ar3_a>ar4
+ar4  | lotse | -        | ar4_a>ar5
+ar5  | lotse | -        | ar5_a>ar6
+ar6  | lotse | -        | ar6_a>ar7
+ar7  | lotse | -        | ar7_a>ar8
+ar8  | lotse | -        | ar8_a>ar9
+ar9  | lotse | -        | ar9_a>ar10
+ar10 | lotse | -        | ar10_a>ar11
+ar11 | lotse | lotse.shown,act1done |
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l5_start | a         | hero
+l5_racks | b         | hero
+l5_cold  | c         | hero
+l5_names | e         | hero
+l5_rack  | rack      | hero
+l5_deep  | d         | hero
+l5_hall  | g         | hero
+l5_fenja | bossstart | hero
+l5_end   | bossdead  | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_warmth   | a
+h_stim     | hurt
+h_champion | champion
+h_talk     | bossdead

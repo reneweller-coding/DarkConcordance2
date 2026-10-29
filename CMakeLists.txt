@@ -1,5 +1,6 @@
-# DARK CONCORDANCE (the repository's working name: SpaceOpera) -- a dark space opera action RPG in the manner of
-# Baldur's Gate: Dark Alliance.
+# DARK CONCORDANCE II -- SCHUTZPFLICHT, the second part of the dark space opera action RPG in the manner of
+# Baldur's Gate: Dark Alliance. The engine is part 1's (the repository's working name there: SpaceOpera); the
+# target and the namespace keep that name, so fixes travel between the two repositories.
 # C++20 on raylib (fetched at configure time), like Sunstreak.
 cmake_minimum_required( VERSION 3.22 )
 
@@ -8,7 +9,7 @@ set( CMAKE_POLICY_VERSION_MINIMUM 3.5 )
 set( CMAKE_POLICY_DEFAULT_CMP0091 NEW )
 set( CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" )
 
-project( SpaceOpera VERSION 1.0.0 LANGUAGES C CXX )
+project( SpaceOpera VERSION 0.1.0 LANGUAGES C CXX )
 
 set( CMAKE_CXX_STANDARD 20 )
 set( CMAKE_CXX_STANDARD_REQUIRED ON )
@@ -43,8 +44,13 @@ else()
     target_link_libraries( SpaceOpera PRIVATE PkgConfig::DAV1D )
 endif()
 # The textures are read from assets/ beside the program, else from the source tree.
+# The game's name (window, menus, crash reports) and the player's folder's (part 1's is DarkConcordance: the
+# second part reads how the first one ended from there).
 target_compile_definitions( SpaceOpera PRIVATE SPACEOPERA_ASSETS="${CMAKE_SOURCE_DIR}/assets"
-                                                  SPACEOPERA_VERSION="${PROJECT_VERSION}" )
+                                                  SPACEOPERA_VERSION="${PROJECT_VERSION}"
+                                                  SPACEOPERA_TITLE="DARK CONCORDANCE II"
+                                                  SPACEOPERA_FOLDER="DarkConcordance2"
+                                                  SPACEOPERA_PART1_FOLDER="DarkConcordance" )
 if( MSVC )
     # The program's icon in Explorer and on the taskbar (tools/make_icon.py draws it).
     target_sources( SpaceOpera PRIVATE ${CMAKE_SOURCE_DIR}/res/darkconcordance.rc )

@@ -1,5 +1,35 @@
 # Made by tools/make_audio.py from tools/music.json: piece, kind, takes, layers (calm to fierce).
 title loop 2 main
+prolog2 loop 2 low mid
+prolog2_fight loop 2 main
+sund loop 2 main
+lotsenturm loop 2 low mid
+lotsenturm_fight loop 2 main
+speicherstadt loop 2 low mid
+speicherstadt_fight loop 2 main
+schauerhalle loop 2 low mid
+schauerhalle_fight loop 2 main
+spiegelfeld loop 2 low mid
+spiegelfeld_fight loop 2 main
+archiv loop 2 low mid
+archiv_fight loop 2 main
+boss_h loop 2 fight rage
+act1end2 oneshot 1 main
+annabrock loop 2 main
+hallig loop 2 low mid
+hallig_fight loop 2 main
+tamar loop 2 low mid
+tamar_fight loop 2 main
+brise loop 2 low mid
+brise_fight loop 2 main
+lohe loop 2 low mid
+lohe_fight loop 2 main
+geschenk loop 2 low mid
+geschenk_fight loop 2 main
+kehr loop 2 low mid
+kehr_fight loop 2 main
+saatstelle loop 2 low mid
+saatstelle_fight loop 2 main
 prologue loop 2 low mid
 prologue_fight loop 2 main
 velm loop 2 main

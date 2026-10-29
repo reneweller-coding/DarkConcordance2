@@ -1,0 +1,33 @@
+# skerra (English, from the German). The map: assets/levels/skerra.txt.
+
+l15.name             = Skerra, the Aurora World
+l15.boss             = Ysolde Varn
+l15.intro            = A planet with a strong magnetic field around a young, restless star. Aurorae in broad daylight, green, red and violet curtains from horizon to horizon, mirrored in plains of black volcanic glass.|In the constant radio noise lies a listening post of the Kollegium. The files of the whole operation are there. And so is Ysolde Varn.
+l15_start            = Aurorae at noon. And the ground mirrors them back.
+l15_aurora           = The noise on the radio is so loud you can't hear your own thoughts.
+l15_storm            = Storm! The electronics are failing – into the huts!
+l15_noise            = Malin's drones have fallen from the sky. LOTSE is sitting in a shielded box, counting the seconds.
+l15_deep             = The listening post. The threads run together here.
+l15_hall             = A shelter of black glass. And someone is sitting at a table.
+l15_ysolde           = Ysolde Varn. She's brought her squad.
+l15_end              = The files. No Cause For Concern ordered it. And Nonviolent To The End was never told.
+note.l15_files.title = Operation file "Duty of Protection"
+note.l15_files       = Ordered by: No Cause For Concern. Aim: incorporation of the Hanse within 30 years without visible coercion. Phase 1: seeds. Phase 2: requests. Phase 3: trigger the Great Inspection. Phase 4: rescue. Nonviolent To The End: do not inform.
+note.l15_order.title = Marginal note
+note.l15_order       = A slow incorporation costs more lives than a fast one. Do the sums. – N. C. F. C.
+ys1                  = You've grown old.
+ys1_a                = (Kasimir:) That was the plan.
+ys2                  = I met you on the Not Our Concern. You were the only one on board who asked questions after the operation.
+ys2_a                = (Kasimir:) One question. Whether we couldn't at least have taken the children.
+ys3                  = And I told you that it was not our concern. – Your copy. As of nineteen years ago, healthy, secured. You could wake up tomorrow in a new body and have a few more centuries.
+ys3_a                = (Kasimir:) And Ebba?
+ys4                  = The man on this block never met Ebba.
+ys4_a                = (Kasimir:) Then I wouldn't be me.
+ys5                  = You would be who you were before you met her. Is he so bad?
+ys5_a                = (Kasimir:) He watched people die through a scope and went to dinner afterwards.
+ys6                  = And a year later he left. That is in the block too. The doubt was already there. – I give it to you because I want you to live. And because I want you out of my way. Both are true.
+ys6_a                = (Kasimir:) Ebba died of kidney failure. Your station was two jumps away. She wouldn't go. She said if she let you save her, our whole life would have been just a detour.
+ys7                  = And? Was it one?
+ys7_a                = (Kasimir doesn't answer. He puts the block into Ebba's doctor's bag.)
+ys8                  = Take the files too. No Cause For Concern won't like it. I haven't liked anything for a long time.
+ys8_a                = Thank you, Ysolde.

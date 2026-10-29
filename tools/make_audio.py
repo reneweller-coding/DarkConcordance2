@@ -131,6 +131,12 @@ def music(encode_only):
         takes = 1 if cue["type"] == "oneshot" else len(cue["levels"][0]["files"])
         listing.append("%s %s %d %s" % (cue["id"], cue["type"], takes, " ".join(layers)))
     os.makedirs(out, exist_ok=True)
+    # Pieces made before that this spec does not make again stay listed (part 1's, until each is replaced).
+    made = {cue["id"] for cue in manifest["cues"]}
+    if os.path.exists(os.path.join(out, "music.txt")):
+        for line in open(os.path.join(out, "music.txt"), encoding="utf-8"):
+            if line.strip() and not line.startswith("#") and line.split()[0] not in made:
+                listing.append(line.rstrip("\n"))
     with open(os.path.join(out, "music.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(listing) + "\n")
     for cue in manifest["cues"]:

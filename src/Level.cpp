@@ -375,6 +375,13 @@ const Color Washing[5] = {
     { 190, 185, 170, 255 }, { 70, 90, 130, 255 }, { 160, 60, 50, 255 }, { 200, 170, 90, 255 }, { 90, 120, 80, 255 }
 };
 
+/** @brief The pennants of the Hanse's fourteen ports, strung across a free port's streets ("bunting 1"). */
+const Color PortColours[14] = { { 200, 40, 40, 255 },   { 235, 235, 225, 255 }, { 40, 80, 170, 255 },
+                                { 235, 190, 40, 255 },  { 40, 140, 80, 255 },   { 40, 160, 160, 255 },
+                                { 200, 130, 40, 255 },  { 170, 90, 50, 255 },   { 120, 60, 150, 255 },
+                                { 20, 30, 50, 255 },    { 230, 110, 140, 255 }, { 100, 170, 220, 255 },
+                                { 150, 160, 60, 255 },  { 240, 140, 60, 255 } };
+
 /** @brief Paint colours of the containers in a hold. */
 const Color ContainerPaint[6] = { { 170, 70, 40, 255 },  { 60, 95, 140, 255 },   { 75, 120, 80, 255 },
                                   { 190, 140, 50, 255 }, { 120, 120, 125, 255 }, { 140, 55, 60, 255 } };
@@ -641,10 +648,12 @@ bool Level::loadText( const std::string &text )
         }
         else if ( key == "view" || key == "vista" || key == "waves" || key == "evidence" || key == "shadow" ||
                   key == "crust" || key == "cuts" || key == "pulses" || key == "jetfuel" || key == "reluctant" ||
-                  key == "waterfalls" || key == "swarm" || key == "clock" || key == "zaps" || key == "crowd" ||
+                  key == "waterfalls" || key == "swarm" || key == "clock" || key == "tide" || key == "arches" || key == "zaps" || key == "crowd" ||
                   key == "pressureafter" || key == "ventlook" || key == "lava" || key == "duel" || key == "squad" ||
                   key == "shadow" || key == "teller" || key == "grade" || key == "rain" || key == "census" ||
-                  key == "bossname" || key == "film" || key == "endfilm" || key == "pressuremax" )
+                  key == "bossname" || key == "film" || key == "endfilm" || key == "pressuremax" || key == "gentle" ||
+                  key == "riot" || key == "bunting" ||
+                  key == "ringstyle" )
         {
             std::string rest;
             std::getline( kv, rest );
@@ -1989,7 +1998,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     float za = r * CellSize + 0.1f, zb = ( r + run ) * CellSize - 0.1f, y = m_wallHeight - 0.35f;
                     auto  at = [&]( float t )
                     { return Vector3{ mid.x, y - 2.0f * t * ( 1.0f - t ), za + ( zb - za ) * t }; };
-                    bool washing = hashCell( r, c, 131 ) % 3 == 0;
+                    bool bunting = m_keys.count( "bunting" ) > 0;
+                    bool washing = hashCell( r, c, 131 ) % 3 == 0 || ( bunting && hashCell( r, c, 134 ) % 3 != 0 );
                     int  segs = run * 4;
                     for ( int i = 0; i < segs; ++i )
                         rod( metal, at( (float)i / segs ), at( (float)( i + 1 ) / segs ), 0.01f );
@@ -2001,6 +2011,12 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                         Vector3 p = at( (float)i / segs );
                         if ( !washing )
                             glows.push_back( { { p.x, p.y - 0.06f, p.z }, { 0.045f, 0.06f, 0.045f }, bulbs[i % 3] } );
+                        else if ( bunting )
+                        {
+                            // A pennant of one of the fourteen ports, small and bright.
+                            drape.m_color = PortColours[hashCell( r, c * 31 + i, 135 ) % 14];
+                            drape.box( place( { p.x, p.y - 0.14f, p.z } ), { 0.008f, 0.13f, 0.11f } );
+                        }
                         else if ( i % 2 )
                         {
                             drape.m_color = Washing[hashCell( r, c * 31 + i, 132 ) % 5];

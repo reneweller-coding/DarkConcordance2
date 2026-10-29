@@ -40,7 +40,7 @@ MODELS = r"G:\Tools\VoiceLab\models"
 REFS = os.path.join(ROOT, "tools", "voices")
 WORK = os.path.join(ROOT, "work", "voice")
 LANGS = {"de": "German", "en": "English"}
-HEROES = ("corvin", "dorra", "ione")
+HEROES = ("kasimir", "hedda", "malin")
 
 VOICE_LUFS = -17.0   # a step above the effects (-19), so the lines carry over a fight
 QUALITY = 3          # OGG Vorbis, mono 24 kHz: ~50 kbit/s

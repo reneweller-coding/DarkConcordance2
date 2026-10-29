@@ -1,0 +1,77 @@
+# Level 11: Ringstadt Kehr (Akt II). Eine Stadt in den Ringen eines Gasriesen, verankert an Eisbrocken so groß wie
+# Berge. Hier sitzt die Basis der Unbedingten, hier trainieren ihre Abschaltkommandos. Jens Brock bittet Hedda um ein
+# Treffen; es ist eine Falle Tiedemanns, und Jens weiß es. Man kann ihn verschonen. Er hat einen Peilsender an der
+# Anna Brock angebracht.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l11.name
+act      act.2
+intro    l11.intro
+gravity  3.0
+space    1
+sky      nebula
+view     planet
+fog      0.001 0.004 0.4 0.7
+fogcolor 0.004 0.005 0.007
+ambient  0.09 0.1 0.12 0.045 0.05 0.06
+walls    4.5
+sundir   -0.2 -0.8 0.5
+suncolor 2.3 2.2 2.0
+faction  security
+bossvariant 2
+bossname l11.boss
+area     12
+npcafter jens bossdead
+next     annabrock.txt
+gate     bossdead
+ambience ice
+music    kehr
+bossmusic boss_h
+
+genrooms      17
+genside       5
+gensize       10 16 9 14
+gentheme      ice snow station ice
+genoutdoor    ice snow
+genstarttheme station
+genarenatheme ice
+genarena      taxator
+genvoid       1
+genfeature    ]  0.4
+natives       frost spider
+genpack       ETT     2
+genpack       $$T     1.3
+genpack       %T      1
+genpack       12      1.2
+gendensity    1.12
+genelite      0.33
+gennote       note.l11_drill note.l11_jens
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+jens | -1 -1 | jens | je1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+je1 | jens | -           | je1_a>je2 je1_b>je3
+je2 | jens | jens.spared | je2_a>-
+je3 | jens | jens.taken  | je3_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l11_start | a | hero
+l11_ice | b | hero
+l11_youth | c | hero
+l11_robot | e | hero
+l11_deep | d | hero
+l11_hall | g | hero
+l11_jens | bossstart | hero
+l11_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_jump | a
+h_stim | hurt
+h_champion | champion

@@ -26,7 +26,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, "work", "film")
 OUT = os.path.join(ROOT, "assets", "films")
-HEROES = ("corvin", "dorra", "ione")
+HEROES = ("kasimir", "hedda", "malin")
 LANGS = ("de", "en")
 FPS = 24
 WIDTH, HEIGHT = 1280, 704       # LTX's two stages need multiples of 64; FLUX paints 1280x720, cut to this

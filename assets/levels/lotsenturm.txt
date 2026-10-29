@@ -1,0 +1,71 @@
+# Level 1: Der Lotsenturm (Akt I). Ohne LOTSE führt das alte Ersatzprogramm den Hafen und ist überfordert; draußen
+# stauen sich die Schiffe zu Trauben aus Positionslichtern. Die Gruppe verfolgt LOTSE durch Rechnerhallen und
+# Kabelschächte. Eine Stunde nach der Flucht stoßen zwei Schlepper zusammen: neun Tote. Am Ende greift ein
+# Bergungstrupp des Kollegiums in Tarnanzügen nach LOTSEs Kern; Kasimir erkennt die Ausrüstung als Erster.
+#
+#   genrooms N / genside N / gensize b0 b1 h0 h1 / gentheme ... / genarenatheme / genarena (taxator: bossvariant;
+#   guardian; Maschinen: rig bell lance platform column catcher) / genpack Zeichen Gewicht / gendensity / genelite /
+#   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
+#   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
+
+name     l1.name
+act      act.1
+intro    l1.intro
+gravity  8.5
+fog      0.003 0.012 0.6 1.2
+fogcolor 0.003 0.0035 0.0045
+ambient  0.085 0.085 0.095 0.045 0.05 0.06
+walls    5.0
+sky      nebula
+faction  collegium
+bossname l1.boss
+evidence 5 200 640
+area     1
+next     sund.txt
+gate     bossdead
+ambience servers
+music    lotsenturm
+walltex  bridge hanseplate
+floortex bridge hansefloor
+walltex  service hanseplate
+floortex service hansefloor
+bossmusic boss_h
+
+genrooms      11
+genside       3
+gensize       9 15 8 13
+gentheme      server service shaft exchanger bridge
+genstarttheme bridge
+genarenatheme server
+genarena      guardian
+genguard      T
+genpack       ETT     2.5
+genpack       ^^^     2
+genpack       ***     1.5
+genpack       $T      1
+genpack       ^^T     1.2
+gendensity    0.9
+genelite      0.2
+genthing      evidence 0.55 main
+gennote       note.l1_log1 note.l1_log2 note.l1_tugs
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l1_start | a         | hero
+l1_jam   | b         | hero
+l1_tugs  | c         | hero
+l1_trace | e         | hero
+l1_saved | evread    | hero
+l1_late  | evwiped   | hero
+l1_deep  | d         | hero
+l1_hall  | g         | hero
+l1_team  | bossstart | hero
+l1_end   | bossdead  | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_fire     | a
+h_consoles | b
+h_stim     | hurt
+h_champion | champion
+h_lift     | bossdead

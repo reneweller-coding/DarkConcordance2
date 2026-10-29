@@ -1,0 +1,19 @@
+# The Speicherstadt (English, from the German). The map: assets/levels/speicherstadt.txt.
+
+l2.name                = The Speicherstadt
+l2.intro               = The storage district at the ring's axis: almost weightless, kilometres wide, a labyrinth of stacked containers in the colours of their home ports.|At night the cranes move here without anyone driving them. LOTSE is hiding in their net.
+l2.boss                = Gantry Crane No. 4
+l2_start               = The Speicherstadt. Ochre from Lohe, turquoise from Hallig, copper from Brandt. You used to be able to smell every port here.
+l2_start.hedda         = I know every crane here by name. Long Grete, the Hunchback, Number Four. Number Four was always moody.
+l2_canyon              = Watch where you jump. Between the stacks it goes down a long way, and here you fall slowly.
+l2_homes               = There's light in the containers. Curtains, hot plates. People live here.
+l2_homes.hedda         = Those are my people. Dockers without shifts. They live in the cargo nobody needs any more.
+l2_cranes              = The crane over there just moved. Without a driver.
+l2_deep                = Further in. All the crane rails run to the middle.
+l2_hall                = The main rail. If LOTSE drives the cranes, it's sitting somewhere in the net here.
+l2_crane               = Number Four! That's not LOTSE, someone's driving it from outside – hackers!
+l2_end                 = A dumb machine steered by clever people. And LOTSE was watching us the whole time.
+note.l2_letter.title   = Note on a container door
+note.l2_letter         = Dear Mum, we live in number 4471 now, the one with the blue stripes. It's warm, and Dad says there'll be shifts again next week. Come and visit. Bring bread.
+note.l2_manifest.title = Cargo list
+note.l2_manifest       = Container 4471: Hallig, tinned food (empty). Container 4472: Lohe, sulphur salts (empty). Container 4473: Brandt, copper wire (empty). In storage: 14 months. Owner: unknown.

@@ -1,0 +1,16 @@
+# Tale: Hedda's harbour song (English, from the German). The map: assets/levels/tale_hedda.txt.
+
+tale.hedda.name  = Long Grete
+tale.hedda.boss  = Long Grete, Torn Loose
+tale.hedda.intro = Eighteen years before today. Sund, the Speicherstadt, when it was still full.|Hedda is sixteen and on her first night shift in her grandfather's gang. A borrowed loading harness, too big.|At midnight Long Grete tears herself loose, the oldest crane in the port. And thieves use the confusion.
+th_a             = First shift. The harness is too big, and Grandpa says I'll grow into it.
+th_b             = The containers were all full back then. You could smell where they came from.
+th_c             = Thieves! They're cutting the containers open while everyone runs to Grete.
+th_d             = Grandpa is shouting. Grete is swinging towards the hut. There are still people inside.
+th_g             = There she is. Long Grete, and nobody in the cab.
+th_s             = Grandpa says: hold her, girl. Just hold her.
+th_e             = She's still. And Grandpa sings. Loud and off-key. The whole song, to the end. I've sung it ever since.
+note.th_1.title  = Shift plan
+note.th_1        = Night shift Speicherstadt, gang Brock: Brock, H. (foreman), 11 men, Brock, H. (apprentice, first shift).
+note.th_2.title  = The lyrics, in pencil
+note.th_2        = We load what you bring, we bring what you need, and when old Grete sings, the whole harbour sings with her.

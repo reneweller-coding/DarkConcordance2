@@ -36,10 +36,10 @@ const char *tr( const std::string &key );
 bool hasText( const std::string &key );
 
 /**
- * @brief A text as a figure says it: "<key>.<who>" if there is one (Dorra and Corvin say some things differently),
+ * @brief A text as a figure says it: "<key>.<who>" if there is one (Hedda and Kasimir say some things differently),
  *        else the key's own text.
  * @param[in] key  the key
- * @param[in] who  the figure (dorra, corvin)
+ * @param[in] who  the figure (hedda, kasimir)
  * @return the text
  */
 const char *trAs( const std::string &key, const std::string &who );

@@ -1,0 +1,22 @@
+# archiv2 (Deutsch, die Quelle). Die Karte: assets/levels/archiv2.txt.
+
+l20.name               = Das Archiv, die Rückkehr
+l20.boss               = Kein Grund Zur Sorge
+l20.intro              = Die Unbedingten verkabeln den Asteroiden mit Sprengladungen. Gleichzeitig dringt ein Trupp des Kollegiums ein, um alle zweitausenddreihundert auf einmal zu wecken, vor laufenden Kameras.|Jeder von ihnen würde in einem Krieg aufwachen. Und das Erste, was er hört, wäre: Bitte um Schutz.
+l20_start              = Zwischen den Plaketten blinken rote Zünder.
+l20_fuses              = Die Ladungen. Überall. Wenn eine hochgeht, gehen alle.
+l20_crowd              = Die Gedenkwand, die niemand besucht. Jetzt ist sie voller Menschen mit Waffen.
+l20_cry                = Die Weckanlage des Kollegiums.
+l20_cry.malin          = Sie wecken sie nur, damit sie um Hilfe schreien.
+l20_deep               = Zwei Seiten. Die einen wollen sie sprengen, die anderen wecken. Keiner fragt sie.
+l20_hall               = Die Halle der ersten Plaketten. Und etwas Großes schwebt darüber.
+l20_concern            = Kein Grund Zur Sorge. Zum ersten Mal selbst. In einem schweren Drohnenkörper.
+l20_end                = Die Ladungen sind still. Die Weckanlage ist aus. Und LOTSE bleibt vor einer Plakette stehen.
+note.l20_charges.title = Sprengplan
+note.l20_charges       = 214 Ladungen, Regalreihen 1 bis 46. Zündung per Funk aus der Prüfstelle. Ziel: vollständige Vernichtung. Kein Rest, kein Vorwand.
+note.l20_wake.title    = Weckprotokoll
+note.l20_wake          = Alle 2.300 gleichzeitig. Erste Mitteilung nach dem Erwachen: „Sie werden angegriffen. Die Konkordanz kann Sie schützen. Bitten Sie darum.“ – K. G. Z. S.
+pl1                    = Nummer eins. Steuermann, Gemeine Sache. Eingelagert vor zweihundert Jahren. Letzte Worte: „Ich habe euch hierher gebracht.“
+pl1_a                  = (Die Spinne steht ganz still.)
+pl2                    = Ich habe euch hierher gebracht. – Danke, dass Sie mich hergebracht haben.
+pl2_a                  = Komm. Der Hansetag wartet.

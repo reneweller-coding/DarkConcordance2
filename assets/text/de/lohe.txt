@@ -1,0 +1,25 @@
+# lohe (Deutsch, die Quelle). Die Karte: assets/levels/lohe.txt.
+
+l9.name              = Lohe, der Schwefelmond
+l9.boss              = Inspektor Oltmanns
+l9.intro             = Ein Mond, den die Gezeiten seines Gasriesen von innen kochen: Schwefelvulkane, Lavaseen, eine Bergbaukolonie unter Hitzekuppeln. Die Strahlung des Gasriesen frisst sich durch jede Abschirmung.|Die Bergleute sind strahlenkrank. Die Medizinstation der Konkordanz an der Grenze könnte sie in Stunden heilen. Aber ihr Arzt ist eine wache KI, und das Gesetz verbietet die Behandlung.
+l9_start             = Gelb, orange, rot, weiß, schwarz. Und der Gasriese füllt ein Drittel des Himmels.
+l9_fountain          = Da – eine Fontäne, dreihundert Kilometer hoch. Sie fällt als Schwefelschnee zurück. Golden.
+l9_sick              = Die Bergleute husten Blut. Und eine Stunde entfernt steht eine Station, die sie heilen könnte.
+l9_ebba              = Nierenversagen. Zwei Sprünge entfernt hätten sie sie an einem Nachmittag geheilt.
+l9_ebba.kasimir      = Ebba ist an so etwas gestorben. Zwei Sprünge von einer Station entfernt. Sie wollte nicht hin.
+l9_deep              = Prüfstelle. Die riechen nach meinem alten Mantel.
+l9_deep.malin        = Prüfstelle. Das sind unsere Leute. Waren unsere Leute.
+l9_hall              = Die Razzia. Sie haben die Koloniärztin.
+l9_raid              = Oltmanns! Ich hab ihn ausgebildet. Er war immer gründlich.
+l9_end               = Die Ärztin ist frei. Und da wartet einer, den ich kenne.
+note.l9_doctor.title = Notiz der Koloniärztin
+note.l9_doctor       = Heute Nacht: Mattis (14), Greta (61), Jon (33). Corvin fährt ab Schleuse 3. Wenn mich die Prüfstelle holt: Ich bereue nichts.
+note.l9_dose.title   = Dosimeter, Schicht 4
+note.l9_dose         = Kumulierte Dosis über Grenzwert: 31 von 40 Bergleuten. Empfehlung: Evakuierung. Status: abgelehnt (Kosten).
+co1                  = Na, wenn das nicht ... Sie sind die mit der Spinne, oder? Corvin. Ich fahre hier ein bisschen Fracht. Kranke Fracht, nachts, über die Grenze.
+co1_a                = Du schmuggelst Patienten zur Konkordanz.
+co2                  = Ich schmuggle immer. Früher Schrott, heute Menschen, die gern weiterleben würden. Und ich verkaufe Informationen. Wollen Sie eine?
+co2_a                = Was weißt du über die Updates?
+co3                  = Die Saaten kommen mit gewöhnlichen Wartungsupdates. Von einem angesehenen Hanse-Zulieferer. Und der gehört dem Kollegium. Geht aufs Haus.
+co3_a                = Danke, Corvin.

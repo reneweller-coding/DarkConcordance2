@@ -97,7 +97,12 @@ void Game::loadHub( Gfx &gfx, const std::string &assets )
                 s.m_pos = Vector3Add( m_pos, { 2.0f * ( i % 2 ? 1.0f : -1.0f ), 0.0f, 0.0f } );
         }
         s.m_yaw = 0.0f;
-        s.m_look = look == "terminal" ? -1 : look == "ysolde" ? 4 : look == "kiri" ? 5 : look == "ottla" ? 1 : 0;
+        s.m_look = look == "terminal" ? -1
+                   : look == "spider" ? -2
+                   : look == "ysolde" ? 4
+                   : look == "kiri"   ? 5
+                   : look == "ottla"  ? 1
+                                      : 0;
         // Drawn as a skinned figure where the bodies are there: Ysolde's hair pinned up and grey, Ottla's cropped
         // and grey, Kiri's long and black.
         s.m_figure.m_pos = s.m_pos;
@@ -156,6 +161,7 @@ void Game::loadHub( Gfx &gfx, const std::string &assets )
             SetTextureFilter( m_portraits[n.m_id], TEXTURE_FILTER_BILINEAR );
         }
     }
+    m_spiderBot.build( S_HAZARD, S_METAL, S_GLOW, false, 1.7f );
     MeshBuilder terminal;
     terminal.roundedBox( place( { 0.0f, 0.75f, 0.0f } ), { 0.38f, 0.75f, 0.26f }, 0.05f, 2 );
     terminal.roundedBox( place( { 0.0f, 1.62f, -0.05f }, { -0.3f, 0.0f, 0.0f } ), { 0.42f, 0.3f, 0.2f }, 0.04f, 2 );
@@ -339,6 +345,8 @@ void Game::renderBoard()
         if ( newest ) kind = 2;
         chalk( kinds[kind], x + 245.0f, y + 6.0f, 20.0f, { 160, 158, 150, 220 }, false );
     }
+    // Where the Fringe went quietly (part 1's ending A), Ottla wrote one name under the places herself.
+    if ( m_fired.count( "var.a" ) ) chalk( "Ilka", 64.0f, H - 74.0f, 40.0f, { 255, 214, 150, 245 }, false );
     EndTextureMode();
     Image img = LoadImageFromTexture( rt.texture );
     ImageFlipVertical( &img );
@@ -424,7 +432,7 @@ void Game::enterNode( const TalkNode *node )
             m_shown.m_answers.push_back( a );
             continue;
         }
-        // Several conditions joined by '&' must all hold ("?hero.dorra&!done.tale_dorra").
+        // Several conditions joined by '&' must all hold ("?hero.hedda&!done.tale_hedda").
         std::stringstream all( a.second.substr( q + 1 ) );
         std::string       flag;
         bool              ok = true;
@@ -458,6 +466,33 @@ void Game::runEvent( const std::string &event )
     if ( event.compare( 0, 5, "scrap" ) == 0 )
     {
         m_scrap += atoi( event.c_str() + 5 );
+        m_audio.play( SfxE::PICKUP, m_pos, m_camTarget, 0.8f );
+        return;
+    }
+    // How part 1 ended, told in the bar: the board shows it.
+    if ( event.compare( 0, 4, "var." ) == 0 )
+    {
+        fire( event );
+        m_progress.m_flags.insert( event );
+        renderBoard();
+        return;
+    }
+    // Stims handed over in a talk ("stims2").
+    if ( event.compare( 0, 5, "stims" ) == 0 && event.size() > 5 )
+    {
+        m_stims += atoi( event.c_str() + 5 );
+        m_audio.play( SfxE::PICKUP, m_pos, m_camTarget, 0.8f );
+        return;
+    }
+    // A gift of the Concordance's protection mission (healing, repairs, gear for nothing): taken whole, and counted
+    // ("gift.1", "gift.2" ...): the Hanse remembers who took what.
+    if ( event == "gift" )
+    {
+        int n = 1;
+        while ( m_progress.m_flags.count( "gift." + std::to_string( n ) ) ) ++n;
+        m_progress.m_flags.insert( "gift." + std::to_string( n ) );
+        fire( "gift" );   // the others have something to say about it (a line on "gift")
+        m_hp = hpMax();
         m_audio.play( SfxE::PICKUP, m_pos, m_camTarget, 0.8f );
         return;
     }
@@ -882,6 +917,18 @@ void Game::poseHub( std::vector<Drawable> &out )
             m_folk[n.m_look].pose( p, { -1.0f, 0.0f, 0.0f, 0.0f }, out );
             continue;
         }
+        // LOTSE's spider: crouched, its feet set round it, its lenses turning to whoever speaks with it.
+        if ( n.m_look == -2 )
+        {
+            LousePose sp;
+            sp.m_pos = n.m_pos;
+            sp.m_yaw = n.m_yaw;
+            sp.m_time = m_time + n.m_def * 1.7f;
+            sp.m_crouch = 0.25f + 0.1f * sinf( m_time * 0.7f );
+            m_spiderBot.stepLegs( n.m_legs, sp, { 0.0f, 0.0f, 0.0f }, n.m_pos.y, 0.016f );
+            m_spiderBot.draw( sp, n.m_legs, out );
+            continue;
+        }
         // The terminal, its amber screen.
         Drawable d;
         d.m_transform = MatrixMultiply( MatrixRotateY( n.m_yaw ), MatrixTranslate( n.m_pos.x, n.m_pos.y, n.m_pos.z ) );
@@ -1091,9 +1138,9 @@ void Game::drawHubHud( int w, int h, float s )
                 int         level = i == 0 ? m_progress.m_weapon : m_progress.m_armor;
                 const char *key = i == 1
                                       ? "workshop.armor"
-                                      : ( m_heroKind == HeroE::DORRA
+                                      : ( m_heroKind == HeroE::HEDDA
                                               ? "workshop.hammer"
-                                              : ( m_heroKind == HeroE::IONE ? "workshop.swarm" : "workshop.rifle" ) );
+                                              : ( m_heroKind == HeroE::MALIN ? "workshop.swarm" : "workshop.rifle" ) );
                 label = TextFormat( tr( key ), level < WorkshopLevels ? level + 1 : WorkshopLevels );
                 price = level < WorkshopLevels
                             ? TextFormat( tr( "shop.price" ), ( i == 0 ? WeaponPrice : ArmorPrice )[level] )

@@ -1,0 +1,30 @@
+# Prolog, Kasimirs Seite: an Bord der Gesine Hartmann (Deutsch, die Quelle). Die Karte: assets/levels/p_frachter.txt.
+
+pf.name = Die Gesine Hartmann
+
+pf_start = Zweihundert Leute an Bord. Und kaum einer hat eine Abschrift. Wer hier stirbt, ist tot.
+pf_drive = Achtung, Achtung. Der Hauptantrieb ist ausgefallen. Bitte bleiben Sie auf Ihren Plätzen und halten Sie sich fest.
+pf_tilt  = Die Steuerdüsen zünden von selbst. Festhalten, oder ihr rutscht mit der Fracht!
+pf_bots  = Die Ladeautomaten laufen im Notbetrieb. Die räumen alles aus dem Weg. Auch Leute.
+pf_heat  = Hier brennt es irgendwo. Und irgendwer hat die Schotten dichtgemacht.
+pf_door  = Raus, alle! Richtung Laderaum, und haltet euch an den Gurten fest!
+
+pf1   = Schott vier versiegelt. Brand im Abschnitt. Elf Personen.
+pf1_a = Dann mach es auf.
+pf2   = Brandschutz hat Vorrang. Schott bleibt versiegelt.
+pf2_a = (Er zieht die Pistole und schießt das Gehäuse der Notentriegelung auf.)
+pf3   = Schott vier offen. Schott vier offen.
+pf3_a = Na also.
+pf4   = Notentriegelung beschädigt. Bitte verständigen Sie die Wartung.
+
+pf10   = Sie … Sie haben die Tür aufgeschossen? Wir dachten, das war's.
+pf10_a = Noch nicht. Halten Sie sich fest, wir sind gleich an der Klammer.
+pf11   = Ein Ruck geht durch das ganze Schiff. Metall schreit am Rumpf entlang. Die Gesine Hartmann dreht sich einmal um sich selbst – und steht.
+pf11_a = (Er lauscht. Kein Alarm mehr. Nur das Atmen der Leute.)
+pf12   = Wir stehen. Der Kapitän sagt, die Klammer hat uns gefangen. Mit Schleppern, die gar nicht im Dienst waren.
+pf12_a = Das war kein Programm. So fliegt kein Programm.
+pf13   = Was soll es denn sonst gewesen sein?
+pf13_a = Jemand, der wusste, was er tut.
+note.pf_manifest.title = Passagierliste, Gesine Hartmann
+note.pf_manifest       = Passagiere: 186. Besatzung: 14. Abschriften hinterlegt: 3 (Kabine 1, 2 und 5). Fracht: Kupferdraht aus Brandt, Saatgut für Hallig, ein Klavier (Empfänger: Frau E. Thal – zurückgeschickt, Empfängerin verstorben).
+pf.intro     = Zur selben Zeit. An Bord der Gesine Hartmann, eines alten Frachters im Anflug auf Sund. Zweihundert Menschen auf dem umgebauten Passagierdeck.|Einer von ihnen ist Kasimir Thal. Er sitzt mit dem Rücken zur Wand, wie immer, eine alte Arzttasche auf den Knien.

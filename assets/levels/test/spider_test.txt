@@ -1,0 +1,21 @@
+name     l5.name
+act      act.1
+gravity  8.0
+ambient  0.12 0.12 0.12 0.06 0.06 0.06
+walls    4.0
+peaceful 1
+
+[map]
+##########
+#A......A#
+#........#
+#...P....#
+#........#
+#A......A#
+##########
+
+[npcs]
+lotse | 2 5 | spider | ar1
+
+[talk]
+ar1 | lotse | - |

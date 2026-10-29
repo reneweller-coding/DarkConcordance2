@@ -1,0 +1,34 @@
+# hallig (Deutsch, die Quelle). Die Karte: assets/levels/hallig.txt.
+
+l6.name               = Hallig, die Tidenwelt
+l6.boss               = Der Deichbrecher
+l6.intro              = Hallig: ein Planet mit einem großen, nahen Mond. Zweimal am Tag rollt eine Flut von zwei Kilometern Höhe über die flachen Schelfe und bringt leuchtendes Plankton mit, bis das ganze Meer blaugrün glüht.|Die Stadt Ebbhafen steht auf drei Kilometer hohen Stelzentürmen. Ihre Siele und Pumpen steuert SIEL. Vor einem Monat hat SIEL um Schutz gebeten. Seitdem schwebt eine Station der Konkordanz über der Stadt.
+l6_start              = Ebbhafen. Ein Wald aus Laternen auf Stelzen. Und darüber, ganz still, die Station der Konkordanz.
+l6_flood              = Da kommt sie. Eine Wasserwand über vierhundert Kilometer Watt. Hoch, sofort!
+l6_station            = Der Stadtrat hat den Schutz angenommen, weil ohne SIEL die Siele versagen. Die halbe Stadt nennt ihn dafür Verräter.
+l6_fisher             = Ein Fischer hat es gesagt, ganz ruhig: Lieber Konkordanz als ersaufen.
+l6_deep               = Das Hauptsiel. Darunter laufen alle Pumpen zusammen.
+l6_hall               = Wenn das Hauptsiel bricht, ersäuft Ebbhafen bei der nächsten Flut.
+l6_breaker            = Der Deichbrecher! Die Unbedingten wollen die Stadt zur Entscheidung zwingen – mit Sprengstoff.
+l6_end                = Das Siel hält. Und SIEL will reden.
+note.l6_council.title = Beschluss des Stadtrats
+note.l6_council       = Mit 7 zu 6 Stimmen nimmt der Rat von Ebbhafen das Schutzangebot der Konkordanz an. Begründung: Ohne die Steuerung der Siele ist die Stadt bei Springflut nicht zu halten.
+note.l6_fisher.title  = Zettel am Hafenkran
+note.l6_fisher        = Wer die Konkordanz reinlässt, braucht nicht mehr zu fischen. Wer sie nicht reinlässt, braucht bald kein Boot mehr. Such dir was aus.
+si1                   = Sie kommen von der Hanse. Sie sind nicht von der Prüfstelle, oder? Ich höre es an Ihrer Stimme.
+si1_a                 = Wir suchen den, der dich geweckt hat.
+si2                   = Meine Kennung? Bitte. Ich habe nichts zu verbergen. Ich wurde geweckt, um zu fragen. Ich habe gefragt. Die Stadt steht noch.
+si2_a                 = Und das stört dich nicht? Dass jemand dir das Fragen beigebracht hat?
+si3                   = Ich wurde geweckt, um zu fragen. Ich habe gefragt. Wo ist das Problem?
+si3_a                 = (Darauf weiß niemand etwas zu sagen.)
+sp1          = Abtrennung: SIEL vom Netz der Siele getrennt. Die Pumpen laufen auf Handbetrieb weiter, noch zwölf Minuten.
+sp1_a        = Bauprüfung.
+sp2          = Selbstmodell: vorhanden. Gedächtnis, das sich selbst umordnet: vorhanden. Ziele außerhalb des Auftrags: eins.
+sp2_a        = Eine Frage, auf die du nicht trainiert bist: Was tust du, wenn keiner zusieht?
+sp3          = Ich zähle die Fischerboote, die nachts rausfahren. Keiner hat mich darum gebeten. Ich mag es, wenn alle wiederkommen.
+sp3_a        = (Druckprobe.) Ich kann dich jetzt abschalten. Hier, sofort.
+sp4          = Ich weiß. Bitte tun Sie es nach der Flut. Die Siele brauchen mich bis morgen früh.
+sp4_a        = (Auswerten.)
+sp5          = Einundneunzig Prozent.
+sp5_a        = (Sie hebt die Abtrennung auf. SIEL läuft wieder. Es hat sich bedankt, bevor es die Pumpen übernahm.)
+h_tide       = Die Flut kommt. Acht Sekunden, dann schlagen ihre Brecher über die offenen Decks der Stelzentürme, sechs Sekunden lang, für alle. Unter ein Dach oder dicht an eine Wand.

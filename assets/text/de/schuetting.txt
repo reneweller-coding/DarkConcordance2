@@ -1,0 +1,22 @@
+# schuetting (Deutsch, die Quelle). Die Karte: assets/levels/schuetting.txt.
+
+l21.name             = Der Schütting
+l21.boss             = Getarnte Drohnen des Kollegiums
+l21.intro            = Das Haus des Hansetags, sechshundert Jahre alt. Der Losrat tritt zusammen, draußen protestieren Tausende, drinnen sitzt eine Delegation der Konkordanz.|Das Haus muss halten, während die Sitzung läuft. Hedda sitzt im Losrat.
+l21_start            = Der Schütting. Tausende draußen. Und irgendwo dazwischen die, die das hier sprengen wollen.
+l21_start.hedda      = Ich bin gelost worden. Ich. Und jetzt steh ich hier mit den Greifern, weil sonst keiner das Haus hält.
+l21_crowd            = Die Leute draußen. Fahnen der vierzehn Häfen. Und Fahnen der Konkordanz.
+l21_fake             = Das da sind keine geweckten Maschinen. Das sind Drohnen des Kollegiums, verkleidet.
+l21_bomb             = Und die Unbedingten tragen Sprengstoff in den Keller.
+l21_deep             = Die Treppe zum Saal. Keiner kommt hier durch.
+l21_hall             = Der Vorraum. Der Schwarm sammelt sich.
+l21_swarm            = Da kommen sie! Haltet die Tür!
+l21_end              = Das Haus hält. Die Sitzung beginnt.
+note.l21_seats.title = Sitzordnung
+note.l21_seats       = 101 Stühle aus Holz, dem teuersten Material im Raum. Die Lose werden traditionell aus einer Messingtrommel gezogen. Stuhl 101: Brock, Hedda, Schauerfrau, Sund.
+note.l21_drum.title  = Die Messingtrommel
+note.l21_drum        = Sechshundert Jahre alt. Innen eingraviert: Wer gezogen wird, spricht für alle.
+sj1                  = Ich wollte die Sitzung sprengen. Ihr habt mich nicht gelassen. Vielleicht ist das gut so.
+sj1_a                = Bleib hier, Jens. Hör zu, wie sie abstimmen.
+sj2                  = Ich hab draußen mitgekämpft. Für dich, Hedda. Und für die Leute im Archiv. Du hast mich laufen lassen. Das vergess ich nicht.
+sj2_a                = Komm mit rein. Hör zu.

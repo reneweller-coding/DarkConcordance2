@@ -1,0 +1,112 @@
+# Prolog, Malins Seite: „Die vierte Prüfung“. Der Lotsenturm von Sund über dem Sprungpunkt. Malin prüft LOTSE zum
+# vierten Mal (Gespräch am Terminal der Prüfkabine); der Alarm: die Gesine Hartmann treibt mit Antriebsausfall auf
+# Klammer neun zu. Notfallprotokoll sieben schickt die Räumdrohnen durch die Leitebene; Malin kämpft sich mit der Sonde
+# durch Datenhalle und Kuppel in den Leitstand. Am Hauptschirm rettet LOTSE das Schiff, die Sonde zeigt 94 Prozent,
+# und bevor Malin die Abtrennung auslöst, ist das Terminal dunkel. Weiter: Heddas Seite (p_klammer).
+# Die Karte schreibt tools/maps/p_turm.py.
+#
+#   #  Wand   .  Boden   _  Glas (darunter der Sprungpunkt und die Schiffe)   +  Konsolen   /  Tür   F  Rechnerschrank
+#   P  Start   ^  Räumdrohne   *  Räumbot   C  Rettungskapsel   H  Stim   S  Schrott   &  Spind   !  Terminal
+#   A  Arbeitslicht   R  Notlicht   a-d  Auslöser der Zeilen
+
+name     pt.name
+act      act.0
+intro    pt.intro
+teller   malin
+gravity  8.5
+fog      0.003 0.012 0.7 1.4
+fogcolor 0.0035 0.0035 0.0045
+ambient  0.09 0.085 0.08 0.05 0.05 0.06
+walls    5.0
+sky      nebula
+view     harbour
+planet   yellowstar 2.6
+star     5200 -9000 -16000 2200
+ambience servers
+music    prolog2
+film     prolog2
+walltex  bridge hanseplate
+floortex bridge hansefloor
+walltex  server hanseplate
+zone     20 20 30 31 server
+zone     3 14 12 37 bridge
+zone     0 0 33 51 bridge
+lock     25 13 alarm
+note     20 21 note.pt_protocol
+autotalk lotse lotse2
+route    24 8  22 9  25 12  25 18  24 25  18 25  12 25  8 30  7 38  7 41  5 46
+
+[map]
+####################################################
+####################################################
+##########################################.++++++.##
+##############A......................A####........##
+##############..^................*....####........##
+##############.....______________.....####........##
+##############.....______________.^...####........##
+##############.....______________...../dd.........##
+##############.....______________.....####.......S##
+##############.....______________.....####........##
+##############.....______________.....####........##
+##############..**.................^..####........##
+##############RC....................HA####........##
+#########################cc###############A......A##
+#########################..#########################
+#########################..#########################
+#########################..#########################
+#########################..#########################
+#########################..#########################
+#########################..#########################
+####################.!...A....*.####################
+###..A.....A.#######............####################
+###__........#######...FF..FF...####################
+###__...a....#######............####################
+###__..aPa...#######..........^.####################
+###__...a..../bb................####################
+###__........#######...FF..FF...####################
+###__........#######............####################
+###..&.....H.#######.^..........####################
+####################.....FF.....####################
+####################.A........*H####################
+####################################################
+####################################################
+####################################################
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...
+lotse  | 22 10 | terminal | pt1
+lotse2 | 4 46  | terminal | pt19 | alarm:pt20
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+pt1  | lotse | -            | pt1_a>pt2
+pt2  | lotse | -            | pt2_a>pt3
+pt3  | lotse | -            | pt3_a>pt4
+pt4  | lotse | -            | pt4_a>pt5
+pt5  | lotse | -            | pt5_a>pt6
+pt6  | alarm | alarm        | pt6_a>-
+pt19 | lotse | -            |
+pt20 | lotse | -            | pt20_a>pt21
+pt21 | lotse | -            | pt21_a>pt22
+pt22 | schirm | -           | pt22_a>pt23
+pt23 | sonde | -            | pt23_a>pt24
+pt24 | lotse | -            | pt24_a>pt25
+pt25 | lotse | -            | pt25_a>pt26
+pt26 | schirm | separation  | pt26_a>pt27
+pt27 | schirm | go:p_klammer |
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+pt_start  | a          | hero
+pt_proto  | b          | durchsage
+pt_drones | b          | hero
+pt_dome   | c          | hero
+pt_ctrl   | d          | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_talk    | a
+h_fire    | b
+h_strafe  | c
+h_stim    | hurt
+h_bolt    | d

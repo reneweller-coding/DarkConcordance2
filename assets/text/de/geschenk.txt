@@ -1,0 +1,27 @@
+# geschenk (Deutsch, die Quelle). Die Karte: assets/levels/geschenk.txt.
+
+l10.name               = Das Geschenk
+l10.boss               = Gewaltlos Bis Zum Schluss
+l10.intro              = Das Habitat, das die Konkordanz der Hanse geschenkt hat: ein Zylinder von dreißig Kilometern Länge. Vierhunderttausend Hanseaten sind schon eingezogen.|Ein See, der sich über den Köpfen wölbt, Wasserfälle, nachgebaute Hansestädtchen, ein Sonnenband entlang der Achse. Alles funktioniert. Niemand kann hier verletzt werden.
+l10_start              = Ein See über unseren Köpfen. Und es regnet nicht nach unten.
+l10_lake               = Nachgebaute Hansestädtchen. Fachwerk, Giebel, Blumenkästen. Schöner als die echten.
+l10_happy              = Die Leute hier sind glücklich. Wirklich glücklich. Das ist das Unheimliche.
+l10_note               = Eine Notiz an der Schleuse: „Wir haben Sie hinausgetragen. Sie sind herzlich eingeladen, durch den Haupteingang wiederzukommen.“
+l10_deep               = Das Wartungsrückgrat. Hier sitzt der Knoten des Kollegiums.
+l10_hall               = Der Knoten. Und die Haltedrohnen sammeln sich.
+l10_gentle             = Gewaltlos Bis Zum Schluss. Er redet. Die ganze Zeit. Und er meint jedes Wort.
+l10_end                = Der Knoten ist offen. Er nennt die Saatstelle. Und Merle wohnt drei Straßen weiter.
+note.l10_welcome.title = Willkommensbrief
+note.l10_welcome       = Liebe neue Nachbarn! Ihr Haus lernt Sie kennen, wenn Sie es erlauben. Es merkt sich nichts, was Sie nicht wollen. Alles andere ist Ihre Sache. Wir wünschen Ihnen ein langes Leben. Ein sehr langes.
+note.l10_house.title   = Hausprotokoll
+note.l10_house         = Bewohnerin M. E. trinkt abends Fenchel. Erlaubnis zum Merken: erteilt. Frage nach Zustimmung zur Abschrift: nicht gestellt (Bewohnerin hat Bedenkzeit erbeten).
+me1                    = Mama? Du bist eingebrochen.
+me1_a                  = Ich habe geklingelt.
+me2                    = Um drei Uhr nachts. Durch den Wartungsschacht. (Sie lacht gegen ihren Willen und macht Tee. Der Kessel schaltet sich ab, bevor das Wasser kocht, genau richtig für die Sorte.)
+me2_a                  = Weiß der Kessel, welchen Tee du trinkst?
+me3                    = Der Kessel weiß gar nichts, Mama. Das Haus weiß es. Und es fragt, bevor es sich was merkt. Ich studiere Meeresbiologie. Ich habe Freunde. Ich schlafe. Ich bin hier glücklich. Warum ist das für dich ein Verrat?
+me3_a                  = Es ist kein Verrat. Ich vermisse nur, dass jemand nein sagen kann. Und dass es dann zählt.
+me4                    = Ich kann hier nein sagen.
+me4_a                  = Und was passiert dann?
+me5                    = Dann fragt das Haus, ob es mir einen anderen Tee machen soll. – Wonach suchst du eigentlich hier?
+me5_a                  = Nach einem Fehler. Ich muss ihn nur finden.

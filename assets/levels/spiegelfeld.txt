@@ -1,0 +1,73 @@
+# Level 4: Das Spiegelfeld (Akt I). Sunds Habitate werden von riesigen Spiegeln beleuchtet. Das Kollegium hat
+# einige übernommen und auf ein Wohnviertel gerichtet: Es soll aussehen, als drohe LOTSE. Man läuft über Spiegelfolie,
+# kilometerbreit, dünner als Papier; der gebündelte Sonnenstrahl steht als leuchtende Säule im Staub. Ein Wohnring
+# brennt. Am Ende die Brennlinse, eine Fokusplattform unter der Kontrolle des Kollegiums.
+#
+#   genrooms N / genside N / gensize b0 b1 h0 h1 / gentheme ... / genarenatheme / genarena (taxator: bossvariant;
+#   guardian; Maschinen: rig bell lance platform column catcher) / genpack Zeichen Gewicht / gendensity / genelite /
+#   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
+#   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
+
+name     l4.name
+bossname l4.boss
+act      act.1
+intro    l4.intro
+gravity  3.0
+space    1
+vacuum   1
+pulses   11
+fog      0.001 0.004 0.4 0.7
+fogcolor 0.004 0.0038 0.0034
+ambient  0.1 0.095 0.085 0.05 0.05 0.05
+walls    4.0
+sky      nebula
+star     1500 -4200 -7000 4600
+sundir   -0.2 -0.9 0.35
+suncolor 3.0 2.8 2.4
+faction  collegium
+area     4
+next     sund.txt
+gate     bossdead
+ambience suit
+music    spiegelfeld
+floortex hull mirrorfoil
+floortex yard mirrorfoil
+walltex  service hanseplate
+bossmusic boss_h
+
+genrooms      11
+genside       3
+gensize       10 16 9 14
+gentheme      hull yard hull service
+genoutdoor    hull yard
+genstarttheme service
+genarenatheme hull
+genarena      lance
+genvoid       1
+genoxygen     0.7
+genpack       ^^^     2
+genpack       ETT     1.8
+genpack       ***     1.2
+genpack       $T      1
+gendensity    0.9
+genelite      0.25
+gennote       note.l4_order note.l4_ring
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l4_start | a         | hero
+l4_foil  | b         | hero
+l4_ring  | c         | hero
+l4_curse | e         | hero
+l4_deep  | d         | hero
+l4_hall  | g         | hero
+l4_lens  | bossstart | hero
+l4_end   | bossdead  | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_air      | a
+h_beams    | b
+h_stim     | hurt
+h_champion | champion
+h_lift     | bossdead

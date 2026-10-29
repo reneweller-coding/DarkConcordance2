@@ -39,6 +39,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <filesystem>
 #include <deque>
 #include <sstream>
 #include <functional>
@@ -58,7 +59,7 @@ struct Options
     float                    m_ss = -1.0f;                    ///< supersampling (negative: the quality's)
     int                      m_quality = -1;                  ///< 0 low, 1 middle, 2 high (negative: the setting's)
     std::string              m_shot;                          ///< render this picture and exit
-    std::string              m_level = "gute_hoffnung.txt";   ///< the level (the prologue starts the game)
+    std::string              m_level = "p_turm.txt";   ///< the level (the prologue starts the game)
     bool                     m_hasAt = false;                 ///< --at was given
     float                    m_x = 0.0f;                      ///< where to put the hero (east)
     float                    m_z = 0.0f;                      ///< (south)
@@ -86,7 +87,7 @@ struct Options
     float                    m_camYaw = 0.0f;           ///< camera turned about the hero (degrees)
     float                    m_camRise = 0.0f;          ///< tests: the camera's height (0: as in play, 11.5)
     Vector2                  m_move = { 0.0f, 0.0f };   ///< with --shot: the left stick held during the warm-up
-    std::string              m_hero;                    ///< corvin, dorra (else the choice in the menu)
+    std::string              m_hero;                    ///< kasimir, hedda (else the choice in the menu)
     std::string              m_flags;                   ///< what has happened already (comma-separated; tests)
     std::string              m_talk;                    ///< with --shot: a conversation open in the picture
     std::string              m_film;                    ///< a film played over the level (assets/films/<name>)
@@ -96,6 +97,7 @@ struct Options
     int                      m_lootFilter = -1;   ///< tests: the loot filter (-1: as set)
     bool                     m_map = false;       ///< with --shot: the map over the game
     bool                     m_lineup = false;    ///< with --shot: a row of people in their animations before the hero
+    bool                     m_choose = false;    ///< tests: open the hero's choice after the prologue (--menutest)
     int                      m_creatures = -1;    ///< with --shot: the creatures in front of the hero (page 0 or 1)
     int                      m_figures = -1;   ///< with --shot: figures in their poses in front of the hero (page 0, 1)
     std::string              m_pad;   ///< keys, xbox, ps, deck: the buttons shown in the texts (else the device used)
@@ -225,6 +227,8 @@ Options parse( int argc, char **argv )
             o.m_lootFilter = atoi( next().c_str() );
         else if ( a == "--map" )
             o.m_map = true;
+        else if ( a == "--choose" )
+            o.m_choose = true;
         else if ( a == "--lineup" )
             o.m_lineup = true;
         else if ( a == "--creatures" )
@@ -607,9 +611,15 @@ bool loadProgress( Progress &p, const std::string &path = savePath() )
             p.m_fired.insert( value );
         else if ( !strcmp( key, "hero" ) )
             p.m_hero =
-                !strcmp( value, "dorra" ) ? HeroE::DORRA : ( !strcmp( value, "ione" ) ? HeroE::IONE : HeroE::CORVIN );
+                !strcmp( value, "hedda" ) ? HeroE::HEDDA : ( !strcmp( value, "malin" ) ? HeroE::MALIN : HeroE::KASIMIR );
         else if ( !strcmp( key, "level" ) )
-            p.m_level = value;
+        {
+            // The whole rest of the line: "choose sund.txt" waits for the hero's choice after the prologue.
+            p.m_level = rest;
+            while ( !p.m_level.empty() && ( p.m_level.back() == '\n' || p.m_level.back() == '\r' ||
+                                            p.m_level.back() == ' ' ) )
+                p.m_level.pop_back();
+        }
         else if ( !strcmp( key, "scrap" ) )
             p.m_scrap = atoi( value );
         else if ( !strcmp( key, "stims" ) )
@@ -781,6 +791,39 @@ void drawMenu( const Font &font, const char *title, const char *subtitle, const 
         text( items[i].c_str(), y, size, on ? Color{ 255, 205, 140, 255 } : Color{ 200, 200, 200, 220 } );
     }
     text( tr( "menu.help" ), h - 70 * s, 20, { 150, 150, 150, 200 } );
+}
+
+/**
+ * @brief Draws the hero's choice after the prologue: the three names, the chosen one's lines, their portraits.
+ * @param[in] font    the font
+ * @param[in] chosen  the chosen hero (0 Hedda, 1 Kasimir, 2 Malin)
+ * @param[in] w       the picture's width
+ * @param[in] h       the picture's height
+ */
+void drawChoice( const Font &font, int chosen, int w, int h )
+{
+    const char              *keys[3] = { "hedda", "kasimir", "malin" };
+    std::vector<std::string> items;
+    for ( const char *key : keys ) items.push_back( tr( std::string( "choose." ) + key ) );
+    drawMenu( font, tr( "menu.choose" ), tr( std::string( "choose." ) + keys[chosen] + ".about" ), items, chosen );
+    // The three of them under their names: their portraits, the chosen one bright and framed.
+    static Texture2D faces[3] = {};
+    float            s = h / 1080.0f, size = 250.0f * s, gap = 40.0f * s;
+    float            x0 = w * 0.5f - ( 3.0f * size + 2.0f * gap ) * 0.5f, y = h * 0.56f;
+    for ( int i = 0; i < 3; ++i )
+    {
+        if ( faces[i].id == 0 )
+        {
+            faces[i] = LoadTexture( ( assetsDir() + "/textures/portrait_" + keys[i] + ".png" ).c_str() );
+            SetTextureFilter( faces[i], TEXTURE_FILTER_BILINEAR );
+        }
+        if ( faces[i].id == 0 ) continue;
+        Rectangle dst = { x0 + i * ( size + gap ), y, size, size };
+        bool      on = i == chosen;
+        DrawTexturePro( faces[i], { 0.0f, 0.0f, (float)faces[i].width, (float)faces[i].height }, dst, { 0.0f, 0.0f },
+                        0.0f, on ? WHITE : Color{ 105, 105, 105, 255 } );
+        if ( on ) DrawRectangleLinesEx( dst, 3.0f * s, { 255, 190, 120, 255 } );
+    }
 }
 
 /**
@@ -969,7 +1012,8 @@ Progress carriedFrom( const Progress &done, const std::string &start )
     p.m_cycle += 1;
     std::set<std::string> kept;
     for ( const std::string &f : p.m_flags )
-        if ( f.compare( 0, 5, "note:" ) == 0 || f == "gamedone" ) kept.insert( f );
+        if ( f.compare( 0, 5, "note:" ) == 0 || f == "gamedone" || f == "chosen" || f.compare( 0, 4, "var." ) == 0 )
+            kept.insert( f );
     p.m_flags = kept;
     p.m_deaths = 0;
     p.m_hasSpot = false;
@@ -978,9 +1022,38 @@ Progress carriedFrom( const Progress &done, const std::string &start )
     return p;
 }
 
+/**
+ * @brief How part 1 ended, from its saves: the newest one that went through decides.
+ * @return "a", "b", "c", or "" if no save of part 1 went through (the bar in Sund asks then)
+ */
+std::string partOneEnding()
+{
+    namespace fs = std::filesystem;
+    std::string dir = partOneDir(), best;
+    if ( dir.empty() ) return best;
+    fs::file_time_type newest{};
+    std::error_code    e;
+    for ( int slot = 1; slot <= Slots; ++slot )
+    {
+        std::string path = dir + ( slot <= 1 ? std::string( "save.txt" ) : TextFormat( "save%d.txt", slot ) );
+        Progress    p;
+        if ( !fs::exists( fs::path( path ), e ) || !loadProgress( p, path ) || !p.m_flags.count( "gamedone" ) )
+            continue;
+        const char *end = p.m_flags.count( "end.c" )   ? "c"
+                          : p.m_flags.count( "end.b" ) ? "b"
+                          : p.m_flags.count( "end.a" ) ? "a"
+                                                       : "";
+        fs::file_time_type t = fs::last_write_time( fs::path( path ), e );
+        if ( *end && ( best.empty() || t > newest ) ) best = end, newest = t;
+    }
+    return best;
+}
+
 /** @return the name of the place a save is at (its level's "name" key, read from the file) */
 std::string placeName( const std::string &level )
 {
+    // Between the prologue and the hero's choice the save names the place that comes after it.
+    if ( level.compare( 0, 7, "choose " ) == 0 ) return placeName( level.substr( 7 ) );
     char *text = LoadFileText( ( assetsDir() + "/levels/" + level ).c_str() );
     if ( !text ) return level;
     std::stringstream in( text );
@@ -1103,7 +1176,7 @@ int runGame( const Options &o, Gfx &gfx )
     score.m_volume = settings.m_music;
     if ( !o.m_language.empty() ) settings.m_language = o.m_language;
     if ( !loadTexts( assetsDir(), settings.m_language ) ) settings.m_language = "de";
-    HeroE       hero = o.m_hero == "dorra" ? HeroE::DORRA : ( o.m_hero == "ione" ? HeroE::IONE : HeroE::CORVIN );
+    HeroE       hero = o.m_hero == "hedda" ? HeroE::HEDDA : ( o.m_hero == "malin" ? HeroE::MALIN : HeroE::KASIMIR );
     std::string level = o.m_level;
     Progress    progress, saved;
     bool        hasSave = o.m_shot.empty() && loadProgress( saved );
@@ -1188,13 +1261,13 @@ int runGame( const Options &o, Gfx &gfx )
         // The campaign test: the story's fighting places in order from --level on, the autopilot playing each for at
         // most --warm seconds; in between a player's ways (better gear on, the rest salvaged, stims and the
         // workshop); a CAMPAIGN line per place in the log.
-        const char *const Path[] = { "gute_hoffnung.txt", "kuehlgedaerme.txt",  "knochenmarkt.txt", "aussenhaut.txt",
-                                     "ertrunken.txt",     "kernbank.txt",       "seren.txt",        "hesper.txt",
-                                     "halden.txt",        "arche.txt",          "tesh.txt",         "kael.txt",
-                                     "wanderer.txt",      "kuehltransport.txt", "anhoerung.txt",    "sterbegaerten.txt",
-                                     "werft.txt",         "rechenmond.txt",     "verlies.txt",      "velm2.txt",
-                                     "brannt.txt",        "erzstrom.txt",       "muehle.txt",       "leitwerk.txt",
-                                     "netz.txt" };
+        const char *const Path[] = { "p_turm.txt",       "p_klammer.txt",    "p_frachter.txt",  "lotsenturm.txt",
+                                     "speicherstadt.txt", "schauerhalle.txt", "spiegelfeld.txt", "archiv.txt",
+                                     "hallig.txt",        "tamar.txt",        "brise.txt",       "lohe.txt",
+                                     "geschenk.txt",      "kehr.txt",         "saatstelle.txt",  "hallig2.txt",
+                                     "brandt.txt",        "skerra.txt",       "gruenderflotte.txt", "abwrack.txt",
+                                     "sund2.txt",         "pruefstelle.txt",  "archiv2.txt",     "schuetting.txt",
+                                     "hansetag.txt" };
         const int         count = (int)( sizeof( Path ) / sizeof( Path[0] ) );
         int               first = 0;
         for ( int k = 0; k < count; ++k )
@@ -1310,7 +1383,16 @@ int runGame( const Options &o, Gfx &gfx )
                                  items.push_back( slotLine( i, used ) );
                              }
                              items.push_back( tr( "menu.back" ) );
-                             drawMenu( game->font(), "DARK CONCORDANCE", tr( "menu.slots.load" ), items, 0 );
+                             drawMenu( game->font(), SPACEOPERA_TITLE, tr( "menu.slots.load" ), items, 0 );
+                             EndTextureMode();
+                         } );
+        else if ( o.m_choose )
+            savePicture( gfx, o.m_shot,
+                         [&]( const RenderTexture2D *rt )
+                         {
+                             game->render( gfx, rt );
+                             BeginTextureMode( *rt );
+                             drawChoice( game->font(), 1, rt->texture.width, rt->texture.height );
                              EndTextureMode();
                          } );
         else if ( o.m_controls )
@@ -1331,7 +1413,7 @@ int runGame( const Options &o, Gfx &gfx )
                          {
                              game->render( gfx, rt );
                              BeginTextureMode( *rt );
-                             drawMenu( game->font(), "DARK CONCORDANCE", game->title().c_str(), items, 0 );
+                             drawMenu( game->font(), SPACEOPERA_TITLE, game->title().c_str(), items, 0 );
                              EndTextureMode();
                          } );
         }
@@ -1419,6 +1501,39 @@ int runGame( const Options &o, Gfx &gfx )
         score.keep( game->musicPieces() );
         if ( o.m_silent ) SetMasterVolume( 0.0f );
     };
+    // After the prologue (told by Malin, Hedda and Kasimir in turn) the hero is chosen: a level whose next is
+    // "choose <level>" ends there, and a save at that point opens the choice again. A hero chosen once (a new
+    // game+) goes on at once.
+    std::string chooseNext;   ///< the level after the choice ("": a new game's choice before the prologue)
+    if ( o.m_choose ) chooseNext = "sund.txt", mode = CHOOSE, chosen = 0;
+    auto        enter = [&]()
+    {
+        if ( level.compare( 0, 7, "choose " ) == 0 && !progress.m_flags.count( "chosen" ) )
+        {
+            chooseNext = level.substr( 7 );
+            mode = CHOOSE;
+            chosen = 0;
+            return;
+        }
+        if ( level.compare( 0, 7, "choose " ) == 0 ) level = level.substr( 7 ), progress.m_level = level;
+        restart();
+        mode = PLAY;
+    };
+    // A new game: the prologue, with nothing; how part 1 ended comes from its saves (or the bar asks).
+    auto newGame = [&]()
+    {
+        level = o.m_level;
+        progress = Progress();
+        progress.m_hero = hero = HeroE::MALIN;   // the prologue's first teller; the level names who is played
+        progress.m_level = level;
+        std::string end = partOneEnding();
+        if ( !end.empty() ) progress.m_flags.insert( "var." + end ), progress.m_flags.insert( "var.imported" );
+        chooseNext.clear();
+        saveProgress( progress );
+        saved = progress;
+        hasSave = true;
+        enter();
+    };
     while ( !WindowShouldClose() && !quit && !g_scriptQuit )
     {
         // The pad's motors while it is played (still in the menus, the inventory, the photo mode).
@@ -1482,7 +1597,10 @@ int runGame( const Options &o, Gfx &gfx )
                         if ( progress.m_flags.count( "gamedone" ) && !settings.m_nightmare )
                             settings.m_nightmare = true, saveSettings( settings );
                     }
-                    restart();
+                    // The autopilot (and a hero given for tests) choose themselves: the hero it plays.
+                    if ( level.compare( 0, 7, "choose " ) == 0 && ( o.m_autoplay || !o.m_hero.empty() ) )
+                        progress.m_flags.insert( "chosen" );
+                    enter();
                     if ( ending && !o.m_autoplay ) mode = TITLE, chosen = 0;
                 }
             }
@@ -1511,12 +1629,12 @@ int runGame( const Options &o, Gfx &gfx )
         }
         else if ( mode == CHOOSE )
         {
-            // Dorra, Corvin, Ione.
+            // Hedda, Kasimir, Malin.
             MenuKeys k = menuKeys( dt );
             chosen = ( chosen + k.m_move + 3 ) % 3;
             if ( k.m_confirm )
             {
-                hero = chosen == 0 ? HeroE::DORRA : ( chosen == 1 ? HeroE::CORVIN : HeroE::IONE );
+                hero = chosen == 0 ? HeroE::HEDDA : ( chosen == 1 ? HeroE::KASIMIR : HeroE::MALIN );
                 // A run with this hero through somewhere: begin anew, or carry the hero over (CARRY asks).
                 finished.clear();
                 for ( int i = 1; i <= Slots; ++i )
@@ -1533,21 +1651,28 @@ int runGame( const Options &o, Gfx &gfx )
             }
             if ( k.m_confirm )
             {
-                // A new game: from the prologue, with nothing.
-                level = o.m_level;
+                // After the prologue: the chosen hero takes over what it left (what happened, how part 1 ended).
+                std::set<std::string> flags = progress.m_flags;
+                level = chooseNext.empty() ? o.m_level : chooseNext;
                 progress = Progress();
+                progress.m_flags = flags;
+                progress.m_flags.insert( "chosen" );
                 progress.m_hero = hero;
                 progress.m_level = level;
                 saveProgress( progress );
+                saved = progress;
                 hasSave = true;
                 restart();
                 mode = PLAY;
             }
-            if ( k.m_back )
+            // Back to the slots only before the prologue (after it the choice waits in the save).
+            if ( k.m_back && chooseNext.empty() )
             {
                 mode = SLOTS;
                 chosen = g_slot - 1;
             }
+            else if ( k.m_back )
+                mode = TITLE, chosen = 0;
             lastMouse = GetMousePosition();
         }
         else if ( mode == CARRY )
@@ -1569,7 +1694,8 @@ int runGame( const Options &o, Gfx &gfx )
                 k.m_back = true;
             else if ( k.m_confirm )
             {
-                level = o.m_level;
+                level = chooseNext.empty() ? o.m_level : chooseNext;
+                std::set<std::string> flags = progress.m_flags;
                 if ( chosen == 0 )
                 {
                     progress = Progress();
@@ -1583,13 +1709,15 @@ int runGame( const Options &o, Gfx &gfx )
                     progress = carriedFrom( done, level );
                     journal::win( "plus" );
                 }
+                for ( const std::string &f : flags ) progress.m_flags.insert( f );
+                progress.m_flags.insert( "chosen" );
                 saveProgress( progress );
                 saved = progress;
                 hasSave = true;
                 restart();
                 mode = PLAY;
             }
-            if ( k.m_back ) mode = CHOOSE, chosen = hero == HeroE::DORRA ? 0 : ( hero == HeroE::IONE ? 2 : 1 );
+            if ( k.m_back ) mode = CHOOSE, chosen = hero == HeroE::HEDDA ? 0 : ( hero == HeroE::MALIN ? 2 : 1 );
             lastMouse = GetMousePosition();
         }
         else if ( mode == PHOTO )
@@ -1667,8 +1795,7 @@ int runGame( const Options &o, Gfx &gfx )
                 {
                     g_slot = settings.m_slot = chosen + 1;
                     saveSettings( settings );
-                    mode = CHOOSE;
-                    chosen = hero == HeroE::DORRA ? 0 : ( hero == HeroE::IONE ? 2 : 1 );
+                    newGame();
                 }
                 else if ( slotNew )
                     armed = chosen;
@@ -1681,8 +1808,7 @@ int runGame( const Options &o, Gfx &gfx )
                     progress = saved;
                     hero = saved.m_hero;
                     level = saved.m_level;
-                    restart();
-                    mode = PLAY;
+                    enter();
                 }
             }
             if ( k.m_back ) mode = TITLE, chosen = 0;
@@ -1839,8 +1965,7 @@ int runGame( const Options &o, Gfx &gfx )
                     progress = saved;
                     hero = saved.m_hero;
                     level = saved.m_level;
-                    restart();
-                    mode = PLAY;
+                    enter();
                 }
                 else if ( row == RowE::PLUS )
                 {
@@ -1919,13 +2044,7 @@ int runGame( const Options &o, Gfx &gfx )
         game->render( gfx, nullptr );
         if ( mode == PANEL ) game->drawPanel( GetScreenWidth(), GetScreenHeight(), panelTab, panelRow );
         if ( mode == CHOOSE )
-        {
-            const char              *keys[3] = { "dorra", "corvin", "ione" };
-            std::vector<std::string> items;
-            for ( const char *key : keys ) items.push_back( tr( std::string( "choose." ) + key ) );
-            drawMenu( game->font(), tr( "menu.choose" ), tr( std::string( "choose." ) + keys[chosen] + ".about" ),
-                      items, chosen );
-        }
+            drawChoice( game->font(), chosen, GetScreenWidth(), GetScreenHeight() );
         else if ( mode == CONTROLS )
             drawControls( game->font(), chosen, waiting );
         else if ( mode == CARRY )
@@ -1940,7 +2059,7 @@ int runGame( const Options &o, Gfx &gfx )
             }
             items.push_back( TextFormat( tr( "carry.difficulty" ), difficultyName( settings.m_difficulty ) ) );
             items.push_back( tr( "menu.back" ) );
-            drawMenu( game->font(), "DARK CONCORDANCE", tr( "carry.title" ), items, chosen );
+            drawMenu( game->font(), SPACEOPERA_TITLE, tr( "carry.title" ), items, chosen );
         }
         else if ( mode == SLOTS )
         {
@@ -1953,7 +2072,7 @@ int runGame( const Options &o, Gfx &gfx )
                 items.push_back( line );
             }
             items.push_back( tr( "menu.back" ) );
-            drawMenu( game->font(), "DARK CONCORDANCE", tr( slotNew ? "menu.slots.new" : "menu.slots.load" ), items,
+            drawMenu( game->font(), SPACEOPERA_TITLE, tr( slotNew ? "menu.slots.new" : "menu.slots.load" ), items,
                       chosen );
         }
         else if ( mode == PHOTO )
@@ -1980,7 +2099,7 @@ int runGame( const Options &o, Gfx &gfx )
                                          : mode == OPTIONS ? std::string( tr( "menu.options" ) )
                                                            : std::string( difficultyName( settings.m_difficulty ) );
             std::vector<RowE> rows = menuRows( menuOf(), hasSave, plus, mode == TITLE && anySave() );
-            drawMenu( game->font(), mode == PAUSE ? tr( "menu.pause" ) : "DARK CONCORDANCE", subtitle.c_str(),
+            drawMenu( game->font(), mode == PAUSE ? tr( "menu.pause" ) : SPACEOPERA_TITLE, subtitle.c_str(),
                       rowTexts( rows, settings, saved.m_cycle ), chosen % (int)rows.size() );
             if ( mode == TITLE && !crashed.empty() )
             {
@@ -2052,7 +2171,7 @@ int main( int argc, char **argv )
         g_scriptDir = o.m_menuDir.empty() ? std::string( GetApplicationDirectory() ) : o.m_menuDir + "/";
     }
     SetConfigFlags( flags );
-    InitWindow( o.m_width, o.m_height, "DARK CONCORDANCE" );
+    InitWindow( o.m_width, o.m_height, SPACEOPERA_TITLE );
     // The window's icon (tools/make_icon.py), on every platform.
     Image icon = LoadImageFromMemory( ".png", IconPng, (int)sizeof( IconPng ) );
     if ( icon.data ) SetWindowIcon( icon );

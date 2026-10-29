@@ -26,10 +26,9 @@ using namespace play;
 namespace
 {
 
-/** @brief Choices that count for the night shift: a control core treated as someone, not as something. */
-const char *const Trust[] = { "cores.spared", "seren.taken",   "hesper.off",
-                              "kael.message", "brannt.spared", "foreman.spared" };
-constexpr int     TrustNeeded = 3;   ///< of the six, for Ilka to take the codes from the hero
+/** @brief Choices that count for LOTSE's trust: a machine (or a man) treated as someone, not as something. */
+const char *const Trust[] = { "name.lotse", "saat.awake", "lotse.respected", "jens.spared" };
+constexpr int     TrustNeeded = 2;   ///< of the four, for LOTSE to ask the Hanse itself (one: it withdraws)
 
 /** @brief The great choices in the order of the story: the card's title, then the flag of each way it went. */
 struct Choice
@@ -39,16 +38,12 @@ struct Choice
 };
 
 const Choice Choices[] = {
-    { "epi.t.cores", { "cores.spared" } },
-    { "epi.t.seren", { "seren.taken", "seren.off" } },
-    { "epi.t.hesper", { "hesper.off", "hesper.on" } },
-    { "epi.t.okafor", { "okafor.deal", "okafor.taken" } },
-    { "epi.t.arche", { "arche.wake", "arche.concord", "arche.hide" } },
-    { "epi.t.pell", { "pell.saved", "pell.stays" } },
-    { "epi.t.kael", { "kael.message", "kael.silent" } },
-    { "epi.t.hale", { "hale.ysolde", "hale.free", "hale.witness" } },
-    { "epi.t.brannt", { "brannt.spared", "brannt.cut" } },
-    { "epi.t.foreman", { "foreman.spared", "foreman.off" } },
+    { "epi.t.archive", { "archiv.spared", "archiv.broken" } },
+    { "epi.t.saat", { "saat.awake", "saat.off" } },
+    { "epi.t.jens", { "jens.spared", "jens.taken" } },
+    { "epi.t.copy", { "copy.used", "copy.kept" } },
+    { "epi.t.tiedemann", { "tiedemann.speaks", "tiedemann.arrested" } },
+    { "epi.t.gifts", { "gift.3", "gift.1" } },
 };
 
 constexpr float CardMin = 1.5f;    ///< seconds a card shows before it can be turned
@@ -92,7 +87,8 @@ void Game::loadStory()
     int trust = 0;
     for ( const char *t : Trust ) trust += m_fired.count( t ) ? 1 : 0;
     if ( trust >= TrustNeeded ) m_fired.insert( "trust" );
-    // Who is played (who sits at the table and who tells): "hero.dorra" and so on.
+    if ( trust >= 1 ) m_fired.insert( "trust1" );
+    // Who is played (who sits at the table and who tells): "hero.hedda" and so on.
     m_fired.insert( std::string( "hero." ) + heroKey( m_tale ? m_realHero : m_heroKind ) );
 }
 
@@ -186,7 +182,11 @@ void Game::drawFilm( int w, int h, float s )
 
 void Game::startEpilogue()
 {
-    m_ending = m_fired.count( "end.c" ) ? "c" : ( m_fired.count( "end.b" ) ? "b" : "a" );
+    // The ending from Hedda's vote and LOTSE's choice (the Hansetag's last talk): 1 accession, 2 wall, 3 charter,
+    // 4 the case of protection.
+    m_ending = "1";
+    for ( const char *e : { "2", "3", "4" } )
+        if ( m_fired.count( std::string( "end." ) + e ) ) m_ending = e;
     m_cards.clear();
     m_cards.push_back( { "epi.t.end." + m_ending, "epi.end." + m_ending } );
     // One card per great choice the hero made (a place not visited, a choice not met: none).
@@ -197,17 +197,23 @@ void Game::startEpilogue()
                 m_cards.push_back( { c.m_title, std::string( "epi." ) + way } );
                 break;
             }
-    if ( !m_fired.count( "cores.spared" ) && m_fired.count( "done.kernbank" ) )
-        m_cards.insert( m_cards.begin() + 1, { "epi.t.cores", "epi.cores.broken" } );
-    // The figures, by the ending: the hero and the other two, Unzu (who asks for a new name), Ysolde, the board.
+    // The figures, by the ending: the hero and the other two, LOTSE (by what it chose), Tiedemann, Lind, Merle,
+    // Ysolde (by how part 1 ended, where there is a card of its own).
     std::string hero = heroKey( m_heroKind );
     m_cards.push_back( { "hero." + hero, "epi." + hero + "." + m_ending } );
-    for ( const char *other : { "dorra", "corvin", "ione" } )
+    for ( const char *other : { "hedda", "kasimir", "malin" } )
         if ( hero != other )
             m_cards.push_back( { std::string( "hero." ) + other, std::string( "epi." ) + other + "." + m_ending } );
-    m_cards.push_back( { "epi.t.unzu", "epi.unzu." + m_ending } );
-    m_cards.push_back( { "epi.t.ysolde", "epi.ysolde." + m_ending } );
-    m_cards.push_back( { "epi.t.board", "epi.board." + m_ending } );
+    std::string chose = "withdrew";
+    for ( const char *c : { "citizen", "stored", "zaehler", "submitted" } )
+        if ( m_fired.count( std::string( "lotse." ) + c ) ) chose = c;
+    m_cards.push_back( { "epi.t.lotse", "epi.lotse." + m_ending + "." + chose } );
+    m_cards.push_back( { "epi.t.tiedemann", "epi.tiedemann." + m_ending } );
+    m_cards.push_back( { "epi.t.lind", "epi.lind." + m_ending } );
+    if ( m_fired.count( "merle.met" ) ) m_cards.push_back( { "epi.t.merle", "epi.merle." + m_ending } );
+    std::string variant = m_fired.count( "var.c" ) ? "c" : ( m_fired.count( "var.b" ) ? "b" : "a" );
+    std::string ysolde = "epi.ysolde." + m_ending + "." + variant;
+    m_cards.push_back( { "epi.t.ysolde", hasText( ysolde ) ? ysolde : "epi.ysolde." + m_ending } );
     m_card = 0;
     m_cardT = 0.0f;
 }
@@ -243,7 +249,8 @@ bool Game::updateEpilogue( float dt, GameInput &in )
             journal::win( "act4" );
             journal::win( "ending_" + m_ending );
             journal::win( std::string( "hero_" ) + heroKey( m_heroKind ) );
-            if ( journal::won( "ending_a" ) && journal::won( "ending_b" ) && journal::won( "ending_c" ) )
+            if ( journal::won( "ending_1" ) && journal::won( "ending_2" ) && journal::won( "ending_3" ) &&
+                 journal::won( "ending_4" ) )
                 journal::win( "all_endings" );
             m_finished = true;
         }

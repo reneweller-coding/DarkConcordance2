@@ -1,0 +1,16 @@
+# Tale: Kasimir's letters to Ebba (English, from the German). The map: assets/levels/tale_kasimir.txt.
+
+tale.kasimir.name  = Not Our Concern
+tale.kasimir.intro = Nineteen years before today. The patrol ship Not Our Concern, a year after the raid on the Good Hope.|Kasimir Thal, sniper of the border patrol, a hundred and ninety years old, has resigned. The Concordance does not hold it against him. It considers it a defect.|The ship's security wants to reset him. Dear Ebba, he writes later, I did not know you then.
+tk_a               = Dear Ebba. I didn't know you then. I only knew I didn't want to look through that scope any more.
+tk_b               = They call it resetting. You wake up and the doubt is gone. You're very balanced afterwards.
+tk_c               = White corridors. Everything clean. Nothing smells here, Ebba. You would have hated it.
+tk_d               = The boats lie aft. One of them flies to the Hanse. People still die there.
+tk_g               = Security at the hangar. They mean well. That's the worst of it.
+tk_e               = I left my copy behind. Dear Ebba: that was the first day I grew old.
+note.tk_1.title    = Service file Thal, K.
+note.tk_1          = Resignation submitted. Reason: "Not our concern was my concern." Assessment: defect of the loyalty bond. Recommendation: reset to the state before the operation.
+note.tk_2.title    = Operation log, a year earlier
+note.tk_2          = Lighter Good Hope boarded by skimmers. Order: observe, do not intervene. Executed. Sniper Thal reports: children aboard. Reply: not our concern.
+note.tk_3.title    = The first letter
+note.tk_3          = To someone I don't know yet: when you read this, I am old. I hope you laugh at me.

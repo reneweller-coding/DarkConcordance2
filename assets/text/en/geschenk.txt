@@ -1,0 +1,27 @@
+# geschenk (English, from the German). The map: assets/levels/geschenk.txt.
+
+l10.name               = The Gift
+l10.boss               = Nonviolent To The End
+l10.intro              = The habitat the Concordance gave the Hanse as a present: a cylinder thirty kilometres long. Four hundred thousand Hanseatics have already moved in.|A lake that arches over your head, waterfalls, rebuilt Hanse towns, a band of sun along the axis. Everything works. Nobody can be hurt here.
+l10_start              = A lake above our heads. And it doesn't rain down.
+l10_lake               = Rebuilt Hanse towns. Half-timbering, gables, window boxes. Prettier than the real ones.
+l10_happy              = The people here are happy. Really happy. That's the uncanny part.
+l10_note               = A note at the lock: "We carried you out. You are cordially invited to come back through the main entrance."
+l10_deep               = The maintenance spine. The Kollegium's node sits here.
+l10_hall               = The node. And the holding drones are gathering.
+l10_gentle             = Nonviolent To The End. He talks. All the time. And he means every word.
+l10_end                = The node is open. It names the Seed Site. And Merle lives three streets away.
+note.l10_welcome.title = Letter of welcome
+note.l10_welcome       = Dear new neighbours! Your house will get to know you, if you allow it. It remembers nothing you do not want it to. Everything else is up to you. We wish you a long life. A very long one.
+note.l10_house.title   = House log
+note.l10_house         = Resident M. E. drinks fennel in the evening. Permission to remember: granted. Question of consent to a copy: not asked (resident requested time to think).
+me1                    = Mum? You broke in.
+me1_a                  = I rang the bell.
+me2                    = At three in the morning. Through the maintenance shaft. (She laughs against her will and makes tea. The kettle switches itself off before the water boils, exactly right for the blend.)
+me2_a                  = Does the kettle know which tea you drink?
+me3                    = The kettle knows nothing, Mum. The house knows. And it asks before it remembers anything. I study marine biology. I have friends. I sleep. I'm happy here. Why is that a betrayal to you?
+me3_a                  = It isn't a betrayal. I only miss that someone can say no. And that it counts.
+me4                    = I can say no here.
+me4_a                  = And what happens then?
+me5                    = Then the house asks whether it should make me a different tea. – What are you actually looking for here?
+me5_a                  = A flaw. I just have to find it.

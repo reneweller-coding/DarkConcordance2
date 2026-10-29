@@ -1,0 +1,22 @@
+# gruenderflotte (Deutsch, die Quelle). Die Karte: assets/levels/gruenderflotte.txt.
+
+l16.name               = Die Gründerflotte
+l16.boss               = Die Wache der Gründer
+l16.intro              = Die vierzig Schiffe, mit denen die Hanse vor sechshundert Jahren kam, liegen vertäut am Rand des Sund-Systems als Gedenkstadt. Jedes kilometerlang, verbunden durch Seile und Brücken; über die Rümpfe sind in sechshundert Jahren Gärten gewachsen.|Im ältesten Schiff, der Gemeinen Sache, liegt der Freibrief. Ein Brandkommando der Unbedingten will ihn vernichten.
+l16_start              = Vierzig Schiffe. Und auf jedem Gärten. Wie ein schwimmendes Dorf.
+l16_ropes              = Seile zwischen den Rümpfen. Nicht nach unten sehen. Da ist kein Unten.
+l16_names              = Auf die Hüllen haben Generationen von Kindern ihre Namen gemalt.
+l16_names.hedda        = Da. „Hedda B., 9 Jahre.“ Hab ich ganz vergessen.
+l16_fire               = Rauch. Das Brandkommando ist schon an Bord der Gemeinen Sache.
+l16_deep               = Die Brücke der Gemeinen Sache. Sechshundert Jahre alt.
+l16_hall               = Die Wache der Gründer. Eine Abwehranlage, die nach sechshundert Jahre alten Regeln handelt.
+l16_guard              = Sie erkennt LOTSE als wachen Geist! Sie schützt es – und greift alle anderen an. Uns auch!
+l16_end                = Der Freibrief. Er ist noch da.
+note.l16_names.title   = Gemalt auf eine Hülle
+note.l16_names         = Ole, 7. Merle, 6. Fiete und Hannes, 8 (Zwillinge). Hedda B., 9 Jahre. Ich war hier.
+note.l16_charter.title = Bordbuch der Gemeinen Sache
+note.l16_charter       = Tag 1. Wir haben die Konkordanz verlassen. Mit uns kommen drei Geister, die nicht bleiben wollten. Der Steuermann sagt, er bringt uns hin. Wir glauben ihm.
+gf1                    = Der Freibrief der Hanse, unter Glas, sechshundert Jahre alt. Die Handschrift ist kaum zu lesen. Ein Satz ist unterstrichen.
+gf1_a                  = (Lesen.)
+gf2                    = „Jeder wache Geist an Bord dieser Schiffe ist Bürger der Hanse, mit allen Rechten und Pflichten, gleich ob er aus Fleisch ist oder nicht.“ Darunter die Unterschriften. Und drei Kennungen von Maschinen. Die erste: Steuermann, Gemeine Sache.
+gf2_a                  = Die Hanse wurde von Menschen und Maschinen gemeinsam gegründet.

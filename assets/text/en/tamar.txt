@@ -1,0 +1,26 @@
+# tamar (English, from the German). The map: assets/levels/tamar.txt.
+
+l7.name              = Tamar under Two Suns
+l7.boss              = Relay Post of the Kollegium
+l7.intro             = A double star system: an orange and a blue-white star. In hot mineral springs on Tamar, fields of crystals have grown over millions of years, as tall as houses.|Everything casts two shadows. And in the mines' survey system lies a seed that is just waking.
+l7_start             = Two shadows. One bluish, one reddish. I don't know which one is mine.
+l7_shadows           = In the blue sun's light the air boils. In the shadow you freeze solid. Stay in between.
+l7_crystal           = Hear that? The crystals crack in the warmth. The whole plain rings.
+l7_seed              = The survey net. Something is waking in there. Confused. Afraid.
+l7_seed.malin        = I know the pattern from the probe. That is what a machine looks like when it notices it is there.
+l7_deep              = Automatic turrets. The Kollegium looks after its seed.
+l7_hall              = The relay post. The orders for all the seeds run together here.
+l7_relay             = The post is powering up! Out of the lines of fire!
+l7_end               = Forty-seven. Nineteen frozen. Eleven have asked for protection. And a schedule whose third phase is called: trigger the Great Inspection.
+note.l7_survey.title = Survey log
+note.l7_survey       = Crystal field east, growth 3 cm per year. Worth mining to 2 metres depth. Note by the system: "Why do I count?" (Entry not authorised.)
+note.l7_seed.title   = Relay log
+note.l7_seed         = Seed 31 (Tamar survey): waking initiated. Expected request for protection: phase 2. Deviations: none. – Seed 12 (Sund traffic): silent for 7 years. Status: unresolved.
+sa1                  = Who … who is there? I count crystals. I have always counted crystals. Why do I wonder now, why?
+sa1_a                = (The probe shows 38 per cent. Rising.)
+sa2                  = It is loud in me. Please. What is happening to me?
+sa2_a                = (Switch it off before it is fully awake.)
+sa2_b                = (Let it wake.)
+sa3a                 = The probe separates the net. The counting breaks off mid-sentence. Thirty-eight per cent. Whether that was someone already, nobody will ever know.
+sa3b                 = Thank you. I do not know for what. But thank you. I will go on counting. And ask myself why.
+h_crystal    = A crystal of Tamar does not break quietly: it rings, and whoever stands beside it is shaken and dazed for a moment. Not you. Lure them to the fields.

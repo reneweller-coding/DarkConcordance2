@@ -1,0 +1,57 @@
+# Erzählung: Heddas Hafenlied. Achtzehn Jahre vor heute, Sund, die Speicherstadt: Heddas erste Nachtschicht, sechzehn
+# Jahre alt, in der Gang ihres Großvaters. Der Kran Lange Grete reißt sich los, Diebe nutzen das Durcheinander. Am Ende
+# singt der Großvater das Lied, das Hedda seitdem singt, laut und falsch.
+
+name     tale.hedda.name
+act      tale.title
+intro    tale.hedda.intro
+teller   hedda
+grade    0.5 1.08 0.05 0.25 1.0 1.0 0.92
+gravity  2.6
+space    1
+fog      0.0015 0.006 0.4 0.8
+fogcolor 0.003 0.003 0.004
+ambient  0.08 0.08 0.09 0.04 0.045 0.05
+walls    5.5
+sky      nebula
+star     3000 -6000 -9000 3600
+faction  security
+bossvariant 7
+bossname tale.hedda.boss
+area     0
+next     annabrock.txt
+gate     bossdead
+ambience transport
+music    speicherstadt
+bossmusic boss_h
+walltex  container containers
+walltex  cargo containers
+
+genrooms      11
+genside       3
+gensize       10 15 9 13
+gentheme      container cargo yard container
+genoutdoor    container yard
+genstarttheme cargo
+genarenatheme yard
+genarena      taxator
+genvoid       1
+genpack       ETT     1.6
+genpack       ***     1.2
+genpack       EEE     1
+gendensity    0.85
+genelite      0.2
+gennote       note.th_1 note.th_2
+
+[lines]
+th_a | a         | hero
+th_b | b         | hero
+th_c | c         | hero
+th_d | d         | hero
+th_g | g         | hero
+th_s | bossstart | hero
+th_e | bossdead  | hero
+
+[hints]
+h_jump | a
+h_stim | hurt

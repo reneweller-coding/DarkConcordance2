@@ -1,0 +1,17 @@
+# sund2 (Deutsch, die Quelle). Die Karte: assets/levels/sund2.txt.
+
+l18.name                  = Sund im Ausnahmezustand
+l18.boss                  = Kontrollpunkt mit Sondenbogen
+l18.intro                 = Zurück in Sund. Der Ring liegt im Notlicht. Über ihm hängen die Schutzschiffe der Konkordanz wie weiße Laternen und bieten Strom an.|Manche Habitate haben angenommen und leuchten, andere haben abgelehnt und sind dunkel. Von außen ist Sund ein Schachbrett aus Hell und Dunkel.|Tiedemann will vor der Abstimmung das Archiv vernichten. Die Sprecherin hat einen außerordentlichen Hansetag einberufen und einen Losrat ziehen lassen. Unter den 101 Namen: Hedda Brock.
+l18_start                 = Sund. Dunkel, wo es früher laut war.
+l18_chess                 = Ein Habitat hell, eins dunkel. Wer Strom von der Konkordanz nimmt, hat Licht.
+l18_queue                 = Schlangen vor den Medizinstationen. Sie stehen seit Stunden. Keiner beschwert sich.
+l18_soup                  = Die Letzte Schicht verteilt Suppe. Gekocht mit Strom aus einem Konkordanzkabel. Ottla hat nichts dazu gesagt.
+l18_deep                  = Kontrollpunkte. Sondenbögen. Wenn LOTSE da durchgeht, schlägt es an.
+l18_hall                  = Der letzte Kontrollpunkt vor der Prüfstelle.
+l18_arch                  = Der Sondenbogen! LOTSE, bleib zurück!
+l18_end                   = Durch. Die Prüfstelle wartet.
+note.l18_queue.title      = Zettel in der Schlange
+note.l18_queue            = Nummer 4.112. Bitte warten Sie, Sie werden aufgerufen. Alle werden behandelt. Alle. – Ihre Schutzmission
+note.l18_checkpoint.title = Dienstanweisung
+note.l18_checkpoint       = Jedes Gerät mit eigenem Rechenkern durch den Bogen. Ab 40 Prozent festhalten, ab 70 abschalten. Im Zweifel: abschalten. Gezeichnet: Tiedemann.

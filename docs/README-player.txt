@@ -1,11 +1,13 @@
-DARK CONCORDANCE
-================
+DARK CONCORDANCE II – SCHUTZPFLICHT
+===================================
 
 Deutsch
 -------
-Ein dunkles Space-Opera-Action-Rollenspiel: drei Helden, vier Akte, ein Prolog, drei Enden.
+Ein dunkles Space-Opera-Action-Rollenspiel, der zweite Teil von DARK CONCORDANCE: ein Prolog aus drei Blickwinkeln,
+drei Helden, vier Akte, vier Erzählungen, vier Enden. Ein durchgespielter erster Teil auf demselben Rechner wird
+erkannt; den ersten Teil muss man nicht kennen.
 
-Starten:  Windows: DarkConcordance.exe.  Linux / Steam Deck: ./DarkConcordance (ohne Steam: aus dem Ordner starten;
+Starten:  Windows: DarkConcordance2.exe.  Linux / Steam Deck: ./DarkConcordance2 (ohne Steam: aus dem Ordner starten;
           als Nicht-Steam-Spiel in Steam hinzufügen geht auch).
           Der Ordner "assets" muss neben dem Programm liegen. Das Handbuch liegt als Handbuch.pdf bei.
 
@@ -16,15 +18,15 @@ Steuerung (Tastatur und Maus / Gamepad):
   Laufen            WASD oder Pfeiltasten / linker Stick
   Schießen, Schlag  linke Maustaste / rechter Trigger
   Springen          Leertaste / A
-  Ausweichrolle     Strg / Klick des linken Sticks
+  Ausweichen       Strg / Klick des linken Sticks
   Spezialfähigkeit  F / B          Fähigkeiten 2 und 3: R, G / Schultertasten
   Stim              Q / Y          Benutzen, reden: E / A in Reichweite
-  Ausrichtung halten (Dorra: Schild)  Umschalt / linker Trigger
+  Ausrichtung halten (Hedda: Schild, Malin: Störnetz)  Umschalt / linker Trigger
   Karte M, Inventar I, Charakter C, Fotomodus P, Pause Esc / Start
   Alles lässt sich unter "Optionen > Tastenbelegung" ändern.
 
-Spielstände, Einstellungen und das Spielprotokoll liegen unter %APPDATA%\DarkConcordance (Windows) bzw.
-~/.local/share/DarkConcordance (Linux). Vier Speicherplätze; wer das Spiel durch hat, kann den fertigen Helden in einen
+Spielstände, Einstellungen und das Spielprotokoll liegen unter %APPDATA%\DarkConcordance2 (Windows) bzw.
+~/.local/share/DarkConcordance2 (Linux). Vier Speicherplätze; wer das Spiel durch hat, kann den fertigen Helden in einen
 neuen Lauf mitnehmen (auch auf einer anderen Schwierigkeit).
 
 Systemanforderungen: Windows 10/11 oder Linux (glibc 2.35 oder neuer, z. B. Ubuntu 22.04, SteamOS), OpenGL 3.3,
@@ -35,10 +37,11 @@ darauf hin.
 
 English
 -------
-A dark space opera action role-playing game: three heroes, four acts, a prologue, three endings. German and English
-(menu, subtitles, voices).
+A dark space opera action role-playing game, the second part of DARK CONCORDANCE: a prologue from three sides, three
+heroes, four acts, four tales, four endings. German and English (menu, subtitles, voices). A finished first part on
+the same computer is recognised; you need not know the first part.
 
-Start:    Windows: DarkConcordance.exe.  Linux / Steam Deck: ./DarkConcordance (or add it to Steam as a non-Steam
+Start:    Windows: DarkConcordance2.exe.  Linux / Steam Deck: ./DarkConcordance2 (or add it to Steam as a non-Steam
           game). The "assets" folder must stay beside the program. The manual comes along as Manual.pdf.
 
           Windows warns on the first start ("Windows protected your PC") because the game is not signed: "More
@@ -48,14 +51,14 @@ Controls (keyboard and mouse / gamepad):
   Move              WASD or the arrows / left stick
   Shoot, strike     left mouse button / right trigger
   Jump              Space / A
-  Dodge roll        Ctrl / click of the left stick
+  Dodge             Ctrl / click of the left stick
   Special           F / B          Skills 2 and 3: R, G / shoulder buttons
   Stim              Q / Y          Use, talk: E / A when in reach
-  Hold the facing (Dorra: shield)  Shift / left trigger
+  Hold the facing (Hedda: shield, Malin: jamming net)  Shift / left trigger
   Map M, inventory I, character C, photo mode P, pause Esc / Start
   Everything can be rebound under "Options > Controls".
 
-Saves, settings and the play log are in %APPDATA%\DarkConcordance (Windows) or ~/.local/share/DarkConcordance
+Saves, settings and the play log are in %APPDATA%\DarkConcordance2 (Windows) or ~/.local/share/DarkConcordance2
 (Linux). Four save slots; a hero who has finished the game can be carried into a new run (on another difficulty
 too).
 
@@ -66,5 +69,5 @@ If the game crashes, a report is written to crashes/ in the save folder, and the
 
 Licence
 -------
-DARK CONCORDANCE is free software under the GNU Affero General Public License 3.0 (LICENSE). What it is made from
+DARK CONCORDANCE II is free software under the GNU Affero General Public License 3.0 (LICENSE). What it is made from
 and the licences of those parts are in CREDITS.txt.

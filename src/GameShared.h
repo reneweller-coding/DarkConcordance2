@@ -22,7 +22,7 @@ namespace spaceopera
 namespace play
 {
 
-// Corvin and his rifle.
+// Kasimir and his rifle.
 constexpr float RunSpeed = 4.2f;
 constexpr float GroundAccel = 22.0f;
 constexpr float AirAccel = 7.0f;
@@ -50,13 +50,14 @@ constexpr float SawHp = 26.0f;
 constexpr float BomberHp = 30.0f;
 constexpr float TaxatorHp = 4500.0f;
 constexpr float ShellHp = 85.0f;
-// Dorra.
-constexpr float DorraSpeed = 3.9f;
-constexpr float DorraJump = 4.0f;
-constexpr float DorraHp = 140.0f;
+// Hedda.
+constexpr float HeddaSpeed = 3.9f;
+constexpr float HeddaJump = 4.0f;
+constexpr float HeddaHp = 140.0f;
 constexpr float SwingDamage = 30.0f;   ///< forehand and backhand
 constexpr float SlamDamage = 58.0f;    ///< the overhead blow and its blast bolt
 constexpr float BoltDamage = 55.0f;    ///< a thrown blast bolt (more on the press's parts)
+constexpr float MineWait = 12.0f;      ///< how long Kasimir's sticky mine waits on the ground
 constexpr float BoltCooldown = 1.6f;
 // The ship.
 constexpr float ThrustPeak = 6.5f;   ///< sideways push of a dodge (m/s²)
@@ -77,7 +78,7 @@ enum SurfE
     S_CRATE,
     S_BOX,       ///< corrugated container steel
     S_HULL,      ///< the ship's bulkheads
-    S_DORRA,     ///< Dorra's old mining suit
+    S_DORRA,     ///< Hedda's old mining suit
     S_BOARDER,   ///< the boarders' red-black plates
     S_CLOTH,     ///< refugees' clothes (three colours) and Ilka's
     S_CLOTH2,
@@ -89,8 +90,8 @@ enum SurfE
     S_CLOTH4,       ///< more clothes for a crowd: a faded red
     S_CLOTH5,       ///< and a worker's blue
     S_SKIN,         ///< faces (the hero bare-headed)
-    S_HAIR,         ///< Corvin's dark hair
-    S_HAIR2,        ///< Dorra's red hair
+    S_HAIR,         ///< Kasimir's dark hair
+    S_HAIR2,        ///< Hedda's red hair
     S_HAIR3,        ///< grey hair (Ysolde)
     S_GUARD,        ///< the market guards' blued plates
     S_TAXATOR,      ///< the Taxator's brass
@@ -105,7 +106,7 @@ enum SurfE
     S_FOREMAN,      ///< the foreman's crane walker: rust orange
     S_VARN,         ///< Ysolde's frame: violet
     S_MENDER,       ///< the computing moon's maintenance robots: white
-    S_IONE,         ///< Ione's maintenance suit: grey-blue
+    S_IONE,         ///< Malin's maintenance suit: grey-blue
     S_COUNT
 };
 
@@ -246,7 +247,7 @@ inline float toughness( DifficultyE d )
     return d == DifficultyE::EASY ? 0.75f : d == DifficultyE::HARD ? 1.3f : d == DifficultyE::NIGHTMARE ? 1.9f : 1.0f;
 }
 
-/** @brief How hard Corvin is hit, by difficulty. */
+/** @brief How hard Kasimir is hit, by difficulty. */
 inline float harm( DifficultyE d )
 {
     return d == DifficultyE::EASY ? 0.55f : d == DifficultyE::HARD ? 1.35f : d == DifficultyE::NIGHTMARE ? 1.7f : 1.0f;

@@ -89,6 +89,9 @@ void Game::buildRing()
     // and along both edges the rim walls' grey. It repeats eight times round the ring.
     const int W = 2048, H = 512;
     Image     img = GenImageColor( W, H, BLANK );
+    // A free port's ring ("ringstyle city"): roofs in brick, slate, teal and ochre close together, harbour basins
+    // with their quays, now and then a park.
+    bool city = m_level.word( "ringstyle" ) == "city";
     Color    *px = (Color *)img.data;
     for ( int y = 0; y < H; ++y )
         for ( int x = 0; x < W; ++x )
@@ -107,7 +110,16 @@ void Game::buildRing()
             float    river = fabsf( fbm( u * 1.5f, v * 1.5f, 24, 4 ) - 0.5f );
             unsigned field = (unsigned)( x / 14 ) * 2654435761u ^ (unsigned)( y / 10 ) * 40503u;
             field = ( field ^ ( field >> 15 ) ) * 2246822519u;
-            if ( sea < 0.36f )
+            if ( city && sea < 0.3f )
+                c = ( x % 24 < 2 || y % 40 < 2 ) ? Color{ 150, 150, 140, 255 } : Color{ 26, 56, 84, 0 };
+            else if ( city && wood < 0.62f )
+            {
+                static const Color Roofs[6] = { { 156, 64, 46, 255 },  { 72, 80, 92, 255 },   { 60, 118, 124, 255 },
+                                                { 186, 140, 70, 255 }, { 196, 186, 166, 255 }, { 120, 60, 70, 255 } };
+                bool lane = ( x % 18 ) < 2 || ( y % 14 ) < 2;
+                c = lane ? Color{ 90, 84, 78, 0 } : Roofs[( field >> 9 ) % 6];
+            }
+            else if ( sea < 0.36f )
                 c = Color{ 30, 62, 98, 0 };
             else if ( sea < 0.385f )
                 c = Color{ 190, 176, 130, 0 };
@@ -239,6 +251,21 @@ void Game::loadAct34()
             m_spinners.push_back( t.m_pos );
             m_level.m_props.push_back( { t.m_pos, 1.4f } );
         }
+        if ( t.m_name == "arch" && (int)m_arches.size() < (int)m_level.num( "arches" ) )
+        {
+            // A probe arch across the way: it spans the narrower side of where it stands.
+            auto run = [&]( int dr, int dc )
+            {
+                int n = 0;
+                for ( int k = 1; k <= 6 && m_level.walkable( t.m_row + dr * k, t.m_col + dc * k ); ++k ) ++n;
+                return n;
+            };
+            bool    alongX = run( 0, 1 ) + run( 0, -1 ) <= run( 1, 0 ) + run( -1, 0 );
+            Vector3 side = alongX ? Vector3{ 1.3f, 0.0f, 0.0f } : Vector3{ 0.0f, 0.0f, 1.3f };
+            m_arches.push_back( { t.m_pos, alongX } );
+            m_level.m_props.push_back( { Vector3Add( t.m_pos, side ), 0.3f } );
+            m_level.m_props.push_back( { Vector3Subtract( t.m_pos, side ), 0.3f } );
+        }
         if ( t.m_name == "evidence" && (int)m_evidence.size() < evidence )
         {
             // A terminal standing free: the freight papers on it, until the cleaners get there.
@@ -258,6 +285,20 @@ void Game::loadAct34()
     for ( size_t i = 0; i < m_evidence.size(); ++i )
         m_evidence[i].m_deadline =
             first + ( last - first ) * ( m_evidence.size() > 1 ? (float)i / ( m_evidence.size() - 1 ) : 0.0f );
+    if ( !m_arches.empty() )
+    {
+        std::string at;
+        for ( const Arch &a : m_arches ) at += TextFormat( " %.0f,%.0f", a.m_pos.x, a.m_pos.z );
+        TraceLog( LOG_WARNING, "ARCHES: %d at%s", (int)m_arches.size(), at.c_str() );
+        // A probe arch: two posts and a lintel along x, and a lit band for the scan.
+        MeshBuilder arch;
+        for ( float x : { -1.3f, 1.3f } ) arch.box( place( { x, 1.3f, 0.0f } ), { 0.18f, 1.3f, 0.22f } );
+        arch.box( place( { 0.0f, 2.75f, 0.0f } ), { 1.5f, 0.16f, 0.26f } );
+        m_archMesh = arch.build().front();
+        MeshBuilder band;
+        band.box( place( { 0.0f, 0.0f, 0.0f } ), { 1.12f, 0.03f, 0.05f } );
+        m_archBand = band.build().front();
+    }
     if ( !m_spinners.empty() )
     {
         MeshBuilder spin;
@@ -318,6 +359,41 @@ void Game::loadAct34()
         m_people.push_back( q );
         m_blocked.insert( r * m_level.cols() + c );
         if ( (int)m_people.size() >= crowd ) break;
+    }
+}
+
+void Game::roughness( Vector3 at, float radius )
+{
+    if ( m_level.num( "riot", 0.0f ) <= 0.0f || m_time - m_roughAt < 1.5f ) return;
+    for ( Person &q : m_people )
+    {
+        if ( q.m_fear != -3 || Vector2Distance( { q.m_pos.x, q.m_pos.z }, { at.x, at.z } ) > radius + 0.7f ) continue;
+        q.m_startle = 1.0f;
+        m_roughAt = m_time;
+        ++m_rough;
+        fire( "rough" );
+        if ( m_rough % 3 != 0 ) return;
+        fire( "riot" );
+        summonSquad();
+        return;
+    }
+}
+
+void Game::summonSquad()
+{
+    // The militia comes in harder: three of them, out of the hero's sight, a dozen metres off.
+    for ( int tries = 0; tries < 40; ++tries )
+    {
+        float   a = rnd() * 2.0f * PI;
+        Vector3 p = Vector3Add( m_pos, { sinf( a ) * 11.0f, 0.0f, cosf( a ) * 11.0f } );
+        int     r, c;
+        m_level.cellOf( p, r, c );
+        if ( !m_level.walkable( r, c ) || m_blocked.count( r * m_level.cols() + c ) ) continue;
+        p = m_level.centre( r, c );
+        for ( int k = 0; k < 3; ++k )
+            m_summons.push_back( { k == 0 ? FoeE::SHIELD : ( k == 1 ? FoeE::GUNNER : FoeE::BATON ),
+                                   Vector3Add( p, { ( rnd() - 0.5f ) * 1.5f, 0.0f, ( rnd() - 0.5f ) * 1.5f } ) } );
+        return;
     }
 }
 
@@ -458,6 +534,28 @@ void Game::updateAct34( float dt, GameInput &in )
                 }
             }
         }
+    }
+
+    // Probe arches: whoever walks through one sets it off and a squad comes; Malin knows the probes and fools them.
+    for ( Arch &a : m_arches )
+    {
+        float d = Vector2Distance( { m_pos.x, m_pos.z }, { a.m_pos.x, a.m_pos.z } );
+        if ( a.m_state == 0 && d < 9.0f && !m_fired.count( "archnear" ) ) fire( "archnear" );
+        if ( a.m_state != 0 || d > 2.4f || m_dead ) continue;
+        if ( m_heroKind == HeroE::MALIN )
+        {
+            a.m_state = 2;
+            m_toast = tr( "hud.archfooled" ), m_toastColor = { 140, 190, 255, 255 }, m_toastTimer = 2.5f;
+            fire( "archfooled" );
+            TraceLog( LOG_WARNING, "ARCH: fooled at %.0f,%.0f", a.m_pos.x, a.m_pos.z );
+            continue;
+        }
+        a.m_state = 1;
+        m_toast = tr( "hud.archalarm" ), m_toastColor = { 255, 90, 70, 255 }, m_toastTimer = 2.5f;
+        m_audio.play( SfxE::KLAXON, a.m_pos, m_camTarget, 0.6f );
+        fire( "archalarm" );
+        TraceLog( LOG_WARNING, "ARCH: alarm at %.0f,%.0f", a.m_pos.x, a.m_pos.z );
+        summonSquad();
     }
 
     // Evidence: what was read is kept; what the cleaners reach first is wiped.
@@ -738,6 +836,24 @@ void Game::poseAct34( std::vector<Drawable> &out )
                 beam ? Vector4{ 30.0f, 18.0f, 10.0f, 0.0f } : Vector4{ 8.0f * pulse, 0.6f * pulse, 0.3f * pulse, 0.0f };
             out.push_back( d );
         }
+    }
+    // Probe arches, and their scan going up and down (green; red once sounded, faster; blue when fooled).
+    for ( const Arch &a : m_arches )
+    {
+        Matrix   turn = a.m_alongX ? MatrixIdentity() : MatrixRotateY( PI * 0.5f );
+        Drawable arch;
+        arch.m_mesh = m_archMesh;
+        arch.m_surface = S_HAZARD;
+        arch.m_transform = MatrixMultiply( turn, MatrixTranslate( a.m_pos.x, a.m_pos.y, a.m_pos.z ) );
+        out.push_back( arch );
+        float up = 0.25f + 2.2f * ( 0.5f + 0.5f * sinf( m_time * ( a.m_state == 1 ? 6.0f : 2.0f ) ) );
+        arch.m_mesh = m_archBand;
+        arch.m_surface = S_GLOW;
+        arch.m_emissive = a.m_state == 1   ? Vector4{ 30.0f, 3.0f, 2.0f, 0.0f }
+                          : a.m_state == 2 ? Vector4{ 4.0f, 10.0f, 30.0f, 0.0f }
+                                           : Vector4{ 4.0f, 24.0f, 8.0f, 0.0f };
+        arch.m_transform = MatrixMultiply( turn, MatrixTranslate( a.m_pos.x, a.m_pos.y + up, a.m_pos.z ) );
+        out.push_back( arch );
     }
     // Centrifuges turning.
     for ( const Vector3 &sp : m_spinners )

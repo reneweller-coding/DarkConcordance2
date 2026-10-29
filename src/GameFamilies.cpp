@@ -1420,6 +1420,11 @@ void Game::creatureDown( Foe &f, bool drops )
 
 // ------------------------------------------------------------------------------------------------- the gifts
 
+float Game::wardMax( const Foe &f ) const
+{
+    return f.m_hpMax * ( f.m_elite >= 2 ? 0.15f : 0.35f );
+}
+
 bool Game::wardTakes( Foe &f, float &amount )
 {
     // A shielded champion's shield takes the hit first.
@@ -1444,9 +1449,11 @@ void Game::updateGifts( Foe &f, int index, float dt, float dist, Vector3 dir )
     if ( !f.m_elite ) return;
     f.m_giftT -= dt;
     f.m_wardT += dt;
-    // The shield comes back once nothing has hit it for a while.
-    if ( hasGift( f, SHIELDED ) && f.m_wardT > 3.0f )
-        f.m_ward = fminf( f.m_hpMax * 0.35f, f.m_ward + f.m_hpMax * 0.05f * dt );
+    // The shield comes back once nothing has hit it for a while; a guardian's or a leader's (seven times a champion's
+    // health) is smaller and slower, or a hero who must cool down never gets through it.
+    bool big = f.m_elite >= 2;
+    if ( hasGift( f, SHIELDED ) && f.m_wardT > ( big ? 5.0f : 3.0f ) )
+        f.m_ward = fminf( wardMax( f ), f.m_ward + f.m_hpMax * ( big ? 0.012f : 0.05f ) * dt );
     // Icy: the cold round it chills the hero.
     if ( hasGift( f, ICY ) && dist < 4.0f )
     {

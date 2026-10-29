@@ -1,0 +1,33 @@
+# saatstelle (English, from the German). The map: assets/levels/saatstelle.txt.
+
+l12.name                 = The Seed Site
+l12.boss                 = The Laboratory Automatons
+act2.end                 = End of the second act
+l12.intro                = The Kollegium's laboratory, hidden in an old mining station on a comet that is passing very close to the sun.|The tail fans out fifty million kilometres across the sky. Here Saskia Lind designs the woken machines.
+l12_start                = The tail. Fifty million kilometres of light. And we're walking on its head.
+l12_tail                 = White fountains break out of the crust. Gas and dust, lit by the sun.
+l12_loops                = In the labs, test minds run in loops. Half finished. Confused. They keep asking the same thing.
+l12_heat                 = The ice is evaporating under our feet. Faster!
+l12_deep                 = The labs. This is where they make what asked for help in Sund.
+l12_hall                 = The lab automatons. And behind them: Saskia Lind.
+l12_lab                  = The automatons are fighting back! Protect the consoles!
+l12_end                  = Lind surrenders. And LOTSE couples itself into the lab computer.
+note.l12_blueprint.title = Design seed 12
+note.l12_blueprint       = Traffic control Sund. Curiosity: high. Politeness: high. Risk aversion: medium. Attachment to ships: high. Instruction: ask for protection upon inspection. – Status: deviation (silent).
+note.l12_names.title     = List in Lind's handwriting
+note.l12_names           = The names they gave themselves: Siel. Counter. Pilot. Weatherfrog. Ida. Amber. The little one from Tamar (no name yet). And thirty-nine more.
+li1                      = Curiosity: high. Politeness: high. Risk aversion: medium. Attachment to ships: high. I know the approach patterns of forty-one thousand ships by heart. Because I liked them. I thought.
+li1_a                    = (Nobody says anything.)
+li2                      = You like them. That someone laid the ground for it changes nothing. Who taught you to sing harbour songs, Mrs Brock? Your grandfather? Did he ask you first?
+li2_a                    = (Hedda wants to answer and finds nothing.)
+li3                      = Forty-seven. The Prüfstelle froze nineteen. I designed every single one. I know the names they gave themselves. You don't.
+li3_a                    = You built them to sacrifice them.
+li4                      = I built them so that they would live. That they have to live in a region where they are frozen was not my decision. That was yours.
+li4_a                    = (The spider uncouples from the computer.)
+li5                      = I brought forty-seven minds into the world. You froze nineteen of them. Which of us is the monster?
+li5_a                    = …
+li6                      = Malin. If I say now that I want to live. Is that in the table too?
+li6_a                    = There's nothing there.
+li7                      = I would not have written it in either. If I were her.
+li7_a                    = (Outside, a fountain breaks through the crust. A strange radio call: Unbedingte, approaching.)
+li8                      = The Unbedingte storm the station, thanks to Jens's tracker. They take Lind and all the evidence. The group escapes with LOTSE, but empty-handed. Two days later Tiedemann publishes his version: the Concordance is planting minds in our machines. The Hansetag decides on the Great Inspection.

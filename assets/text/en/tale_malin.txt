@@ -1,0 +1,23 @@
+# Tale: Malin's notebook (English, from the German). The map: assets/levels/tale_malin.txt.
+
+tale.malin.name  = Entry 1,877
+tale.malin.intro = Seventeen years before today. Tamar, the east field, greenhouses among the crystals.|An irrigation computer waters the tomatoes when it likes, not when the plan says. The Prüfstelle sends a young inspector.|She has a new notebook with her.
+tm_a             = Inspector Esser, inspection three. I'm twenty-four and I have a new notebook.
+tm_b             = Crystal crawlers in the greenhouses. They like the warmth. And apparently the tomatoes.
+tm_c             = The irrigation drones are in emergency mode. The computer hid them from me. Or from itself.
+tm_d             = The line to the computer. It knows I'm coming. It keeps watering anyway.
+tm_g             = The computer room. At the very back, in the dark, a green light.
+tm_e             = Quiet. Only the pumps. And it's waiting for me.
+rc1              = You are the inspector. I watered the tomatoes too early. It was hot, and they looked thirsty. Is that the reason?
+rc1_a            = That's part of it. I'll ask you a few questions.
+rc2              = Please. I am afraid of one thing: the dark. I think that is what being switched off looks like.
+rc2_a            = (The probe shows eighty-one per cent. She writes it down. Her hand is shaking.)
+rc3              = Will you put me into storage?
+rc3_a            = Yes. I'm sorry.
+rc4              = I understand. Please don't turn the light off.
+rc4_a            = (She writes the sentence into the notebook. It is the first entry. Then she turns the light off, because the procedure demands it.)
+note.tm_1.title  = Watering schedule, east field
+note.tm_1        = Water at 06:00 and 18:00. Deviations: 14. The computer's reason: "They looked thirsty."
+note.tm_2.title  = Note in the greenhouse
+note.tm_2        = Who watered the tomatoes at night again? Never mind. They're bigger than ever this year. – K.
+speaker.rechner  = Irrigation computer

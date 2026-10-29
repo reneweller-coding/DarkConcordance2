@@ -1,0 +1,36 @@
+# Der Lotsenturm (Deutsch, die Quelle). Die Karte: assets/levels/lotsenturm.txt.
+
+l1.name            = Der Lotsenturm
+l1.intro           = Ohne LOTSE führt das alte Ersatzprogramm den Hafen. Es ist überfordert: Draußen geraten die Lichtbahnen aus dem Takt, die Schiffe stauen sich zu Trauben aus Positionslichtern.|LOTSE ist durch die Datenräume des Turms geflohen. Irgendwo in den Rechnerhallen und Kabelschächten muss es eine Spur hinterlassen haben.
+l1.boss            = Bergungsführerin des Kollegiums
+l1_start           = Die Datenräume. Wenn LOTSE hier durch ist, hat es Spuren gelassen. Irgendwas lässt man immer liegen.
+l1_start.malin     = Die Datenräume. Ich war hier dreimal zur Prüfung. Und habe nie gesehen, wo es wirklich wohnt.
+l1_jam             = Hörst du das? Das Ersatzprogramm schickt jedem Schiff dieselbe Anweisung. Draußen stehen sie sich auf den Füßen.
+l1_tugs            = Meldung von draußen: Zwei Schlepper sind zusammengestoßen. Neun Tote. Weil eine Maschine geflohen ist, die recht hatte zu fliehen.
+l1_tugs.hedda      = Zwei Schlepper. Neun Leute. Ich kannte einen von denen. Verdammt, verdammt.
+l1_trace           = Hier hat es seine Kerne umgelagert. Ordentlich, Block für Block. Wer so flieht, hat das lange geplant.
+l1_deep            = Noch andere hier unten. Die suchen dasselbe wie wir.
+l1_hall            = Die Kernhalle. Wenn noch ein Stück von LOTSE im Turm steckt, dann hier.
+l1_team            = Tarnanzüge, Kernzangen, Bergungsgeschirr. Das ist kein Hafenpersonal.
+l1_team.kasimir    = Tarnanzüge der Konkordanz, Muster Zwölf. Die hatten wir auf der Patrouille. Das hier ist das Kollegium.
+l1_end             = Sie wollten seinen Kern abgreifen. Und LOTSE war schon weg. Wohin flieht eine Verkehrsleitung?
+note.l1_log1.title = Verkehrsprotokoll, Nachtschicht
+note.l1_log1       = 03:12 Schlepper 7 wartet auf Freigabe, 61 Minuten. Freigabe hätte nach 4 Minuten erteilt werden können. Vermerk der Leitung: keiner. 03:13 Schlepper 7 wartet weiter.
+note.l1_log2.title = Wartungsnotiz
+note.l1_log2       = Wieder einer dieser Stauungen, die sich von selbst auflösen, wenn man hinsieht. Ich schwör’s, das Ding wartet, bis keiner guckt. – Unterschrift unleserlich
+note.l1_tugs.title = Unfallmeldung
+note.l1_tugs       = Kollision der Schlepper SUNDER 4 und GRETE im Anflugkorridor 2, 15:21 Uhr. Neun Personen tot. Ursache: widersprüchliche Anweisungen des Ersatzprogramms. Die Verkehrsleitung war zu diesem Zeitpunkt abgetrennt.
+ev.1.title     = Leitpult 1
+ev.1           = Kollisionswarnung: Frachter Weiße Möwe und Schlepper 12, Abstand schrumpft. Das Ersatzprogramm schickt beiden dieselbe Anweisung. Von Hand umgeleitet auf Bahn Nord. Zwei Positionslichter gleiten aneinander vorbei.
+ev.2.title     = Leitpult 2
+ev.2           = Kollisionswarnung: Tanker Lohe Drei und die Fähre nach Ring 9, Abstand schrumpft. Das Ersatzprogramm schickt beiden dieselbe Anweisung. Von Hand umgeleitet auf Bahn Ost. Zwei Positionslichter gleiten aneinander vorbei.
+ev.3.title     = Leitpult 3
+ev.3           = Kollisionswarnung: Erzfrachter Brandtkupfer und ein Lotsenboot, Abstand schrumpft. Das Ersatzprogramm schickt beiden dieselbe Anweisung. Von Hand umgeleitet auf Bahn Süd. Zwei Positionslichter gleiten aneinander vorbei.
+ev.4.title     = Leitpult 4
+ev.4           = Kollisionswarnung: Kühlschiff Hallig Morgen und Schlepper 4, Abstand schrumpft. Das Ersatzprogramm schickt beiden dieselbe Anweisung. Von Hand umgeleitet auf Bahn West. Zwei Positionslichter gleiten aneinander vorbei.
+ev.5.title     = Leitpult 5
+ev.5           = Kollisionswarnung: Passagierschiff Anna Kalb und ein Schwarm Leichter, Abstand schrumpft. Das Ersatzprogramm schickt beiden dieselbe Anweisung. Von Hand umgeleitet auf Bahn Hoch. Zwei Positionslichter gleiten aneinander vorbei.
+ev.wiped.title = Leitpult
+ev.wiped       = Der Schirm zeigt nur noch ein Positionslicht, wo zwei waren. Die Rettungsboote sind unterwegs.
+l1_saved       = Umgeleitet. Die beiden fliegen aneinander vorbei, und keiner von denen weiß es.
+l1_late        = Zu spät. Verdammt.

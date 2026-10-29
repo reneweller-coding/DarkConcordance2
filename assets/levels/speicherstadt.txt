@@ -1,0 +1,71 @@
+# Level 2: Die Speicherstadt (Akt I). Der Lagerbezirk an der Achse des Rings: fast schwerelos, kilometerweit,
+# Schluchten aus gestapelten Containern in den Farben ihrer Herkunftshäfen (Ocker aus Lohe, Türkis aus Hallig, Kupfer
+# aus Brandt). Portalkräne laufen wie langbeinige Insekten an Schienen. Die meisten Container sind leer, arbeitslose
+# Schauerleute wohnen darin. LOTSE versteckt sich im Netz der Kräne; das Kollegium lenkt Kran Nummer 4.
+#
+#   genrooms N / genside N / gensize b0 b1 h0 h1 / gentheme ... / genarenatheme / genarena (taxator: bossvariant;
+#   guardian; Maschinen: rig bell lance platform column catcher) / genpack Zeichen Gewicht / gendensity / genelite /
+#   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
+#   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
+
+name     l2.name
+act      act.1
+intro    l2.intro
+gravity  2.6
+space    1
+fog      0.0015 0.006 0.4 0.8
+fogcolor 0.003 0.003 0.004
+ambient  0.08 0.08 0.09 0.04 0.045 0.05
+walls    5.5
+sky      nebula
+star     3000 -6000 -9000 3600
+sundir   -0.3 -0.8 0.5
+suncolor 2.4 2.25 2.0
+faction  collegium
+bossvariant 7
+bossname l2.boss
+area     2
+next     sund.txt
+gate     bossdead
+ambience transport
+music    speicherstadt
+walltex  container containers
+walltex  cargo containers
+floortex cargo hansefloor
+bossmusic boss_h
+
+genrooms      12
+genside       3
+gensize       10 16 9 14
+gentheme      container cargo yard container
+genoutdoor    container yard
+genstarttheme cargo
+genarenatheme yard
+genarena      taxator
+genvoid       1
+genfeature    ]  0.3
+genpack       ***?    2
+genpack       ^^^     1.6
+genpack       ETT     1.5
+genpack       %T      0.8
+gendensity    0.9
+genelite      0.22
+gennote       note.l2_letter note.l2_manifest
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l2_start | a         | hero
+l2_canyon | b        | hero
+l2_homes | c         | hero
+l2_cranes | e        | hero
+l2_deep  | d         | hero
+l2_hall  | g         | hero
+l2_crane | bossstart | hero
+l2_end   | bossdead  | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_jump     | a
+h_stim     | hurt
+h_champion | champion
+h_lift     | bossdead

@@ -1,0 +1,17 @@
+# muehle2 (English, from the German). The map: assets/levels/muehle2.txt.
+
+l17c.name             = The Mill
+l17c.boss             = The Unbedingte's Flagship
+l17c.intro            = A faked drone attack, seemingly by the Night Shift, has driven the Unbedingte to attack the Mill. Exactly what the Kollegium wanted.|In twelve years the Night Shift has rebuilt the Mill: its little smelting sun now lights gardens, and on the outer hull stand the names of all forty thousand.
+l17c_start            = The Mill. Where heads were once ground, tomatoes grow now.
+l17c_gardens          = The smelting sun over the gardens. They made a farm out of a hell.
+l17c_names            = Forty thousand names on the hull. Ilka is among them somewhere.
+l17c_fire             = Hanseatics shooting at a ship full of former people.
+l17c_deep             = The Unbedingte came through the gardens. Everything is burning.
+l17c_hall             = The docking ring. Behind it the flagship.
+l17c_flag             = The flagship is docking! Lind is aboard!
+l17c_end              = Lind is free. And the Mill still stands.
+note.l17c_names.title = On the outer hull
+note.l17c_names       = Forty thousand names, engraved. Above them: We went on thinking.
+note.l17c_order.title = Operation order of the Unbedingte
+note.l17c_order       = Drone attack on Lohe shipyard confirmed (identifier: Night Shift). Retaliation approved. Target: the Mill. Hold prisoner Lind aboard the flagship.

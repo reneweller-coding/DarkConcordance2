@@ -1,0 +1,19 @@
+# Prologue, Hedda's side: Clamp Nine (English, from the German). The map: assets/levels/p_klammer.txt.
+
+pk.name = Clamp Nine
+
+pk_start   = Twenty-three ships today. It used to be sixty a day.
+pk_alarm   = Emergency protocol seven. Clamp nine is being cleared. Staff leave the docking area.
+pk_gang    = Everyone, back into the hut! The clearing bots think you're cargo!
+pk_bay     = Here she comes. Sideways. Far too fast.
+pk_console = The clamp. If a hand still has any say here …
+
+pk1   = Clamp nine. Emergency protocol seven: docking aborted. Clamp retracted.
+pk1_a = By hand, then. (She throws the lever for manual control.)
+pk2   = Manual control refused. External control active.
+pk2_a = External control? Who …
+pk3   = The clamp runs out. Not a little but all the way, until the hydraulics scream. Outside the Gesine Hartmann comes in sideways, scrapes along the clamp's arm – and is caught.
+pk3_a = (She counts. Two hundred people aboard. And nobody dead.)
+pk4   = Docking complete. External control ended.
+pk4_a = Who drove that? None of us drives like that.
+pk.intro     = At the same time. Berth nine, Sund's docking hall.|Hedda Brock, shop steward of the dockers, is waiting with her gang for the Gesine Hartmann. It is the only ship mooring at clamp nine today.

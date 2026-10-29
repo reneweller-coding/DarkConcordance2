@@ -1,6 +1,6 @@
 /**
  * @file Figure.h
- * @brief A person built from rounded boxes: Corvin with his rifle, Dorra with hammer and shield, the boarders, and
+ * @brief A person built from rounded boxes: Kasimir with his rifle, Hedda with hammer and shield, the boarders, and
  *        people without a suit (Ilka, the refugees) who sit or lie. A lamp on the right shoulder of a suit lights the
  *        way. Given a skinned body, the plates ride on its bones and the clips of the animation libraries move it
  *        (walking into a jog, the rifle aimed, the blows, the shield, jumps, death); else it moves procedurally (walk
@@ -43,8 +43,8 @@ enum class BoneE : int
 /** @brief What the figure carries. */
 enum class WeaponE : int
 {
-    RIFLE,    ///< held in both hands (Corvin's Gauss rifle, the boarders' carbines)
-    HAMMER,   ///< a ram hammer in the right hand, a shield on the left forearm (Dorra)
+    RIFLE,    ///< held in both hands (Kasimir's Gauss rifle, the boarders' carbines)
+    HAMMER,   ///< a ram hammer in the right hand, a shield on the left forearm (Hedda)
     BATON,    ///< a shock baton in the right hand (boarders)
     NONE      ///< empty hands
 };
@@ -62,7 +62,7 @@ struct FigureSurfaces
     bool    m_helmet = true;                         ///< the suit's helmet on (false: the bare head)
     int     m_skin = -1;                             ///< the face (bare-headed)
     int     m_hair = -1;                             ///< the hair (bare-headed)
-    Vector3 m_scale = { 1.0f, 1.0f, 1.0f };          ///< width, height, depth (Dorra is short and broad)
+    Vector3 m_scale = { 1.0f, 1.0f, 1.0f };          ///< width, height, depth (Hedda is short and broad)
     int     m_shape = 0;                             ///< the weapon's family (rifle: gauss, carbine, scatter, rail,
                                                      ///< plasma, arc; hammer: ram, axe, pick, maul, breaker, drill)
     int     m_tier = 1;                              ///< the weapon's tier: more metal, more light

@@ -1,0 +1,96 @@
+# Prolog, Heddas Seite: „Klammer neun“. Die Hütte der Schauerleute an Liegeplatz neun, die Andockhalle zwischen
+# Containerstapeln, die Plattform an der Bucht, die Steuerung der Klammer am Ostende. Notfallprotokoll sieben schickt die
+# Räumbots über den Liegeplatz; sie halten Heddas Leute für Fracht. An der Steuerung verweigert die Klammer den
+# Handbetrieb und fährt von selbst aus: Fremdsteuerung. Weiter: Kasimirs Seite (p_frachter).
+# Die Karte schreibt tools/maps/p_klammer.py.
+#
+#   #  Wand, Containerstapel   .  Boden   _  Glas über der Bucht   +  Steuerpult   /  Tür
+#   P  Start   J  Schauerleute (stehen)   N  Schauerleute (sitzen, verstecken sich)   *  Räumbot   ^  Räumdrohne
+#   C  Rettungskapsel   H  Stim   S  Schrott   &  Spind   A  Arbeitslicht   R  Notlicht   a-d  Auslöser der Zeilen
+
+name     pk.name
+act      act.0
+intro    pk.intro
+teller   hedda
+gravity  8.5
+fog      0.003 0.012 0.7 1.4
+fogcolor 0.004 0.0035 0.003
+ambient  0.1 0.09 0.08 0.055 0.05 0.05
+walls    6.0
+sky      nebula
+ambience yard
+music    prolog2
+walltex  service hanseplate
+floortex service hansefloor
+walltex  cargo containers
+floortex cargo hansefloor
+floortex hull hansefloor
+zone     20 3 27 10 bar
+zone     14 12 29 40 cargo
+zone     7 12 13 48 hull
+zone     0 0 31 53 service
+elite    11 44
+autotalk klammer
+route    23 6  23 12  20 14  20 22  20 29  13 30  13 41  15 45  18 46
+
+[map]
+######################################################
+######################################################
+######################################################
+######################################################
+######################################################
+######################################################
+######################################################
+############.._________________________________..#####
+############.._________________________________..#####
+############.._________________________________..#####
+############A.................A....................###
+############................................**.....###
+############........^.........^..................S.###
+############..........cccc......................R..###
+############A.........................^.A.ddd......###
+############..........**...........................###
+############....####....####....####...............###
+############....####....####....####...............###
+############....####....####....####...............###
+############..........N....................A.....A.###
+###A.....&.#..^.............*......................###
+###.J......#............S.................++++++++.###
+###.J.a....#....###...........####.......#############
+###..aPa.../bb..###...........####.......#############
+###...a....#....###...........####....C..#############
+###........#....###...........####.......#############
+###..J.....#................N.......*....#############
+###A.....H.#..........#####..........*...#############
+############..^.......#####..............#############
+############A.........#####...H.........R#############
+######################################################
+######################################################
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+klammer | 20 46 | terminal | pk1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+pk1 | klammer | -        | pk1_a>pk2
+pk2 | klammer | -        | pk2_a>pk3
+pk3 | schirm  | caught   | pk3_a>pk4
+pk4 | klammer | -        | pk4_a>pk5
+pk5 | schirm  | go:p_frachter |
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+pk_start   | a | hero
+pk_alarm   | a | durchsage
+pk_gang    | b | hero
+pk_bay     | c | hero
+pk_console | d | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_fire   | b
+h_strafe | c
+h_bolt   | champion
+h_stim   | hurt
+h_talk   | d

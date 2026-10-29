@@ -1,0 +1,16 @@
+# Erzählung: Kasimirs Briefe an Ebba (Deutsch, die Quelle). Die Karte: assets/levels/tale_kasimir.txt.
+
+tale.kasimir.name  = Nicht unsere Angelegenheit
+tale.kasimir.intro = Neunzehn Jahre vor heute. Das Patrouillenschiff Nicht Unsere Angelegenheit, ein Jahr nach dem Überfall auf die Gute Hoffnung.|Kasimir Thal, Scharfschütze der Grenzpatrouille, hundertneunzig Jahre alt, hat seinen Dienst gekündigt. Die Konkordanz nimmt das nicht übel. Sie hält es für einen Defekt.|Die Sicherheit des Schiffs will ihn zurücksetzen. Liebe Ebba, schreibt er später, ich kannte dich damals noch nicht.
+tk_a               = Liebe Ebba. Ich kannte dich damals noch nicht. Ich wusste nur, dass ich nicht mehr durch dieses Zielfernrohr sehen will.
+tk_b               = Sie nennen es Zurücksetzen. Man wacht auf, und der Zweifel ist weg. Man ist sehr ausgeglichen danach.
+tk_c               = Weiße Gänge. Alles sauber. Hier riecht nichts, Ebba. Du hättest das gehasst.
+tk_d               = Die Beiboote liegen achtern. Eins davon fliegt in die Hanse. Dort stirbt man noch.
+tk_g               = Die Sicherheit am Hangar. Sie meinen es gut. Das ist das Schlimmste daran.
+tk_e               = Ich habe meine Abschrift zurückgelassen. Liebe Ebba: Das war der erste Tag, an dem ich alt geworden bin.
+note.tk_1.title    = Dienstakte Thal, K.
+note.tk_1          = Kündigung eingereicht. Begründung: „Nicht meine Angelegenheit war meine Angelegenheit.“ Bewertung: Defekt der Loyalitätsbindung. Empfehlung: Zurücksetzen auf Stand vor dem Einsatz.
+note.tk_2.title    = Einsatzprotokoll, ein Jahr zuvor
+note.tk_2          = Leichter Gute Hoffnung von Abschöpfern geentert. Befehl: beobachten, nicht eingreifen. Ausgeführt. Scharfschütze Thal meldet: Kinder an Bord. Antwort: nicht unsere Angelegenheit.
+note.tk_3.title    = Der erste Brief
+note.tk_3          = An jemanden, den ich noch nicht kenne: Wenn du das liest, bin ich alt. Ich hoffe, du lachst über mich.

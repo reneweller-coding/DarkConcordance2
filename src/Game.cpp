@@ -1,6 +1,6 @@
 /**
  * @file Game.cpp
- * @brief Level 1 played: Corvin, the lice, the press, effects, story, HUD, camera, autopilot.
+ * @brief Level 1 played: Kasimir, the lice, the press, effects, story, HUD, camera, autopilot.
  * @author Rene Weller
  */
 #include "Game.h"
@@ -335,6 +335,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     }
     // The Depths' tier: from the fourth two anomalies at least, from the seventh three.
     m_level.m_anomalyMin = level == "tiefen.txt" ? 1 + ( std::clamp( m_progress.m_depthTier, 1, 10 ) - 1 ) / 3 : 0;
+    m_levelSeed = seed;
     if ( !m_level.load( assets + "/levels/" + level, seed ) ) return false;
     loadTale();
     // "area 0": as deep as the hero is strong (the depths).
@@ -394,8 +395,8 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     m_progress.m_ranks.resize( skillDefs().size(), 0 );
     refreshStats();
     dressHero();
-    buildIone();
-    buildUnzu();
+    buildMalin();
+    buildLotse();
     m_hp = hpMax();
     m_shield = m_stats.m_shield;
     buildCrew( assets );
@@ -458,7 +459,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     SetTextureFilter( m_streak, TEXTURE_FILTER_BILINEAR );
     UnloadImage( streak );
 
-    // Markers: Corvin, enemies, capsules, pickups, the swarms, vents, the press, the door.
+    // Markers: Kasimir, enemies, capsules, pickups, the swarms, vents, the press, the door.
     const int DR[4] = { 1, 0, 0, -1 }, DC[4] = { 0, 1, -1, 0 };
     for ( const Marker &m : m_level.m_markers )
     {
@@ -476,7 +477,10 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
         case '@':
             spawnFoe( FoeE::TAXATOR, p, false );
             m_foes.back().m_variant = m_level.m_bossVariant;
-            if ( m_level.m_bossVariant >= 2 ) m_foes.back().m_hp *= 1.3f, m_foes.back().m_hpMax = m_foes.back().m_hp;
+            // The later acts' men in frames are tougher; in the first act (the walker, the crane, Fenja) they are met
+            // early, by heroes still learning.
+            if ( m_level.m_bossVariant >= 2 )
+                m_foes.back().m_hp *= m_level.m_area > 6 ? 1.3f : 0.8f, m_foes.back().m_hpMax = m_foes.back().m_hp;
             break;
         case '<':
             spawnFoe( FoeE::GUNNER, p, false );
@@ -490,6 +494,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
         case 'P':
             m_pos = p;
             m_respawn = p;
+            m_lockPos = p;
             break;
         case 'L': spawnFoe( FoeE::LOUSE, p, false ); break;
         case 'W': spawnFoe( FoeE::WELDER, p, false ); break;
@@ -645,7 +650,9 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     loadBreakables();
     // Everyone a skinned figure, a whole person where one is made (Ilka too).
     for ( size_t i = 0; i < m_people.size(); ++i ) dressPerson( m_people[i], (unsigned)( i * 7919u + 13u ) );
-    if ( !m_level.m_intro.empty() ) m_intro = IntroTime;
+    // The opening card; a hub shows it on the first visits only (until its "back" event has happened).
+    bool returning = m_level.m_peaceful && !m_level.m_back.empty() && m_progress.m_flags.count( m_level.m_back );
+    if ( !m_level.m_intro.empty() && !returning ) m_intro = IntroTime;
     if ( m_progress.m_hasSpot && m_progress.m_level == m_levelFile )
     {
         // Saved at a capsule: the hero in front of it, what had happened has happened (no opening card again).
@@ -847,7 +854,7 @@ const char *difficultyName( DifficultyE d )
 
 void Game::dressHero()
 {
-    // The hero: Corvin with the rifle and an amber visor, Dorra short and broad with hammer and shield, or Ione in her
+    // The hero: Kasimir with the rifle and an amber visor, Hedda short and broad with hammer and shield, or Malin in her
     // grey-blue maintenance suit, hands free for the drones; the gear shows (the weapon's family and tier, the suit's
     // weight, a line of light in the colour of the rarest thing worn).
     FigureSurfaces fs = { S_ARMOR, S_DARK, S_METAL, S_GLOW };
@@ -855,15 +862,15 @@ void Game::dressHero()
     // Where there is air and nobody shoots, the helmet comes off.
     fs.m_helmet = !m_level.m_peaceful;
     fs.m_skin = S_SKIN;
-    fs.m_hair = m_heroKind == HeroE::DORRA ? S_HAIR2 : S_HAIR;
-    if ( m_heroKind == HeroE::DORRA )
+    fs.m_hair = m_heroKind == HeroE::HEDDA ? S_HAIR2 : S_HAIR;
+    if ( m_heroKind == HeroE::HEDDA )
     {
         fs.m_armor = S_DORRA;
         fs.m_visor = { 0.6f, 3.0f, 1.4f, 0.0f };
         fs.m_weapon = WeaponE::HAMMER;
         fs.m_scale = { 1.14f, 0.9f, 1.1f };
     }
-    if ( m_heroKind == HeroE::IONE )
+    if ( m_heroKind == HeroE::MALIN )
     {
         fs.m_armor = S_IONE;
         fs.m_visor = { 0.3f, 2.6f, 2.8f, 0.0f };
@@ -892,10 +899,10 @@ const char *heroKey( HeroE h )
 {
     switch ( h )
     {
-    case HeroE::DORRA: return "dorra";
-    case HeroE::IONE: return "ione";
-    case HeroE::UNZU: return "unzu";
-    default: return "corvin";
+    case HeroE::HEDDA: return "hedda";
+    case HeroE::MALIN: return "malin";
+    case HeroE::LOTSE: return "lotse";
+    default: return "kasimir";
     }
 }
 
@@ -906,7 +913,7 @@ float Game::hpMax() const
 
 float Game::runSpeed() const
 {
-    return ( m_heroKind == HeroE::DORRA ? DorraSpeed : ( m_heroKind == HeroE::UNZU ? RunSpeed * 1.15f : RunSpeed ) ) *
+    return ( m_heroKind == HeroE::HEDDA ? HeddaSpeed : ( m_heroKind == HeroE::LOTSE ? RunSpeed * 1.15f : RunSpeed ) ) *
            ( m_haste > 0.0f ? 1.35f : 1.0f ) * Clamp( 1.0f + stat( StatE::SPEED ) / 100.0f, 0.7f, 1.5f ) *
            ( m_inWater ? 0.55f : 1.0f ) * ( m_chill > 0.0f ? 0.6f : 1.0f );
 }
@@ -1050,6 +1057,12 @@ void Game::fire( const std::string &trigger )
     if ( trigger == "grabbed" ) journal::win( "grabbed" );
     if ( trigger == "burnt" ) journal::win( "molten" );
     if ( trigger == "cores.spared" ) journal::win( "cores_spared" );
+    // A place of racks (the archive's frozen minds): at its end, whether every one was spared ("archiv.spared").
+    if ( trigger == "bossdead" && !m_racks.empty() && m_level.m_relays.empty() )
+    {
+        runEvent( m_levelFile.substr( 0, m_levelFile.find( '.' ) ) + ( m_racksBroken == 0 ? ".spared" : ".broken" ) );
+        if ( m_racksBroken == 0 ) journal::win( "cores_spared" );
+    }
     for ( int act = 1; act <= 3; ++act )
         if ( trigger == TextFormat( "act%ddone", act ) ) journal::win( TextFormat( "act%d", act ) );
     // The press's moments go before everything waiting: they matter now.
@@ -1075,12 +1088,12 @@ void Game::fire( const std::string &trigger )
 
 bool Game::shielded( Vector3 from ) const
 {
-    // Dorra's shield holds from the front, Ione's screen from the front and the sides.
-    if ( m_heroKind == HeroE::CORVIN || m_block < 0.5f ) return false;
+    // Hedda's shield holds from the front, Malin's screen from the front and the sides.
+    if ( m_heroKind == HeroE::KASIMIR || m_block < 0.5f ) return false;
     Vector3 d = { from.x - m_pos.x, 0.0f, from.z - m_pos.z };
     float   len = Vector3Length( d );
     return len > 1e-3f &&
-           ( d.x * sinf( m_yaw ) + d.z * cosf( m_yaw ) ) / len > ( m_heroKind == HeroE::IONE ? -0.1f : 0.35f );
+           ( d.x * sinf( m_yaw ) + d.z * cosf( m_yaw ) ) / len > ( m_heroKind == HeroE::MALIN ? -0.1f : 0.35f );
 }
 
 void Game::rumbleNow( float &low, float &high ) const
@@ -1097,7 +1110,7 @@ void Game::hurtHero( float amount, Vector3 push, Vector3 from )
         // The shield takes it: a clang, sparks off the plates, a little of it comes through.
         Vector3 at = Vector3Add( Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ),
                                  Vector3Scale( { sinf( m_yaw ), 0.0f, cosf( m_yaw ) }, 0.5f ) );
-        bool    screen = m_heroKind == HeroE::IONE;
+        bool    screen = m_heroKind == HeroE::MALIN;
         sparks( at, { sinf( m_yaw ), 0.3f, cosf( m_yaw ) }, 10,
                 screen ? Color{ 150, 220, 255, 255 } : Color{ 255, 220, 160, 255 }, 3.0f );
         m_audio.play( SfxE::BLOCK, at, m_camTarget, screen ? 0.5f : 0.8f );
@@ -1143,8 +1156,9 @@ void Game::hurtHero( float amount, Vector3 push, Vector3 from )
         m_hp = 0.0f;
         m_dead = true;
         m_deadTimer = 0.0f;
-        ++m_deaths;
-        if ( !m_autoplay ) journal::count( "deaths" );
+        // Where nobody can be hurt (the Gift), the holding drones carry the fallen out: no death is counted.
+        if ( !m_level.num( "gentle", 0.0f ) ) ++m_deaths;
+        if ( !m_autoplay && !m_level.num( "gentle", 0.0f ) ) journal::count( "deaths" );
         logDeath();
         m_stings.push_back( "death" );
         if ( m_autoplay )
@@ -1281,11 +1295,12 @@ void Game::hurtFoe( Foe &f, float amount, Vector3 dir, DamageE kind )
     if ( !f.m_alive ) return;
     amount *= damageScale( f, kind, dir );
     Vector3 face = { sinf( f.m_yaw ), 0.0f, cosf( f.m_yaw ) };
-    if ( f.m_kind == FoeE::SHIELD && f.m_swingT < 0.0f && f.m_stun <= 0.0f &&
+    bool guided = m_heroKind == HeroE::KASIMIR && m_overcharge > 0.0f;   // guided rounds curve round a shield
+    if ( f.m_kind == FoeE::SHIELD && f.m_swingT < 0.0f && f.m_stun <= 0.0f && !guided &&
          -( face.x * dir.x + face.z * dir.z ) > 0.4f )
     {
         // On the shield: sparks, a clang, little gets through (the ram hammer gets more through than slugs).
-        amount *= m_heroKind == HeroE::DORRA ? 0.5f : 0.25f;
+        amount *= m_heroKind == HeroE::HEDDA ? 0.5f : 0.25f;
         sparks( Vector3Add( f.m_pos, Vector3Add( Vector3Scale( face, 0.55f ), { 0.0f, 1.2f, 0.0f } ) ), face, 6,
                 { 160, 200, 255, 255 }, 2.5f );
         if ( rnd() < 0.3f ) m_audio.play( SfxE::BLOCK, f.m_pos, m_camTarget, 0.5f );
@@ -1346,7 +1361,7 @@ Game::Target Game::findTarget( Vector3 from, Vector3 dir, float cone ) const
         Vector3 d = Vector3Subtract( p, from );
         float   dist = sqrtf( d.x * d.x + d.z * d.z );
         if ( dist > 24.0f || dist < 0.3f ) return;
-        if ( t.m_kind == 0 && m_foes[t.m_index].m_hacked > 0.0f ) return;   // what Ione has taken over
+        if ( t.m_kind == 0 && m_foes[t.m_index].m_hacked > 0.0f ) return;   // what Malin has taken over
         float a = acosf( Clamp(
             ( d.x * dir.x + d.z * dir.z ) / ( dist * sqrtf( dir.x * dir.x + dir.z * dir.z ) + 1e-6f ), -1.0f, 1.0f ) );
         if ( a > cone ) return;
@@ -1412,7 +1427,8 @@ void Game::shootPellet( bool first )
     Vector3 muzzle = Vector3Add( Vector3Add( m_pos, { 0.0f, 1.3f, 0.0f } ),
                                  Vector3Add( Vector3Scale( fwd, 0.75f ), Vector3Scale( right, 0.06f ) ) );
     Vector3 dir = m_target.m_kind >= 0 ? Vector3Normalize( Vector3Subtract( targetPoint( m_target ), muzzle ) ) : fwd;
-    float   spread = m_stats.m_spread * 2.0f + 0.012f;
+    bool    guided = m_heroKind == HeroE::KASIMIR && m_overcharge > 0.0f;   // guided fire: on the mark
+    float   spread = guided ? 0.0f : m_stats.m_spread * 2.0f + 0.012f;
     dir = Vector3Normalize(
         Vector3Add( dir, { ( rnd() - 0.5f ) * spread, ( rnd() - 0.5f ) * spread * 0.6f, ( rnd() - 0.5f ) * spread } ) );
     if ( first ) ++m_shots;
@@ -1594,7 +1610,7 @@ void Game::shootPellet( bool first )
     }
     else if ( kind < 0 )
         sparks( at, normal, 9, { 200, 225, 255, 255 }, 3.0f );
-    if ( m_heroKind == HeroE::IONE )
+    if ( m_heroKind == HeroE::MALIN )
     {
         // The swarm, not a slug: it gathers where it cuts; a whirr now and then, a cold light, no kick.
         m_cloudAt = at;
@@ -1642,8 +1658,9 @@ void Game::updateHero( float dt, const GameInput &in )
         m_hero.animate( dt, m_pos, { 0, 0 }, m_yaw, false, fminf( 1.0f, m_deadTimer / 0.5f ), m_time );
         if ( m_deadTimer > 2.4f )
         {
-            // Back at the last capsule.
+            // Back at the last capsule (where nobody can be hurt: outside the lock, with a polite note).
             m_dead = false;
+            if ( m_level.num( "gentle", 0.0f ) ) m_respawn = m_lockPos, fire( "carried" );
             m_hp = hpMax();
             m_shield = m_stats.m_shield;
             m_heat = 0.0f;
@@ -1671,10 +1688,10 @@ void Game::updateHero( float dt, const GameInput &in )
 
     Vector2 move = m_liftGoing || m_scene > 1 ? Vector2{ 0.0f, 0.0f } : in.m_move;
     if ( Vector2Length( move ) > 1.0f ) move = Vector2Normalize( move );
-    // Dorra slows while she swings or holds the shield up.
+    // Hedda slows while she swings or holds the shield up.
     float pace = 1.0f;
-    if ( m_heroKind == HeroE::DORRA ) pace = ( m_swing >= 0 ? 0.4f : 1.0f ) * ( 1.0f - 0.45f * m_block );
-    if ( m_heroKind == HeroE::IONE ) pace = 1.0f - 0.35f * m_block;
+    if ( m_heroKind == HeroE::HEDDA ) pace = ( m_swing >= 0 ? 0.4f : 1.0f ) * ( 1.0f - 0.45f * m_block );
+    if ( m_heroKind == HeroE::MALIN ) pace = 1.0f - 0.35f * m_block;
     Vector2 want = Vector2Scale( move, runSpeed() * pace );
     Vector2 v = { m_vel.x, m_vel.z };
     Vector2 dv = Vector2Subtract( want, v );
@@ -1686,19 +1703,19 @@ void Game::updateHero( float dt, const GameInput &in )
     m_vel.z += dv.y + thrust().z * dt;
     if ( in.m_jump && m_ground && m_swing < 0 && m_scene == 0 )
     {
-        m_vel.y = m_heroKind == HeroE::DORRA ? DorraJump : JumpSpeed;
+        m_vel.y = m_heroKind == HeroE::HEDDA ? HeddaJump : JumpSpeed;
         m_ground = false;
         m_audio.play( SfxE::JUMP, m_pos, m_camTarget, 0.6f );
         if ( m_autoplay )
             TraceLog( LOG_WARNING, "JUMP at %.1f,%.1f v=%.1f,%.1f t=%.1f", m_pos.x, m_pos.z, m_vel.x, m_vel.z, m_time );
     }
-    if ( m_heroKind == HeroE::DORRA )
+    if ( m_heroKind == HeroE::HEDDA )
         updateMelee( dt, in, move );
     else
     {
         updateGunner( dt, in, move );
-        if ( m_heroKind == HeroE::IONE ) updateIone( dt, in );
-        if ( m_heroKind == HeroE::UNZU ) updateUnzu( dt, in );
+        if ( m_heroKind == HeroE::MALIN ) updateMalin( dt, in );
+        if ( m_heroKind == HeroE::LOTSE ) updateLotse( dt, in );
     }
 
     // A roll or a charge carries the hero (stopping short of a shaft); the charge strikes what it runs through.
@@ -1756,7 +1773,7 @@ void Game::updateHero( float dt, const GameInput &in )
 
 void Game::updateGunner( float dt, const GameInput &in, Vector2 move )
 {
-    // Aim: the mouse for a while after it moved (the autopilot names a direction), else where Corvin runs, or where he
+    // Aim: the mouse for a while after it moved (the autopilot names a direction), else where Kasimir runs, or where he
     // faces while strafing; the rifle finds the targets.
     Vector3 chest = Vector3Add( m_pos, { 0.0f, 1.25f, 0.0f } );
     bool    manual = false;
@@ -1786,12 +1803,12 @@ void Game::updateGunner( float dt, const GameInput &in, Vector2 move )
         manual = true;
     }
     else if ( in.m_strafe )
-        m_aimYaw = m_yaw;   // holding the facing: Corvin backs off or sidesteps while he shoots
+        m_aimYaw = m_yaw;   // holding the facing: Kasimir backs off or sidesteps while he shoots
     else if ( Vector2Length( move ) > 0.2f )
         m_aimYaw = atan2f( move.x, move.y );
     Vector3 aimDir = { sinf( m_aimYaw ), 0.0f, cosf( m_aimYaw ) };
     m_target = findTarget( chest, aimDir, manual ? AssistCone : AutoCone );
-    m_firing = in.m_fire && ( m_heroKind != HeroE::IONE || m_block < 0.5f );   // the screen holds the swarm
+    m_firing = in.m_fire && ( m_heroKind != HeroE::MALIN || m_block < 0.5f );   // the screen holds the swarm
     float faceYaw = m_aimYaw;
     if ( m_firing && m_target.m_kind >= 0 )
     {
@@ -1959,7 +1976,23 @@ void Game::moveHero( float dt )
     m_hero.m_hit = m_hurtFlash;
     m_knockT = fmaxf( 0.0f, m_knockT - dt * 2.2f );
     m_hero.m_knock = m_knockT;
-    m_hero.m_roll = m_dash > 0.0f && m_dashKind == 0 ? 1.0f - m_dash / fmaxf( m_dashLen, 0.05f ) : 0.0f;
+    // Kasimir does not roll: his old patrol suit's jump jets push him, upright, two blue-white flames at his back.
+    bool jets = m_heroKind == HeroE::KASIMIR && m_dash > 0.0f && m_dashKind == 0;
+    m_hero.m_roll = m_dash > 0.0f && m_dashKind == 0 && !jets ? 1.0f - m_dash / fmaxf( m_dashLen, 0.05f ) : 0.0f;
+    if ( jets )
+        for ( float side : { -0.18f, 0.18f } )
+        {
+            Vector3 back = { -sinf( m_yaw ) * 0.25f + cosf( m_yaw ) * side, 1.15f,
+                             -cosf( m_yaw ) * 0.25f - sinf( m_yaw ) * side };
+            m_particles.push_back( { Vector3Add( m_pos, back ),
+                                     { -m_dashDir.x * 3.0f + ( rnd() - 0.5f ), -2.5f - rnd() * 2.0f,
+                                       -m_dashDir.z * 3.0f + ( rnd() - 0.5f ) },
+                                     0.25f,
+                                     0.25f,
+                                     0.05f,
+                                     { 170, 210, 255, 255 },
+                                     3 } );
+        }
     m_hero.animate( dt, m_pos, { m_vel.x, m_vel.z }, m_yaw, !m_ground, 0.0f, m_time );
 }
 
@@ -2095,7 +2128,7 @@ void Game::updateFoes( float dt )
         bool    drone = f.m_kind == FoeE::DRONE || ( f.m_kind == FoeE::GUNNER && f.m_variant == 4 && f.m_stage == 0 );
         if ( f.m_hacked > 0.0f )
         {
-            // Taken over by Ione's swarm: it goes for its own instead (updateHacked fires for it).
+            // Taken over by Malin's swarm: it goes for its own instead (updateHacked fires for it).
             chase = false;
             want = hackedWant( f, faceYaw );
         }
@@ -2449,7 +2482,7 @@ void Game::updatePress( float dt )
     }
     if ( !m_pressActive )
     {
-        // It wakes when Corvin steps into the arena (south of the housing, within its walls).
+        // It wakes when Kasimir steps into the arena (south of the housing, within its walls).
         if ( m_pos.z > o.z - 2.0f && m_pos.z < o.z + 30.0f && fabsf( m_pos.x - o.x ) < 22.0f )
         {
             m_pressActive = true;
@@ -2778,26 +2811,26 @@ void Game::plan()
             if ( !m_level.walkable( gr, gc ) ) continue;
             best = d, goal = gr * cols + gc, nearest = id;
         }
-        // Corvin and Ione shoot from where they are, once the carrier is in sight.
-        if ( goal >= 0 && m_heroKind != HeroE::DORRA && best < 16.0f &&
+        // Kasimir and Malin shoot from where they are, once the carrier is in sight.
+        if ( goal >= 0 && m_heroKind != HeroE::HEDDA && best < 16.0f &&
              los( Vector3Add( m_pos, { 0, 1.25f, 0 } ), targetPoint( { 0, nearest, {} } ) ) )
             goal = -1;
     }
     else if ( tugFighting() )
     {
-        // At the tug: Dorra from the deck's edge by it; Corvin and Ione from where they stand once it is in sight and a
-        // part of it within their weapon's reach (Ione's swarm reaches less far than Corvin's rifle).
+        // At the tug: Hedda from the deck's edge by it; Kasimir and Malin from where they stand once it is in sight and a
+        // part of it within their weapon's reach (Malin's swarm reaches less far than Kasimir's rifle).
         bool reached = false;
         for ( const BossPart &q : m_parts )
             reached = reached ||
                       ( q.m_hp > 0.0f && Vector3Distance( q.m_pos, m_pos ) < fminf( 26.0f, m_stats.m_range - 1.5f ) &&
                         los( Vector3Add( m_pos, { 0, 1.3f, 0 } ), q.m_pos ) );
-        if ( m_heroKind != HeroE::DORRA && reached )
+        if ( m_heroKind != HeroE::HEDDA && reached )
         {
             m_path.clear();
             return;
         }
-        // By the near engine while it lives (Dorra's hammer reaches it from the edge), else by the first part still
+        // By the near engine while it lives (Hedda's hammer reaches it from the edge), else by the first part still
         // standing.
         Vector3 stand = m_tugStand;
         for ( const BossPart &q : m_parts )
@@ -2840,10 +2873,10 @@ void Game::plan()
     }
     else if ( boss() >= 0 )
     {
-        // Corvin fights the boss from where he stands once it is in sight and near; until then he goes to it.
+        // Kasimir fights the boss from where he stands once it is in sight and near; until then he goes to it.
         Vector3 b = m_foes[boss()].m_pos;
         Vector3 chest = Vector3Add( m_pos, { 0, 1.25f, 0 } ), aim = targetPoint( { 0, boss(), {} } );
-        if ( m_heroKind != HeroE::DORRA && Vector3Distance( b, m_pos ) < 13.0f && m_foes[boss()].m_awake &&
+        if ( m_heroKind != HeroE::HEDDA && Vector3Distance( b, m_pos ) < 13.0f && m_foes[boss()].m_awake &&
              los( chest, aim ) && !rackInWay( chest, aim ) )
         {
             m_path.clear();
@@ -2926,7 +2959,7 @@ void Game::plan()
         q.push_back( sr * cols + sc );
         const int DR[4] = { -1, 0, 1, 0 }, DC[4] = { 0, 1, 0, -1 };
         // How many cells of shaft a running jump clears in this gravity (three at most).
-        float jump = m_heroKind == HeroE::DORRA ? DorraJump : JumpSpeed;
+        float jump = m_heroKind == HeroE::HEDDA ? HeddaJump : JumpSpeed;
         int   maxGap = std::clamp( (int)( ( runSpeed() * 2.0f * jump / m_level.m_gravity - 0.8f ) / CellSize ), 0, 3 );
         if ( m_level.m_space && m_level.m_below != "ocean" && m_level.m_below != "magma" )
             maxGap = 0;   // over open space the catwalks lead
@@ -3000,8 +3033,11 @@ void Game::unstall( float dt )
     if ( m_stallTime < 240.0f ) return;
     m_stallTime = 0.0f;
     ++m_stalls;
-    TraceLog( LOG_WARNING, "STALL: %s waypoint=%d/%d at=%.1f,%.1f", m_levelFile.c_str(), (int)m_waypoint,
-              (int)m_level.m_route.size(), m_pos.x, m_pos.z );
+    int b = boss();
+    TraceLog( LOG_WARNING, "STALL: %s waypoint=%d/%d at=%.1f,%.1f seed=%u boss=%s(%.0f@%.0f,%.0f) gate=%s",
+              m_levelFile.c_str(), (int)m_waypoint, (int)m_level.m_route.size(), m_pos.x, m_pos.z, m_levelSeed,
+              b < 0 ? "none" : m_foes[b].m_awake ? "awake" : "asleep", b < 0 ? 0.0f : m_foes[b].m_hp,
+              b < 0 ? 0.0f : m_foes[b].m_pos.x, b < 0 ? 0.0f : m_foes[b].m_pos.z, liftOpen() ? "open" : "shut" );
     Vector3 to = m_pos;
     if ( m_waypoint < m_level.m_route.size() )
         to = m_level.centre( m_level.m_route[m_waypoint].first, m_level.m_route[m_waypoint].second ), ++m_waypoint;
@@ -3123,7 +3159,7 @@ void Game::autopilot( float dt, GameInput &in )
         }
     }
     // At the press the weak spots come first, unless a louse is close (for the hammer: in reach).
-    float close = m_heroKind == HeroE::DORRA ? 2.5f : 6.0f;
+    float close = m_heroKind == HeroE::HEDDA ? 2.5f : 6.0f;
     if ( ( best.m_kind < 0 || bestDist > close ) && m_pressActive && !m_pressDead && !m_pressDying )
         for ( int k = 1; k <= 3; ++k )
         {
@@ -3156,7 +3192,7 @@ void Game::autopilot( float dt, GameInput &in )
         if ( groundAt( { m_pos.x + away.x * 1.5f, 0.0f, m_pos.z + away.y * 1.5f } ) < -100.0f )
             away = { -away.y, away.x };
         in.m_move = away;
-        if ( m_heroKind != HeroE::DORRA && best.m_kind >= 0 )
+        if ( m_heroKind != HeroE::HEDDA && best.m_kind >= 0 )
         {
             Vector3 p = targetPoint( best );
             in.m_stick = Vector2Normalize( { p.x - m_pos.x, p.z - m_pos.z } );
@@ -3164,7 +3200,7 @@ void Game::autopilot( float dt, GameInput &in )
         }
         return;
     }
-    if ( m_heroKind != HeroE::DORRA && best.m_kind >= 0 )
+    if ( m_heroKind != HeroE::HEDDA && best.m_kind >= 0 )
     {
         Vector3 p = targetPoint( best );
         in.m_stick = Vector2Normalize( { p.x - m_pos.x, p.z - m_pos.z } );
@@ -3213,12 +3249,12 @@ void Game::autopilot( float dt, GameInput &in )
         }
     };
     bool flee = m_seekAir || ( m_flareState >= 1 && exposed( m_pos ) );   // air or cover first
-    if ( m_heroKind == HeroE::DORRA && !flee && autopilotMelee( in, best, bestDist ) )
+    if ( m_heroKind == HeroE::HEDDA && !flee && autopilotMelee( in, best, bestDist ) )
     {
         unstick();
         return;
     }
-    if ( best.m_kind == 0 && bestDist < 2.5f && m_ground && m_heroKind != HeroE::DORRA && !motherLinked() )
+    if ( best.m_kind == 0 && bestDist < 2.5f && m_ground && m_heroKind != HeroE::HEDDA && !motherLinked() )
     {
         // Back off, but never towards a shaft.
         Vector3 f = m_foes[best.m_index].m_pos;
@@ -3255,12 +3291,12 @@ void Game::autopilot( float dt, GameInput &in )
             Vector2 to = Vector2Normalize( { m_tugPos.x - m_pos.x, m_tugPos.z - m_pos.z } );
             float   side = fmodf( m_time, 6.0f ) < 3.0f ? 1.0f : -1.0f;
             Vector2 move = { -to.y * side, to.x * side };
-            // Twelve metres off, or what the weapon reaches (Ione's swarm reaches less than the rifle).
-            float keep = m_heroKind == HeroE::IONE ? fminf( 12.0f, m_stats.m_range * 0.55f ) : 12.0f;
+            // Twelve metres off, or what the weapon reaches (Malin's swarm reaches less than the rifle).
+            float keep = m_heroKind == HeroE::MALIN ? fminf( 12.0f, m_stats.m_range * 0.55f ) : 12.0f;
             float dist = Vector3Distance( m_pos, m_tugPos );
             if ( dist < keep )
                 move = Vector2Normalize( Vector2Subtract( move, to ) );
-            else if ( m_heroKind == HeroE::IONE && dist > m_stats.m_range - 2.0f )   // only when out of reach
+            else if ( m_heroKind == HeroE::MALIN && dist > m_stats.m_range - 2.0f )   // only when out of reach
                 move = Vector2Normalize( Vector2Add( move, Vector2Scale( to, 2.0f ) ) );
             if ( groundAt( { m_pos.x + move.x * 1.5f, 0.0f, m_pos.z + move.y * 1.5f } ) > -100.0f ) in.m_move = move;
         }
@@ -3373,7 +3409,7 @@ void Game::update( float dt, const GameInput &inRaw )
     m_markT = fmaxf( 0.0f, m_markT - dt );
     m_time += dt;
     m_titleTimer = fmaxf( 0.0f, m_titleTimer - dt );
-    // The camera turns about Corvin; the sticks and keys move him relative to it (the autopilot thinks in the world).
+    // The camera turns about Kasimir; the sticks and keys move him relative to it (the autopilot thinks in the world).
     m_camYaw += in.m_cameraTurn;
     if ( in.m_cameraReset ) m_camYaw = 0.0f;
     m_audio.m_yaw = m_camYaw;
@@ -3463,8 +3499,8 @@ void Game::update( float dt, const GameInput &inRaw )
         }
     }
 
-    // The camera follows a little ahead of where Corvin aims.
-    // Ahead of where Corvin aims and runs. In the press's arena (only while he is inside it) it draws back and takes
+    // The camera follows a little ahead of where Kasimir aims.
+    // Ahead of where Kasimir aims and runs. In the press's arena (only while he is inside it) it draws back and takes
     // the press into the picture -- but never so far that he would leave it.
     Vector3 hero = Vector3Add( m_pos, { 0.0f, 1.0f, 0.0f } );
     Vector3 lead = { Clamp( m_vel.x * 0.35f, -1.5f, 1.5f ), 0.0f, Clamp( m_vel.z * 0.35f, -1.5f, 1.5f ) };
@@ -3478,7 +3514,7 @@ void Game::update( float dt, const GameInput &inRaw )
     float   reach = arena ? 7.0f : 3.0f;
     if ( Vector3Length( off ) > reach ) want = Vector3Add( hero, Vector3Scale( Vector3Normalize( off ), reach ) );
     m_camTarget = Vector3Lerp( m_camTarget, want, 1.0f - expf( -dt * 4.0f ) );
-    // However the target lags, Corvin stays within the middle of the picture.
+    // However the target lags, Kasimir stays within the middle of the picture.
     Vector3 lag = Vector3Subtract( m_camTarget, hero );
     float   keep = arena ? 8.0f : 4.0f;
     if ( Vector3Length( lag ) > keep ) m_camTarget = Vector3Add( hero, Vector3Scale( Vector3Normalize( lag ), keep ) );
@@ -3714,12 +3750,39 @@ void Game::drawParticles( Gfx &gfx )
         billboard( b.m_pos, 0.12f, { 255, 220, 150, 255 } );
         billboard( b.m_pos, 0.35f, { 255, 120, 40, 120 } );
     }
-    // Dorra's blast bolts, the carbines' bolts, and the laser of a carbine taking aim.
+    // Hedda's blast bolts, the carbines' bolts, and the laser of a carbine taking aim.
     for ( const Bolt &b : m_bolts )
     {
+        if ( m_heroKind == HeroE::HEDDA && b.m_damage <= 0.0f ) continue;   // a crate (poseCrew)
+        if ( b.m_stuck )
+        {
+            // A sticky mine: a red light that blinks faster once it is armed.
+            float blink = b.m_life < MineWait - 0.3f ? 6.0f : 2.0f;
+            unsigned char a = sinf( b.m_life * blink * PI ) > 0.0f ? 255 : 70;
+            billboard( Vector3Add( b.m_pos, { 0.0f, 0.08f, 0.0f } ), 0.09f, { 255, 60, 40, a } );
+            billboard( Vector3Add( b.m_pos, { 0.0f, 0.08f, 0.0f } ), 0.3f, { 255, 40, 20, (unsigned char)( a / 3 ) } );
+            continue;
+        }
         billboard( b.m_pos, 0.1f, { 255, 230, 170, 255 } );
         billboard( b.m_pos, 0.3f, { 255, 140, 50, 140 } );
         streak( b.m_pos, Vector3Subtract( b.m_pos, Vector3Scale( b.m_vel, 0.05f ) ), 0.04f, { 255, 160, 60, 160 } );
+    }
+    // Malin's data harpoons: cables from the probe to what it holds, and a thinner one to a machine she has taken.
+    if ( m_heroKind == HeroE::MALIN && !m_dead )
+    {
+        Vector3 muzzle = Vector3Add( m_pos, { sinf( m_yaw ) * 0.55f, 1.35f, cosf( m_yaw ) * 0.55f } );
+        if ( m_cloudT > 0.0f )
+            for ( int k = 0; k < 3; ++k )
+            {
+                Vector3 off = { sinf( m_time * 13.0f + k * 2.1f ) * 0.14f, cosf( m_time * 11.0f + k ) * 0.1f,
+                                cosf( m_time * 17.0f + k * 1.3f ) * 0.14f };
+                Vector3 tip = Vector3Add( m_cloudAt, off );
+                streak( muzzle, tip, 0.012f, { 170, 240, 255, 210 } );
+                billboard( tip, 0.08f, { 210, 250, 255, 255 } );
+            }
+        for ( const Foe &f : m_foes )
+            if ( f.m_alive && f.m_hacked > 0.0f )
+                streak( muzzle, Vector3Add( f.m_pos, { 0.0f, foeHeight( f ), 0.0f } ), 0.008f, { 120, 255, 160, 150 } );
     }
     for ( const Shot &s : m_shotsInFlight )
     {
@@ -3757,8 +3820,8 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     m_dynamic.clear();
     Figure::frame();
     Figure::ground( [this]( float x, float z ) { return groundAt( { x, 0.0f, z } ); } );
-    if ( m_heroKind == HeroE::UNZU )
-        poseUnzu( m_dynamic );
+    if ( m_heroKind == HeroE::LOTSE )
+        poseLotse( m_dynamic );
     else
         m_hero.pose( m_dynamic );
     for ( auto &[figure, pose] : m_lined ) figure->pose( pose, { -1.0f, 0.0f, 0.0f, 0.0f }, m_dynamic );
@@ -3767,7 +3830,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     poseHub( m_dynamic );
     poseUsables( m_dynamic );
     poseLoot( m_dynamic );
-    poseIone( m_dynamic );
+    poseMalin( m_dynamic );
     poseGear( m_dynamic );
     poseFoes( m_dynamic );
     poseVariants( m_dynamic );
@@ -4013,7 +4076,7 @@ void Game::drawHud( int w, int h )
                                 { 150, 20, 20, 255 }, { 230, 60, 40, 255 } );
         drawShieldHud( x, y, bw, s );
         DrawRectangle( (int)x, (int)( y + 54 * s ), (int)bw, (int)( 8 * s ), { 10, 20, 30, 200 } );
-        if ( m_heroKind == HeroE::DORRA )
+        if ( m_heroKind == HeroE::HEDDA )
         {
             float ready = 1.0f - Clamp( m_boltTimer / BoltCooldown, 0.0f, 1.0f );
             Color c = ready >= 1.0f ? Color{ 255, 170, 60, 255 } : Color{ 140, 90, 40, 255 };
@@ -4026,9 +4089,9 @@ void Game::drawHud( int w, int h )
                                              (unsigned char)( 200 - 80 * m_heat / 100 ),
                                              (unsigned char)( 255 - 200 * m_heat / 100 ), 255 };
             DrawRectangle( (int)x, (int)( y + 54 * s ), (int)( bw * m_heat / 100.0f ), (int)( 8 * s ), heat );
-            if ( m_heroKind == HeroE::IONE )
+            if ( m_heroKind == HeroE::MALIN )
             {
-                // Ione: under the swarm's load, the takeover's readiness.
+                // Malin: under the swarm's load, the takeover's readiness.
                 float ready = 1.0f - Clamp( m_boltTimer / 9.0f, 0.0f, 1.0f );
                 Color c = ready >= 1.0f ? Color{ 120, 230, 255, 255 } : Color{ 50, 100, 120, 255 };
                 DrawRectangle( (int)x, (int)( y + 64 * s ), (int)( bw * ready ), (int)( 4 * s ), c );

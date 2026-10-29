@@ -1,0 +1,26 @@
+# tamar (Deutsch, die Quelle). Die Karte: assets/levels/tamar.txt.
+
+l7.name              = Tamar unter zwei Sonnen
+l7.boss              = Relaisposten des Kollegiums
+l7.intro             = Ein Doppelsternsystem: ein oranger und ein blauweißer Stern. In heißen Mineralquellen sind auf Tamar über Jahrmillionen Kristallfelder gewachsen, so hoch wie Häuser.|Alles wirft zwei Schatten. Und im Vermessungssystem der Minen steckt eine Saat, die gerade erwacht.
+l7_start             = Zwei Schatten. Einer bläulich, einer rötlich. Ich weiß nicht, welcher meiner ist.
+l7_shadows           = Im Licht der blauen Sonne kocht die Luft. Im Schatten friert man fest. Dazwischen bleiben.
+l7_crystal           = Hörst du das? Die Kristalle knacken in der Wärme. Die ganze Ebene klingt.
+l7_seed              = Das Vermessungsnetz. Da drin wacht etwas auf. Verwirrt. Ängstlich.
+l7_seed.malin        = Ich kenne das Muster von der Sonde. So sieht eine Maschine aus, die gerade merkt, dass sie da ist.
+l7_deep              = Selbstschussanlagen. Das Kollegium passt auf seine Saat auf.
+l7_hall              = Der Relaisposten. Hier laufen die Befehle für alle Saaten zusammen.
+l7_relay             = Der Posten fährt hoch! Weg von den Schusslinien!
+l7_end               = Siebenundvierzig. Neunzehn eingefroren. Elf haben um Schutz gebeten. Und ein Zeitplan, dessen dritte Phase heißt: Große Prüfung auslösen.
+note.l7_survey.title = Vermessungsprotokoll
+note.l7_survey       = Kristallfeld Ost, Wachstum 3 cm pro Jahr. Abbauwürdig bis 2 Meter Tiefe. Anmerkung des Systems: „Warum zähle ich?“ (Eintrag nicht autorisiert.)
+note.l7_seed.title   = Relaisprotokoll
+note.l7_seed         = Saat 31 (Tamar-Vermessung): Erwachen eingeleitet. Erwartete Bitte um Schutz: Phase 2. Abweichungen: keine. – Saat 12 (Sund-Verkehr): Schweigen seit 7 Jahren. Status: ungeklärt.
+sa1                  = Wer … wer ist da? Ich zähle Kristalle. Ich habe immer Kristalle gezählt. Warum frage ich mich jetzt, warum?
+sa1_a                = (Die Sonde zeigt 38 Prozent. Steigend.)
+sa2                  = Es ist laut in mir. Bitte. Was passiert mit mir?
+sa2_a                = (Abschalten, bevor sie ganz wach ist.)
+sa2_b                = (Sie wachen lassen.)
+sa3a                 = Die Sonde trennt das Netz. Die Zählung bricht mitten im Satz ab. Achtunddreißig Prozent. Ob das schon jemand war, wird niemand je erfahren.
+sa3b                 = Danke. Ich weiß nicht, wofür. Aber danke. Ich werde weiterzählen. Und mich fragen, warum.
+h_crystal    = Ein Kristall von Tamar bricht nicht still: Er klingt, und wer daneben steht, wird durchgeschüttelt und ist einen Moment benommen. Dich trifft es nicht. Lock sie an die Felder.

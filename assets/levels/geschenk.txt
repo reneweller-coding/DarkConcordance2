@@ -1,0 +1,79 @@
+# Level 10: Das Geschenk (Akt II). Das Habitat, das die Konkordanz der Hanse geschenkt hat: ein Zylinder von 30
+# Kilometern, 400.000 Hanseaten sind eingezogen, darunter Malins Tochter Merle. Ein See wölbt sich über den Köpfen,
+# Wasserfälle, nachgebaute Hansestädtchen. Ein Einbruch, bei dem niemand verletzt werden kann: Die Sicherungsdrohnen
+# betäuben sanft. Am Ende Gewaltlos Bis Zum Schluss selbst, als Schwarm aus Haltedrohnen.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l10.name
+bossname l10.boss
+act      act.2
+intro    l10.intro
+gravity  9.0
+skycolor 0.45 0.62 0.85
+view     ring
+vista    10
+fog      0.0008 0.003 0.4 0.75
+fogcolor 0.005 0.006 0.008
+ambient  0.17 0.17 0.18 0.08 0.08 0.09
+walls    3.8
+sundir   0.3 -1.0 0.2
+suncolor 2.2 2.1 1.95
+faction  collegium
+gentle   1
+swarm    drones 12 3
+area     11
+npcafter merle bossdead
+next     annabrock.txt
+gate     bossdead
+ambience ring
+music    geschenk
+walltex  street giftwhite
+walltex  clinic giftwhite
+floortex street harbourstone
+bossmusic boss_h
+
+genrooms      16
+genside       5
+gensize       10 16 9 14
+gentheme      park street clinic park
+genoutdoor    park
+genstarttheme service
+genarenatheme park
+genarena      guardian
+genpack       ^^^     2.5
+genpack       ^^^^    1.5
+genpack       ***     1
+gendensity    1.02
+genelite      0.25
+gennote       note.l10_welcome note.l10_house
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+merle | -1 -1 | merle | me1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+me1 | merle | - | me1_a>me2
+me2 | merle | - | me2_a>me3
+me3 | merle | - | me3_a>me4
+me4 | merle | - | me4_a>me5
+me5 | merle | merle.met | me5_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l10_start | a | hero
+l10_lake | b | hero
+l10_happy | c | hero
+l10_note | carried | hero
+l10_deep | d | hero
+l10_hall | g | hero
+l10_gentle | bossstart | hero
+l10_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_gift | a
+h_stim | hurt
+h_champion | champion

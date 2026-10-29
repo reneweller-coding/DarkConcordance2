@@ -38,6 +38,66 @@ SIGN = ("A weathered industrial sign plate on a space station wall, flat straigh
 
 # name: (kind, aspect, prompt, metallic, roughness, normal strength)
 TEXTURES = {
+    # Part 2: the Hanse of the Free Ports is rich and colourful (docs/STORY.md, "Optik"); its places choose these with
+    # "walltex"/"floortex" (painted locally: --local).
+    "hanseplate": ("tile", "1:1",
+                   "Seamless tileable texture, orthographic front view of a clean well-kept space harbour wall: large "
+                   "enamelled steel panels in deep teal and cream, a thin red stripe, neat rows of rivets, small "
+                   "stencilled berth markings without legible text, light wear at the edges, " + FLAT,
+                   0.55, 0.45, 2.5),
+    "hansefloor": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of a clean space harbour deck: blue-grey "
+                   "anti-slip steel plates with fine diamond tread, bright yellow edge markings, polished walkways, "
+                   "light scuffs, " + FLAT,
+                   0.7, 0.5, 2.5),
+    "harbourstone": ("tile", "1:1",
+                     "Seamless tileable texture, top-down orthographic view of a lively harbour street inside a space "
+                     "habitat: warm reddish brick and granite cobblestones in a herringbone pattern, a brass drain "
+                     "grating, chalk marks, a few flower petals, " + FLAT,
+                     0.0, 0.75, 3.0),
+    "kontor": ("tile", "1:1",
+               "Seamless tileable texture, orthographic front view of a merchant house facade in a rich space port: red "
+               "brick with white painted window frames and green shutters, brass plaques without text, flower boxes, "
+               + FLAT,
+               0.0, 0.8, 3.0),
+    "containers": ("tile", "1:1",
+                   "Seamless tileable texture, orthographic front view of a wall of stacked shipping containers in "
+                   "ochre, turquoise and copper paint, corrugated steel, corner castings, faded stencils without text, "
+                   "rust at the seams, " + FLAT,
+                   0.6, 0.6, 3.0),
+    "mirrorfoil": ("tile", "1:1",
+                   "Seamless tileable texture, top-down view of a vast thin reflective mirror foil in space, silver "
+                   "with faint gold sheen, gentle wrinkles and seams, tiny reflected stars, " + FLAT,
+                   1.0, 0.08, 1.0),
+    "sulphur": ("tile", "1:1",
+                "Seamless tileable texture, top-down orthographic view of the crust of a sulphur moon: crusted yellow, "
+                "orange and white sulphur, red and black patches, cracked, small crystals, " + FLAT,
+                0.0, 0.85, 3.0),
+    "mudflat": ("tile", "1:1",
+                "Seamless tileable texture, top-down orthographic view of wet tidal mudflats: dark glistening mud with "
+                "rippled sand, shallow puddles with faint blue-green glowing plankton, small shells, " + FLAT,
+                0.0, 0.35, 2.5),
+    "crystalfield": ("tile", "1:1",
+                     "Seamless tileable texture, top-down orthographic view of ground of pale mineral crust with small "
+                     "translucent crystals in violet, amber and cyan, hot spring deposits, " + FLAT,
+                     0.0, 0.4, 3.0),
+    "copperwood": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of a forest floor of an alien world: fallen "
+                   "copper-coloured and violet leaves, moss in rust tones, small twigs, " + FLAT,
+                   0.0, 0.85, 2.5),
+    "blackglass": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of a plain of black volcanic glass, smooth "
+                   "obsidian with conchoidal fractures, faint green and violet reflections of aurora light, " + FLAT,
+                   0.0, 0.15, 2.5),
+    "gardenhull": ("tile", "1:1",
+                   "Seamless tileable texture, orthographic view of an ancient spaceship hull overgrown by a garden: "
+                   "weathered bronze-grey hull plates with moss, small flowers and creeping vines in the seams, "
+                   "children's painted handprints, " + FLAT,
+                   0.4, 0.7, 3.0),
+    "giftwhite": ("tile", "1:1",
+                  "Seamless tileable texture, orthographic front view of a flawless white and pale gold wall panel of "
+                  "a perfect gift habitat, soft rounded seams, a delicate leaf pattern inlaid, spotless, " + FLAT,
+                  0.2, 0.3, 1.5),
     "floor": ("tile", "1:1",
               "Seamless tileable texture, top-down orthographic view of worn industrial spaceship deck plating: large "
               "square riveted dark steel floor plates with a diamond-tread anti-slip pattern, narrow seams between the "
@@ -434,9 +494,19 @@ def main():
     ap.add_argument( "--force", nargs="*", default=[], help="ask Imagen again for these" )
     ap.add_argument( "--only", nargs="*", default=None, help="only these textures" )
     ap.add_argument( "--lang", nargs="*", default=None, help="signs only in these languages" )
+    ap.add_argument( "--local", action="store_true", help="paint the missing pictures locally (FLUX.2), no cloud" )
     args = ap.parse_args()
     os.makedirs( RAW, exist_ok=True )
     os.makedirs( OUT, exist_ok=True )
+    if args.local:
+        for name in args.force:
+            raw = os.path.join( RAW, name + ".jpg" )
+            if os.path.exists( raw ):
+                os.remove( raw )
+        jobs = [( os.path.join( RAW, name + ".jpg" ), aspect, prompt )
+                for name, ( kind, aspect, prompt, *_ ) in TEXTURES.items()
+                if ( not args.only or name in args.only ) and not os.path.exists( os.path.join( RAW, name + ".jpg" ) )]
+        paint_local( jobs, "textures" )
     for name, (kind, aspect, prompt, metallic, roughness, strength) in TEXTURES.items():
         if (args.only and name not in args.only) or args.lang is not None:
             continue

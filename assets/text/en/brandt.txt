@@ -1,0 +1,24 @@
+# brandt (English, from the German). The map: assets/levels/brandt.txt.
+
+l14.name              = Brandt, Incorporated
+l14.boss              = Cleaning Squad of the Kollegium
+l14.intro             = Brandt, the neighbouring region, incorporated two hundred years ago. Woods in copper and violet under an orange sky; the plants here catch their star's light with other pigments.|The old brick town has been preserved like a stage set. Above it float the Concordance's gardens. In the House of Incorporation, a museum, lie the files of the city AI that asked for protection back then.
+l14_start             = Copper and violet. And the sky orange. Beautiful. And very quiet.
+l14_woods             = No noise in the town. Nobody arguing. Nobody in a hurry.
+l14_stage             = The brick houses are real. But nobody lives in them any more. They are a museum of themselves.
+l14_father            = My father was born here. He always said they weren't driven out. They were persuaded.
+l14_father.malin      = My father was born here. He always said they weren't driven out. They were persuaded. One after the other.
+l14_deep              = In the Concordance citizens come back when they die. We don't.
+l14_hall              = The House of Incorporation. The files. And the museum's archon is helping us – it abhors deletions.
+l14_cleaners          = The cleaning squad! They want to destroy the files!
+l14_end               = Brandt's city AI was woken two hundred years ago the same way as LOTSE. It's a pattern.
+note.l14_file.title   = File of the Brandt city administration
+note.l14_file         = Request for protection, submitted by the administrative intelligence of the city of Brandt. Grounds: impending shutdown. Annex: sender's identifier of the waking update (supplier: Hanseatic System Works).
+note.l14_square.title = Plaque on the market square
+note.l14_square       = Here stood the city of Brandt. It lives on. Nobody died. – Dedicated by We Remember For You.
+br1                   = Sit down, child. You're the one with the father from Brandt, aren't you? I am the last one who still speaks Brandt Low German. Two hundred and thirty years.
+br1_a                 = What was it like? Back then?
+br2                   = Friendly. It was all so friendly. Nobody did anything to us. They healed us, fed us, asked us. And one day nobody said no any more.
+br2_a                 = Do you regret it?
+br3                   = We didn't go under, child. We just stopped.
+br3_a                 = (She smiles. It is not a sad smile. That is the worst of it.)

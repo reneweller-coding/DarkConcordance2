@@ -1,0 +1,81 @@
+# Level 8: Brise, die Welt der Treibenden (Akt II). Eine Supererde mit dichter Luft; weit über dem Boden treiben
+# die Treibenden, Kolonien aus wasserstoffgefüllten Blasen, kilometerbreit. Hanse-Luftschiffe ernten ihre Öle. Seit die
+# Fertiger alles herstellen, ist das Öl wertlos; die Erntefirma schlachtet die letzten Herden. Die KI, die einst die
+# Herden zählte, lebt jetzt bei ihnen und nennt sich ZÄHLER.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l8.name
+bossname l8.boss
+act      act.2
+intro    l8.intro
+gravity  9.0
+space    1
+below    clouds
+skycolor 0.62 0.42 0.36
+fog      0.002 0.007 0.4 0.8
+fogcolor 0.008 0.005 0.004
+ambient  0.12 0.1 0.09 0.06 0.05 0.05
+walls    5.0
+sundir   -0.3 -0.6 0.7
+suncolor 2.5 1.9 1.5
+wind     270 3.0 24
+faction  clearance
+area     9
+npcafter zaehler bossdead
+next     annabrock.txt
+gate     bossdead
+ambience clouds
+music    brise
+bossmusic boss_h
+
+genrooms      16
+genside       4
+gensize       10 16 9 14
+gentheme      deck deck park
+genoutdoor    deck park
+genstarttheme deck
+genarenatheme deck
+genarena      bell
+genvoid       1
+genhover      {  0.8
+natives       phantom vine
+genpack       ETT     1.6
+genpack       %T      1
+genpack       ^^^     1.4
+genpack       12      1.4
+gendensity    1.07
+genelite      0.30
+gennote       note.l8_debt note.l8_count
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+zaehler | -1 -1 | terminal | za1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+za1 | zaehler | -            | za1_a>za2 pr.ask>zp1?hero.malin
+za2 | zaehler | -            | za2_a>za3
+za3 | zaehler | zaehler.met  | za3_a>-
+zp1 | sonde   | -            | zp1_a>zp2
+zp2 | zaehler | -            | zp2_a>zp3
+zp3 | zaehler | -            | zp3_a>zp4
+zp4 | sonde   | probe.zaehler | zp4_a>za2
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l8_start | a | hero
+l8_herds | b | hero
+l8_slaughter | c | hero
+l8_wind | e | hero
+l8_deep | d | hero
+l8_hall | g | hero
+l8_ship | bossstart | hero
+l8_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_wind | a
+h_stim | hurt
+h_champion | champion

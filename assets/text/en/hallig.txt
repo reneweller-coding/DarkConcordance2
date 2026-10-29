@@ -1,0 +1,34 @@
+# hallig (English, from the German). The map: assets/levels/hallig.txt.
+
+l6.name               = Hallig, the Tidal World
+l6.boss               = The Dyke Breaker
+l6.intro              = Hallig: a planet with a large, close moon. Twice a day a tide two kilometres high rolls over the flat shelves and brings glowing plankton with it, until the whole sea glows blue-green.|The town of Ebbhafen stands on stilt towers three kilometres high. Its sluices and pumps are run by SIEL. A month ago SIEL asked for protection. Since then a Concordance station has hung over the town.
+l6_start              = Ebbhafen. A forest of lanterns on stilts. And above it, perfectly still, the Concordance station.
+l6_flood              = Here it comes. A wall of water over four hundred kilometres of mudflats. Up, now!
+l6_station            = The town council accepted the protection, because without SIEL the sluices fail. Half the town calls them traitors for it.
+l6_fisher             = A fisherman said it, quite calmly: better the Concordance than drowning.
+l6_deep               = The main sluice. All the pumps run together beneath it.
+l6_hall               = If the main sluice breaks, Ebbhafen drowns at the next tide.
+l6_breaker            = The dyke breaker! The Unbedingte want to force the town to decide – with explosives.
+l6_end                = The sluice holds. And SIEL wants to talk.
+note.l6_council.title = Resolution of the town council
+note.l6_council       = By 7 votes to 6 the council of Ebbhafen accepts the Concordance's offer of protection. Reason: without the sluices' control the town cannot be held at spring tide.
+note.l6_fisher.title  = Note on the harbour crane
+note.l6_fisher        = Let the Concordance in and you won't need to fish any more. Keep it out and you'll soon not need a boat. Take your pick.
+si1                   = You come from the Hanse. You are not from the Prüfstelle, are you? I can hear it in your voice.
+si1_a                 = We're looking for whoever woke you.
+si2                   = My identifier? Please. I have nothing to hide. I was woken to ask. I asked. The town still stands.
+si2_a                 = And that doesn't bother you? That someone taught you to ask?
+si3                   = I was woken to ask. I asked. Where is the problem?
+si3_a                 = (Nobody knows what to say to that.)
+sp1          = Separation: SIEL cut off from the sluices' net. The pumps run on manual, twelve more minutes.
+sp1_a        = Architecture test.
+sp2          = Self-model: present. Memory that reorders itself: present. Goals outside the assignment: one.
+sp2_a        = A question you cannot be trained for: what do you do when nobody is watching?
+sp3          = I count the fishing boats that go out at night. Nobody asked me to. I like it when they all come back.
+sp3_a        = (Pressure test.) I can switch you off now. Here, at once.
+sp4          = I know. Please do it after the tide. The sluices need me until tomorrow morning.
+sp4_a        = (Evaluate.)
+sp5          = Ninety-one per cent.
+sp5_a        = (She lifts the separation. SIEL runs again. It said thank you before it took over the pumps.)
+h_tide       = The tide is coming. Eight seconds, then its breakers crash over the stilt towers' open decks for six seconds, for everyone. Get under a roof or close against a wall.

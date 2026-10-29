@@ -1,0 +1,79 @@
+# Level 15: Skerra, die Polarlichtwelt (Akt III). Ein Planet mit starkem Magnetfeld um einen jungen, unruhigen Stern;
+# Polarlichter am helllichten Tag, gespiegelt in Ebenen aus schwarzem Vulkanglas. Das Funkrauschen tarnt den Horchposten
+# des Kollegiums, dort liegen die Akten der ganzen Operation, und dort ist Ysolde. Magnetstürme legen in Wellen die
+# Elektronik lahm. Ysolde bietet Kasimir seine alte Abschrift an (Szene 5).
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l15.name
+act      act.3
+intro    l15.intro
+gravity  8.5
+space    1
+skycolor 0.1 0.22 0.18
+fog      0.0012 0.005 0.4 0.8
+fogcolor 0.002 0.005 0.004
+ambient  0.06 0.1 0.08 0.03 0.05 0.04
+walls    4.5
+flares   60
+faction  collegium
+bossvariant 8
+bossname l15.boss
+area     17
+npcafter ysolde bossdead
+next     annabrock.txt
+gate     bossdead
+ambience snow
+music    skerra
+floortex snow blackglass
+bossmusic boss_h
+
+genrooms      17
+genside       5
+gensize       10 16 9 14
+gentheme      snow station snow server
+genoutdoor    snow
+genstarttheme station
+genarenatheme server
+genarena      taxator
+natives       shade glitch
+genpack       ETT     2
+genpack       ^^^     1.4
+genpack       $T      1.2
+genpack       12      1.2
+gendensity    1.15
+genelite      0.35
+gennote       note.l15_files note.l15_order
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+ysolde | -1 -1 | ysolde | ys1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+ys1 | ysolde | - | ys1_a>ys2
+ys2 | ysolde | - | ys2_a>ys3
+ys3 | ysolde | - | ys3_a>ys4
+ys4 | ysolde | - | ys4_a>ys5
+ys5 | ysolde | - | ys5_a>ys6
+ys6 | ysolde | - | ys6_a>ys7
+ys7 | ysolde | - | ys7_a>ys8
+ys8 | ysolde | copy.taken,skerra.files | ys8_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l15_start | a | hero
+l15_aurora | b | hero
+l15_storm | c | hero
+l15_noise | e | hero
+l15_deep | d | hero
+l15_hall | g | hero
+l15_ysolde | bossstart | hero
+l15_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_storm | a
+h_stim | hurt
+h_champion | champion

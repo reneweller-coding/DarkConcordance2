@@ -1,6 +1,6 @@
 /**
  * @file GameCrew.cpp
- * @brief Dorra's hammer, shield and blast bolts; the boarders with batons and carbines and their bolts in flight; how
+ * @brief Hedda's hammer, shield and blast bolts; the boarders with batons and carbines and their bolts in flight; how
  *        they are drawn; and how the autopilot fights with the hammer.
  * @author Rene Weller
  */
@@ -280,6 +280,7 @@ void Game::blast( Vector3 p, float damage, float radius )
     if ( damage <= 0.0f ) damage = BoltDamage * weaponBoost();
     if ( radius <= 0.0f ) radius = BlastRadius;
     radius *= areaScale();
+    roughness( p, radius );
     explode( p, 1.1f );
     m_shake = fmaxf( m_shake, 0.4f );
     for ( Foe &f : m_foes )
@@ -413,10 +414,27 @@ void Game::updateBoarder( Foe &f, float dt, Vector3 dir, float dist, Vector3 pat
 void Game::updateShots( float dt )
 {
     float g = m_level.m_gravity;
-    // Dorra's blast bolts: they burst on whatever they meet.
+    // Hedda's blast bolts: they burst on whatever they meet.
     for ( size_t i = 0; i < m_bolts.size(); )
     {
-        Bolt   &b = m_bolts[i];
+        Bolt &b = m_bolts[i];
+        if ( b.m_stuck )
+        {
+            // A sticky mine on the ground: armed after a moment, it goes off when someone comes near or its time ends.
+            b.m_life -= dt;
+            bool near = false;
+            for ( const Foe &f : m_foes )
+                if ( f.m_alive && !f.m_hidden && Vector3Distance( f.m_pos, b.m_pos ) < 2.4f ) near = true;
+            if ( ( near && b.m_life < MineWait - 0.3f ) || b.m_life <= 0.0f )
+            {
+                blast( b.m_pos, b.m_damage, b.m_radius );
+                m_bolts[i] = m_bolts.back();
+                m_bolts.pop_back();
+            }
+            else
+                ++i;
+            continue;
+        }
         Vector3 prev = b.m_pos;
         b.m_vel.y -= g * dt;
         b.m_vel = Vector3Add( b.m_vel, Vector3Scale( drift( b.m_pos, b.m_vel ), dt ) );
@@ -424,7 +442,21 @@ void Game::updateShots( float dt )
         b.m_life -= dt;
         Vector3 hit, n;
         bool    done = b.m_life <= 0.0f;
-        if ( !done && m_level.raycast( prev, b.m_pos, hit, n ) ) b.m_pos = hit, done = true;
+        if ( !done && m_level.raycast( prev, b.m_pos, hit, n ) )
+        {
+            b.m_pos = hit, done = true;
+            if ( b.m_mine )
+            {
+                // A mine sticks where it lands and waits.
+                b.m_pos = Vector3Add( hit, Vector3Scale( n, 0.05f ) );
+                b.m_vel = { 0.0f, 0.0f, 0.0f };
+                b.m_stuck = true;
+                b.m_life = MineWait;
+                m_audio.play( SfxE::BLOCK, b.m_pos, m_camTarget, 0.3f );
+                ++i;
+                continue;
+            }
+        }
         for ( const Foe &f : m_foes )
             if ( !done && f.m_alive && !f.m_hidden &&
                  Vector3Distance( b.m_pos, Vector3Add( f.m_pos, { 0.0f, foeHeight( f ), 0.0f } ) ) <
@@ -589,6 +621,23 @@ void Game::updatePieces( float dt )
 
 void Game::poseCrew( std::vector<Drawable> &out )
 {
+    // Hedda's thrown cargo crates (the special's blast), tumbling as they fly; a skill's charge stays a spark.
+    if ( m_heroKind == HeroE::HEDDA )
+        for ( const Bolt &b : m_bolts )
+        {
+            if ( b.m_damage > 0.0f ) continue;
+            float  spin = b.m_life * 6.0f;
+            Matrix turn = MatrixMultiply( MatrixScale( 0.62f, 0.62f, 0.62f ), MatrixRotateXYZ( { spin, spin * 0.7f, 0.3f } ) );
+            Drawable d;
+            d.m_transform = MatrixMultiply( MatrixMultiply( MatrixTranslate( 0.0f, -0.45f, 0.0f ), turn ),
+                                            MatrixTranslate( b.m_pos.x, b.m_pos.y, b.m_pos.z ) );
+            d.m_mesh = m_cargoMesh;
+            d.m_surface = S_CRATE;
+            out.push_back( d );
+            d.m_mesh = m_cargoBand;
+            d.m_surface = S_DARK;
+            out.push_back( d );
+        }
     for ( const Piece &q : m_pieces )
     {
         Drawable d;
@@ -637,7 +686,7 @@ void Game::poseCrew( std::vector<Drawable> &out )
 
 bool Game::autopilotMelee( GameInput &in, const Target &best, float bestDist )
 {
-    // Dorra closes in on what is nearest and strikes; blast bolts for the core and for shooters far off.
+    // Hedda closes in on what is nearest and strikes; blast bolts for the core and for shooters far off.
     (void)bestDist;
     if ( best.m_kind < 0 ) return false;
     Vector3 p = targetPoint( best );

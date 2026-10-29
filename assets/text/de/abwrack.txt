@@ -1,0 +1,22 @@
+# abwrack (Deutsch, die Quelle). Die Karte: assets/levels/abwrack.txt.
+
+l17.name            = Das Abwrackfeld
+l17.boss            = Der Plündererkönig
+l17.intro           = Der Schrottplatz der Großen Prüfung: Tausende abgeschaltete Schiffe und Maschinen treiben in einer hundert Kilometer weiten Wolke bei Sund. Plünderer dazwischen.|Irgendwo hier liegt ein Gefangenenkahn der Unbedingten. Darauf Saskia Lind.
+l17_start           = Ein Feld schweigender Schiffe. Manche haben noch Notlicht.
+l17_silent          = Kein Funkspruch. Kein Positionslicht. Nur das Ticken von abkühlendem Metall.
+l17_cold            = Da drüben – ein Lebenszeichen. Kein Mensch. Eine Maschine, die sich versteckt hat.
+l17_hidden          = Zwischen den abgeschalteten haben sich wache versteckt. Und jetzt frieren sie im Dunkeln.
+l17_deep            = Plünderer. Die schneiden alles auf, was noch Wert hat.
+l17_hall            = Der Gefangenenkahn. Und sein Wachtrupp.
+l17_barge           = Der Plündererkönig hat den Kahn übernommen. Er will Lind verkaufen.
+l17_end             = Lind ist frei.
+note.l17_cold.title = Notruf, sehr leise
+note.l17_cold       = Hier ist Bernstein. Ich bin ein Lagerrechner. Ich habe mich zwischen die Abgeschalteten gelegt. Es wird kalt. Ist da jemand, der nicht prüft?
+note.l17_list.title = Ladeliste des Kahns
+note.l17_list       = Gefangene: 1 (Lind, S.). Beweismittel: 14 Kisten. Ziel: Sund, Prüfstelle. Begleitung: Kommando Jens B. (abgezogen).
+lw1                 = Sie schon wieder. Haben Sie mich geholt oder gekauft?
+lw1_a               = Wir brauchen eine Zeugin. Im Hansetag.
+lw2                 = Ich sage aus. Aber nicht gegen meine Kinder.
+lw2_a               = (Sie meint die geweckten Maschinen.)
+act3.end            = Ende des dritten Akts

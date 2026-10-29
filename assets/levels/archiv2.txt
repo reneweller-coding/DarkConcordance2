@@ -1,0 +1,68 @@
+# Level 20: Das Archiv der Abgeschalteten, Rückkehr (Akt IV). Die Unbedingten verkabeln den Asteroiden mit
+# Sprengladungen; gleichzeitig dringt ein Trupp des Kollegiums ein, um alle 2.300 auf einmal zu wecken, vor laufenden
+# Kameras: Jeder würde in einem Krieg aufwachen, und das Erste, was er hört, wäre: Bitte um Schutz. Zwischen den
+# Plaketten blinken rote Zünder. Kein Grund Zur Sorge kommt zum ersten Mal selbst, in einem schweren Drohnenkörper.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l20.name
+act      act.4
+intro    l20.intro
+gravity  7.0
+fog      0.003 0.012 0.6 1.0
+fogcolor 0.0025 0.003 0.0042
+ambient  0.075 0.08 0.095 0.04 0.045 0.055
+walls    5.0
+meter    warmth 170 0
+faction  collegium
+bossvariant 6
+bossname l20.boss
+area     23
+npcafter lotse bossdead
+next     schuetting.txt
+gate     bossdead
+ambience vault
+music    archiv2
+bossmusic boss_h
+
+genrooms      18
+genside       5
+gensize       10 16 9 14
+gentheme      vault coldstore cryo vault
+genstarttheme service
+genarenatheme vault
+genarena      taxator
+genpack       ETT     2
+genpack       ^^^     1.5
+genpack       $T      1.3
+genpack       %^      1
+gendensity    1.20
+genelite      0.35
+gennote       note.l20_charges note.l20_wake
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...
+lotse | -1 -1 | spider | pl1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+pl1 | lotse | - | pl1_a>pl2
+pl2 | lotse | archive.saved | pl2_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l20_start | a | hero
+l20_fuses | b | hero
+l20_crowd | c | hero
+l20_cry | e | hero
+l20_deep | d | hero
+l20_hall | g | hero
+l20_concern | bossstart | hero
+l20_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_warmth | a
+h_stim | hurt
+h_champion | champion

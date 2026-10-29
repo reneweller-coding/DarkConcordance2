@@ -1,0 +1,75 @@
+# Level 14: Brandt, eingegliedert (Akt III). Die Nachbarregion, die vor 200 Jahren eingegliedert wurde. Wälder in
+# Kupfer und Violett unter einem orangefarbenen Himmel; die alte Backsteinstadt erhalten wie eine Bühne, darüber
+# schweben Gärten der Konkordanz. Im Haus der Eingliederung, einem Museum, liegen die Akten der Stadt-KI, die damals um
+# Schutz bat. Ein Säuberungstrupp des Kollegiums soll sie vernichten; der Archont des Museums hilft der Gruppe.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l14.name
+act      act.3
+intro    l14.intro
+gravity  9.0
+skycolor 0.85 0.5 0.28
+fog      0.0012 0.005 0.4 0.8
+fogcolor 0.008 0.005 0.004
+ambient  0.14 0.1 0.09 0.07 0.05 0.06
+walls    4.2
+sundir   -0.4 -0.7 0.5
+suncolor 2.4 1.7 1.2
+faction  collegium
+bossvariant 6
+bossname l14.boss
+area     16
+npcafter alte bossdead
+next     annabrock.txt
+gate     bossdead
+ambience street
+music    brandt
+floortex park copperwood
+walltex  street kontor
+floortex street harbourstone
+bossmusic boss_h
+
+genrooms      17
+genside       5
+gensize       10 16 9 14
+gentheme      street park hall street
+genoutdoor    park
+genstarttheme street
+genarenatheme hall
+genarena      taxator
+natives       vine beast
+genpack       ETT     2
+genpack       $$T     1.2
+genpack       ^^^     1.2
+genpack       12      1.2
+gendensity    1.15
+genelite      0.33
+gennote       note.l14_file note.l14_square
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+alte | -1 -1 | crowd4 | br1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+br1 | alte | - | br1_a>br2
+br2 | alte | - | br2_a>br3
+br3 | alte | brandt.files | br3_a>-
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l14_start | a | hero
+l14_woods | b | hero
+l14_stage | c | hero
+l14_father | e | hero
+l14_deep | d | hero
+l14_hall | g | hero
+l14_cleaners | bossstart | hero
+l14_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_stim | hurt
+h_champion | champion

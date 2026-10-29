@@ -403,7 +403,7 @@ void Figure::build( const FigureSurfaces &s )
     default: break;
     }
 
-    // Arms (Dorra's left forearm carries the shield: plates of her old mining suit).
+    // Arms (Hedda's left forearm carries the shield: plates of her old mining suit).
     for ( BoneE upper : { BoneE::UPPER_L, BoneE::UPPER_R } )
     {
         rbox( upper, s.m_armor, { 0.0f, -0.15f, 0.0f }, { 0.065f, 0.14f, 0.065f }, 0.03f );
@@ -871,7 +871,7 @@ void Figure::solveSkin( const FigurePose &p )
         SkinModel::mix( m_skinPose, other, Clamp( p.m_knock * 3.0f, 0.0f, 1.0f ) );
     }
     // The arms: the rifle aimed and its kick; the hammer or the baton ready, the blows, the shield up; empty hands
-    // cast (Ione's swarm) or swing as they walk.
+    // cast (Malin's swarm) or swing as they walk.
     float upright = ( 1.0f - p.m_chair ) * ( 1.0f - p.m_sit ) * ( 1.0f - p.m_down ) *
                     ( p.m_roll > 0.0f ? 0.0f : 1.0f ) * ( 1.0f - Clamp( p.m_knock * 3.0f, 0.0f, 1.0f ) );
     bool  hand = m_look.m_weapon == WeaponE::HAMMER || m_look.m_weapon == WeaponE::BATON;

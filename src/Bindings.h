@@ -22,12 +22,12 @@ enum class BindE : int
     FIRE,        ///< fire / strike (held)
     JUMP,        ///< jump (and talk, use where there is something)
     DODGE,       ///< a dodge roll
-    SPECIAL,     ///< the special (Dorra's blast bolt, Corvin's grenade ...)
+    SPECIAL,     ///< the special (Hedda's blast bolt, Kasimir's grenade ...)
     SKILL2,      ///< the second skill
     SKILL3,      ///< the third skill
     STIM,        ///< a stim
     USE,         ///< use, talk
-    STRAFE,      ///< keep facing (Dorra: the shield up)
+    STRAFE,      ///< keep facing (Hedda: the shield up)
     MAP,         ///< the map over the game
     INVENTORY,   ///< the inventory
     CHARACTER,   ///< the character page

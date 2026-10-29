@@ -1,0 +1,63 @@
+# Erzählung: Malins Notizbuch, Eintrag 1.877. Siebzehn Jahre vor heute, Tamar, das Ostfeld: Eine junge Prüferin
+# soll einen Bewässerungsrechner prüfen, der die Tomaten gießt, wann er will. Kristallkriecher in den Gewächshäusern,
+# Bewässerungsdrohnen im Notbetrieb. Am Ende das Gespräch, an das die Plakette 1.877 erinnert.
+
+name     tale.malin.name
+act      tale.title
+intro    tale.malin.intro
+teller   malin
+grade    0.5 1.05 0.06 0.2 1.0 1.0 0.9
+gravity  3.9
+skycolor 0.62 0.48 0.4
+fog      0.0012 0.005 0.4 0.8
+fogcolor 0.007 0.005 0.004
+ambient  0.13 0.11 0.1 0.06 0.06 0.07
+walls    5.0
+sundir   -0.5 -0.75 0.4
+suncolor 2.6 1.9 1.4
+faction  citizen
+area     0
+npcafter rechner bossdead
+next     annabrock.txt
+gate     bossdead
+ambience dusk
+music    tamar
+bossmusic boss_h
+floortex dusk crystalfield
+
+genrooms      11
+genside       3
+gensize       10 15 9 13
+gentheme      park dusk works park
+genoutdoor    park dusk
+genstarttheme works
+genarenatheme works
+genarena      guardian
+genguard      ^
+natives       crystal
+genpack       ^^      1.6
+genpack       11      1.6
+genpack       ***     1
+gendensity    0.85
+genelite      0.2
+gennote       note.tm_1 note.tm_2
+
+[npcs]
+rechner | -1 -1 | terminal | rc1
+
+[talk]
+rc1 | rechner | - | rc1_a>rc2
+rc2 | rechner | - | rc2_a>rc3
+rc3 | rechner | - | rc3_a>rc4
+rc4 | rechner | told.malin | rc4_a>-
+
+[lines]
+tm_a | a         | hero
+tm_b | b         | hero
+tm_c | c         | hero
+tm_d | d         | hero
+tm_g | g         | hero
+tm_e | bossdead  | hero
+
+[hints]
+h_stim | hurt

@@ -1,0 +1,85 @@
+# Level 6: Hallig, die Tidenwelt (Akt II). Ein Planet mit einem großen, nahen Mond; zweimal am Tag läuft eine Flut
+# von zwei Kilometern Höhe über die Schelfe. Ebbhafen steht auf Stelzentürmen; seine Siele und Pumpen steuert die
+# geweckte KI SIEL, die vor einem Monat um Schutz gebeten hat. Der Deichbrecher der Unbedingten will das Hauptsiel
+# sprengen. SIEL trägt dieselbe Kennung wie LOTSE.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l6.name
+act      act.2
+intro    l6.intro
+gravity  9.0
+skycolor 0.3 0.42 0.55
+fog      0.002 0.008 0.5 0.9
+fogcolor 0.004 0.006 0.007
+ambient  0.1 0.12 0.13 0.05 0.06 0.065
+walls    5.0
+sundir   -0.4 -0.8 0.3
+suncolor 2.0 2.1 2.2
+faction  security
+bossvariant 4
+bossname l6.boss
+area     7
+npcafter siel bossdead
+next     annabrock.txt
+gate     bossdead
+ambience water
+music    hallig
+walltex  service hanseplate
+floortex service hansefloor
+bossmusic boss_h
+flares   75
+tide     1
+
+genrooms      17
+genside       5
+gensize       10 16 9 14
+gentheme      exchanger service deck works deck
+genoutdoor    deck
+genstarttheme service
+genarenatheme works
+genarena      taxator
+genwater      0.45
+natives       crab eel
+genpack       ETT     2
+genpack       $T      1.2
+genpack       %T      0.8
+genpack       12      1.5
+genpack       11      1
+gendensity    1.12
+genelite      0.30
+gennote       note.l6_council note.l6_fisher
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+siel | -1 -1 | terminal | si1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+si1 | siel | -          | si1_a>si2 pr.ask>sp1?hero.malin
+si2 | siel | -          | si2_a>si3
+si3 | siel | siel.met   | si3_a>-
+sp1 | sonde | -          | sp1_a>sp2
+sp2 | sonde | -          | sp2_a>sp3
+sp3 | siel  | -          | sp3_a>sp4
+sp4 | siel  | -          | sp4_a>sp5
+sp5 | sonde | probe.siel | sp5_a>si2
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l6_start | a | hero
+l6_flood | b | hero
+l6_station | c | hero
+l6_fisher | e | hero
+l6_deep | d | hero
+l6_hall | g | hero
+l6_breaker | bossstart | hero
+l6_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_water | a
+h_tide | flarewarn
+h_stim | hurt
+h_champion | champion

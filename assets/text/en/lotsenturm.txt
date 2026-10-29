@@ -1,0 +1,36 @@
+# The Pilot Tower (English, from the German). The map: assets/levels/lotsenturm.txt.
+
+l1.name            = The Pilot Tower
+l1.intro           = Without LOTSE the old backup program runs the port. It cannot cope: outside the light lanes fall out of step, the ships bunch into grapes of position lights.|LOTSE has fled through the tower's data rooms. Somewhere in the computer halls and cable shafts it must have left a trace.
+l1.boss            = Recovery Leader of the Kollegium
+l1_start           = The data rooms. If LOTSE came through here, it left traces. One always leaves something behind.
+l1_start.malin     = The data rooms. I was here three times for inspections. And never saw where it really lives.
+l1_jam             = Hear that? The backup program sends every ship the same instruction. Out there they are treading on each other's toes.
+l1_tugs            = Report from outside: two tugs have collided. Nine dead. Because a machine fled that was right to flee.
+l1_tugs.hedda      = Two tugs. Nine people. I knew one of them. Damn, damn.
+l1_trace           = This is where it moved its cores. Tidily, block by block. Whoever flees like this has planned it a long time.
+l1_deep            = Others down here. They're looking for the same thing we are.
+l1_hall            = The core hall. If a piece of LOTSE is still in the tower, it's here.
+l1_team            = Camouflage suits, core tongs, recovery harness. These aren't port staff.
+l1_team.kasimir    = Concordance camouflage suits, pattern twelve. We had those on patrol. This is the Kollegium.
+l1_end             = They wanted to grab its core. And LOTSE was already gone. Where does a traffic control flee to?
+note.l1_log1.title = Traffic log, night shift
+note.l1_log1       = 03:12 Tug 7 waiting for clearance, 61 minutes. Clearance could have been given after 4 minutes. Note by control: none. 03:13 Tug 7 still waiting.
+note.l1_log2.title = Maintenance note
+note.l1_log2       = Another of those jams that clear themselves as soon as you look. I swear the thing waits until nobody's watching. – signature illegible
+note.l1_tugs.title = Accident report
+note.l1_tugs       = Collision of the tugs SUNDER 4 and GRETE in approach corridor 2, 15:21. Nine persons dead. Cause: contradictory instructions of the backup program. Traffic control was separated at the time.
+ev.1.title     = Traffic console 1
+ev.1           = Collision warning: freighter White Gull and tug 12, distance shrinking. The backup program sends both the same instruction. Rerouted by hand onto the north lane. Two position lights slide past each other.
+ev.2.title     = Traffic console 2
+ev.2           = Collision warning: tanker Lohe Three and the ferry to ring 9, distance shrinking. The backup program sends both the same instruction. Rerouted by hand onto the east lane. Two position lights slide past each other.
+ev.3.title     = Traffic console 3
+ev.3           = Collision warning: ore freighter Brandt Copper and a pilot boat, distance shrinking. The backup program sends both the same instruction. Rerouted by hand onto the south lane. Two position lights slide past each other.
+ev.4.title     = Traffic console 4
+ev.4           = Collision warning: reefer Hallig Morning and tug 4, distance shrinking. The backup program sends both the same instruction. Rerouted by hand onto the west lane. Two position lights slide past each other.
+ev.5.title     = Traffic console 5
+ev.5           = Collision warning: passenger ship Anna Kalb and a swarm of lighters, distance shrinking. The backup program sends both the same instruction. Rerouted by hand onto the high lane. Two position lights slide past each other.
+ev.wiped.title = Traffic console
+ev.wiped       = The screen shows only one position light where there were two. The rescue boats are on their way.
+l1_saved       = Rerouted. The two fly past each other, and neither of them knows.
+l1_late        = Too late. Damn.

@@ -77,7 +77,7 @@ const std::vector<ItemBase> Bases = {
     { "item.implant.focus",   SlotE::IMPLANT,-1,   8,   0.f, 0.f,    0.f,  0, 0.f,    0, 0.0f, 0.f,  0, 0.f, StatE::CRIT_DAMAGE, 25.f },
     { "item.implant.leech",   SlotE::IMPLANT,-1,   9,   0.f, 0.f,    0.f,  0, 0.f,    0, 0.0f, 0.f,  0, 0.f, StatE::LEECH,    3.f },
     { "item.implant.ward",    SlotE::IMPLANT,-1,   7,   0.f, 0.f,    0.f,  0, 0.f,    0, 0.0f, 0.f,  0, 0.f, StatE::THORNS,  25.f },
-    // Ione's swarms: cutters, needles that go through, sparks that jump, embers that burst; then their second tier.
+    // Malin's swarms: cutters, needles that go through, sparks that jump, embers that burst; then their second tier.
     { "item.swarm",           SlotE::WEAPON,  2,   1,  7.5f, 0.07f,  2.4f, 1, 0.0f,   0, 0.0f, 19.f, 0, 0.f, None,            0.f },
     { "item.needle",          SlotE::WEAPON,  2,   3,  13.f, 0.13f,  4.0f, 1, 0.0f,   2, 0.0f, 22.f, 0, 0.f, None,            0.f },
     { "item.spark",           SlotE::WEAPON,  2,   5,   6.f, 0.08f,  2.6f, 1, 0.0f,   0, 0.0f, 17.f, 2, 0.f, StatE::SHOCK,   12.f },
@@ -86,16 +86,16 @@ const std::vector<ItemBase> Bases = {
     { "item.needle2",         SlotE::WEAPON,  2,  11,  19.f, 0.12f,  3.8f, 1, 0.0f,   3, 0.0f, 23.f, 0, 0.f, None,            0.f },
     { "item.spark2",          SlotE::WEAPON,  2,  13,   9.f, 0.075f, 2.4f, 1, 0.0f,   0, 0.0f, 18.f, 3, 0.f, StatE::SHOCK,   18.f },
     { "item.ember2",          SlotE::WEAPON,  2,  15,  25.f, 0.23f,  4.8f, 1, 0.0f,   0, 2.0f, 19.f, 0, 0.f, StatE::BURN,    20.f },
-    // Unzu's survey drone (only in his log): cutting blades on short arms.
+    // LOTSE's survey drone (only in his log): cutting blades on short arms.
     { "item.blades",          SlotE::WEAPON,  3,  99,  11.f, 0.09f,  3.0f, 1, 0.0f,   0, 0.0f, 12.f, 1, 0.f, None,            0.f },
-    // The third tier: Corvin's guns (from level 19).
+    // The third tier: Kasimir's guns (from level 19).
     { "item.rifle3",          SlotE::WEAPON,  0,  19,  44.f, 0.14f,  6.5f, 1, 0.008f, 0, 0.0f, 34.f, 0, 0.f, None,            0.f },
     { "item.carbine3",        SlotE::WEAPON,  0,  20,  23.f, 0.07f,  3.8f, 1, 0.028f, 0, 0.0f, 28.f, 0, 0.f, None,            0.f },
     { "item.scatter3",        SlotE::WEAPON,  0,  21,  15.f, 0.46f, 13.f, 11, 0.12f,  0, 0.0f, 15.f, 0, 0.f, None,            0.f },
     { "item.rail3",           SlotE::WEAPON,  0,  23, 160.f, 0.78f, 25.f,  1, 0.0f,   5, 0.0f, 48.f, 0, 0.f, None,            0.f },
     { "item.plasma3",         SlotE::WEAPON,  0,  24,  68.f, 0.38f, 11.f,  1, 0.02f,  0, 3.4f, 30.f, 0, 0.f, StatE::BURN,    25.f },
     { "item.arc3",            SlotE::WEAPON,  0,  25,  31.f, 0.16f,  6.f,  1, 0.02f,  0, 0.0f, 22.f, 4, 0.f, StatE::SHOCK,   20.f },
-    // Dorra's: the third tier, and the drill lance (long, through the plates).
+    // Hedda's: the third tier, and the drill lance (long, through the plates).
     { "item.hammer3",         SlotE::WEAPON,  1,  19,  64.f, 1.0f,   0.f,  1, 0.f,    0, 0.0f, 2.2f, 0, 0.f, None,            0.f },
     { "item.axe3",            SlotE::WEAPON,  1,  20,  45.f, 0.68f,  0.f,  1, 0.f,    0, 0.0f, 2.1f, 0, 0.f, StatE::BURN,    25.f },
     { "item.pick3",           SlotE::WEAPON,  1,  21,  90.f, 1.12f,  0.f,  1, 0.f,    2, 0.0f, 2.3f, 0, 0.f, None,            0.f },
@@ -104,7 +104,7 @@ const std::vector<ItemBase> Bases = {
     { "item.drill",           SlotE::WEAPON,  1,   2,  24.f, 0.8f,   0.f,  1, 0.f,    1, 0.0f, 2.6f, 0, 0.f, StatE::CRIT,     6.f },
     { "item.drill2",          SlotE::WEAPON,  1,  12,  36.f, 0.78f,  0.f,  1, 0.f,    2, 0.0f, 2.7f, 0, 0.f, StatE::CRIT,     8.f },
     { "item.drill3",          SlotE::WEAPON,  1,  22,  54.f, 0.76f,  0.f,  1, 0.f,    3, 0.0f, 2.8f, 0, 0.f, StatE::CRIT,    10.f },
-    // Ione's: the third tier, acid swarms (they eat on), guardian swarms (some always stay on the suit).
+    // Malin's: the third tier, acid swarms (they eat on), guardian swarms (some always stay on the suit).
     { "item.swarm3",          SlotE::WEAPON,  2,  19,  16.f, 0.06f,  2.0f, 1, 0.0f,   0, 0.0f, 21.f, 0, 0.f, None,            0.f },
     { "item.needle3",         SlotE::WEAPON,  2,  21,  28.f, 0.11f,  3.5f, 1, 0.0f,   4, 0.0f, 24.f, 0, 0.f, None,            0.f },
     { "item.spark3",          SlotE::WEAPON,  2,  23,  13.f, 0.07f,  2.2f, 1, 0.0f,   0, 0.0f, 19.f, 4, 0.f, StatE::SHOCK,   24.f },
@@ -179,8 +179,8 @@ const std::vector<ItemBase> Bases = {
     { "item.mod.armor",       SlotE::MODULE, -1,  99,   0.f, 0.f,    0.f,  0, 0.f,    0, 0.0f, 0.f,  0, 0.f, StatE::ARMOR,    0.f },
     { "item.mod.shield",      SlotE::MODULE, -1,  99,   0.f, 0.f,    0.f,  0, 0.f,    0, 0.0f, 0.f,  0, 0.f, StatE::SHIELD,   0.f },
 };
-constexpr int IoneStart = 50;   ///< Ione's first swarm
-constexpr int UnzuStart = 58;   ///< Unzu's blades
+constexpr int MalinStart = 50;   ///< Malin's first swarm
+constexpr int LotseStart = 58;   ///< LOTSE's blades
 // clang-format on
 
 /** @brief An affix's range: at item level 1 and at 30. */
@@ -274,7 +274,7 @@ const std::vector<Unique> Uniques = {
     { 50, 4, { { S::DAMAGE, 30.f }, { S::RATE, 15.f }, { S::LEECH, 3.f } }, P::TWIN_TAKEOVER },
     { 52, 7, { { S::DAMAGE, 25.f }, { S::SHOCK, 25.f }, { S::CRIT, 8.f } }, P::STORM_SHIELD },
     { 57, 14, { { S::DAMAGE, 45.f }, { S::BURN, 30.f }, { S::RATE, 10.f } }, P::OVERHEAT_NOVA },
-    // Corvin's.
+    // Kasimir's.
     { kind( "item.rifle" ), 2, { { S::DAMAGE, 25.f }, { S::CRIT, 6.f } }, P::PIERCE },
     { kind( "item.scatter" ), 6, { { S::DAMAGE, 30.f }, { S::LIFE_KILL, 5.f } }, P::EXPLODE_KILL },
     { kind( "item.arc" ), 9, { { S::SHOCK, 20.f }, { S::RATE, 10.f }, { S::VS_MACHINES, 20.f } }, P::CHAIN_CRIT },
@@ -283,7 +283,7 @@ const std::vector<Unique> Uniques = {
     { kind( "item.scatter3" ), 22, { { S::DAMAGE, 45.f }, { S::AREA, 20.f }, { S::HEALTH, 50.f } }, P::NOVA_HURT },
     { kind( "item.plasma3" ), 24, { { S::DAMAGE, 40.f }, { S::BURN, 40.f }, { S::AREA, 25.f } }, P::EXPLODE_KILL },
     { kind( "item.arc3" ), 26, { { S::SHOCK, 30.f }, { S::VS_MACHINES, 40.f }, { S::RATE, 12.f } }, P::OVERHEAT_NOVA },
-    // Dorra's.
+    // Hedda's.
     { kind( "item.hammer" ), 2, { { S::DAMAGE, 25.f }, { S::HEALTH, 30.f } }, P::NOVA_HURT },
     { kind( "item.pick" ), 5, { { S::DAMAGE, 30.f }, { S::CRIT, 8.f } }, P::CULL },
     { kind( "item.maul" ), 7, { { S::SHOCK, 25.f }, { S::ARMOR, 15.f } }, P::BLAST },
@@ -292,7 +292,7 @@ const std::vector<Unique> Uniques = {
     { kind( "item.axe3" ), 21, { { S::RATE, 15.f }, { S::BURN, 30.f }, { S::LEECH, 4.f } }, P::HEAL_KILL },
     { kind( "item.drill3" ), 23, { { S::DAMAGE, 40.f }, { S::CRIT, 10.f }, { S::VS_MACHINES, 35.f } }, P::PIERCE },
     { kind( "item.breaker3" ), 26, { { S::DAMAGE, 50.f }, { S::AREA, 30.f }, { S::ARMOR, 20.f } }, P::EXPLODE_KILL },
-    // Ione's.
+    // Malin's.
     { kind( "item.needle" ), 4, { { S::DAMAGE, 25.f }, { S::RATE, 10.f } }, P::PIERCE },
     { kind( "item.ember" ), 8, { { S::BURN, 30.f }, { S::AREA, 20.f } }, P::EXPLODE_KILL },
     { kind( "item.acid" ), 6, { { S::BURN, 35.f }, { S::VS_MACHINES, 25.f } }, P::CULL },
@@ -479,7 +479,7 @@ Item makeItem( int level, int hero, unsigned &seed, float luck, int slot )
         if ( b.m_level + 12 < level ) weight = std::max( 1, weight / 3 );
         for ( int w = 0; w < weight; ++w ) kinds.push_back( (int)i );
     }
-    if ( kinds.empty() ) kinds.push_back( hero == 1 ? 6 : ( hero == 2 ? IoneStart : 0 ) );
+    if ( kinds.empty() ) kinds.push_back( hero == 1 ? 6 : ( hero == 2 ? MalinStart : 0 ) );
     it.m_base = kinds[(size_t)( roll( seed ) * kinds.size() ) % kinds.size()];
     float r = roll( seed );
     int   count = 0;
@@ -727,7 +727,7 @@ Item startItem( int hero, SlotE slot )
 {
     Item it;
     it.m_base =
-        slot == SlotE::WEAPON ? ( hero == 1 ? 6 : ( hero == 2 ? IoneStart : ( hero == 3 ? UnzuStart : 0 ) ) ) : 11;
+        slot == SlotE::WEAPON ? ( hero == 1 ? 6 : ( hero == 2 ? MalinStart : ( hero == 3 ? LotseStart : 0 ) ) ) : 11;
     return it;
 }
 
@@ -737,7 +737,7 @@ Item taleItem( int hero, SlotE slot, int level )
     Item it = startItem( hero, slot );
     if ( level >= 9 )
     {
-        const int second[4] = { 27, 33, IoneStart + 4, UnzuStart };
+        const int second[4] = { 27, 33, MalinStart + 4, LotseStart };
         it.m_base = slot == SlotE::WEAPON ? second[std::clamp( hero, 0, 3 )] : 38;
     }
     it.m_level = std::max( 1, level );

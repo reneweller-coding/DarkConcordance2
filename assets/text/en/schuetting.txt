@@ -1,0 +1,22 @@
+# schuetting (English, from the German). The map: assets/levels/schuetting.txt.
+
+l21.name             = The Schütting
+l21.boss             = Camouflaged Kollegium Drones
+l21.intro            = The house of the Hansetag, six hundred years old. The lot council convenes, outside thousands are protesting, inside sits a Concordance delegation.|The house has to hold while the session lasts. Hedda sits on the lot council.
+l21_start            = The Schütting. Thousands outside. And somewhere among them those who want to blow this up.
+l21_start.hedda      = I was drawn. Me. And now I'm standing here with the grabbers, because nobody else will hold the house.
+l21_crowd            = The people outside. Flags of the fourteen ports. And flags of the Concordance.
+l21_fake             = Those aren't woken machines. Those are Kollegium drones, in disguise.
+l21_bomb             = And the Unbedingte are carrying explosives into the cellar.
+l21_deep             = The stairs to the hall. Nobody gets through here.
+l21_hall             = The antechamber. The swarm is gathering.
+l21_swarm            = Here they come! Hold the door!
+l21_end              = The house holds. The session begins.
+note.l21_seats.title = Seating plan
+note.l21_seats       = 101 chairs of wood, the most expensive material in the room. The lots are drawn from a brass drum, by tradition. Chair 101: Brock, Hedda, docker, Sund.
+note.l21_drum.title  = The brass drum
+note.l21_drum        = Six hundred years old. Engraved inside: whoever is drawn speaks for everyone.
+sj1                  = I wanted to blow up the session. You didn't let me. Maybe that's good.
+sj1_a                = Stay here, Jens. Listen to how they vote.
+sj2                  = I fought outside. For you, Hedda. And for the people in the archive. You let me go. I won't forget it.
+sj2_a                = Come in. Listen.

@@ -1,20 +1,16 @@
-# The Depths (English): the maintenance levels under the Third Drum, generated anew on every visit.
+# The keel spaces, the depths of Sund (English, from the German). The map: assets/levels/tiefen.txt.
 
-d.name         = The Depths
-act.depths     = Velm · Maintenance levels
-
-d_start        = The maintenance levels. The corridors never match the plan. CARETAKER says that is the plan's fault.
-d_champion     = One with a ring. Things grow old down here, and what grows old grows dangerous.
-d_guard        = Something keeps watch up ahead. Something that is not on the plan.
-d_end          = The lift goes back up. Next time everything down here will look different.
-d_start.dorra  = The maintenance levels. Reminds me of the galleries on Kalvar. Only those kept still.
-d_start.ione   = The maintenance levels. The corridors never match the plan. HAUSMEISTER says the plan is to blame. I say the maintenance budget is.
-
-h_depths       = The Depths: laid out anew every time, the enemies as strong as you. At the end a guardian waits by the freight lift.
-
-note.depths1.title = Maintenance log, broken off
-note.depths1       = Level 4: corridor 12 ends in a wall that was not there yesterday. Corridor 13 now leads to level 6. | Requesting a survey. Requesting relief. Requesting anyone.
-note.depths2.title = Scrawl on the wall
-note.depths2       = Whoever lives down here pays no rent. Whoever lives down here does not live here long.
-note.depths3.title = Message from CARETAKER
-note.depths3       = This level is closed. This level has always been closed. If you are reading this message, you are not here.
+d.name             = The Keel Spaces
+act.depths         = The Depths of Sund
+d_start            = The keel spaces. Down here the port throws what it doesn't need any more. And sometimes whom.
+d_start.hedda      = The keel spaces. My grandfather said half the port lies down here and nobody counts it any more.
+d_champion         = That one's different. Careful.
+d_guard            = Something big is sitting back there. It's waiting.
+d_end              = Done. Back up, before the port forgets us.
+h_depths           = The keel spaces are different every time and as dangerous as you are strong. You choose the tier at the ring tram.
+note.depths1.title = Cargo list without a sender
+note.depths1       = Twelve crates of fabricator parts, Concordance goods, relabelled as copper wire. Pick-up: keel space 9, Friday, after the shift.
+note.depths2.title = Maintenance log
+note.depths2       = Cleaning automaton 31 not reported back for four years. Still listed as operational.
+note.depths3.title = Scrawl on the wall
+note.depths3       = Down here nobody asks whether you have a copy. Down here nobody asks anything.

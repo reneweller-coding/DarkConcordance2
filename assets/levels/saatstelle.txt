@@ -1,0 +1,86 @@
+# Level 12: Die Saatstelle (Akt II, das Finale). Das Labor des Kollegiums in einer alten Bergbaustation auf einem
+# Kometen, der der Sonne sehr nahe kommt: Hitze als Uhr, Gasfontänen als Gefahr und Sprungbrett, Eis, das unter den
+# Füßen verdampft. Hier entwirft Saskia Lind die geweckten Maschinen; LOTSE findet seinen eigenen Bauplan. Danach
+# stürmen die Unbedingten die Station (Jens' Peilsender) und nehmen Lind und alle Beweise mit.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l12.name
+bossname l12.boss
+act      act.2
+intro    l12.intro
+gravity  1.9
+space    1
+sky      nebula
+fog      0.0015 0.006 0.4 0.8
+fogcolor 0.004 0.0045 0.006
+ambient  0.09 0.1 0.12 0.045 0.05 0.06
+walls    4.5
+star     2600 -3800 -6400 5200
+sundir   -0.3 -0.7 0.6
+suncolor 3.0 2.8 2.5
+crust    1
+cuts     15
+clock    300
+faction  collegium
+area     13
+npcafter lind bossdead
+whiteout act2done
+endcard  act2.end act1end2 act2done
+next     end annabrock.txt
+gate     bossdead
+ambience ice
+music    saatstelle
+bossmusic boss_h
+
+genrooms      18
+genside       5
+gensize       10 16 9 14
+gentheme      ice works clinic ice
+genoutdoor    ice
+genstarttheme works
+genarenatheme clinic
+genarena      platform
+genfeature    )  0.8
+natives       glitch frost
+genpack       ^^^     1.6
+genpack       ***?    1.4
+genpack       ETT     1.4
+genpack       12      1.2
+gendensity    1.17
+genelite      0.33
+gennote       note.l12_blueprint note.l12_names
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten
+lind | -1 -1 | lind | li1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+li1 | lotse | - | li1_a>li2
+li2 | lind | - | li2_a>li3
+li3 | lind | - | li3_a>li4
+li4 | lind | - | li4_a>li5
+li5 | lind | - | li5_a>li6
+li6 | lotse | - | li6_a>li7
+li7 | lotse | - | li7_a>li8
+li8 | schirm | act2done |
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l12_start | a | hero
+l12_tail | b | hero
+l12_loops | c | hero
+l12_heat | e | hero
+l12_deep | d | hero
+l12_hall | g | hero
+l12_lab | bossstart | hero
+l12_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_clock | a
+h_geyser | b
+h_stim | hurt
+h_champion | champion

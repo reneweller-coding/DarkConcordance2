@@ -1,0 +1,25 @@
+# lohe (English, from the German). The map: assets/levels/lohe.txt.
+
+l9.name              = Lohe, the Sulphur Moon
+l9.boss              = Inspector Oltmanns
+l9.intro             = A moon cooked from within by the tides of its gas giant: sulphur volcanoes, lava lakes, a mining colony under heat domes. The gas giant's radiation eats through every shield.|The miners are sick with radiation. The Concordance's medical station at the border could heal them in hours. But its doctor is an awake AI, and the law forbids the treatment.
+l9_start             = Yellow, orange, red, white, black. And the gas giant fills a third of the sky.
+l9_fountain          = There – a fountain, three hundred kilometres high. It falls back as sulphur snow. Golden.
+l9_sick              = The miners are coughing blood. And an hour away stands a station that could heal them.
+l9_ebba              = Kidney failure. Two jumps away they would have healed it in an afternoon.
+l9_ebba.kasimir      = Ebba died of something like this. Two jumps from a station. She wouldn't go.
+l9_deep              = Prüfstelle. They smell of my old coat.
+l9_deep.malin        = Prüfstelle. Those are our people. Were our people.
+l9_hall              = The raid. They've got the colony doctor.
+l9_raid              = Oltmanns! I trained him. He was always thorough.
+l9_end               = The doctor is free. And someone I know is waiting over there.
+note.l9_doctor.title = Note of the colony doctor
+note.l9_doctor       = Tonight: Mattis (14), Greta (61), Jon (33). Corvin leaves from lock 3. If the Prüfstelle takes me: I regret nothing.
+note.l9_dose.title   = Dosimeter, shift 4
+note.l9_dose         = Cumulative dose above the limit: 31 of 40 miners. Recommendation: evacuation. Status: rejected (cost).
+co1                  = Well, if it isn't ... You're the ones with the spider, aren't you? Corvin. I run a bit of cargo here. Sick cargo, at night, across the border.
+co1_a                = You smuggle patients to the Concordance.
+co2                  = I always smuggle. Scrap once, today people who'd like to go on living. And I sell information. Want some?
+co2_a                = What do you know about the updates?
+co3                  = The seeds come with ordinary maintenance updates. From a respectable Hanse supplier. And that one belongs to the Kollegium. On the house.
+co3_a                = Thank you, Corvin.

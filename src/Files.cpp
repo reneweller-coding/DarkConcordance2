@@ -52,30 +52,23 @@ std::string userDir()
     std::string root = xdg && *xdg ? xdg : ( home && *home ? std::string( home ) + "/.local/share" : beside );
 #endif
     std::error_code e;
-    dir = root + "/DarkConcordance/";
-    // The folder of the working name (SpaceOpera) comes over whole, once: saves, settings, journal, stash, photos.
-    std::string old = root + "/SpaceOpera/";
-    if ( !fs::exists( fs::path( dir ), e ) && fs::is_directory( fs::path( old ), e ) )
-        for ( const auto &entry : fs::recursive_directory_iterator( fs::path( old ), e ) )
-        {
-            fs::path to = fs::path( dir ) / fs::relative( entry.path(), fs::path( old ), e );
-            if ( entry.is_directory( e ) )
-                fs::create_directories( to, e );
-            else
-            {
-                fs::create_directories( to.parent_path(), e );
-                copyFile( entry.path().string(), to.string() );
-            }
-        }
+    dir = root + "/" SPACEOPERA_FOLDER "/";
     fs::create_directories( fs::path( dir ), e );
     if ( e ) return dir = beside;
-    // What the game kept beside itself before moves here once (the old copies stay where they were).
-    for ( const char *name : { "save.txt", "settings.txt", "journal.txt", "playlog.txt" } )
-    {
-        std::string from = beside + name, to = dir + name;
-        if ( fs::exists( fs::path( from ), e ) && !fs::exists( fs::path( to ), e ) ) copyFile( from, to );
-    }
     return dir;
+}
+
+std::string partOneDir()
+{
+#ifdef _WIN32
+    const char *app = getenv( "APPDATA" );
+    if ( !app || !*app ) return "";
+    return std::string( app ) + "/" SPACEOPERA_PART1_FOLDER "/";
+#else
+    const char *xdg = getenv( "XDG_DATA_HOME" ), *home = getenv( "HOME" );
+    std::string root = xdg && *xdg ? xdg : ( home && *home ? std::string( home ) + "/.local/share" : "" );
+    return root.empty() ? "" : root + "/" SPACEOPERA_PART1_FOLDER "/";
+#endif
 }
 
 std::string photoDir()

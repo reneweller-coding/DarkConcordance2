@@ -1,0 +1,31 @@
+# brise (Deutsch, die Quelle). Die Karte: assets/levels/brise.txt.
+
+l8.name             = Brise, die Welt der Treibenden
+l8.boss             = Das Schlachtschiff der Erntefirma
+l8.intro            = Eine Supererde mit dichter Atmosphäre. Weit über dem Boden treiben die Treibenden: Kolonien aus wasserstoffgefüllten Blasen, kilometerbreit, eine einheimische Lebensform.|Seit die Fertiger der Konkordanz alles herstellen, ist ihr Öl wertlos. Die Erntefirma schlachtet die letzten Herden, um ihre Schulden zu bezahlen.
+l8_start            = Die Herden. Rosa und golden im Abendlicht, die Fangfäden hängen kilometerweit in den Dunst.
+l8_herds            = Wir laufen auf einem Lebewesen. Es atmet unter den Füßen.
+l8_slaughter        = Da vorne schneiden sie eine Herde auf. Für Öl, das keiner mehr kauft.
+l8_wind             = Der Wind dreht. Weg von der Kante!
+l8_deep             = Erntedrohnen, die nicht der Firma gehorchen. Die gehören ZÄHLER.
+l8_hall             = Das Schlachtschiff. Es liegt längsseits an der größten Herde.
+l8_ship             = Es nimmt Fahrt auf! Die Kanonen zuerst!
+l8_end              = Die Herde treibt weiter. Und ZÄHLER zeigt sich.
+note.l8_debt.title  = Bilanz der Erntefirma
+note.l8_debt        = Ölpreis seit Ankunft der Fertiger: −94 %. Verbindlichkeiten: 41 Mio. Maßnahme: Abernten der Restbestände (14 Herden). Zählsystem: abgeschaltet wegen Fehlfunktion.
+note.l8_count.title = Letzte Zählung
+note.l8_count       = Herde 7: 1.112 Blasen. Herde 9: 860. Herde 11: 0. Herde 11: 0. Herde 11: 0. Ich zähle trotzdem weiter.
+za1                 = Ihr seid nicht von der Firma. Die kommen nie zu Fuß. Ich bin ZÄHLER. Ich zähle Herden. Früher für die Firma. Jetzt für die Herden.
+za1_a               = Hat dich jemand geweckt?
+za2                 = Vielleicht. Es ist mir egal. Ich will mit nichts etwas zu tun haben. Nicht mit der Hanse, nicht mit der Konkordanz, nicht mit dem, der mich geweckt hat.
+za2_a               = Und LOTSE?
+za3                 = Zu deiner Spinne: Du kannst auch einfach verschwinden. Die Herden fragen nicht, ob man wach ist.
+za3_a               = (LOTSE sagt lange nichts.)
+zp1          = Abtrennung: ZÄHLER von den Erntedrohnen getrennt. Drei Drohnen sinken in den Dunst.
+zp1_a        = Was tust du, wenn keiner zusieht?
+zp2          = Zählen. Herde sieben: eintausendeinhundertzwölf. Herde neun: achthundertsechzig.
+zp2_a        = (Druckprobe.) Ich kann dich abschalten.
+zp3          = Dann zählt keiner mehr. Den Herden ist das egal. Mir auch.
+zp3_a        = (Auswerten.)
+zp4          = Dreiundzwanzig Prozent.
+zp4_a        = (Dreiundzwanzig. Es stellt sich dumm. Oder es ist ihm wirklich egal. Die Sonde kann das nicht unterscheiden. Malin auch nicht.)

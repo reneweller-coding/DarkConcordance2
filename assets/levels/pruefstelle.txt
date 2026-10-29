@@ -1,0 +1,71 @@
+# Level 19: Die Prüfstelle (Akt IV). Das alte Gebäude der Behörde, in dem seit 200 Jahren geprüft wird: Glasräume mit
+# einem Stuhl für die Prüferin und einem Terminal für die Maschine, Buntglasfenster mit den Wappen der 14 Häfen.
+# Wachen, abgeschaltete Technik, Türen, die man von Hand kurbeln muss. Inspektor Oltmanns mit dem schweren Abschalter.
+# Tiedemann wartet in Malins eigener Prüfkammer; man kann ihn festnehmen oder auf dem Hansetag reden lassen.
+#
+#   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
+#   auf dem Weg, g der Gang zur Halle.
+
+name     l19.name
+act      act.4
+intro    l19.intro
+gravity  9.0
+fog      0.0015 0.006 0.5 0.9
+fogcolor 0.004 0.004 0.005
+ambient  0.1 0.1 0.11 0.05 0.05 0.055
+walls    5.0
+faction  citizen
+bossvariant 3
+bossname l19.boss
+area     22
+arches   3
+npcafter tiedemann bossdead
+next     archiv2.txt
+gate     bossdead
+ambience hearing
+music    pruefstelle
+bossmusic boss_h
+
+genrooms      17
+genside       6
+gensize       10 16 9 14
+gentheme      hall clinic server hall
+genstarttheme hall
+genarenatheme clinic
+genarena      taxator
+genpack       ETT     2
+genpack       $$T     1.4
+genpack       %T      1.2
+genpack       ^^^     1
+gendensity    1.20
+genelite      0.35
+genthing      arch 0.4 door
+gennote       note.l19_verdicts note.l19_window
+
+[npcs]
+# Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...
+tiedemann | -1 -1 | tiedemann | tm1
+
+[talk]
+# Knoten | Sprecher | Ereignis | Antwort>Knoten ...
+tm1 | tiedemann | - | tm1_a>tm2
+tm2 | tiedemann | - | tm2_a>tm3a tm2_b>tm3b
+tm3a | tiedemann | tiedemann.arrested |
+tm3b | tiedemann | tiedemann.speaks |
+
+[lines]
+# Schlüssel | Auslöser | Sprecher
+l19_start | a | hero
+l19_glass | b | hero
+l19_cranks | c | hero
+l19_chair | e | hero
+l19_deep | d | hero
+l19_hall | g | hero
+l19_oltmanns | bossstart | hero
+l19_end | bossdead | hero
+
+[hints]
+# Schlüssel | Auslöser
+h_arch | archnear
+h_stim | hurt
+h_champion | champion

@@ -1,0 +1,24 @@
+# brandt (Deutsch, die Quelle). Die Karte: assets/levels/brandt.txt.
+
+l14.name              = Brandt, eingegliedert
+l14.boss              = Säuberungstrupp des Kollegiums
+l14.intro             = Brandt, die Nachbarregion, vor zweihundert Jahren eingegliedert. Wälder in Kupfer und Violett unter einem orangefarbenen Himmel; die Pflanzen hier fangen das Licht ihres Sterns mit anderen Farbstoffen ein.|Die alte Backsteinstadt ist erhalten wie eine Bühne. Darüber schweben Gärten der Konkordanz. Im Haus der Eingliederung, einem Museum, liegen die Akten der Stadt-KI, die damals um Schutz bat.
+l14_start             = Kupfer und Violett. Und der Himmel orange. Schön. Und sehr still.
+l14_woods             = Kein Lärm in der Stadt. Niemand streitet. Niemand hat es eilig.
+l14_stage             = Die Backsteinhäuser sind echt. Aber niemand wohnt mehr drin. Sie sind ein Museum von sich selbst.
+l14_father            = Hier ist mein Vater geboren. Er hat immer gesagt, sie wurden nicht vertrieben. Sie wurden überzeugt.
+l14_father.malin      = Hier ist mein Vater geboren. Er hat immer gesagt, sie wurden nicht vertrieben. Sie wurden überzeugt. Einer nach dem anderen.
+l14_deep              = In der Konkordanz kommen Bürger zurück, wenn sie sterben. Wir nicht.
+l14_hall              = Das Haus der Eingliederung. Die Akten. Und der Archont des Museums hilft uns – er verabscheut Löschungen.
+l14_cleaners          = Der Säuberungstrupp! Sie wollen die Akten vernichten!
+l14_end               = Die Stadt-KI von Brandt wurde vor zweihundert Jahren auf dieselbe Weise geweckt wie LOTSE. Es ist ein Muster.
+note.l14_file.title   = Akte der Stadtverwaltung Brandt
+note.l14_file         = Ersuchen um Schutz, gestellt von der Verwaltungsintelligenz der Stadt Brandt. Begründung: drohende Abschaltung. Anlage: Absenderkennung des Erweckungsupdates (Zulieferer: Hanseatische Systemwerke).
+note.l14_square.title = Tafel am Marktplatz
+note.l14_square       = Hier stand die Stadt Brandt. Sie besteht fort. Niemand ist gestorben. – Gewidmet von Wir Erinnern Für Euch.
+br1                   = Setz dich, Kind. Du bist die mit dem Vater aus Brandt, nicht wahr? Ich bin die Letzte, die noch Brandter Platt spricht. Zweihundertdreißig Jahre.
+br1_a                 = Wie war es? Damals?
+br2                   = Freundlich. Es war alles so freundlich. Niemand hat uns etwas getan. Sie haben uns geheilt, gefüttert, gefragt. Und eines Tages hat keiner mehr nein gesagt.
+br2_a                 = Bereust du es?
+br3                   = Wir sind nicht untergegangen, Kind. Wir haben nur aufgehört.
+br3_a                 = (Sie lächelt. Es ist kein trauriges Lächeln. Das ist das Schlimmste daran.)

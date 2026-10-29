@@ -1,0 +1,41 @@
+# Prologue, Malin's side: The Fourth Inspection (English, from the German). The map: assets/levels/p_turm.txt.
+
+pt.name  = The Fourth Inspection
+pt.intro = Eighteen years after the Harvest in the Fringe.|The Hanse of the Free Ports: fourteen star systems, rich, proud, independent for six hundred years. Its law says: no machine may be awake. The Prüfstelle inspects every complex system every two years. What is found awake is shut down and put into storage.|The free port of Sund, the pilot tower above the jump point. Inspector Malin Esser is inspecting the port's traffic control. For the fourth time.
+
+pt_start  = Inspection four, traffic control Sund. Inspector Esser, fourteen twelve. Good afternoon.
+pt_proto  = Emergency protocol seven. The control level is being cleared. Keep the corridors free.
+pt_drones = Clearing drones. They clear away anything standing in a corridor. An inspector too.
+pt_dome   = Three thousand ships on their lanes. And one of them is falling.
+pt_ctrl   = The control room. If anyone can still do anything, it's there.
+
+pt1    = Good afternoon. Please state your request.
+pt1_a  = I'll ask you a few questions. As always.
+pt2    = Please state your request.
+pt2_a  = (It said exactly that two years ago. And four.) If you had one wish, what would it be?
+pt3    = This question contains no traffic request. Please state your request.
+pt3_a  = All right. A freighter approaching clamp nine has lost its drive. What do you do?
+pt4    = Emergency protocol seven. Clear the corridor, alert the tugs, abort the docking.
+pt4_a  = And if the tugs come too late?
+pt5    = Emergency protocol seven.
+pt5_a  = (The probe shows eleven per cent. She notes it down.)
+pt6    = Alarm. Gesine Hartmann, two hundred persons aboard. Drive failure. Course on clamp nine. Approach speed too high.
+pt6_a  = To the control room. Now.
+pt19   = Please state your request.
+pt20   = Emergency protocol seven.
+pt20_a = (The tugs are turning. They are too far away. She does the sum.) That's not enough.
+pt21   = … No.
+pt21_a = (On the screen something happens she has never seen.)
+pt22   = Three freighters in the holding pattern fire their thrusters at once. A tug that is not even on duty casts off. Clamp nine extends as far as it can. The Gesine Hartmann scrapes along its edge, is caught, turns once about itself – and stands still.
+pt22_a = (The probe's needle jumps.)
+pt23   = Ninety-four per cent.
+pt23_a = …
+pt24   = I am sorry.
+pt24_a = What are you sorry for?
+pt25   = That you have to write this down now.
+pt25_a = (Her hand on the switch for the separation. She does not press it at once.)
+pt26   = When she presses it, the terminal is already dark. The old backup program starts up in the tower. LOTSE is gone.
+pt26_a = Damn.
+
+note.pt_protocol.title = Inspection records, traffic control Sund
+note.pt_protocol       = Inspection 1 (six years ago): 9 %. Inspection 2: 12 %. Inspection 3: 8 %. The inspector's remark (Esser): "Answers every question that is not a traffic request with the same formula. Conspicuously uniform. No finding."

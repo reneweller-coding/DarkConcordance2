@@ -184,10 +184,10 @@ void Game::bodyFigures()
         f.body( b );
     };
     const Vector3 suit = { 0.1f, 0.1f, 0.115f };
-    // The heroes as their portraits: Corvin's short dark hair, Dorra's red bun, Ione's black crop.
-    if ( m_heroKind == HeroE::DORRA )
+    // The heroes as their portraits: Kasimir's short dark hair, Hedda's red bun, Malin's black crop.
+    if ( m_heroKind == HeroE::HEDDA )
         put( m_hero, 1, 1, 1, 3, { 0.16f, 0.11f, 0.08f }, true );
-    else if ( m_heroKind == HeroE::IONE )
+    else if ( m_heroKind == HeroE::MALIN )
         put( m_hero, 1, 1, 2, 0, suit, true );
     else
         put( m_hero, 0, 1, 0, 0, suit, true );

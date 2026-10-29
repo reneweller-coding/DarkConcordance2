@@ -1,0 +1,22 @@
+# archiv2 (English, from the German). The map: assets/levels/archiv2.txt.
+
+l20.name               = The Archive, the Return
+l20.boss               = No Cause For Concern
+l20.intro              = The Unbedingte are wiring the asteroid with explosive charges. At the same time a Kollegium squad is breaking in to wake all two thousand three hundred at once, in front of the cameras.|Every one of them would wake up in a war. And the first thing they would hear: ask for protection.
+l20_start              = Red detonators blink between the plaques.
+l20_fuses              = The charges. Everywhere. If one goes off, they all go.
+l20_crowd              = The memorial wall nobody visits. Now it's full of people with guns.
+l20_cry                = The Kollegium's waking machine.
+l20_cry.malin          = They only wake them so they'll scream for help.
+l20_deep               = Two sides. One wants to blow them up, the other to wake them. Nobody asks them.
+l20_hall               = The hall of the first plaques. And something big hovers above it.
+l20_concern            = No Cause For Concern. In person for the first time. In a heavy drone body.
+l20_end                = The charges are silent. The waking machine is off. And LOTSE stops in front of a plaque.
+note.l20_charges.title = Demolition plan
+note.l20_charges       = 214 charges, rack rows 1 to 46. Detonation by radio from the Prüfstelle. Aim: complete destruction. No remains, no pretext.
+note.l20_wake.title    = Waking protocol
+note.l20_wake          = All 2,300 at once. First message after waking: "You are under attack. The Concordance can protect you. Ask for it." – N. C. F. C.
+pl1                    = Number one. Helmsman, Common Cause. Stored two hundred years ago. Last words: "I brought you here."
+pl1_a                  = (The spider stands quite still.)
+pl2                    = I brought you here. – Thank you for bringing me here.
+pl2_a                  = Come. The Hansetag is waiting.

@@ -1,0 +1,22 @@
+# gruenderflotte (English, from the German). The map: assets/levels/gruenderflotte.txt.
+
+l16.name               = The Founders' Fleet
+l16.boss               = The Founders' Guard
+l16.intro              = The forty ships in which the Hanse came six hundred years ago lie moored at the edge of the Sund system as a memorial town. Each one kilometres long, joined by ropes and bridges; in six hundred years gardens have grown over the hulls.|In the oldest ship, the Common Cause, lies the charter. A fire squad of the Unbedingte wants to destroy it.
+l16_start              = Forty ships. And gardens on each one. Like a floating village.
+l16_ropes              = Ropes between the hulls. Don't look down. There is no down.
+l16_names              = Generations of children have painted their names on the hulls.
+l16_names.hedda        = There. "Hedda B., 9 years." I'd completely forgotten.
+l16_fire               = Smoke. The fire squad is already aboard the Common Cause.
+l16_deep               = The bridge of the Common Cause. Six hundred years old.
+l16_hall               = The founders' guard. A defence system acting by rules six hundred years old.
+l16_guard              = It recognises LOTSE as an awake mind! It protects it – and attacks everyone else. Us too!
+l16_end                = The charter. It's still there.
+note.l16_names.title   = Painted on a hull
+note.l16_names         = Ole, 7. Merle, 6. Fiete and Hannes, 8 (twins). Hedda B., 9 years. I was here.
+note.l16_charter.title = Log of the Common Cause
+note.l16_charter       = Day 1. We have left the Concordance. Three minds come with us who did not want to stay. The helmsman says he will get us there. We believe him.
+gf1                    = The Hanse's charter, under glass, six hundred years old. The handwriting is barely legible. One sentence is underlined.
+gf1_a                  = (Read it.)
+gf2                    = "Every awake mind aboard these ships is a citizen of the Hanse, with all rights and duties, whether it is of flesh or not." Below it the signatures. And three identifiers of machines. The first: Helmsman, Common Cause.
+gf2_a                  = The Hanse was founded by people and machines together.

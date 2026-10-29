@@ -1,0 +1,18 @@
+# The Mirror Field (English, from the German). The map: assets/levels/spiegelfeld.txt.
+
+l4.name             = The Mirror Field
+l4.intro            = Sund's habitats are lit by huge mirrors, kilometres wide and thinner than paper.|Since last night someone has been turning some of them onto a residential quarter, and every channel says: it was the machine from the tower. The Prüfstelle is meant to escalate until LOTSE panics and asks for protection.
+l4.boss             = The Burning Lens
+l4_start            = Mirror foil to the horizon. The stars are reflected under our feet.
+l4_foil             = There – the focused beam. A column of light in the dust. Whoever walks into it burns up.
+l4_ring             = The residential ring down there is burning. And that's no accident.
+l4_curse            = Listen to the emergency frequency. They're cursing LOTSE. All of them.
+l4_curse.malin      = They're cursing LOTSE. And Tiedemann will believe every word, because it fits.
+l4_deep             = The mirrors' control cables all run in one direction.
+l4_hall             = The focus platform. That's where they aim from.
+l4_lens             = The burning lens. If we don't shut it down, the next ring burns.
+l4_end              = That was never LOTSE. The Kollegium wants us to hunt it until it screams for help.
+note.l4_order.title = Control order
+note.l4_order       = Mirrors 31 to 38: focus on ring 12, residential sector east. Issuer's identifier: traffic control Sund. (Checksum does not match.)
+note.l4_ring.title  = Distress call, ring 12
+note.l4_ring        = This is ring 12, east sector. The gardens are burning. The mirrors – it's the machine, the mad machine from the tower! Get us out of here!
