@@ -329,6 +329,13 @@ public:
 
     /** @brief Pictures: a row of people in front of the hero, each in another animation. */
     void lineup();
+    /** @brief Tests: people walking and running to and fro before the hero at the game's speeds (--parade). */
+    void parade();
+    std::vector<std::pair<int, float>>    m_parade;      ///< tests: who walks to and fro, at what speed (m/s, signed)
+    std::vector<std::pair<size_t, float>> m_paradeMen;   ///< tests: the same for figures of m_lined
+    /** @return how far a body's walk (x) and jog (y) cycles carry it (metres in its own space, measured once) */
+    Vector2 gaitCycle( const SkinModel &m );
+    std::map<const SkinModel *, Vector2> m_gaitCycle;
     /**
      * @brief Pictures: figures in front of the hero, each in another pose (held still).
      * @param[in] page  0 the hero standing, walking, running, shooting, striking, blocking, jumping, falling; 1 the
@@ -340,6 +347,14 @@ public:
      * @param[in] page  0 the first seven families, 1 the others
      */
     void creatureLineup( int page );
+    /**
+     * @brief Tests (--hunt): enemies of the named kinds or families woken in a ring round the hero, who cannot be
+     *        hurt, so they come at him and fight: to see how each moves.
+     * @param[in] kinds  comma-separated: louse, welder, baton, gunner, shield, heavy, drone, saw, bomber, taxator,
+     *                   shell, or a creature family's name (tier with ":1" or ":2")
+     */
+    void hunt( const std::string &kinds );
+    bool m_untouchable = false;   ///< tests: the hero takes no harm
 
     /**
      * @brief Tests and pictures: items scattered round the hero, experience given.
@@ -611,6 +626,8 @@ private:
         bool             m_crate = false;                     ///< sits on a crate (drawn where they sat, it stays)
         Vector3          m_cratePos = { 0.0f, 0.0f, 0.0f };   ///< the crate or the stool they sat on
         float            m_crateYaw = 0.0f;                   ///< facing so (from a crate, towards a table)
+        float            m_cycleT = 0.0f;   ///< 0..1 through a walk or run cycle (as far as their legs carry them)
+        float            m_move = 0.0f;     ///< 0..1 walking or running (over the clip they stand in)
     };
     /** @brief A ship braking far below (the view through the window). */
     struct Ship
@@ -734,6 +751,7 @@ private:
     struct FamilyLook
     {
         Mesh m_body = {}, m_part = {}, m_glow = {};
+        Mesh m_limb = {};   ///< a second moving part (the beast's shins)
     };
     FamilyLook           m_familyLook[16][3];   ///< by family and tier
     LouseModel           m_spider, m_crab;      ///< the ice spiders' and crust crabs' legs
@@ -973,8 +991,9 @@ private:
     std::vector<Rack>   m_racks;
     int                 m_racksBroken = 0;
     std::vector<Person> m_shellBodies;
-    Mesh                m_rackMesh = {}, m_rackLights = {}, m_relayMesh = {}, m_relayTop = {}, m_coreGlow = {};
-    bool                m_motherOn = false, m_motherAwake = false, m_motherDone = false;
+    void shellBody( Foe &f );   ///< gives a shell its body (once)
+    Mesh m_rackMesh = {}, m_rackLights = {}, m_relayMesh = {}, m_relayTop = {}, m_coreGlow = {};
+    bool m_motherOn = false, m_motherAwake = false, m_motherDone = false;
 
     // GameWorld.cpp: what a place does around the fight (birds over a drum).
     struct Bird

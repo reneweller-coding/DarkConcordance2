@@ -319,6 +319,7 @@ void Game::loadSurfaces( Gfx &gfx, const std::string &assets )
     tile( S_MENDER, "armor", 1.6f, { 0.8f, 1.0f, 1.5f, 0.0f }, 0.15f, { 214, 220, 228, 255 } );
     tile( S_IONE, "armor", 1.6f, { 0.7f, 1.0f, 1.5f, 0.0f }, 0.15f, { 92, 118, 138, 255 } );
     tile( S_DRIFTER, "fabric", 0.8f, { 0.8f, 0.0f, 1.0f, 0.0f }, 0.35f, { 214, 128, 124, 255 } );
+    tile( S_HIDE, "rock", 0.9f, { 0.9f, 0.0f, 1.0f, 0.0f }, 0.3f, { 226, 186, 150, 255 } );
 }
 
 bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, bool sound )
@@ -1109,7 +1110,7 @@ void Game::rumbleNow( float &low, float &high ) const
 
 void Game::hurtHero( float amount, Vector3 push, Vector3 from )
 {
-    if ( m_dead || m_invuln > 0.0f || m_finished || m_liftGoing || m_scene > 0 ) return;
+    if ( m_dead || m_invuln > 0.0f || m_finished || m_liftGoing || m_scene > 0 || m_untouchable ) return;
     if ( shielded( from ) )
     {
         // The shield takes it: a clang, sparks off the plates, a little of it comes through.
@@ -3475,6 +3476,24 @@ void Game::update( float dt, const GameInput &inRaw )
     updateShots( dt );
     updateCargo( dt );
     updateIlka( dt );
+    for ( auto &[i, speed] : m_parade )
+    {
+        Person &q = m_people[i];
+        if ( fabsf( q.m_pos.x + speed * dt - m_pos.x ) > 8.0f ) speed = -speed;
+        q.m_vel = { speed, 0.0f };
+        q.m_pos.x += speed * dt;
+        q.m_yaw = speed > 0.0f ? PI * 0.5f : -PI * 0.5f;
+    }
+    for ( auto &[k, speed] : m_paradeMen )
+    {
+        auto &[figure, p] = m_lined[k];
+        if ( fabsf( p.m_pos.x + speed * dt - m_pos.x ) > 8.0f ) speed = -speed;
+        p.m_pos.x += speed * dt;
+        p.m_vel = { speed, 0.0f };
+        p.m_yaw = speed > 0.0f ? PI * 0.5f : -PI * 0.5f;
+        p.m_time += dt;
+        figure->step( p, dt );
+    }
     updateRefugees( dt );
     updateSkins( dt );
 

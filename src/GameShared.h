@@ -108,6 +108,7 @@ enum SurfE
     S_MENDER,       ///< the computing moon's maintenance robots: white
     S_IONE,         ///< Malin's maintenance suit: grey-blue
     S_DRIFTER,      ///< a Treibender's skin over its bladders: leathery rose
+    S_HIDE,         ///< a creature's leathery hide (the vertices' colour on it)
     S_COUNT
 };
 
