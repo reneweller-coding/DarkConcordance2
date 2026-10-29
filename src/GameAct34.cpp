@@ -599,14 +599,17 @@ void Game::updateAct34( float dt, GameInput &in )
         if ( m_cutTimer <= 0.0f )
         {
             m_cutTimer = every * ( 0.8f + 0.4f * rnd() );
-            Cut  cut;
-            bool alongX = rnd() < 0.5f;
-            int  off = ( rnd() < 0.5f ? -1 : 1 ) * ( 1 + (int)( rnd() * 4.0f ) );
-            cut.m_dr = alongX ? 0 : 1;
-            cut.m_dc = alongX ? 1 : 0;
-            cut.m_len = 14;
-            cut.m_r0 = alongX ? r + off : r - 7;
-            cut.m_c0 = alongX ? c - 7 : c + off;
+            Cut cut;
+            if ( !mirrorCut( cut ) )
+            {
+                bool alongX = rnd() < 0.5f;
+                int  off = ( rnd() < 0.5f ? -1 : 1 ) * ( 1 + (int)( rnd() * 4.0f ) );
+                cut.m_dr = alongX ? 0 : 1;
+                cut.m_dc = alongX ? 1 : 0;
+                cut.m_len = 14;
+                cut.m_r0 = alongX ? r + off : r - 7;
+                cut.m_c0 = alongX ? c - 7 : c + off;
+            }
             m_cuts.push_back( cut );
             fire( "cutwarn" );
         }

@@ -12,6 +12,7 @@ l4_deep             = The mirrors' control cables all run in one direction.
 l4_hall             = The focus platform. That's where they aim from.
 l4_lens             = The burning lens. If we don't shut it down, the next ring burns.
 l4_end              = That was never LOTSE. The Kollegium wants us to hunt it until it screams for help.
+l4_mirror           = Now it's burning on the other side for a change.
 note.l4_order.title = Control order
 note.l4_order       = Mirrors 31 to 38: focus on ring 12, residential sector east. Issuer's identifier: traffic control Sund. (Checksum does not match.)
 note.l4_ring.title  = Distress call, ring 12

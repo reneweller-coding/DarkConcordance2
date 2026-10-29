@@ -26,6 +26,7 @@ sundir   -0.2 -0.9 0.35
 suncolor 3.0 2.8 2.4
 faction  collegium
 area     4
+mirrors  4
 next     sund.txt
 gate     bossdead
 ambience suit
@@ -49,6 +50,7 @@ genpack       ^^^     2
 genpack       ETT     1.8
 genpack       ***     1.2
 genpack       $T      1
+genthing      mirror 0.5 main
 gendensity    0.9
 genelite      0.25
 gennote       note.l4_order note.l4_ring
@@ -61,6 +63,7 @@ l4_ring  | c         | hero
 l4_curse | e         | hero
 l4_deep  | d         | hero
 l4_hall  | g         | hero
+l4_mirror | mirrorbeam | hero
 l4_lens  | bossstart | hero
 l4_end   | bossdead  | hero
 
@@ -68,6 +71,7 @@ l4_end   | bossdead  | hero
 # Schlüssel | Auslöser
 h_air      | a
 h_beams    | b
+h_mirror   | mirrornear
 h_stim     | hurt
 h_champion | champion
 h_lift     | bossdead

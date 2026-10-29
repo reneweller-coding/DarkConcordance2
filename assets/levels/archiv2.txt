@@ -20,6 +20,7 @@ bossvariant 6
 bossname l20.boss
 area     23
 npcafter lotse bossdead
+charges  6 240 720
 next     schuetting.txt
 gate     bossdead
 ambience vault
@@ -37,6 +38,7 @@ genpack       ETT     2
 genpack       ^^^     1.5
 genpack       $T      1.3
 genpack       %^      1
+genthing      charge 0.7 main
 gendensity    1.20
 genelite      0.35
 gennote       note.l20_charges note.l20_wake
@@ -59,10 +61,14 @@ l20_cry | e | hero
 l20_deep | d | hero
 l20_hall | g | hero
 l20_concern | bossstart | hero
+l20_jens | jenshelps | jens
+l20_blown | chargeblown | hero
+l20_still | charges.done | hero
 l20_end | bossdead | hero
 
 [hints]
 # Schlüssel | Auslöser
 h_warmth | a
+h_charges | b
 h_stim | hurt
 h_champion | champion

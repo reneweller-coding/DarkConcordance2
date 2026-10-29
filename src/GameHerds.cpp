@@ -27,11 +27,13 @@ using namespace play;
 namespace
 {
 
-constexpr float WinchSee = 9.0f;     ///< metres: the first winch seen ("winchnear")
-constexpr int   HelpTakes = 3;       ///< machines COUNTER's drones take over when the ship's fight begins
-constexpr float HelpTime = 25.0f;    ///< seconds they fight for the hero
-constexpr float HelpReach = 35.0f;   ///< metres round the hero where it looks for them
-constexpr float HelpCut = 0.15f;     ///< what of the ship's health its drones cut away
+constexpr float WinchSee = 9.0f;      ///< metres: the first winch seen ("winchnear")
+constexpr int   HelpTakes = 3;        ///< machines COUNTER's drones take over when the ship's fight begins
+constexpr float HelpTime = 25.0f;     ///< seconds they fight for the hero
+constexpr float HelpReach = 60.0f;    ///< metres round the hero where it looks for them (asleep or awake)
+constexpr float HelpCut = 0.15f;      ///< what of the ship's health its drones cut away
+constexpr float HelpWindow = 20.0f;   ///< seconds its drones look for machines once the fight has begun
+constexpr int   HelpZaps = 6;         ///< cuts at the ship\'s men when there is no machine to take
 
 }   // namespace
 
@@ -71,7 +73,10 @@ void Game::loadHerds()
         ++m_winches;
     }
     if ( m_winches == 0 ) return;
-    TraceLog( LOG_WARNING, "WINCHES: %d", m_winches );
+    std::string at;
+    for ( const Usable &u : m_usables )
+        if ( u.m_kind == 3 ) at += TextFormat( " %.0f,%.0f", u.m_at.x, u.m_at.z );
+    TraceLog( LOG_WARNING, "WINCHES: %d at%s", m_winches, at.c_str() );
     // A frame on the deck, its drum across, the line from the drum over the edge.
     MeshBuilder frame;
     for ( float x : { -0.55f, 0.55f } ) frame.box( place( { x, 0.45f, 0.0f } ), { 0.08f, 0.45f, 0.3f } );
@@ -102,6 +107,7 @@ void Game::useWinch( Usable &u )
     m_toastColor = { 255, 190, 170, 255 };
     m_toastTimer = 3.0f;
     fire( "winch" );
+    TraceLog( LOG_WARNING, "WINCH: %d of %d cut loose", m_winchesCut, m_winches );
     if ( m_winchesCut * 2 >= m_winches && !m_progress.m_flags.count( "herds.freed" ) )
     {
         m_progress.m_flags.insert( "herds.freed" );
@@ -120,30 +126,26 @@ void Game::updateHerds( float dt )
     }
     // The machines COUNTER's drones have taken (Malin's swarm runs them for her; for the others they run here).
     if ( m_heroKind != HeroE::MALIN ) updateHacked( dt );
+    // While its drones are out (a while after the fight began): they take what comes into the fight.
+    if ( m_helpT > 0.0f )
+    {
+        m_helpT -= dt;
+        if ( fmodf( m_helpT, 1.5f ) < dt ) helpTake();
+    }
     if ( m_herdsJudged || !m_fired.count( "bossstart" ) ) return;
     m_herdsJudged = true;
     if ( m_winchesCut * 2 < m_winches )
     {
         fire( "zaehler.away" );
+        TraceLog( LOG_WARNING, "COUNTER: stays out (%d of %d cut)", m_winchesCut, m_winches );
         return;
     }
-    // COUNTER helps: its harvest drones come down out of the haze onto the ship's machines and the ship.
+    // COUNTER helps: its harvest drones come down out of the haze onto the ship, then onto its machines.
     Vector3 sky = Vector3Add( m_pos, { 0.0f, 30.0f, 0.0f } );
-    int     taken = 0, b = boss();
-    for ( int i = 0; i < (int)m_foes.size() && taken < HelpTakes; ++i )
-    {
-        Foe &f = m_foes[i];
-        if ( i == b || !f.m_alive || f.m_hidden || f.m_hacked > 0.0f || !hackable( i ) ||
-             Vector3Distance( f.m_pos, m_pos ) > HelpReach )
-            continue;
-        f.m_hacked = HelpTime;
-        f.m_zapT = 0.4f + 0.3f * taken;
-        f.m_state = FoeStateE::CHASE;
-        f.m_fuse = -1.0f;
-        f.m_awake = true;
-        m_tracers.push_back( { sky, Vector3Add( f.m_pos, { 0.0f, foeHeight( f ), 0.0f } ), 0.5f } );
-        ++taken;
-    }
+    int     b = boss();
+    m_helpT = HelpWindow;
+    helpTake();
+    // The ship itself, if it is a foe of its own (a machine of weak points is cut into once it fights: helpTake).
     if ( b >= 0 )
     {
         Foe    &ship = m_foes[b];
@@ -157,6 +159,92 @@ void Game::updateHerds( float dt )
     m_toastColor = { 255, 200, 150, 255 };
     m_toastTimer = 4.0f;
     fire( "zaehler.helps" );
+    TraceLog( LOG_WARNING, "COUNTER: helps" );
+}
+
+void Game::helpTake()
+{
+    // The ship as a machine of weak points (Brise's Bell): each cut into, once it fights.
+    Vector3 sky = Vector3Add( m_pos, { 0.0f, 30.0f, 0.0f } );
+    int     b = boss();
+    if ( !m_helpShip && m_tugOn && partsLive() )
+    {
+        m_helpShip = true;
+        for ( int i = 0; i < (int)m_parts.size(); ++i )
+            if ( m_parts[i].m_hp > 0.0f )
+            {
+                m_tracers.push_back( { sky, m_parts[i].m_pos, 0.5f } );
+                hitPart( i, m_parts[i].m_max * HelpCut, m_parts[i].m_pos );
+            }
+        TraceLog( LOG_WARNING, "COUNTER: cut into the ship's weak points" );
+    }
+    // The ship's machines within reach, awake or not (not the ship itself), up to HelpTakes in all.
+    for ( int i = 0; i < (int)m_foes.size() && m_helpTaken < HelpTakes; ++i )
+    {
+        Foe &f = m_foes[i];
+        if ( i == b || !f.m_alive || f.m_hidden || f.m_hacked > 0.0f || !hackable( i ) ||
+             Vector3Distance( f.m_pos, m_pos ) > HelpReach )
+            continue;
+        f.m_hacked = HelpTime;
+        f.m_zapT = 0.4f;
+        f.m_state = FoeStateE::CHASE;
+        f.m_fuse = -1.0f;
+        f.m_awake = true;
+        m_tracers.push_back( { sky, Vector3Add( f.m_pos, { 0.0f, foeHeight( f ), 0.0f } ), 0.5f } );
+        ++m_helpTaken;
+        TraceLog( LOG_WARNING, "COUNTER: took a machine (%d)", m_helpTaken );
+        return;
+    }
+    // No machine to take: its drones cut at whoever fights for the ship near the hero.
+    for ( Foe &f : m_foes )
+    {
+        if ( m_helpZaps >= HelpZaps || &f - m_foes.data() == b || !f.m_alive || f.m_hidden || !f.m_awake ||
+             f.m_hacked > 0.0f || Vector3Distance( f.m_pos, m_pos ) > 20.0f )
+            continue;
+        Vector3 at = Vector3Add( f.m_pos, { 0.0f, foeHeight( f ), 0.0f } );
+        m_tracers.push_back( { sky, at, 0.4f } );
+        sparks( at, { 0.0f, 1.0f, 0.0f }, 12, { 255, 200, 160, 255 }, 2.5f );
+        hurtFoe( f, f.m_hpMax * 0.35f, { 0.0f, -1.0f, 0.0f } );
+        ++m_helpZaps;
+        TraceLog( LOG_WARNING, "COUNTER: cut at an enemy (%d)", m_helpZaps );
+        return;
+    }
+}
+
+bool Game::autoWork( GameInput &in )
+{
+    // The autopilot: a winch or a charge close by, on this floor, the way there clear, and no foe awake near: go and
+    // work it (while a charge is being stilled, stand).
+    if ( m_winches == 0 && m_charges.empty() && !m_level.num( "mirrors" ) ) return false;
+    if ( m_defusing >= 0 ) return true;
+    for ( const Foe &f : m_foes )
+        if ( f.m_alive && !f.m_hidden && f.m_awake && f.m_hacked <= 0.0f && Vector3Distance( f.m_pos, m_pos ) < 10.0f )
+            return false;
+    int   best = -1;
+    float bestDist = 12.0f;
+    for ( size_t i = 0; i < m_usables.size(); ++i )
+    {
+        const Usable &u = m_usables[i];
+        if ( u.m_kind < 3 || u.m_used || fabsf( u.m_at.y - m_pos.y ) > 0.6f ) continue;
+        float d = Vector2Distance( { m_pos.x, m_pos.z }, { u.m_pos.x, u.m_pos.z } );
+        if ( d >= bestDist ||
+             !los( Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ), Vector3Add( u.m_at, { 0.0f, 0.8f, 0.0f } ) ) )
+            continue;
+        bool floor = true;
+        for ( float t = 0.5f; t < d && floor; t += 0.5f )
+        {
+            Vector3 p = Vector3Lerp( m_pos, u.m_pos, t / d );
+            floor = fabsf( groundAt( { p.x, m_pos.y + 0.5f, p.z } ) - m_pos.y ) < 0.6f;
+        }
+        if ( floor ) bestDist = d, best = (int)i;
+    }
+    if ( best < 0 ) return false;
+    const Usable &u = m_usables[best];
+    if ( bestDist > 0.9f )
+        in.m_move = Vector2Normalize( { u.m_pos.x - m_pos.x, u.m_pos.z - m_pos.z } );
+    else
+        in.m_use = true;
+    return true;
 }
 
 void Game::poseWinch( const Usable &u, Matrix place, std::vector<Drawable> &out )

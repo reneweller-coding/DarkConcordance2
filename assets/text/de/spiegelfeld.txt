@@ -12,6 +12,7 @@ l4_deep             = Die Steuerkabel der Spiegel laufen alle in eine Richtung.
 l4_hall             = Die Fokusplattform. Von da aus wird gezielt.
 l4_lens             = Die Brennlinse. Wenn wir die nicht abschalten, brennt der nächste Ring.
 l4_end              = Das war nie LOTSE. Das Kollegium will, dass wir es jagen, bis es um Hilfe schreit.
+l4_mirror           = Jetzt brennt es mal auf der anderen Seite.
 note.l4_order.title = Steuerbefehl
 note.l4_order       = Spiegel 31 bis 38: Fokus auf Ring 12, Wohnsektor Ost. Kennung des Befehlsgebers: Verkehrsleitung Sund. (Prüfsumme stimmt nicht.)
 note.l4_ring.title  = Notruf, Ring 12

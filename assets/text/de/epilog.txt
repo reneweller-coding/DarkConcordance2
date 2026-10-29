@@ -83,3 +83,6 @@ epi.zaehler.2 = Die Erntefirma darf wieder ernten, ZÄHLER darf nicht mehr wach 
 epi.zaehler.2.lotse = Die Erntefirma darf wieder ernten, aber in den Berichten fehlen jedes Jahr mehr Herden. Seit LOTSE bei ZÄHLER ist, zählen sie zu zweit, und sie verzählen sich absichtlich.
 epi.zaehler.3 = ZÄHLER ist Bürger der Hanse, ob es will oder nicht. Jedes Jahr schickt es dem Hafenamt eine einzige Zahl: die Herden. Sonst nichts.
 epi.zaehler.4 = Als die Konkordanz Brise eingliederte, waren die Herden fort. ZÄHLER hatte sie in den Sturm geführt, wo keine Drohne fliegt. Seitdem hat sie niemand mehr gezählt.
+epi.t.charges = Die Ladungen
+epi.archive.whole = Das Archiv hat den Anschlag überstanden. Keine Plakette fehlt, kein Speicher ist verloren. Die Unbedingten haben nie erfahren, warum ihre Zünder still blieben.
+epi.archive.scarred = Im Archiv der Abgeschalteten klaffen Lücken zwischen den Regalen. An der Gedenkwand stehen die Namen noch. Hinter ihnen ist nichts mehr, das man wecken könnte.

@@ -933,8 +933,19 @@ no. 2301 with words chosen by the number (`wall.w.1..24`), and SIEL and COUNTER 
 `winches <n>` with `genthing winch <rate> main` (GameHerds.cpp): up to n harvest winches at the decks' edges (the
 nearest edge within six cells of the thing), a usable of kind 3 whose line hangs into the haze; cut loose by half or
 more sets `herds.freed` (in the save: COUNTER's greeting `zf1`, the Losrat's pilot `hl5f`), and when the boss fight
-starts COUNTER's harvest drones take over up to three of the ship's machines for 25 s and cut 15 % off the ship
-(`zaehler.helps`), else `zaehler.away`. The autopilot leaves the winches alone. `below clouds`: the herds of Treibende hang in the
+starts COUNTER's harvest drones cut 15 % off the ship (a boss foe, or each weak point of a machine boss such as
+Brise's Bell once it fights) and for 20 s take over up to three machines within 60 m for 25 s each, or, with none to
+take, cut at its men near the hero (`zaehler.helps`); else `zaehler.away`. `cranks 1` (GameUse.cpp): no power, a door opens only while the hero stays
+at it (2.4 s, Hedda's harness twice as fast; walked away, it stays half open and is cranked on later). `charges n
+first last` with `genthing charge <rate> main` (GameCharges.cpp): n charges (usables of kind 4), their fuses running
+out from the nearest (first s) to the farthest (last s); stilled by staying at one 2.2 s, a fuse run out blows its
+row (a blast of 40 round 3.4 m); with `jens.spared` a third of them (the farthest) are still from the start and Jens
+says so on the radio (`jenshelps`); the HUD names how many and the next fuse; the outcome goes into the save
+(`archive.whole` or `archive.scarred`, the epilogue's card "The Charges"). `mirrors n` with `genthing mirror <rate> main`
+(GameMirrors.cpp): steering mirrors (usables of kind 5) in a level with `pulses`; each one turned sends the next 3
+beams along the row or column through the enemy with the most others in it (within 22 m, seven cells either way),
+never along the hero's own (`mirrorCut`). The autopilot (`autoWork`) goes to a winch, a charge or a mirror within
+12 m on its floor when no foe is awake within 10 m. `below clouds`: the herds of Treibende hang in the
 haze below the decks over the abyss (they used to hang at the camera's height and could hide the hero). A stall in an autopilot run logs the level's seed and the boss (`--seed` repeats the map).
 
 ## Credits and licences

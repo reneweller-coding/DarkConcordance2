@@ -149,8 +149,11 @@ Brise as the outline wants it: COUNTER "helps or stays out, depending on how the
 company's harvest winches stand at the decks' edges (`winches 5`); cut loose by half or more, COUNTER's drones take
 over the slaughter ship's machines when its fight begins and cut into the ship; COUNTER greets the group for it, and
 an airship pilot from Brise votes in the Losrat by it (charter or wall).
-Not tested in the game yet (no game runs while the GPU queue runs): the tale's new map, a freeze, the wall's card,
-Brise's winches and COUNTER's help.
+Two more of the outline's mechanics: the Prüfstelle's doors are cranked open by hand (`cranks 1`), and in the
+archive's return the Unconditionals' charges run on fuses that must be stilled in time; Jens, if spared, has stilled
+a third of them from the far rows; the archive comes through whole or scarred (an epilogue card). In the mirror field
+steering mirrors turn the next beams onto the enemies (`mirrors 4`). The autopilot works winches, charges and
+mirrors near its way. Tested once each with the autopilot (`work/new_mechanics_runs*.txt`).
 
 Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 

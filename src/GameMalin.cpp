@@ -491,6 +491,7 @@ void Game::freezeMachine( const Foe &f )
         m_toastTimer = 3.5f;
     }
     fire( "frozen" );
+    TraceLog( LOG_WARNING, "FROZEN: plaque %d in %s", PlaqueFirst + n - 1, m_level.m_name.c_str() );
 }
 
 float Game::screenCut() const

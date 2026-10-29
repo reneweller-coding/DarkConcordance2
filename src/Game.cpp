@@ -649,6 +649,8 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     loadAct34();
     loadRides();
     loadHerds();
+    loadCharges();
+    loadMirrors();
     loadSwarm();
     loadVault();
     loadBreakables();
@@ -3120,6 +3122,7 @@ void Game::autopilot( float dt, GameInput &in )
         }
         if ( !waiting ) break;   // the next only once this one has been spoken to
     }
+    if ( autoWork( in ) ) return;
     int cols = m_level.cols();
     if ( m_waypoint < m_level.m_route.size() )
     {
@@ -3459,6 +3462,7 @@ void Game::update( float dt, const GameInput &inRaw )
     updateAct34( dt, in );
     updateRides( dt );
     updateHerds( dt );
+    updateCharges( dt );
     useSkills( dt, in );
     updateHero( dt, in );
     updateBoreHoles();

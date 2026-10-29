@@ -40,6 +40,7 @@ struct Choice
 
 const Choice Choices[] = {
     { "epi.t.archive", { "archiv.spared", "archiv.broken" } },
+    { "epi.t.charges", { "archive.whole", "archive.scarred" } },
     { "epi.t.saat", { "saat.awake", "saat.off" } },
     { "epi.t.jens", { "jens.spared", "jens.taken" } },
     { "epi.t.copy", { "copy.used", "copy.kept" } },

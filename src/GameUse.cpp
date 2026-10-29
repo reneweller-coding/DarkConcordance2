@@ -1,7 +1,8 @@
 /**
  * @file GameUse.cpp
  * @brief What the hero works with A / E: doors that slide open (some locked until something has happened), lockers to
- *        search for scrap and stims, terminals with something to read (kept, the inventory lists it).
+ *        search for scrap and stims, terminals with something to read (kept, the inventory lists it). Where the power
+ *        is off ("cranks 1": the Prüfstelle) a door is cranked open by hand: it opens as long as one stays at it.
  * @author Rene Weller
  */
 #include "Game.h"
@@ -26,11 +27,13 @@ namespace
 constexpr float DoorReach = 2.3f;   ///< from a door's middle
 constexpr float UseReach = 1.2f;    ///< from where one stands before a locker or a terminal
 constexpr int   StimLimit = 9;
+constexpr float CrankTime = 2.4f;   ///< seconds to crank a door open by hand
 
 }   // namespace
 
 void Game::loadUsables()
 {
+    m_cranks = m_level.num( "cranks" ) > 0.0f;
     const int DR[4] = { -1, 0, 1, 0 }, DC[4] = { 0, 1, 0, -1 };
     auto      open = [&]( int r, int c ) { return m_level.cell( r, c ).m_kind != CellE::ROCK; };
     // The doors, and what locks them.
@@ -90,12 +93,31 @@ void Game::loadUsables()
 bool Game::updateUse( float dt, GameInput &in )
 {
     m_toastTimer -= dt;
-    for ( Usable &u : m_usables )
-        if ( u.m_used && u.m_open < 1.0f && u.m_kind != 3 )
+    // Hedda's harness cranks twice as fast.
+    float crank = ( m_heroKind == HeroE::HEDDA ? 2.0f : 1.0f ) / CrankTime;
+    for ( size_t i = 0; i < m_usables.size(); ++i )
+    {
+        Usable &u = m_usables[i];
+        if ( u.m_used && u.m_open < 1.0f && u.m_kind < 3 )
         {
-            u.m_open = fminf( 1.0f, u.m_open + dt * ( u.m_kind == 0 ? 1.4f : 3.0f ) );
+            // A cranked door opens only while the hero stays at it (and is not thrown back).
+            bool cranked = m_cranks && u.m_kind == 0;
+            if ( cranked && ( m_crankDoor != (int)i || m_dead ||
+                              Vector2Distance( { m_pos.x, m_pos.z }, { u.m_pos.x, u.m_pos.z } ) > DoorReach * 1.3f ) )
+            {
+                if ( m_crankDoor == (int)i ) m_crankDoor = -1;
+                continue;
+            }
+            if ( cranked && ( m_crankClick -= dt ) <= 0.0f )
+            {
+                m_crankClick = 0.3f;
+                m_audio.play( SfxE::BLOCK, u.m_pos, m_camTarget, 0.25f );
+            }
+            u.m_open = fminf( 1.0f, u.m_open + dt * ( cranked ? crank : u.m_kind == 0 ? 1.4f : 3.0f ) );
             if ( u.m_kind == 0 && u.m_open > 0.45f ) m_level.openDoor( u.m_row, u.m_col );
+            if ( cranked && u.m_open >= 1.0f ) m_crankDoor = -1;
         }
+    }
     // A terminal's text on screen: any of the buttons puts it away.
     if ( !m_reading.empty() )
     {
@@ -109,10 +131,12 @@ bool Game::updateUse( float dt, GameInput &in )
     for ( size_t i = 0; i < m_usables.size(); ++i )
     {
         const Usable &u = m_usables[i];
-        if ( u.m_used && u.m_kind != 2 ) continue;
+        bool          stuck = m_cranks && u.m_kind == 0 && u.m_used && u.m_open < 1.0f && m_crankDoor != (int)i;
+        if ( u.m_used && u.m_kind != 2 && !stuck ) continue;
         float d = Vector2Distance( { m_pos.x, m_pos.z }, { u.m_pos.x, u.m_pos.z } );
         if ( d < ( u.m_kind == 0 ? DoorReach : UseReach ) && d < best ) best = d, m_near = (int)i;
     }
+    if ( m_near >= 0 && m_usables[m_near].m_kind == 5 ) fire( "mirrornear" );
     if ( m_near < 0 || !( in.m_use || in.m_jump ) || !m_ground ) return false;
     in.m_use = false;
     in.m_jump = false;
@@ -148,6 +172,14 @@ bool Game::updateUse( float dt, GameInput &in )
             return false;
         }
         u.m_used = true;
+        if ( m_cranks )
+        {
+            // No power: the hero takes the crank (again, where it was left half open).
+            m_crankDoor = m_near;
+            m_crankClick = 0.0f;
+            fire( "crank" );
+            return false;
+        }
         m_audio.play( SfxE::DOOR, u.m_pos, m_camTarget, 0.9f );
     }
     else if ( u.m_kind == 1 )
@@ -176,6 +208,10 @@ bool Game::updateUse( float dt, GameInput &in )
     }
     else if ( u.m_kind == 3 )
         useWinch( u );
+    else if ( u.m_kind == 4 )
+        startDefuse( m_near );
+    else if ( u.m_kind == 5 )
+        turnMirror( u );
     else
     {
         // A terminal: its text, kept among the notes.
@@ -233,6 +269,16 @@ void Game::poseUsables( std::vector<Drawable> &out )
             poseWinch( u, place, out );
             continue;
         }
+        if ( u.m_kind == 4 )
+        {
+            poseCharge( u, place, out );
+            continue;
+        }
+        if ( u.m_kind == 5 )
+        {
+            poseMirror( u, place, out );
+            continue;
+        }
         if ( u.m_kind == 1 )
         {
             // A locker, its door swinging open once searched.
@@ -277,9 +323,13 @@ void Game::drawUseHud( int w, int h, float s )
         bool          locked = u.m_kind == 0 && !u.m_key.empty() && !m_fired.count( u.m_key );
         bool          power = locked && u.m_key.compare( 0, 5, "power" ) == 0;
         const char   *key = power           ? ( m_cells > 0 ? "use.cell" : "use.power" )
-                            : u.m_kind == 0 ? ( locked ? "use.locked" : "use.open" )
+                            : u.m_kind == 0 ? ( locked     ? "use.locked"
+                                                : m_cranks ? "use.crank"
+                                                           : "use.open" )
                             : u.m_kind == 1 ? "use.search"
                             : u.m_kind == 3 ? "use.winch"
+                            : u.m_kind == 4 ? "use.defuse"
+                            : u.m_kind == 5 ? "use.mirror"
                                             : "use.read";
         Vector3       at = u.m_kind == 0 ? Vector3Add( u.m_pos, { 0.0f, DoorHeight + 0.5f, 0.0f } )
                                          : Vector3Add( u.m_at, { 0.0f, 2.2f, 0.0f } );
@@ -287,6 +337,7 @@ void Game::drawUseHud( int w, int h, float s )
         text( power && m_cells == 0 ? TextFormat( tr( key ), m_level.m_consoleCost ) : tr( key ), p.x, p.y, 22,
               locked ? Color{ 255, 120, 100, 235 } : Color{ 255, 220, 160, 235 }, true );
     }
+    drawChargesHud( w, h, s );
     // What a locker held, or "locked".
     if ( m_toastTimer > 0.0f )
         text( m_toast.c_str(), w * 0.5f, h * 0.62f, 28,

@@ -1664,7 +1664,7 @@ private:
     /** @brief Something to work with A / E. */
     struct Usable
     {
-        int         m_kind = 0;                     ///< 0 a door, 1 a locker, 2 a terminal, 3 a harvest winch
+        int         m_kind = 0;                     ///< 0 door, 1 locker, 2 terminal, 3 winch, 4 charge, 5 mirror
         int         m_row = 0, m_col = 0;           ///< its cell
         Vector3     m_pos = { 0.0f, 0.0f, 0.0f };   ///< a door's middle; where one stands before a locker or terminal
         Vector3     m_at = { 0.0f, 0.0f, 0.0f };    ///< a locker or a terminal, against the wall
@@ -1679,16 +1679,45 @@ private:
     std::string         m_reading;     ///< a terminal's text on screen
     std::string         m_toast;       ///< a short word (what a locker held, "locked")
     float               m_toastTimer = 0.0f;
+    bool                m_cranks = false;      ///< doors are cranked open by hand ("cranks 1")
+    int                 m_crankDoor = -1;      ///< the door being cranked
+    float               m_crankClick = 0.0f;   ///< until the crank's next click
     // GameHerds.cpp: Brise's harvest winches, and COUNTER's help in the slaughter ship's fight.
     void loadHerds();
     void useWinch( Usable &u );
     void updateHerds( float dt );
     void poseWinch( const Usable &u, Matrix place, std::vector<Drawable> &out );
-    int  m_winches = 0;           ///< harvest winches in the level
-    int  m_winchesCut = 0;        ///< cut loose
-    bool m_herdsJudged = false;   ///< the ship's fight has begun: COUNTER has decided
-    Mesh m_winchMesh = {};        ///< a winch's frame
-    Mesh m_winchDrum = {};        ///< its drum
+    void helpTake();                  ///< COUNTER's drones take the ship's machines in reach
+    float m_helpT = 0.0f;             ///< seconds COUNTER's drones still look for machines
+    int   m_helpTaken = 0;            ///< machines they have taken
+    int   m_helpZaps = 0;             ///< cuts at the ship's men
+    bool  m_helpShip = false;         ///< the ship's weak points have been cut into
+    bool autoWork( GameInput &in );   ///< the autopilot goes to a winch or a charge near by
+    int  m_winches = 0;               ///< harvest winches in the level
+    int  m_winchesCut = 0;            ///< cut loose
+    bool m_herdsJudged = false;       ///< the ship's fight has begun: COUNTER has decided
+    Mesh m_winchMesh = {};            ///< a winch's frame
+    Mesh m_winchDrum = {};            ///< its drum
+    // GameCharges.cpp: the charges in the archive's racks (the archive's return).
+    struct Charge
+    {
+        int   m_usable;   ///< its usable (kind 4)
+        float m_fuse;     ///< when it goes off (m_time)
+        int   m_state;    ///< 0 live, 1 stilled, 2 blown
+    };
+    void loadCharges();
+    void startDefuse( int usable );
+    void updateCharges( float dt );
+    void poseCharge( const Usable &u, Matrix place, std::vector<Drawable> &out );
+    void drawChargesHud( int w, int h, float s );
+    std::vector<Charge> m_charges;
+    int                 m_defusing = -1;   ///< the charge being stilled (its usable)
+    // GameMirrors.cpp: the steering mirrors of the mirror field.
+    void loadMirrors();
+    void turnMirror( Usable &u );
+    bool mirrorCut( Cut &cut );   ///< the next beam onto the enemies, if a turned mirror has one to send
+    void poseMirror( const Usable &u, Matrix place, std::vector<Drawable> &out );
+    int  m_mirrorShots = 0;   ///< beams the turned mirrors still send
     Mesh m_leafMesh = {}, m_leafBand = {}, m_lockerMesh = {}, m_lockerDoor = {}, m_doorLamp = {};
 
     // The press.

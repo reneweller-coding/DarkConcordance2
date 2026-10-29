@@ -175,6 +175,8 @@ void Game::drawMap( Rectangle area, float alpha, float s )
         Vector2 p = at( u.m_at );
         Color   c = u.m_kind == 1   ? Color{ 255, 150, 60, 230 }
                     : u.m_kind == 3 ? Color{ 255, 170, 150, 230 }
+                    : u.m_kind == 4 ? Color{ 255, 80, 70, 230 }
+                    : u.m_kind == 5 ? Color{ 255, 235, 180, 230 }
                                     : Color{ 90, 220, 230, 230 };
         DrawRectangleRec( { p.x - k * 0.22f, p.y - k * 0.22f, k * 0.44f, k * 0.44f }, fade( c ) );
     }

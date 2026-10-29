@@ -83,3 +83,6 @@ epi.zaehler.2 = The harvest company may harvest again; COUNTER may no longer be 
 epi.zaehler.2.lotse = The harvest company may harvest again, but every year more herds are missing from the reports. Since LOTSE joined COUNTER, they count in pairs, and they miscount on purpose.
 epi.zaehler.3 = COUNTER is a citizen of the Hanse, whether it likes it or not. Every year it sends the harbour office a single number: the herds. Nothing else.
 epi.zaehler.4 = When the Concordance incorporated Brise, the herds were gone. COUNTER had led them into the storm, where no drone flies. Nobody has counted them since.
+epi.t.charges = The Charges
+epi.archive.whole = The archive came through the attack. No plaque is missing, no store is lost. The Unconditionals never learnt why their fuses stayed quiet.
+epi.archive.scarred = In the archive of the switched-off there are gaps between the racks. The names are still on the memorial wall. Behind them there is nothing left to wake.

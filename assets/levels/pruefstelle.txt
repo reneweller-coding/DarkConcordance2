@@ -19,6 +19,7 @@ bossvariant 3
 bossname l19.boss
 area     22
 arches   3
+cranks   1
 npcafter tiedemann bossdead
 next     archiv2.txt
 gate     bossdead
