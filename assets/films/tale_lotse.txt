@@ -1,0 +1,10 @@
+# tale_lotse: made by tools/make_films.py from tools/films.json
+music  tale_lotse
+length 50.00
+line   0.60 lotse f_tl_1
+line   7.77 lotse f_tl_2
+line   14.60 lotse f_tl_3
+line   22.10 lotse f_tl_4
+line   29.27 lotse f_tl_5
+line   36.43 lotse f_tl_6
+line   43.27 lotse f_tl_7

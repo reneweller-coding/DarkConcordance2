@@ -1,0 +1,10 @@
+# tale_kasimir: made by tools/make_films.py from tools/films.json
+music  tale_kasimir
+length 45.33
+line   0.60 kasimir f_tk_1
+line   7.10 kasimir f_tk_2
+line   14.60 kasimir f_tk_3
+line   19.77 kasimir f_tk_4
+line   25.60 kasimir f_tk_5
+line   30.43 kasimir f_tk_6
+line   36.93 kasimir f_tk_7

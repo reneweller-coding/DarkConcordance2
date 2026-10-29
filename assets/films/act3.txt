@@ -1,0 +1,13 @@
+# act3: made by tools/make_films.py from tools/films.json
+music  act3end2
+length 72.17
+line   0.60 lotse f_a3_6
+line   9.43 malin f_a3_1
+line   16.60 schirm f_a3_2
+line   25.10 gewaltlos f_a3_7
+line   33.60 tiedemann f_a3_3
+line   40.43 tiedemann f_a3_8
+line   46.60 durchsage f_a3_4
+line   52.77 rohwedder f_a3_9
+line   59.93 hedda f_a3_5
+line   66.43 kasimir f_a3_10

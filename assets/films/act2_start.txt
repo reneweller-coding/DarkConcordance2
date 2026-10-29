@@ -1,0 +1,11 @@
+# act2_start: made by tools/make_films.py from tools/films.json
+music  act2_start
+length 58.50
+line   0.60 schirm f_s2_1
+line   11.10 lotse f_s2_2
+line   18.27 hedda f_s2_3
+line   23.77 malin f_s2_4
+line   29.93 kasimir f_s2_5
+line   36.77 lotse f_s2_6
+line   46.93 schirm f_s2_7
+line   52.43 hedda f_s2_8

@@ -1,0 +1,11 @@
+# act3_start: made by tools/make_films.py from tools/films.json
+music  act3_start
+length 53.83
+line   0.60 schirm f_s3_1
+line   7.43 schirm f_s3_2
+line   12.93 gewaltlos f_s3_3
+line   21.10 lotse f_s3_4
+line   27.27 malin f_s3_5
+line   34.77 hedda f_s3_6
+line   42.60 kasimir f_s3_7
+line   49.10 schirm f_s3_8

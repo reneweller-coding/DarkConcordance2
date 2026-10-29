@@ -1,0 +1,11 @@
+# end_1: made by tools/make_films.py from tools/films.json
+music  end_1
+length 53.83
+line   0.60 gewaltlos f_e1_1
+line   9.77 lotse f_e1_2
+line   16.93 merle f_e1_3
+line   21.43 schirm f_e1_4
+line   28.93 alte f_e1_5
+line   36.43 hedda f_e1_6
+line   41.93 kasimir f_e1_7
+line   48.43 tiedemann f_e1_8

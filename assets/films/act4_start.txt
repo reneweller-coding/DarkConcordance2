@@ -1,0 +1,11 @@
+# act4_start: made by tools/make_films.py from tools/films.json
+music  act4_start
+length 52.83
+line   0.60 schirm f_s4_1
+line   7.43 rohwedder f_s4_2
+line   13.27 durchsage f_s4_3
+line   18.77 lotse f_s4_4
+line   25.60 tiedemann f_s4_5
+line   31.77 hedda f_s4_6
+line   38.27 malin f_s4_7
+line   45.43 kasimir f_s4_8

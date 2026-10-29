@@ -1,0 +1,11 @@
+# end_4: made by tools/make_films.py from tools/films.json
+music  end_4
+length 58.83
+line   0.60 lotse f_e4_1
+line   5.43 gewaltlos f_e4_2
+line   12.93 schirm f_e4_3
+line   21.43 schirm f_e4_4
+line   27.93 lotse f_e4_5
+line   35.43 hedda f_e4_6
+line   42.27 malin f_e4_7
+line   48.43 kasimir f_e4_8

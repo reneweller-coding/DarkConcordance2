@@ -1,0 +1,15 @@
+# prolog2: made by tools/make_films.py from tools/films.json
+music  prolog2
+length 76.50
+line   0.60 schirm f_p1
+line   8.43 schirm f_p6
+line   17.27 malin f_p2
+line   22.10 malin f_p7
+line   29.27 hedda f_p3
+line   33.77 hedda f_p8
+line   40.60 kasimir f_p4
+line   45.77 kasimir f_p9
+line   51.27 alarm f_p5
+line   57.77 kasimir f_p10
+line   63.27 lotse f_p11
+line   68.77 schirm f_p12

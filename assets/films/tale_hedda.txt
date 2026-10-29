@@ -1,0 +1,10 @@
+# tale_hedda: made by tools/make_films.py from tools/films.json
+music  tale_hedda
+length 44.33
+line   0.60 hedda f_th_1
+line   7.77 hedda f_th_2
+line   14.93 hedda f_th_3
+line   21.43 hedda f_th_4
+line   27.60 hedda f_th_5
+line   34.43 hedda f_th_6
+line   38.93 hedda f_th_7

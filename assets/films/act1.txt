@@ -1,0 +1,14 @@
+# act1: made by tools/make_films.py from tools/films.json
+music  act1end2
+length 76.83
+line   0.60 lotse f_a1_11
+line   8.77 malin f_a1_1
+line   13.04 lotse f_a1_2
+line   20.27 lotse f_a1_3
+line   30.10 malin f_a1_7
+line   36.27 tiedemann f_a1_4
+line   43.43 durchsage f_a1_8
+line   51.27 hedda f_a1_9
+line   56.10 hedda f_a1_5
+line   62.93 kasimir f_a1_10
+line   68.43 lotse f_a1_6

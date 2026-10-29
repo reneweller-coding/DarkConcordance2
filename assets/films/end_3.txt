@@ -1,0 +1,11 @@
+# end_3: made by tools/make_films.py from tools/films.json
+music  end_3
+length 55.50
+line   0.60 gewaltlos f_e3_1
+line   5.10 steuermann f_e3_2
+line   9.60 schirm f_e3_3
+line   19.43 malin f_e3_4
+line   25.27 lotse f_e3_5
+line   32.77 hedda f_e3_6
+line   40.60 siel f_e3_7
+line   47.10 kasimir f_e3_8

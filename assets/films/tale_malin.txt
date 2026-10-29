@@ -1,0 +1,10 @@
+# tale_malin: made by tools/make_films.py from tools/films.json
+music  tale_malin
+length 44.33
+line   0.60 malin f_tm_1
+line   7.10 malin f_tm_2
+line   14.27 malin f_tm_3
+line   18.77 malin f_tm_4
+line   24.27 malin f_tm_5
+line   29.77 malin f_tm_6
+line   37.27 malin f_tm_7
