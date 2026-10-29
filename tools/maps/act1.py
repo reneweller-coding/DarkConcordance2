@@ -108,7 +108,7 @@ LEVELS = {
               "fog      0.003 0.012 0.6 1.0", "fogcolor 0.0025 0.003 0.0042",
               "ambient  0.075 0.08 0.095 0.04 0.045 0.055", "walls    5.0", "meter    warmth 160 0",
               "faction  security", "bossvariant 3", "bossname l5.boss", "area     5",
-              "npcafter lotse bossdead", "whiteout act1done", "endcard  act1.end act1end2 act1done", "next     end annabrock.txt", "gate     bossdead", "ambience vault",
+              "npcafter lotse bossdead", "whiteout act1done", "endfilm  act1", "endcard  act1.end act1end2 act1done", "next     end annabrock.txt", "gate     bossdead", "ambience vault",
               "music    archiv", "bossmusic boss_h"],
         recipe=["genrooms      12", "genside       4", "gensize       10 16 9 14",
                 "gentheme      vault coldstore cryo vault", "genstarttheme service", "genarenatheme vault",

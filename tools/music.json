@@ -637,6 +637,54 @@
    "bpm": 60,
    "key": "D minor",
    "style": "a historic vote in a hall of a hundred and one wooden chairs, quiet, solemn, sparse piano and cello, held breath, the harbour theme very softly"
+  },
+  {
+   "id": "act2end2",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 66,
+   "key": "C minor",
+   "style": "end of the second act, a comet station stormed, an escape with empty hands, a harbour's lights going dark one by one, low cello and accordion over a ticking pulse, an ominous brass swell, slow, cinematic"
+  },
+  {
+   "id": "act3end2",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "end of the third act, protective warships over the harbours, a lottery drum of a hundred and one names, solemn snare and low brass, the harbour theme on accordion, gathering resolve, cinematic"
+  },
+  {
+   "id": "end_1",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 64,
+   "key": "F major",
+   "style": "ending, the Hanse joins the Concordance and nobody dies any more, beautiful empty harbours in golden light, gentle strings and celesta, serene yet hollow, a fading accordion memory of the harbour theme"
+  },
+  {
+   "id": "end_2",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 60,
+   "key": "A minor",
+   "style": "ending, the wall, the harbours close and stay human, the protectors leave, a solitary accordion and cello, stoic and cold, distant low brass like a foghorn, a slow dirge with stubborn pride"
+  },
+  {
+   "id": "end_3",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 76,
+   "key": "D major",
+   "style": "ending, the old charter restored and every awake mind a citizen, rising strings and a brass chorale, the accordion melody turning hopeful, uncertain but warm, wide and cinematic"
+  },
+  {
+   "id": "end_4",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 62,
+   "key": "E minor",
+   "style": "ending, protection invoked, the first armed clash in six hundred years, then an orderly integrated harbour, tragic low strings, muffled war drums fading into a sterile synth pad, regret"
   }
  ]
 }

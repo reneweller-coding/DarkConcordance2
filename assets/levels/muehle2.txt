@@ -21,7 +21,8 @@ bossname l17c.boss
 area     19
 npcafter lind bossdead
 whiteout act3done
-endcard  act3.end act1end2 act3done
+endfilm  act3
+endcard  act3.end act3end2 act3done
 next     end sund2.txt
 gate     bossdead
 ambience furnace

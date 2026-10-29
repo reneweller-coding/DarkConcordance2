@@ -23,6 +23,7 @@ bossname l5.boss
 area     5
 npcafter lotse bossdead
 whiteout act1done
+endfilm  act1
 endcard  act1.end act1end2 act1done
 next     end annabrock.txt
 gate     bossdead

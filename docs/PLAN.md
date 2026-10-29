@@ -134,8 +134,11 @@ The morning after (29.10.2026): the living rafts of Brise, the lava sleds of Loh
 sea, `genvoid`), the gantry cranes of the Speicherstadt and the breakers' yard (Hedda's by name), all in
 `src/GameRides.cpp`. Test runs: `work/rides_runs.txt`, `work/rides_runs2.txt`.
 
-Not yet: films for the act ends and the endings, balance after the user's play, Sund's photo views for the manual's
-cover.
+Films for the act ends (`endfilm act1..act3` after the whiteout, then the end card with act2end2 / act3end2) and for
+the four endings (`end_1..end_4`, before the epilogue cards), five shots each in `tools/films.json`, lines in
+films.txt, a voice for the steersman; six music cues added. Generated after the voices (gpu_queue 9).
+
+Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 
 ## Order of work
 

@@ -27,7 +27,8 @@ faction  collegium
 area     13
 npcafter lind bossdead
 whiteout act2done
-endcard  act2.end act1end2 act2done
+endfilm  act2
+endcard  act2.end act2end2 act2done
 next     end annabrock.txt
 gate     bossdead
 ambience ice

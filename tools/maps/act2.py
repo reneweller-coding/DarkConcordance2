@@ -162,7 +162,7 @@ LEVELS = {
               "ambient  0.09 0.1 0.12 0.045 0.05 0.06", "walls    4.5", "star     2600 -3800 -6400 5200",
               "sundir   -0.3 -0.7 0.6", "suncolor 3.0 2.8 2.5", "crust    1", "cuts     15", "clock    300",
               "faction  collegium", "area     13", "npcafter lind bossdead", "whiteout act2done",
-              "endcard  act2.end act1end2 act2done", "next     end annabrock.txt", "gate     bossdead",
+              "endfilm  act2", "endcard  act2.end act2end2 act2done", "next     end annabrock.txt", "gate     bossdead",
               "ambience ice", "music    saatstelle", "bossmusic boss_h"],
         recipe=["genrooms      18", "genside       5", "gensize       10 16 9 14", "gentheme      ice works clinic ice",
                 "genoutdoor    ice", "genstarttheme works", "genarenatheme clinic", "genarena      platform",

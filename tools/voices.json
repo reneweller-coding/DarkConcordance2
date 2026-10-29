@@ -468,5 +468,15 @@
    110,
    170
   ]
+ },
+ "steuermann": {
+  "describe": "The steering mind of an old ship, woken after years switched off. A dry, hoarse, wry male voice, tired and a little angry, slow.",
+  "pitch": [
+   90,
+   150
+  ],
+  "fx": [
+   "machine"
+  ]
  }
 }

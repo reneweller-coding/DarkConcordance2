@@ -72,5 +72,489 @@
     "seconds": 7
    }
   ]
+ },
+ "act1": {
+  "music": "act1end2",
+  "shots": [
+   {
+    "id": "s1",
+    "picture": "Science fiction: a long dim hall of shelves full of dark storage blocks, each with a small brass plaque, a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat sits on a low crate facing a small six-legged spider-like survey robot the size of a cat, white and grey plates, a single soft blue glowing lens on the floor, no instrument between them, soft blue light.",
+    "refs": [
+     "malin"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the woman leans forward and speaks quietly, the robot's lens glows softly.",
+    "say": [
+     [
+      "malin",
+      "f_a1_1"
+     ],
+     [
+      "lotse",
+      "f_a1_2"
+     ]
+    ],
+    "seconds": 12
+   },
+   {
+    "id": "s2",
+    "picture": "Science fiction: a small six-legged spider-like survey robot the size of a cat, white and grey plates, a single soft blue glowing lens projecting a pale blue hologram of glowing abstract code lines and a single bright symbol above itself, in a dark hall of storage shelves, without any readable writing.",
+    "motion": "Slow push-in, the hologram flickers and turns slowly.",
+    "say": [
+     [
+      "lotse",
+      "f_a1_3"
+     ]
+    ],
+    "seconds": 9
+   },
+   {
+    "id": "s3",
+    "picture": "Science fiction: a kind-looking man of sixty-eight with white hair in a dark grey suit speaks into a camera in a wood-panelled office of an old authority, fourteen small colourful harbour flags on a stand behind him, warm lamplight.",
+    "refs": [
+     "tiedemann"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the man speaks gently and looks sad.",
+    "say": [
+     [
+      "tiedemann",
+      "f_a1_4"
+     ]
+    ]
+   },
+   {
+    "id": "s4",
+    "picture": "Science fiction, in deep space, black starry void, no water, no sea, no boats: an old rust-red cargo spacecraft with orange and black union stripes undocking from the huge ring of a space station, thousands of ship lights on curved lanes around a pale blue jump point.",
+    "motion": "Slow tracking shot alongside the spacecraft as it pulls away from the station.",
+    "say": [
+     [
+      "hedda",
+      "f_a1_5"
+     ]
+    ]
+   },
+   {
+    "id": "s5",
+    "picture": "Science fiction: inside the cockpit of an old cargo spacecraft, a small six-legged spider-like survey robot the size of a cat, white and grey plates, a single soft blue glowing lens sits on the console looking out through the window at a ring of habitat wheels growing smaller among the stars.",
+    "motion": "Static shot from a tripod, the camera does not move at all, the ring of habitats slowly recedes outside the window.",
+    "say": [
+     [
+      "lotse",
+      "f_a1_6"
+     ]
+    ],
+    "seconds": 9
+   }
+  ]
+ },
+ "act2": {
+  "music": "act2end2",
+  "shots": [
+   {
+    "id": "s1",
+    "picture": "Science fiction: a mining station on a black comet nucleus, white fountains of gas and dust erupting into a vast glowing tail, armed militia in grey armour with red armbands storming a laboratory corridor.",
+    "motion": "Handheld camera following the militia running down the corridor, gas fountains outside the windows.",
+    "say": [
+     [
+      "schirm",
+      "f_a2_1"
+     ]
+    ],
+    "seconds": 8
+   },
+   {
+    "id": "s2",
+    "picture": "Science fiction: a calm proud scientist woman of about fifty with short grey hair in a white lab coat, her hands bound, led away between two militia soldiers in grey armour with red armbands, glancing back.",
+    "refs": [
+     "lind"
+    ],
+    "motion": "Slow tracking shot, the woman walks between the soldiers and looks back calmly.",
+    "say": [
+     [
+      "lind",
+      "f_a2_2"
+     ]
+    ]
+   },
+   {
+    "id": "s3",
+    "picture": "Science fiction, in deep space, no water, no sea: an old rust-red cargo spacecraft flying away from a comet with a huge white tail fanning across the black sky, the sun blazing behind it.",
+    "motion": "Slow pull-back, the spacecraft grows smaller against the comet's tail.",
+    "say": [
+     [
+      "kasimir",
+      "f_a2_3"
+     ]
+    ]
+   },
+   {
+    "id": "s4",
+    "picture": "Science fiction: a busy space harbour concourse, travellers stopping under many large screens that all show a kind-looking man of sixty-eight with white hair in a dark grey suit speaking gravely, no readable writing.",
+    "refs": [
+     "tiedemann"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, people stop and look up at the screens.",
+    "say": [
+     [
+      "tiedemann",
+      "f_a2_4"
+     ]
+    ]
+   },
+   {
+    "id": "s5",
+    "picture": "Science fiction: a space harbour at night seen from a high window, cargo cranes, docked spacecraft and station lights switching off section by section until only small emergency lamps remain.",
+    "motion": "Static shot from a tripod, the camera does not move at all, the lights go out section by section.",
+    "say": [
+     [
+      "durchsage",
+      "f_a2_5"
+     ]
+    ],
+    "seconds": 9
+   }
+  ]
+ },
+ "act3": {
+  "music": "act3end2",
+  "shots": [
+   {
+    "id": "s1",
+    "picture": "Science fiction: in the cargo hold of an old spacecraft, a table with folders of paper files and an ancient charter document under glass, a calm grey-haired scientist woman in a white coat sitting beside it, warm lamplight.",
+    "refs": [
+     "lind"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, lamplight flickers softly, the woman waits calmly.",
+    "say": [
+     [
+      "malin",
+      "f_a3_1"
+     ]
+    ]
+   },
+   {
+    "id": "s2",
+    "picture": "Science fiction: huge white elegant protective warships of a vast civilisation hanging above a busy space harbour station, crowds on an observation deck waving and cheering.",
+    "motion": "Slow tilt up from the cheering crowd to the white warships.",
+    "say": [
+     [
+      "schirm",
+      "f_a3_2"
+     ]
+    ],
+    "seconds": 9
+   },
+   {
+    "id": "s3",
+    "picture": "Science fiction: a kind-looking man of sixty-eight with white hair in a dark grey suit alone in a dark hall of shelves full of storage blocks with brass plaques, one hand resting on a big red switch lever, cold light.",
+    "refs": [
+     "tiedemann"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the man stands still, his hand on the lever.",
+    "say": [
+     [
+      "tiedemann",
+      "f_a3_3"
+     ]
+    ]
+   },
+   {
+    "id": "s4",
+    "picture": "Science fiction: a great old hall built from the armour plates of a founding spacecraft, old union banners under the ceiling, a brass lottery drum of name tokens turning, a woman in a dark robe drawing a token.",
+    "motion": "Slow push-in to the turning lottery drum.",
+    "say": [
+     [
+      "durchsage",
+      "f_a3_4"
+     ]
+    ]
+   },
+   {
+    "id": "s5",
+    "picture": "Science fiction: a tall strong woman of thirty-four with a dark brown braid in an orange and black hydraulic loading exoskeleton standing on a dock among colourful cargo containers, reading a small paper letter, astonished, then laughing.",
+    "refs": [
+     "hedda"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the woman reads, looks up astonished, then laughs.",
+    "say": [
+     [
+      "hedda",
+      "f_a3_5"
+     ]
+    ]
+   }
+  ]
+ },
+ "end_1": {
+  "music": "end_1",
+  "shots": [
+   {
+    "id": "s1",
+    "picture": "Science fiction: an unremarkable middle-aged person in plain grey clothes with a calm, patient face standing in a great old hall built from spacecraft armour plates, banners of fourteen harbours beside a white banner, people listening quietly.",
+    "refs": [
+     "gewaltlos"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the person speaks calmly, people listen.",
+    "say": [
+     [
+      "gewaltlos",
+      "f_e1_1"
+     ]
+    ]
+   },
+   {
+    "id": "s2",
+    "picture": "Science fiction: a long hall of shelves of storage blocks lighting up one after another in warm white, a small six-legged spider-like survey robot the size of a cat, white and grey plates, a single soft blue glowing lens watching from the floor.",
+    "motion": "Slow tracking shot along the shelves as the blocks light up.",
+    "say": [
+     [
+      "lotse",
+      "f_e1_2"
+     ]
+    ]
+   },
+   {
+    "id": "s3",
+    "picture": "Science fiction: inside a huge rotating habitat cylinder with a lake arching overhead and small harbour towns, a happy young woman of nineteen laughing with a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat on a terrace.",
+    "refs": [
+     "merle"
+    ],
+    "motion": "Gentle handheld camera, the two women laugh together.",
+    "say": [
+     [
+      "merle",
+      "f_e1_3"
+     ]
+    ]
+   },
+   {
+    "id": "s4",
+    "picture": "Science fiction, no water, no sea: an empty beautiful space harbour in golden light, docking clamps idle, clean and silent, a few white spacecraft resting.",
+    "motion": "Very slow pan across the quiet harbour.",
+    "say": [
+     [
+      "schirm",
+      "f_e1_4"
+     ]
+    ],
+    "seconds": 8
+   },
+   {
+    "id": "s5",
+    "picture": "Science fiction: a very old woman with silver hair sitting by a round window of a space station, looking out at the stars, gently smiling.",
+    "refs": [
+     "alte"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the old woman smiles and looks out at the stars.",
+    "say": [
+     [
+      "alte",
+      "f_e1_5"
+     ]
+    ],
+    "seconds": 8
+   }
+  ]
+ },
+ "end_2": {
+  "music": "end_2",
+  "shots": [
+   {
+    "id": "s1",
+    "picture": "Science fiction, in deep space, no water, no sea: huge white elegant protective warships turning away from a space harbour station and gliding towards a pale blue jump point.",
+    "motion": "Slow pull-back as the white ships glide away.",
+    "say": [
+     [
+      "gewaltlos",
+      "f_e2_1"
+     ]
+    ]
+   },
+   {
+    "id": "s2",
+    "picture": "Science fiction: a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat laying her inspector's badge and a slim probe instrument on an empty desk in an old office, then turning to the door.",
+    "refs": [
+     "malin"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the woman lays down the badge and turns away.",
+    "say": [
+     [
+      "malin",
+      "f_e2_2"
+     ]
+    ]
+   },
+   {
+    "id": "s3",
+    "picture": "Science fiction: a wall of dark storage blocks with small brass plaques in a dim archive hall, one single block glowing softly, one empty slot beside it.",
+    "motion": "Very slow push-in to the glowing block and the empty slot.",
+    "say": [
+     [
+      "schirm",
+      "f_e2_3"
+     ]
+    ],
+    "seconds": 10
+   },
+   {
+    "id": "s4",
+    "picture": "Science fiction: a reopened space harbour, traders and cargo, customs officers in dark teal coats holding slim probe instruments to every machine, long queues.",
+    "motion": "Slow tracking shot along the queue.",
+    "say": [
+     [
+      "schirm",
+      "f_e2_4"
+     ]
+    ],
+    "seconds": 7
+   },
+   {
+    "id": "s5",
+    "picture": "Science fiction: a quiet hospital ward on a space station, paper charts on clipboards, a nurse holding the hand of an old patient, a small window to the stars.",
+    "motion": "Static shot from a tripod, the camera does not move at all, the nurse holds the old patient's hand.",
+    "say": [
+     [
+      "schirm",
+      "f_e2_5"
+     ]
+    ],
+    "seconds": 8
+   }
+  ]
+ },
+ "end_3": {
+  "music": "end_3",
+  "shots": [
+   {
+    "id": "s1",
+    "picture": "Science fiction: an unremarkable middle-aged person in plain grey clothes with a calm, patient face bowing slightly in a great old hall of spacecraft armour plates, behind it an ancient charter under glass, a hundred people standing up from wooden chairs.",
+    "refs": [
+     "gewaltlos"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the person bows, the people rise.",
+    "say": [
+     [
+      "gewaltlos",
+      "f_e3_1"
+     ]
+    ]
+   },
+   {
+    "id": "s2",
+    "picture": "Science fiction: a weathered man in an old pilot's jacket stepping out of a frosted storage pod in a dim archive, blinking, with a wry tired smile.",
+    "refs": [
+     "steuermann"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the man steps out and blinks into the light.",
+    "say": [
+     [
+      "steuermann",
+      "f_e3_2"
+     ]
+    ]
+   },
+   {
+    "id": "s3",
+    "picture": "Science fiction: a crowded street of a space harbour town, protesters with banners on one side, robots and drones walking among people on the other, tense and alive, no readable writing.",
+    "motion": "Handheld camera moving through the crowd.",
+    "say": [
+     [
+      "schirm",
+      "f_e3_3"
+     ]
+    ],
+    "seconds": 10
+   },
+   {
+    "id": "s4",
+    "picture": "Science fiction: a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat at a desk in a bright office, a polite queue of robots and drones waiting in front of her, warm light.",
+    "refs": [
+     "malin"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the woman looks up and gestures to the next in line.",
+    "say": [
+     [
+      "malin",
+      "f_e3_4"
+     ]
+    ]
+   },
+   {
+    "id": "s5",
+    "picture": "Science fiction: a great old hall with a hundred wooden chairs, people seated, and a small six-legged spider-like survey robot the size of a cat, white and grey plates, a single soft blue glowing lens sitting on one of the chairs among them.",
+    "motion": "Slow push-in to the robot on its chair.",
+    "say": [
+     [
+      "lotse",
+      "f_e3_5"
+     ]
+    ]
+   }
+  ]
+ },
+ "end_4": {
+  "music": "end_4",
+  "shots": [
+   {
+    "id": "s1",
+    "picture": "Science fiction: a small six-legged spider-like survey robot the size of a cat, white and grey plates, a single soft blue glowing lens alone before a glowing console in a dark control room, a single light on the console turning white.",
+    "motion": "Static shot from a tripod, the camera does not move at all, the robot's lens glows, a light on the console turns white.",
+    "say": [
+     [
+      "lotse",
+      "f_e4_1"
+     ]
+    ]
+   },
+   {
+    "id": "s2",
+    "picture": "Science fiction: an unremarkable middle-aged person in plain grey clothes with a calm, patient face standing among other identical grey-clad figures in a white bright hall, the others turning away from it.",
+    "refs": [
+     "gewaltlos"
+    ],
+    "motion": "Static shot from a tripod, the camera does not move at all, the figures turn away, the one stands still.",
+    "say": [
+     [
+      "gewaltlos",
+      "f_e4_2"
+     ]
+    ]
+   },
+   {
+    "id": "s3",
+    "picture": "Science fiction: a barricade of cargo containers in a space harbour, militia in grey armour crouching behind it, white drones hovering in the smoke beyond, sparks.",
+    "motion": "Handheld camera, smoke drifts, sparks fly.",
+    "say": [
+     [
+      "schirm",
+      "f_e4_3"
+     ]
+    ],
+    "seconds": 9
+   },
+   {
+    "id": "s4",
+    "picture": "Science fiction, no water, no sea: an orderly white and clean space harbour, identical white ships in neat rows, tidy and silent like a hospital.",
+    "motion": "Very slow pan across the orderly harbour.",
+    "say": [
+     [
+      "schirm",
+      "f_e4_4"
+     ]
+    ],
+    "seconds": 7
+   },
+   {
+    "id": "s5",
+    "picture": "Science fiction: a small six-legged spider-like survey robot the size of a cat, white and grey plates, a single soft blue glowing lens alone at a large window looking out at an orderly white space harbour.",
+    "motion": "Static shot from a tripod, the camera does not move at all, the robot looks out of the window, its lens dims slowly.",
+    "say": [
+     [
+      "lotse",
+      "f_e4_5"
+     ]
+    ],
+    "seconds": 8
+   }
+  ]
  }
 }
