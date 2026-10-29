@@ -170,6 +170,14 @@ of boss fight (machines, militia, people one knows, the gentle fight in the Gift
 one piece for all 26 bosses, the four tales, the Mill, the Depths and two sides of the prologue their own pieces, Sund
 and the Anna Brock a second piece later in the story (`musicafter`), a piece for each new film; the epilogue now
 preloads part 2's endings (it asked for part 1's end_a..c).
+The music as a dark space opera (the user: it must fit a dark space opera with exotic places and follow what
+happens): the global style without the harbour folk that coloured every world; the accordion only as the free
+harbours' voice (Sund, the dockers' hall, the Anna Brock, the title, the epilogue, Hedda's tale, two endings); each
+world its own exotic colour (throat choir and bioluminescent synths on Hallig, bowed glass under two suns on Tamar,
+alien flutes over the clouds of Brise, ritual frame drums on Lohe, theremin and radio static under Skerra's aurora,
+groaning hulls in the breakers' yard). Dynamic: every place in three layers (calm, an enemy close, two), every fight
+in two (the fight, from seven enemies close or near death its fiercest), bosses in two (fight, rage at half health or
+near death), a stinger when the first champion steps out. All 91 pieces are made again (the global style changed).
 
 Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 

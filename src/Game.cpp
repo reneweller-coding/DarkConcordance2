@@ -817,14 +817,20 @@ void Game::updateMusic( float dt )
 
 float Game::musicHeat() const
 {
-    if ( bossFight() ) return bossRage() ? 1.0f : 0.0f;
-    // The place's piece: calm alone, its tense layer with an enemy or two close (the fight has a piece of its own).
-    return fminf( 1.0f, danger() / 2.0f );
+    // Near death the music runs ahead of the fight.
+    float low = !m_dead && m_hp < hpMax() * 0.3f ? 0.6f : 0.0f;
+    if ( bossFight() ) return fmaxf( bossRage() ? 1.0f : 0.0f, low );
+    float near = danger();
+    // The fight's own piece: its fierce layer as the fight grows (from three close to seven; champions count twice).
+    if ( m_fightMusic && !m_level.m_peaceful && !m_level.m_music.empty() )
+        return fmaxf( Clamp( ( near - 3.0f ) / 4.0f, 0.0f, 1.0f ), low );
+    // The place's piece: calm alone, tense with an enemy close, its third layer with two.
+    return fminf( 1.0f, near / 2.0f );
 }
 
 std::vector<std::string> Game::musicPieces() const
 {
-    std::vector<std::string> ids = { m_level.m_music, "victory", "death" };
+    std::vector<std::string> ids = { m_level.m_music, "victory", "death", "champion" };
     if ( !m_level.m_peaceful ) ids.push_back( m_level.m_bossMusic.empty() ? "boss" : m_level.m_bossMusic );
     if ( !m_level.m_peaceful && !m_level.m_music.empty() ) ids.push_back( m_level.m_music + "_fight" );
     if ( !m_level.m_talkMusic.empty() ) ids.push_back( m_level.m_talkMusic );
@@ -1060,6 +1066,7 @@ void Game::fire( const std::string &trigger )
     if ( m_fired.count( trigger ) ) return;
     m_fired.insert( trigger );
     if ( trigger == "bossdead" ) m_stings.push_back( "victory" );
+    if ( trigger == "champion" ) m_stings.push_back( "champion" );   // a champion steps out: a dark brass hit
     // The journal's moments.
     if ( trigger == "bossdead" && !m_autoplay ) journal::count( "bosses" );
     if ( trigger == "bossstart" || trigger == "bossdead" )
