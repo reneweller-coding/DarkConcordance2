@@ -4,7 +4,7 @@
  *        haze between two decks), the lava sleds of Lohe (they cross the lava when one stands on them a moment, and
  *        come over when one waits at the far landing) and the gantry cranes over the open yards (they run on their
  *        rails, stop their load over whoever stands below, a red frame glows, and the container drops; Hedda knows
- *        each by name, and for her they drop on her foes).
+ *        each by name, LOTSE takes them over as harbour machines, and for those two they drop on their foes).
  *
  *        Each is switched on by its key in the level file (Level::m_keys):
  *          rafts n    up to n living rafts over gaps between the rooms where the way round is long
@@ -56,6 +56,12 @@ float flat( Vector3 a, Vector3 b )
 }
 
 }   // namespace
+
+bool Game::cranesOurs() const
+{
+    // Hedda knows the cranes by name; LOTSE is Sund's traffic control and takes them over.
+    return m_heroKind == HeroE::HEDDA || m_heroKind == HeroE::LOTSE;
+}
 
 bool Game::rideUnder( Vector3 p, float &y ) const
 {
@@ -299,27 +305,29 @@ void Game::updateRides( float dt )
         }
     }
 
-    bool hedda = m_heroKind == HeroE::HEDDA;
+    bool ours = cranesOurs();
+    bool lotse = m_heroKind == HeroE::LOTSE;
     for ( Crane &k : m_cranes )
     {
         bool inYard = !m_dead && m_pos.x > k.m_min.x - 1.0f && m_pos.x < k.m_max.x + 1.0f && m_pos.z > k.m_min.z - 1.0f &&
                       m_pos.z < k.m_max.z + 1.0f;
         if ( inYard && !k.m_met )
         {
-            // The first look up: a hijacked crane, or for Hedda an old acquaintance.
+            // The first look up: a hijacked crane, for Hedda an old acquaintance, for LOTSE a machine of its own port.
             k.m_met = true;
             std::string name = tr( "crane.name." + std::to_string( k.m_name ) );
-            m_toast = TextFormat( tr( hedda ? "hud.cranehedda" : "hud.crane" ), name.c_str() );
-            m_toastColor = hedda ? Color{ 255, 200, 90, 255 } : Color{ 255, 120, 90, 255 };
+            const char *say = lotse ? "hud.cranelotse" : ours ? "hud.cranehedda" : "hud.crane";
+            m_toast = TextFormat( tr( say ), name.c_str() );
+            m_toastColor = ours ? Color{ 255, 200, 90, 255 } : Color{ 255, 120, 90, 255 };
             m_toastTimer = 3.0f;
             fire( "cranenear" );
         }
-        // Whom it is after: the hero, or for Hedda the nearest of her foes in the yard.
+        // Whom it is after: the hero, or for Hedda and LOTSE the nearest of their foes in the yard.
         bool    has = false;
         Vector3 target = {};
         if ( inYard && k.m_met )
         {
-            if ( !hedda )
+            if ( !ours )
                 has = true, target = m_pos;
             else
             {
@@ -401,7 +409,7 @@ void Game::craneDrop( const Crane &k )
                                  { 150, 135, 115, 160 },
                                  1 } );
     }
-    if ( m_heroKind != HeroE::HEDDA && flat( at, m_pos ) < CraneReach && m_pos.y < at.y + 2.6f )
+    if ( !cranesOurs() && flat( at, m_pos ) < CraneReach && m_pos.y < at.y + 2.6f )
     {
         Vector3 push = { m_pos.x - at.x, 0.0f, m_pos.z - at.z };
         push = Vector3Length( push ) > 0.1f ? Vector3Scale( Vector3Normalize( push ), 6.0f ) : Vector3{ 6.0f, 0.0f, 0.0f };

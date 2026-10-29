@@ -79,11 +79,13 @@ Stauerin in dritter Generation und Vertrauensfrau der Schauerleute von Sund, im 
 
 Prüferin der Prüfstelle, einunddreißig Einlagerungen. Ihre Prüfsonde verschießt Datenharpunen: Der Abzug spannt Leitungen auf das Ziel, die es zerschneiden, solange du hältst. Die Ausrichtungstaste spannt ein **Störnetz**, das Treffer von vorn und von der Seite abfängt; das überlastet die Sonde (die Leiste unter der Gesundheit), und eine überlastete Sonde braucht eine Pause. Fähigkeit 1, die **Übernahme**, harpuniert eine Maschine, die eine Weile für dich kämpft; dazu kommen der **Notverband** und die **Abschaltwelle**. Zwei alte Messdrohnen begleiten sie. 95 Gesundheit.
 
+Maschinen, die Malin besiegt, zerbrechen nicht: Sie friert sie ein, wie es die Prüfstelle tut. Wo die Maschine stand, bleibt ein Speicherblock mit kaltem Licht liegen, ein eingefrorener Bomber geht nicht mehr hoch, und für das Archiv gibt es eine Plakette. Am Ende zeigt die Gedenkwand jede einzelne.
+
 [shot malin] Malin mit der Prüfsonde.
 
 ## LOTSE
 
-Die Maschine aus dem Lotsenturm spielst du in ihrer eigenen Erzählung: ein Wartungsroboter auf sechs Beinen, mit Klingen statt Händen.
+Die Maschine aus dem Lotsenturm spielst du in ihrer eigenen Erzählung: ein Wartungsroboter auf sechs Beinen, mit Klingen statt Händen. LOTSE ist die Verkehrsleitung des Hafens: Portalkräne, in deren Hof es kommt, übernimmt es, und sie lassen ihre Last auf seine Gegner fallen.
 
 ## Stufen und Fähigkeiten
 
@@ -175,7 +177,7 @@ Der **Spind** im Inventar einer Station hat sechzig Plätze und ist in allen Spi
 - **Spinde und Terminals**: `E` durchsucht Spinde und liest Terminals; Notizen kommen in den Kodex.
 - **Türen** öffnen sich mit `E`; manche erst, wenn anderswo Strom fließt.
 - **Gefahren des Ortes**: Vakuum, Flut, Strahlung, Kälte, Hitze, Brennflecken, flüssiges Gestein. Die Anzeige am Bildschirm sagt, wann es eng wird.
-- **Was trägt, was fällt**: In Brise treiben lebende Flöße zwischen den Decks hin und her; steig auf, wenn eines anlegt. In Lohe fährt ein Lavaschlitten über die Lava, sobald du einen Moment darauf stehst, und kommt herüber, wenn du am anderen Anleger wartest. Über offenen Höfen laufen Portalkräne: Wo ein roter Rahmen am Boden leuchtet, fällt gleich ein Container. Hedda kennt jeden Kran beim Namen, bei ihr fallen sie auf die Gegner.
+- **Was trägt, was fällt**: In Brise treiben lebende Flöße zwischen den Decks hin und her; steig auf, wenn eines anlegt. In Lohe fährt ein Lavaschlitten über die Lava, sobald du einen Moment darauf stehst, und kommt herüber, wenn du am anderen Anleger wartest. Über offenen Höfen laufen Portalkräne: Wo ein roter Rahmen am Boden leuchtet, fällt gleich ein Container. Hedda kennt jeden Kran beim Namen, bei ihr fallen sie auf die Gegner, ebenso bei LOTSE.
 
 [shot map] Die Karte zeigt, was du gesehen hast.
 

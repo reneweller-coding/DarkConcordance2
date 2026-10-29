@@ -138,6 +138,15 @@ Films for the act ends (`endfilm act1..act3` after the whiteout, then the end ca
 the four endings (`end_1..end_4`, before the epilogue cards), five shots each in `tools/films.json`, lines in
 films.txt, a voice for the steersman; six music cues added. Generated after the voices (gpu_queue 9).
 
+Part 1's fixes of the same morning came over (aded83a): people's gaits, the shield by IK, meshes over 65,535
+vertices thinned (Hedda's Helios armour too, rebuilt), large figures' stride, the arena bull.
+
+While the GPU made the voices: the gaps against the outline closed without the GPU. Malin freezes the machines she
+brings down instead of breaking them (a memory block stays, a plaque is counted), and the epilogue gets the memorial
+wall (`epi.t.wall`, the plaques listed from no. 2301 with their last words) and the cards for SIEL and COUNTER per
+ending. LOTSE takes over the gantry cranes like Hedda; its tale got a container yard with two cranes and a log line.
+Not tested in the game yet (no game runs while the GPU queue runs): the tale's new map, a freeze, the wall's card.
+
 Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 
 ## Order of work

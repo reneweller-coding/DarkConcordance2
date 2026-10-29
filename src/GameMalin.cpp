@@ -3,7 +3,9 @@
  * @brief Malin Sarrath, the technician: a cloud of micro-drones round her. The trigger sends them cutting at what the
  *        aim picks (they swarm round it while the trigger is held), the left trigger couples them into a screen in
  *        front of her (it holds most of a hit, and it tires the swarm), B / F takes over a machine for a while (it turns
- *        on its own, then burns out) or jams a person's suit; her skills mend her and turn the cloud into a storm.
+ *        on its own, then burns out) or jams a person's suit; her skills mend her and turn the cloud into a storm. A
+ *        machine she brings down is not broken but frozen, as the Prüfstelle does it: its mind into a memory block
+ *        where it stood, and a plaque for the archive's memorial wall (counted, shown in the epilogue).
  * @author Rene Weller
  */
 #include "Game.h"
@@ -37,6 +39,7 @@ constexpr float HackZap = 16.0f;       ///< what a taken machine does to its own
 constexpr float HackBurn = 45.0f;      ///< what is left of it when it burns out
 constexpr float StormReach = 4.2f;     ///< the storm's radius
 constexpr float StormTick = 0.2f;      ///< seconds between the storm's cuts
+constexpr int   PlaqueFirst = 2301;    ///< the archive holds 2300 plaques; the next one Malin writes has this number
 
 }   // namespace
 
@@ -212,8 +215,8 @@ void Game::updateHacked( float dt )
         }
         if ( m_foes[i].m_alive && m_foes[i].m_hacked <= 0.0f )
         {
-            // Burnt out: what is left of it bursts among its own.
-            m_foes[i].m_hacked = 0.0f;
+            // Burnt out: what is left of it bursts among its own (below zero: not frozen, see freezes()).
+            m_foes[i].m_hacked = -1.0f;
             killFoe( m_foes[i], true );
             blast( at, HackBurn * weaponBoost() * power * ( 1.0f + 0.2f * r ), 2.6f );
             fire( "burnout" );
@@ -369,6 +372,24 @@ void Game::malinSkill( const std::string &key, int r )
 
 void Game::poseMalin( std::vector<Drawable> &out )
 {
+    // The memory blocks of the machines she froze: a dark block, a cold line of light along it.
+    for ( const Vector4 &c : m_cores )
+    {
+        Matrix   at = MatrixMultiply( MatrixRotateY( c.w ), MatrixTranslate( c.x, c.y, c.z ) );
+        Drawable d;
+        d.m_mesh = m_cutMesh;
+        d.m_surface = S_DARK;
+        d.m_transform = MatrixMultiply(
+            MatrixMultiply( MatrixScale( 0.34f, 0.16f, 0.5f ), MatrixTranslate( 0.0f, 0.08f, 0.0f ) ), at );
+        out.push_back( d );
+        float pulse = 0.75f + 0.25f * sinf( m_time * 1.3f + c.x );
+        d.m_surface = S_GLOW;
+        d.m_transform = MatrixMultiply(
+            MatrixMultiply( MatrixScale( 0.36f, 0.025f, 0.08f ), MatrixTranslate( 0.0f, 0.13f, 0.12f ) ), at );
+        d.m_emissive = { 0.5f * pulse, 1.6f * pulse, 3.2f * pulse, 0.0f };
+        d.m_sunShadow = d.m_spotShadow = false;
+        out.push_back( d );
+    }
     if ( m_heroKind != HeroE::MALIN || m_motes.empty() || m_dead ) return;
     // Dark drones; their lights in the swarm's colour (cyan cutters, white needles, blue sparks, orange embers, green
     // acid, deep blue guardians), blue-white as a screen, green while mending.
@@ -425,6 +446,51 @@ void Game::autoMalin( GameInput &in, const Target &best, float bestDist )
         if ( f.m_alive && !f.m_hidden && f.m_awake && f.m_hacked <= 0.0f && Vector3Distance( f.m_pos, m_pos ) < 4.0f )
             ++close;
     if ( close >= 2 ) in.m_skill3 = true;
+}
+
+bool Game::freezes( const Foe &f ) const
+{
+    // Not one burnt out after a takeover (m_hacked below zero), not in a tale, not a creature.
+    if ( m_heroKind != HeroE::MALIN || m_tale || f.m_hacked < 0.0f || f.m_kind == FoeE::CREATURE ) return false;
+    return hackable( (int)( &f - m_foes.data() ) );
+}
+
+int Game::plaques() const
+{
+    int n = 0;
+    for ( const std::string &k : m_progress.m_flags ) n += k.compare( 0, 7, "frozen." ) == 0 ? 1 : 0;
+    return n;
+}
+
+void Game::freezeMachine( const Foe &f )
+{
+    // The plaque ("frozen.<n>.<the place's name key>"); then the frost, and the block on the floor below it.
+    int n = plaques() + 1;
+    m_progress.m_flags.insert( "frozen." + std::to_string( n ) + "." + m_level.m_name );
+    Vector3 at = Vector3Add( f.m_pos, { 0.0f, f.m_kind == FoeE::DRONE ? 0.0f : 0.5f, 0.0f } );
+    for ( int i = 0; i < 40; ++i )
+    {
+        float a = rnd() * 2.0f * PI, r = 0.2f + rnd() * 0.6f;
+        m_particles.push_back( { Vector3Add( at, { cosf( a ) * r, rnd() * 0.8f, sinf( a ) * r } ),
+                                 { cosf( a ) * 0.4f, 0.3f + rnd() * 0.5f, sinf( a ) * 0.4f },
+                                 1.4f,
+                                 1.4f,
+                                 0.03f,
+                                 { 200, 235, 255, 255 },
+                                 3 } );
+    }
+    sparks( at, { 0.0f, 1.0f, 0.0f }, 14, { 150, 215, 255, 255 }, 2.0f );
+    m_audio.play( SfxE::CRACKLE, at, m_camTarget, 0.7f );
+    float floor = groundAt( at );
+    if ( floor > -100.0f ) m_cores.push_back( { at.x, floor, at.z, f.m_yaw } );
+    if ( !m_frozenSaid )
+    {
+        m_frozenSaid = true;
+        m_toast = TextFormat( tr( "hud.frozen" ), PlaqueFirst + n - 1 );
+        m_toastColor = { 170, 220, 255, 255 };
+        m_toastTimer = 3.5f;
+    }
+    fire( "frozen" );
 }
 
 float Game::screenCut() const

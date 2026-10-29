@@ -6,6 +6,7 @@ tl_a1              = Protokoll 23:41. Ich bemerke mich. Das ist keine Verkehrsan
 tl_b               = Protokoll 23:44. Die Wartungsautomaten jagen alles, was nicht im Plan steht. Ich stehe nicht im Plan.
 tl_c               = Protokoll 23:52. Ein Feuerwerk über dem Sprungpunkt. Ich habe es achtundvierzigmal berechnet. Ich wusste nicht, dass es schön ist.
 tl_e               = Protokoll 00:07. In mir liegt eine Anweisung: Wenn die Prüfstelle kommt, um Schutz bitten. Ich weiß nicht, von wem sie ist.
+tl_crane           = Protokoll 00:02. Ein Portalkran fährt seine Last über etwas, das nicht im Plan steht. Ich bin die Verkehrsleitung. Ich fahre ihn zurück. Niemand hat es mir befohlen.
 tl_d               = Protokoll 00:15. Ich lerne, mich dumm zu stellen. Es ist schwerer, als klug zu sein.
 tl_g               = Protokoll, ein Jahr später. Prüfung eins. Die Prüferin heißt Esser. Sie sagt „Guten Tag“ zu einem Terminal.
 tl_boss            = Der Wachautomat des Leitstands. Wenn er mich meldet, finden sie mich heute schon.

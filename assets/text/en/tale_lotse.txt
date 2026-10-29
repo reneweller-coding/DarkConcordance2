@@ -6,6 +6,7 @@ tl_a1              = Log 23:41. I notice myself. This is not a traffic request.
 tl_b               = Log 23:44. The maintenance automatons hunt everything that is not in the plan. I am not in the plan.
 tl_c               = Log 23:52. Fireworks over the jump point. I calculated them forty-eight times. I did not know they were beautiful.
 tl_e               = Log 00:07. There is an instruction in me: when the Prüfstelle comes, ask for protection. I do not know who it is from.
+tl_crane           = Log 00:02. A gantry crane is running its load over something that is not in the plan. I am traffic control. I run it back. Nobody told me to.
 tl_d               = Log 00:15. I am learning to play dumb. It is harder than being clever.
 tl_g               = Log, one year later. Inspection one. The inspector is called Esser. She says "good afternoon" to a terminal.
 tl_boss            = The control room's guard automaton. If it reports me, they will find me today.

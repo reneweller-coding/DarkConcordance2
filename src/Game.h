@@ -1343,25 +1343,26 @@ private:
         Vector3 m_pos = {}, m_half = {};      ///< where it is now (y: its deck); half its deck
         float   m_t = 0.0f;                   ///< 0 at a, 1 at b
         float   m_wait = 0.0f, m_on = 0.0f, m_phase = 0.0f;
-        int     m_dir = 0;                    ///< 0 resting, +1 on its way to b, -1 to a
-        bool    m_sled = false;               ///< a lava sled (it goes when stood on), else a raft (it drifts)
-        bool    m_alongX = false;             ///< it travels along x
+        int     m_dir = 0;          ///< 0 resting, +1 on its way to b, -1 to a
+        bool    m_sled = false;     ///< a lava sled (it goes when stood on), else a raft (it drifts)
+        bool    m_alongX = false;   ///< it travels along x
     };
     struct Crane
     {
         Vector3 m_min = {}, m_max = {};   ///< its yard
         Vector3 m_hook = {};              ///< where its load hangs (y: the load's bottom)
         float   m_floor = 0.0f, m_t = 0.0f, m_vy = 0.0f;
-        int     m_state = 0;              ///< 0 hunting, 1 locked (the frame glows), 2 dropping, 3 down, 4 hauled up
-        int     m_name = 1;               ///< crane.name.<n>
-        bool    m_alongX = false;         ///< its rails run along x
-        bool    m_met = false;            ///< the hero has come into its yard
+        int     m_state = 0;        ///< 0 hunting, 1 locked (the frame glows), 2 dropping, 3 down, 4 hauled up
+        int     m_name = 1;         ///< crane.name.<n>
+        bool    m_alongX = false;   ///< its rails run along x
+        bool    m_met = false;      ///< the hero has come into its yard
     };
-    void               loadRides();
-    void               updateRides( float dt );
-    void               craneDrop( const Crane &k );
-    void               poseRides( std::vector<Drawable> &out );
-    bool               rideUnder( Vector3 p, float &y ) const;
+    void loadRides();
+    void updateRides( float dt );
+    void craneDrop( const Crane &k );
+    void poseRides( std::vector<Drawable> &out );
+    bool rideUnder( Vector3 p, float &y ) const;
+    bool cranesOurs() const;   ///< the cranes drop on the hero's foes (Hedda, LOTSE), not on the hero
     std::vector<Ride>  m_rides;
     std::vector<Crane> m_cranes;
     Mesh               m_rideMesh = {}, m_rideGlow = {};
@@ -1390,6 +1391,7 @@ private:
     bool updateEpilogue( float dt, GameInput &in );
     void startEpilogue();
     void drawEndCard( int w, int h, float s );
+    void drawPlaques( int w, float y, float s, unsigned char a );   ///< the memorial wall's plaques under its card
     TalkNode                                         m_shown;       ///< the step on screen, its answers as they apply
     std::vector<std::pair<std::string, std::string>> m_cards;       ///< the epilogue's cards: title, text
     int                                              m_card = -1;   ///< the card on screen (-1 none yet)
@@ -1521,17 +1523,22 @@ private:
     void poseMalin( std::vector<Drawable> &out );
     void autoMalin( GameInput &in, const Target &best, float bestDist );
     float screenCut() const;
-    std::vector<Mote> m_motes;                   ///< the cloud
-    Mesh              m_moteMesh = {};           ///< one drone
-    Mesh              m_moteLight = {};          ///< its light
-    Vector3           m_cloudAt = { 0, 0, 0 };   ///< where the cutting swarm works
-    float             m_cloudT = 0.0f;           ///< seconds it still stays out there
-    int               m_swarmHits = 0;           ///< hits (every third whirrs)
-    float             m_storm = 0.0f;            ///< seconds of the storm left
-    float             m_stormTick = 0.0f;        ///< until the storm's next cut
-    int               m_stormRank = 0;           ///< the storm's rank
-    float             m_repair = 0.0f;           ///< seconds of mending left
-    float             m_repairRate = 0.0f;       ///< health per second while mending
+    bool freezes( const Foe &f ) const;             ///< Malin's probe isolates this machine instead of breaking it
+    void freezeMachine( const Foe &f );             ///< its mind into a memory block, a plaque for the memorial wall
+    int plaques() const;                            ///< machines frozen since the prologue (flags "frozen.<n>.<place>")
+    std::vector<Mote>    m_motes;                   ///< the cloud
+    Mesh                 m_moteMesh = {};           ///< one drone
+    Mesh                 m_moteLight = {};          ///< its light
+    Vector3              m_cloudAt = { 0, 0, 0 };   ///< where the cutting swarm works
+    float                m_cloudT = 0.0f;           ///< seconds it still stays out there
+    int                  m_swarmHits = 0;           ///< hits (every third whirrs)
+    float                m_storm = 0.0f;            ///< seconds of the storm left
+    float                m_stormTick = 0.0f;        ///< until the storm's next cut
+    int                  m_stormRank = 0;           ///< the storm's rank
+    float                m_repair = 0.0f;           ///< seconds of mending left
+    float                m_repairRate = 0.0f;       ///< health per second while mending
+    std::vector<Vector4> m_cores;                   ///< memory blocks where she froze a machine (x, floor, z, yaw)
+    bool                 m_frozenSaid = false;      ///< the first freeze in this level has been shown
 
     // The world.
     std::vector<Foe>      m_foes;

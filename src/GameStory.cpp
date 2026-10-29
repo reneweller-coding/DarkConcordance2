@@ -14,6 +14,7 @@
 
 #include <raymath.h>
 
+#include <algorithm>
 #include <cmath>
 #include <string>
 #include <vector>
@@ -46,8 +47,11 @@ const Choice Choices[] = {
     { "epi.t.gifts", { "gift.3", "gift.1" } },
 };
 
-constexpr float CardMin = 1.5f;    ///< seconds a card shows before it can be turned
-constexpr float CardAuto = 2.5f;   ///< ... before the autopilot turns it
+constexpr float CardMin = 1.5f;       ///< seconds a card shows before it can be turned
+constexpr int   PlaqueFirst = 2301;   ///< the first plaque after the archive's 2300 (as in GameMalin.cpp)
+constexpr int   PlaqueWords = 24;     ///< last words to choose from (wall.w.1 ...)
+constexpr int   PlaqueRows = 10;      ///< plaques shown on the wall's card
+constexpr float CardAuto = 2.5f;      ///< ... before the autopilot turns it
 
 /** @brief Splits a text into lines no wider than `width` in this font and size. */
 std::vector<std::string> lines( const Font &font, const std::string &t, float size, float width )
@@ -197,9 +201,14 @@ void Game::startEpilogue()
                 m_cards.push_back( { c.m_title, std::string( "epi." ) + way } );
                 break;
             }
+    // The archive's memorial wall: a plaque for every machine Malin froze (her card even when there is none).
+    std::string hero = heroKey( m_heroKind );
+    int         frozen = plaques();
+    if ( frozen > 0 || hero == std::string( "malin" ) )
+        m_cards.push_back(
+            { "epi.t.wall", frozen == 0 ? "epi.wall.none" : ( frozen < 10 ? "epi.wall.few" : "epi.wall.many" ) } );
     // The figures, by the ending: the hero and the other two, LOTSE (by what it chose), Tiedemann, Lind, Merle,
     // Ysolde (by how part 1 ended, where there is a card of its own).
-    std::string hero = heroKey( m_heroKind );
     m_cards.push_back( { "hero." + hero, "epi." + hero + "." + m_ending } );
     for ( const char *other : { "hedda", "kasimir", "malin" } )
         if ( hero != other )
@@ -211,6 +220,11 @@ void Game::startEpilogue()
     m_cards.push_back( { "epi.t.tiedemann", "epi.tiedemann." + m_ending } );
     m_cards.push_back( { "epi.t.lind", "epi.lind." + m_ending } );
     if ( m_fired.count( "merle.met" ) ) m_cards.push_back( { "epi.t.merle", "epi.merle." + m_ending } );
+    // The awake machines met on the way: SIEL of Ebbhafen, COUNTER of Brise (with LOTSE, if it went to the herds).
+    if ( m_fired.count( "siel.met" ) ) m_cards.push_back( { "epi.t.siel", "epi.siel." + m_ending } );
+    if ( m_fired.count( "zaehler.met" ) )
+        m_cards.push_back( { "epi.t.zaehler", m_ending == "2" && chose == "zaehler" ? "epi.zaehler.2.lotse"
+                                                                                    : "epi.zaehler." + m_ending } );
     std::string variant = m_fired.count( "var.c" ) ? "c" : ( m_fired.count( "var.b" ) ? "b" : "a" );
     std::string ysolde = "epi.ysolde." + m_ending + "." + variant;
     m_cards.push_back( { "epi.t.ysolde", hasText( ysolde ) ? ysolde : "epi.ysolde." + m_ending } );
@@ -258,6 +272,34 @@ bool Game::updateEpilogue( float dt, GameInput &in )
     return true;
 }
 
+void Game::drawPlaques( int w, float y, float s, unsigned char a )
+{
+    // The plaques in the order she wrote them: number, place, the last words (chosen by the number); the rest counted.
+    std::vector<std::pair<int, std::string>> wall;
+    for ( const std::string &k : m_progress.m_flags )
+    {
+        if ( k.compare( 0, 7, "frozen." ) != 0 ) continue;
+        size_t dot = k.find( '.', 7 );
+        if ( dot != std::string::npos ) wall.push_back( { atoi( k.c_str() + 7 ), k.substr( dot + 1 ) } );
+    }
+    std::sort( wall.begin(), wall.end() );
+    for ( size_t i = 0; i < wall.size() && i < (size_t)PlaqueRows; ++i )
+    {
+        int         no = PlaqueFirst + wall[i].first - 1;
+        std::string words = tr( "wall.w." + std::to_string( no * 7 % PlaqueWords + 1 ) );
+        std::string t = TextFormat( tr( "wall.plaque" ), no, tr( wall[i].second ), words.c_str() );
+        Vector2     m = MeasureTextEx( m_font, t.c_str(), 19 * s, 1.0f );
+        DrawTextEx( m_font, t.c_str(), { w * 0.5f - m.x * 0.5f, y }, 19 * s, 1.0f, { 160, 200, 230, a } );
+        y += 19 * 1.45f * s;
+    }
+    if ( wall.size() > (size_t)PlaqueRows )
+    {
+        const char *t = TextFormat( tr( "wall.more" ), (int)wall.size() - PlaqueRows );
+        Vector2     m = MeasureTextEx( m_font, t, 19 * s, 1.0f );
+        DrawTextEx( m_font, t, { w * 0.5f - m.x * 0.5f, y + 6 * s }, 19 * s, 1.0f, { 130, 160, 185, a } );
+    }
+}
+
 void Game::drawEndCard( int w, int h, float s )
 {
     auto text = [&]( const char *t, float x, float y, float size, Color col )
@@ -298,6 +340,7 @@ void Game::drawEndCard( int w, int h, float s )
                 text( l.c_str(), w * 0.5f, y, 30, { 215, 210, 200, a } );
                 y += 30 * 1.3f * s;
             }
+            if ( m_cards[m_card].first == "epi.t.wall" ) drawPlaques( w, y + 24 * s, s, a );
             if ( m_cardT > CardMin )
                 text( tr( "talk.next" ), w * 0.5f, h * 0.9f, 20, { 150, 150, 150, (unsigned char)( 200 * fade ) } );
         }

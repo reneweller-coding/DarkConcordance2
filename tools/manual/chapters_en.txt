@@ -79,11 +79,13 @@ A stevedore in the third generation and the shop steward of Sund's dockers, in a
 
 An inspector of the Prüfstelle, thirty-one storages. Her inspection probe fires data harpoons: the trigger strings lines onto the target that cut it as long as you hold. The facing key spreads a **jamming net** that catches hits from the front and the side; that overloads the probe (the bar under the health), and an overloaded probe needs a rest. Skill 1, the **Takeover**, harpoons a machine that fights for you a while; then there are the **Field Dressing** and the **Shutdown Wave**. Two old survey drones go with her. 95 health.
 
+Machines Malin defeats do not break: she freezes them, as the Prüfstelle does. Where the machine stood, a memory block with a cold light stays behind, a frozen bomber no longer goes off, and there is a plaque for the archive. At the end the memorial wall shows every one of them.
+
 [shot malin] Malin with the inspection probe.
 
 ## LOTSE
 
-You play the machine from the pilot tower in its own tale: a maintenance robot on six legs, with blades for hands.
+You play the machine from the pilot tower in its own tale: a maintenance robot on six legs, with blades for hands. LOTSE is the port's traffic control: it takes over the gantry cranes whose yard it enters, and they drop their load on its enemies.
 
 ## Levels and skills
 
@@ -175,7 +177,7 @@ The **locker** in a station's inventory has sixty slots and is the same in all s
 - **Lockers and terminals**: `E` searches lockers and reads terminals; notes go into the codex.
 - **Doors** open with `E`; some only once power flows somewhere else.
 - **The place's dangers**: vacuum, flood, radiation, cold, heat, burning focus spots, molten rock. The gauge on the screen says when it gets tight.
-- **What carries you, what falls**: on Brise living rafts drift to and fro between the decks; step on when one docks. On Lohe a lava sled crosses the lava once you stand on it a moment, and comes over when you wait at the far landing. Gantry cranes run above open yards: where a red frame glows on the ground, a container is about to drop. Hedda knows every crane by name; for her they drop on the enemies.
+- **What carries you, what falls**: on Brise living rafts drift to and fro between the decks; step on when one docks. On Lohe a lava sled crosses the lava once you stand on it a moment, and comes over when you wait at the far landing. Gantry cranes run above open yards: where a red frame glows on the ground, a container is about to drop. Hedda knows every crane by name; for her, and for LOTSE, they drop on the enemies.
 
 [shot map] The map shows what you have seen.
 

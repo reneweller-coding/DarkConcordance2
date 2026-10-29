@@ -924,8 +924,12 @@ landings, where the way round on foot is at least 24 m longer and not near the g
 `S_DRIFTER`) drifts to and fro by itself, a sled crosses when stood on 0.6 s and comes when one waits at the far
 landing; `groundAt` knows them, the hero standing on one is carried. `cranes <n>` with `genthing crane <rate> main`:
 gantry cranes over open yards (rails along the longer side), the load hunts the hero, locks (a red frame, 1 s), drops
-(30 % of the hero's health, 60 % of an ordinary foe's, 20 % a champion's, 6 % a guardian's); for Hedda they hunt her
-foes and never hit her; the autopilot steps out of a glowing frame. `below clouds`: the herds of Treibende hang in the
+(30 % of the hero's health, 60 % of an ordinary foe's, 20 % a champion's, 6 % a guardian's); for Hedda and LOTSE
+(`cranesOurs`) they hunt the foes and never hit the hero; the autopilot steps out of a glowing frame. Malin freezes
+the machines she brings down (`freezes`, GameMalin.cpp: what her takeover could take, not one burnt out after it, not
+in a tale): no burst, a frozen bomber stays cold, a memory block with a cold light stays on the floor, and a plaque
+flag `frozen.<n>.<the place's name key>` goes into the save; the epilogue's card "The Memorial Wall" lists them from
+no. 2301 with words chosen by the number (`wall.w.1..24`), and SIEL and COUNTER get a card per ending when met. `below clouds`: the herds of Treibende hang in the
 haze below the decks over the abyss (they used to hang at the camera's height and could hide the hero). A stall in an autopilot run logs the level's seed and the boss (`--seed` repeats the map).
 
 ## Credits and licences

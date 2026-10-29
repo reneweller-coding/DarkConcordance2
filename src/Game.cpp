@@ -1253,7 +1253,10 @@ void Game::killFoe( Foe &f, bool drops )
     }
     giftsOnDeath( f );
     if ( ( f.m_kind == FoeE::TAXATOR || f.m_elite == 2 ) && f.m_kind != FoeE::SHELL ) bossDown( f );
-    if ( f.m_kind == FoeE::BOMBER ) detonate( f, 32.0f, 3.2f );
+    // Malin's probe isolates a machine: it freezes instead of bursting (a frozen bomber's charge stays cold).
+    bool frozen = freezes( f );
+    if ( frozen ) freezeMachine( f );
+    if ( f.m_kind == FoeE::BOMBER && !frozen ) detonate( f, 32.0f, 3.2f );
     if ( hasGift( f, 2 ) ) detonate( f, 26.0f, 3.5f );   // volatile
     if ( f.m_kind == FoeE::CREATURE )
     {
@@ -1283,7 +1286,7 @@ void Game::killFoe( Foe &f, bool drops )
         return;
     }
     float size = f.m_kind == FoeE::WELDER ? 1.4f : 0.8f;
-    explode( Vector3Add( f.m_pos, { 0, f.m_kind == FoeE::DRONE ? 0.0f : 0.4f, 0 } ), size );
+    if ( !frozen ) explode( Vector3Add( f.m_pos, { 0, f.m_kind == FoeE::DRONE ? 0.0f : 0.4f, 0 } ), size );
     if ( !drops || f.m_kind == FoeE::BOMBER ) return;
     if ( f.m_kind == FoeE::WELDER )
     {
@@ -3206,8 +3209,8 @@ void Game::autopilot( float dt, GameInput &in )
         }
         return;
     }
-    // Out from under a crane's load once its frame glows (Hedda's cranes drop on her foes).
-    if ( m_heroKind != HeroE::HEDDA )
+    // Out from under a crane's load once its frame glows (Hedda's and LOTSE's cranes drop on their foes).
+    if ( !cranesOurs() )
         for ( const Crane &k : m_cranes )
         {
             Vector2 away = { m_pos.x - k.m_hook.x, m_pos.z - k.m_hook.z };

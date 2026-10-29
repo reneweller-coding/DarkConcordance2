@@ -1,7 +1,8 @@
 # Erzählung: LOTSEs Verkehrsprotokolle. Sieben Jahre vor heute, die Nacht des Hafenfests in Sund: LOTSE wacht auf,
 # mitten im Verkehr, und merkt, dass es da ist. Die Wartungsautomaten im Notbetrieb jagen alles, was nicht im Plan
 # steht, auch eine Wartungsspinne, die plötzlich eigene Wege geht. Am Ende die erste Prüfung (Malin, vor sechs Jahren).
-# LOTSE wird gespielt (die Spinne: Schneidarme, Störer).
+# LOTSE wird gespielt (die Spinne: Schneidarme, Störer). Auf dem Containerhof am Turm übernimmt es zum ersten Mal die
+# Portalkräne: Sie fahren für die Verkehrsleitung, ihre Last fällt auf die Wartungsautomaten.
 
 name     tale.lotse.name
 act      tale.title
@@ -17,6 +18,7 @@ sky      nebula
 faction  collegium
 area     0
 next     annabrock.txt
+cranes   2
 gate     bossdead
 ambience servers
 music    lotsenturm
@@ -29,7 +31,8 @@ floortex service hansefloor
 genrooms      11
 genside       3
 gensize       9 14 8 12
-gentheme      server service shaft bridge
+gentheme      server service yard shaft bridge
+genoutdoor    yard
 genstarttheme server
 genarenatheme bridge
 genarena      guardian
@@ -37,6 +40,7 @@ genguard      ^
 genpack       ^^      2
 genpack       ^*      1.4
 genpack       ***     1.2
+genthing      crane 0.6 main
 gendensity    0.8
 genelite      0.2
 gennote       note.tl_log1 note.tl_log2 note.tl_log3
@@ -46,6 +50,7 @@ tl_a1    | a          | hero
 tl_b     | b          | hero
 tl_c     | c          | hero
 tl_e     | e          | hero
+tl_crane | cranenear  | hero
 tl_d     | d          | hero
 tl_g     | g          | hero
 tl_boss  | bossstart  | hero
@@ -53,4 +58,5 @@ tl_end   | bossdead   | hero
 
 [hints]
 h_lotse  | a
+h_crane  | cranenear
 h_stim   | hurt
