@@ -28,3 +28,7 @@ pf13_a = Jemand, der wusste, was er tut.
 note.pf_manifest.title = Passagierliste, Gesine Hartmann
 note.pf_manifest       = Passagiere: 186. Besatzung: 14. Abschriften hinterlegt: 3 (Kabine 1, 2 und 5). Fracht: Kupferdraht aus Brandt, Saatgut für Hallig, ein Klavier (Empfänger: Frau E. Thal – zurückgeschickt, Empfängerin verstorben).
 pf.intro     = Zur selben Zeit. An Bord der Gesine Hartmann, eines alten Frachters im Anflug auf Sund. Zweihundert Menschen auf dem umgebauten Passagierdeck.|Einer von ihnen ist Kasimir Thal. Er sitzt mit dem Rücken zur Wand, wie immer, eine alte Arzttasche auf den Knien.
+pf_kid   = Sie da, mit der Tasche. Sind Sie Arzt?
+pf_bag   = Das ist Ebbas Tasche. Ich bin kein Arzt. Aber ich weiß noch, wo sie das Verbandszeug hingelegt hat.
+pf_saved = Achtung. Die Verkehrsleitung Sund hat unsere Steuerung übernommen. Bitte bleiben Sie ruhig.
+pf_kid2 = Wir drehen uns nicht mehr. Hat jemand gelenkt?

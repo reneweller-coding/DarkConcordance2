@@ -2,6 +2,7 @@
 # Jahre alt, in der Gang ihres Großvaters. Der Kran Lange Grete reißt sich los, Diebe nutzen das Durcheinander. Am Ende
 # singt der Großvater das Lied, das Hedda seitdem singt, laut und falsch.
 
+film     tale_hedda
 name     tale.hedda.name
 act      tale.title
 intro    tale.hedda.intro
@@ -51,6 +52,8 @@ th_d | d         | hero
 th_g | g         | hero
 th_s | bossstart | hero
 th_e | bossdead  | hero
+th_champ | champion | hero
+th_opa | c | vorarbeiter
 
 [hints]
 h_jump | a

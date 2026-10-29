@@ -114,6 +114,10 @@ SECTIONS = [
         "pf_bots  | b | hero",
         "pf_heat  | c | hero",
         "pf_door  | d | hero",
+        "pf_kid | b | kind",
+        "pf_bag | c | hero",
+        "pf_saved | d | durchsage",
+        "pf_kid2 | d | kind",
     ]),
     ("hints", [
         "# Schlüssel | Auslöser",

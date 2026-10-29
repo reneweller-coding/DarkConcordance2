@@ -11,6 +11,7 @@ TALES = {
 # LOTSE wird gespielt (die Spinne: Schneidarme, Störer). Auf dem Containerhof am Turm übernimmt es zum ersten Mal die
 # Portalkräne: Sie fahren für die Verkehrsleitung, ihre Last fällt auf die Wartungsautomaten.
 
+film     tale_lotse
 name     tale.lotse.name
 act      tale.title
 intro    tale.lotse.intro
@@ -62,6 +63,8 @@ tl_d     | d          | hero
 tl_g     | g          | hero
 tl_boss  | bossstart  | hero
 tl_end   | bossdead   | hero
+tl_champ | champion | hero
+tl_pa | a | durchsage
 
 [hints]
 h_lotse  | a

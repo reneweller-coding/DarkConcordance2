@@ -14,3 +14,5 @@ note.th_1.title  = Shift plan
 note.th_1        = Night shift Speicherstadt, gang Brock: Brock, H. (foreman), 11 men, Brock, H. (apprentice, first shift).
 note.th_2.title  = The lyrics, in pencil
 note.th_2        = We load what you bring, we bring what you need, and when old Grete sings, the whole harbour sings with her.
+th_champ = The thieves' leader. Grandad says he once emptied a whole clamp.
+th_opa   = Leave the thieves! Grete first, girl, Grete!

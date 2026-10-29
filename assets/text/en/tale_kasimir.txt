@@ -14,3 +14,5 @@ note.tk_2.title    = Operation log, a year earlier
 note.tk_2          = Lighter Good Hope boarded by skimmers. Order: observe, do not intervene. Executed. Sniper Thal reports: children aboard. Reply: not our concern.
 note.tk_3.title    = The first letter
 note.tk_3          = To someone I don't know yet: when you read this, I am old. I hope you laugh at me.
+tk_champ  = A security officer. I had dinner with him only yesterday.
+tk_ysolde = Thal, my dear. Where are you off to so late? The launches are for drills only.

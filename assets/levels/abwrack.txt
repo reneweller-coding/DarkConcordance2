@@ -72,6 +72,15 @@ l17_deep | d | hero
 l17_hall | g | hero
 l17_barge | bossstart | hero
 l17_end | bossdead | hero
+l17_champ | champion | hero
+l17_air | lowoxygen | hero
+l17_lotse | b | lotse
+l17_king | bossstart | leader
+l17_king2 | bossdead | leader
+l17_radio_k | d | kasimir
+l17_radio_h | d | hedda
+l17_radio_m | d | malin
+l17_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

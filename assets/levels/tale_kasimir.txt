@@ -2,6 +2,7 @@
 # ein Jahr nach dem Überfall auf die Gute Hoffnung: Kasimir geht. Die Sicherheit des Schiffs hält ihn für einen Defekt
 # und will ihn zurücksetzen. Sein Weg zum Beiboot, durch weiße, saubere Gänge.
 
+film     tale_kasimir
 name     tale.kasimir.name
 act      tale.title
 intro    tale.kasimir.intro
@@ -43,6 +44,8 @@ tk_c | c         | hero
 tk_d | d         | hero
 tk_g | g         | hero
 tk_e | bossdead  | hero
+tk_champ | champion | hero
+tk_ysolde | g | ysolde
 
 [hints]
 h_stim | hurt

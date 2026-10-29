@@ -64,6 +64,16 @@ l19_deep | d | hero
 l19_hall | g | hero
 l19_oltmanns | bossstart | hero
 l19_end | bossdead | hero
+l19_champ | champion | hero
+l19_crank | crank | hero
+l19_lotse | b | lotse
+l19_olt2 | bossstart | oltmanns
+l19_olt3 | bossdead | oltmanns
+l19_radio_k | d | kasimir
+l19_radio_h | d | hedda
+l19_radio_m | d | malin
+l19_lotse2 | bossdead | lotse
+l19_pa | a | alarm
 
 [hints]
 # Schlüssel | Auslöser

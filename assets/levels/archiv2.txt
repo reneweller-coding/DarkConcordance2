@@ -65,6 +65,15 @@ l20_jens | jenshelps | jens
 l20_blown | chargeblown | hero
 l20_still | charges.done | hero
 l20_end | bossdead | hero
+l20_champ | champion | hero
+l20_cold | lowmeter | hero
+l20_lotse | b | lotse
+l20_sorge2 | bossstart | sorge
+l20_sorge3 | bossdead | sorge
+l20_radio_k | d | kasimir
+l20_radio_h | d | hedda
+l20_radio_m | d | malin
+l20_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

@@ -31,7 +31,7 @@ LEVELS = {
                 "gennote       note.l1_log1 note.l1_log2 note.l1_tugs"],
         lines=["l1_start | a         | hero", "l1_jam   | b         | hero", "l1_tugs  | c         | hero",
                "l1_trace | e         | hero", "l1_saved | evread    | hero", "l1_late  | evwiped   | hero", "l1_deep  | d         | hero", "l1_hall  | g         | hero",
-               "l1_team  | bossstart | hero", "l1_end   | bossdead  | hero"],
+               "l1_team  | bossstart | hero", "l1_end   | bossdead  | hero", "l1_champ | champion | hero", "l1_team2 | bossstart | bergung", "l1_gone | bossdead | bergung", "l1_radio_k | d | kasimir", "l1_radio_h | d | hedda", "l1_radio_m | d | malin", "l1_pa | b | durchsage"],
         hints=["h_fire     | a", "h_consoles | b", "h_stim     | hurt", "h_champion | champion",
                "h_lift     | bossdead"]),
     "speicherstadt": dict(
@@ -54,7 +54,7 @@ LEVELS = {
                 "gennote       note.l2_letter note.l2_manifest"],
         lines=["l2_start | a         | hero", "l2_canyon | b        | hero", "l2_homes | c         | hero",
                "l2_cranes | e        | hero", "l2_deep  | d         | hero", "l2_hall  | g         | hero",
-               "l2_crane | bossstart | hero", "l2_end   | bossdead  | hero"],
+               "l2_crane | bossstart | hero", "l2_end   | bossdead  | hero", "l2_champ | champion | hero", "l2_drop | cranedrop | hero", "l2_hack | bossstart | hacker", "l2_hackout | bossdead | hacker", "l2_radio_k | d | kasimir", "l2_radio_h | d | hedda", "l2_radio_m | d | malin", "l2_pa | a | durchsage"],
         hints=["h_jump     | a", "h_crane    | cranenear", "h_stim     | hurt", "h_champion | champion",
                "h_lift     | bossdead"]),
     "schauerhalle": dict(
@@ -75,7 +75,7 @@ LEVELS = {
                 "gennote       note.l3_flyer note.l3_banner"],
         lines=["l3_start | a         | hero", "l3_flags | b         | hero", "l3_riot  | c         | hero",
                "l3_boy   | e         | hero", "l3_rough | rough     | hero", "l3_harder | riot     | hero", "l3_deep  | d         | hero", "l3_hall  | g         | hero",
-               "l3_walker | bossstart | hero", "l3_end   | bossdead  | hero"],
+               "l3_walker | bossstart | hero", "l3_end   | bossdead  | hero", "l3_champ | champion | hero", "l3_pa | bossstart | miliz", "l3_retreat | bossdead | miliz", "l3_radio_k | d | kasimir", "l3_radio_h | d | hedda", "l3_radio_m | d | malin", "l3_pa2 | a | miliz"],
         hints=["h_crowd    | a", "h_stim     | hurt", "h_champion | champion", "h_lift     | bossdead"]),
     "spiegelfeld": dict(
         head="""# Level 4: Das Spiegelfeld (Akt I). Sunds Habitate werden von riesigen Spiegeln beleuchtet. Das Kollegium hat
@@ -96,7 +96,7 @@ LEVELS = {
                 "gennote       note.l4_order note.l4_ring"],
         lines=["l4_start | a         | hero", "l4_foil  | b         | hero", "l4_ring  | c         | hero",
                "l4_curse | e         | hero", "l4_deep  | d         | hero", "l4_hall  | g         | hero",
-               "l4_mirror | mirrorbeam | hero", "l4_lens  | bossstart | hero", "l4_end   | bossdead  | hero"],
+               "l4_mirror | mirrorbeam | hero", "l4_lens  | bossstart | hero", "l4_end   | bossdead  | hero", "l4_champ | champion | hero", "l4_cut | cutwarn | hero", "l4_aim | bossstart | bergung", "l4_film | bossdead | bergung", "l4_radio_k | d | kasimir", "l4_radio_h | d | hedda", "l4_radio_m | d | malin", "l4_pa | a | alarm"],
         hints=["h_air      | a", "h_beams    | b", "h_mirror   | mirrornear", "h_stim     | hurt", "h_champion | champion",
                "h_lift     | bossdead"]),
     "archiv": dict(
@@ -118,7 +118,7 @@ LEVELS = {
                 "gennote       note.l5_plaque note.l5_rules note.l5_1877"],
         lines=["l5_start | a         | hero", "l5_racks | b         | hero", "l5_cold  | c         | hero",
                "l5_names | e         | hero", "l5_rack  | rack      | hero", "l5_deep  | d         | hero", "l5_hall  | g         | hero",
-               "l5_fenja | bossstart | hero", "l5_end   | bossdead  | hero"],
+               "l5_fenja | bossstart | hero", "l5_end   | bossdead  | hero", "l5_champ | champion | hero", "l5_cold2 | lowmeter | hero", "l5_fenja2 | bossstart | fenja", "l5_fenja3 | bossdead | fenja", "l5_radio_k | d | kasimir", "l5_radio_h | d | hedda", "l5_radio_m | d | malin", "l5_pa | a | alarm"],
         hints=["h_warmth   | a", "h_stim     | hurt", "h_champion | champion", "h_talk     | bossdead"],
         npcs=["# Name | Zeile Spalte | Aussehen | erster Knoten",
               "lotse | -1 -1 | spider   | ar1"],

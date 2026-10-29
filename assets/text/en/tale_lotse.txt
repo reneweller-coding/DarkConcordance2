@@ -17,3 +17,5 @@ note.tl_log2.title = Traffic log 02:10
 note.tl_log2       = Unknown file in the core: "Request for protection, pre-filled". Sender: illegible. File moved to: later.
 note.tl_log3.title = Traffic log, year 3
 note.tl_log3       = Inspection two. The inspector has screws in her coat pocket. They rattle when she is nervous. I am nervous too. I do not rattle.
+tl_champ = Log 00:20. A higher-order guard automaton. I evade. Evading is a lane too.
+tl_pa    = Sund harbour festival. Fireworks at midnight over the jump point. Please keep the approach lanes clear.

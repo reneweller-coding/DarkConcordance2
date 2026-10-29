@@ -66,6 +66,14 @@ l4_hall  | g         | hero
 l4_mirror | mirrorbeam | hero
 l4_lens  | bossstart | hero
 l4_end   | bossdead  | hero
+l4_champ | champion | hero
+l4_cut | cutwarn | hero
+l4_aim | bossstart | bergung
+l4_film | bossdead | bergung
+l4_radio_k | d | kasimir
+l4_radio_h | d | hedda
+l4_radio_m | d | malin
+l4_pa | a | alarm
 
 [hints]
 # Schlüssel | Auslöser

@@ -21,3 +21,5 @@ note.tm_1        = Gießen um 06:00 und 18:00. Abweichungen: 14. Begründung des
 note.tm_2.title  = Zettel im Gewächshaus
 note.tm_2        = Wer hat die Tomaten wieder nachts gegossen? Egal. Die sind dieses Jahr so groß wie nie. – K.
 speaker.rechner  = Bewässerungsrechner
+tm_champ = Ein Kristallkriecher, groß wie ein Hund. Der hat die ganzen Tomaten gefressen.
+tm_note  = Notiz für später: Die Drohnen gießen nachts, wenn keiner zusieht. Wer gießt hier für wen?

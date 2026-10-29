@@ -478,5 +478,47 @@
   "fx": [
    "machine"
   ]
+ },
+ "fenja": {
+  "describe": "A woman in her late forties, an archivist and secret agent. Soft-spoken, precise, quietly certain, a faint cold smile in the voice, never raises it."
+ },
+ "oltmanns": {
+  "describe": "A man in his late thirties, a thorough inspector of an authority. Dry, clipped, pedantic baritone, proud of procedure, contemptuous when crossed."
+ },
+ "bergung": {
+  "describe": "A woman in her forties leading a covert salvage team. Cool, professional, economical alto giving orders over a headset, no emotion at all.",
+  "fx": [
+   "radio"
+  ]
+ },
+ "miliz": {
+  "describe": "A man in his fifties, a harbour militia commander. Hoarse, self-righteous, used to a loudspeaker, angry and afraid underneath.",
+  "fx": [
+   "pa"
+  ]
+ },
+ "deichbrecher": {
+  "describe": "A man in his thirties, a fanatic demolition expert. Quiet, calm, utterly convinced, speaking softly like a teacher explaining something simple.",
+  "fx": [
+   "radio"
+  ]
+ },
+ "hacker": {
+  "describe": "A young man in his twenties, a hired hacker. Light, mocking, quick tenor, enjoying himself, speaking through a cheap loudspeaker.",
+  "fx": [
+   "pa"
+  ]
+ },
+ "waechter": {
+  "describe": "An ancient defence system of a founders' ship. A slow, formal, old-fashioned male-sounding synthetic voice reciting rules six hundred years old, polite and implacable.",
+  "fx": [
+   "machine"
+  ]
+ },
+ "rechner": {
+  "describe": "An old irrigation computer of a greenhouse colony on a cold moon. A slow, gentle, slightly faded male-sounding synthetic voice, patient and polite, a little afraid.",
+  "fx": [
+   "machine"
+  ]
  }
 }

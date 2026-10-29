@@ -2,6 +2,7 @@
 # soll einen Bewässerungsrechner prüfen, der die Tomaten gießt, wann er will. Kristallkriecher in den Gewächshäusern,
 # Bewässerungsdrohnen im Notbetrieb. Am Ende das Gespräch, an das die Plakette 1.877 erinnert.
 
+film     tale_malin
 name     tale.malin.name
 act      tale.title
 intro    tale.malin.intro
@@ -58,6 +59,8 @@ tm_c | c         | hero
 tm_d | d         | hero
 tm_g | g         | hero
 tm_e | bossdead  | hero
+tm_champ | champion | hero
+tm_note | c | hero
 
 [hints]
 h_stim | hurt

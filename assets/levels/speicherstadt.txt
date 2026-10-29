@@ -64,6 +64,14 @@ l2_deep  | d         | hero
 l2_hall  | g         | hero
 l2_crane | bossstart | hero
 l2_end   | bossdead  | hero
+l2_champ | champion | hero
+l2_drop | cranedrop | hero
+l2_hack | bossstart | hacker
+l2_hackout | bossdead | hacker
+l2_radio_k | d | kasimir
+l2_radio_h | d | hedda
+l2_radio_m | d | malin
+l2_pa | a | durchsage
 
 [hints]
 # Schlüssel | Auslöser

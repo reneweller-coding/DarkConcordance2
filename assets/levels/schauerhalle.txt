@@ -59,6 +59,13 @@ l3_deep  | d         | hero
 l3_hall  | g         | hero
 l3_walker | bossstart | hero
 l3_end   | bossdead  | hero
+l3_champ | champion | hero
+l3_pa | bossstart | miliz
+l3_retreat | bossdead | miliz
+l3_radio_k | d | kasimir
+l3_radio_h | d | hedda
+l3_radio_m | d | malin
+l3_pa2 | a | miliz
 
 [hints]
 # Schlüssel | Auslöser

@@ -17,3 +17,7 @@ pk3_a = (Sie zählt. Zweihundert Leute an Bord. Und keiner tot.)
 pk4   = Andockung abgeschlossen. Fremdsteuerung beendet.
 pk4_a = Wer hat das gefahren? So fährt keiner von uns.
 pk.intro     = Zur selben Zeit. Liegeplatz neun, die Andockhalle von Sund.|Hedda Brock, Vertrauensfrau der Schauerleute, wartet mit ihrer Gang auf die Gesine Hartmann. Es ist das einzige Schiff, das heute an Klammer neun festmacht.
+pk_crew  = Hedda! Die Bots schieben die Paletten über die Kante, mit Leuten drauf!
+pk_count = Dreiundzwanzig. Vierundzwanzig, wenn die da heil reinkommt.
+pk_hand  = Klammer neun. Handbetrieb angefordert. Bestätigung erforderlich.
+pk_crew2 = Die Klammer hängt! Hedda, du musst die Hand ziehen, die Automatik lässt sie nicht los!

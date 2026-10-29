@@ -155,6 +155,17 @@ a third of them from the far rows; the archive comes through whole or scarred (a
 steering mirrors turn the next beams onto the enemies (`mirrors 4`). The autopilot works winches, charges and
 mirrors near its way. Tested once each with the autopilot (`work/new_mechanics_runs*.txt`).
 
+The expansion (29.10.2026, the user: a sequel should be a little bigger than part 1): 15 films with 126 shots
+(part 1: 13 and 103), the eight from before grown (prologue 12 shots, act ends 10, endings 8) and seven new ones (the
+starts of Acts II-IV, the four tales), the figures in the scripts as their portraits show them (LOTSE the dog-sized
+yellow and white spider), a music cue for each new film; 462 lines in the levels (part 1: 388): each place a
+champion line, a companion on the radio (each hero hears one of the other two, written "-" for the rest), the bosses
+in their own voices at the start and the end (new voices: Fenja, Oltmanns, the salvage leader, the militia, the Dyke
+Breaker, the crane hacker, the founders' guard, the irrigation computer), LOTSE after each fight from Act II on,
+announcements, lines for the mechanics; the heroes' own words where the base line was Malin's or two of three had
+theirs; conversations: three new topics per companion on the Anna Brock and two for LOTSE, three per companion in
+Sund, Ottla, Kiri and the envoy (talk text 1.16 times part 1's). Voices and films come out of gpu_queue 11.
+
 Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 
 ## Order of work

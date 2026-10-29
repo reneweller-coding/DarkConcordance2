@@ -101,6 +101,10 @@ SECTIONS = [
         "pk_gang    | b | hero",
         "pk_bay     | c | hero",
         "pk_console | d | hero",
+        "pk_crew | b | worker",
+        "pk_count | c | hero",
+        "pk_hand | d | klammer",
+        "pk_crew2 | d | worker",
     ]),
     ("hints", [
         "# Schlüssel | Auslöser",

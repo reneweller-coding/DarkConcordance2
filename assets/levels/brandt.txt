@@ -68,6 +68,14 @@ l14_deep | d | hero
 l14_hall | g | hero
 l14_cleaners | bossstart | hero
 l14_end | bossdead | hero
+l14_champ | champion | hero
+l14_lotse | b | lotse
+l14_chief | bossstart | chief
+l14_chief2 | bossdead | chief
+l14_radio_k | d | kasimir
+l14_radio_h | d | hedda
+l14_radio_m | d | malin
+l14_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

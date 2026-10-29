@@ -17,3 +17,7 @@ pk3_a = (She counts. Two hundred people aboard. And nobody dead.)
 pk4   = Docking complete. External control ended.
 pk4_a = Who drove that? None of us drives like that.
 pk.intro     = At the same time. Berth nine, Sund's docking hall.|Hedda Brock, shop steward of the dockers, is waiting with her gang for the Gesine Hartmann. It is the only ship mooring at clamp nine today.
+pk_crew  = Hedda! The bots are pushing the pallets over the edge, with people on them!
+pk_count = Twenty-three. Twenty-four, if that one comes in whole.
+pk_hand  = Clamp nine. Manual operation requested. Confirmation required.
+pk_crew2 = The clamp's stuck! Hedda, you've got to pull the hand release, the automatics won't let go!

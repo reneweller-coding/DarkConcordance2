@@ -685,6 +685,62 @@
    "bpm": 62,
    "key": "E minor",
    "style": "ending, protection invoked, the first armed clash in six hundred years, then an orderly integrated harbour, tragic low strings, muffled war drums fading into a sterile synth pad, regret"
+  },
+  {
+   "id": "act2_start",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "setting out aboard an old union coaster into unknown harbours, accordion and fiddle over warm strings, hopeful, a gentle engine pulse"
+  },
+  {
+   "id": "act3_start",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "a great shutdown across many harbours, machines falling silent, low strings and slow brass, dark and grave, a lonely accordion line"
+  },
+  {
+   "id": "act4_start",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "returning home to a harbour in a state of emergency, tense drums, low brass chorale, resolve and fear, cinematic"
+  },
+  {
+   "id": "tale_hedda",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "a dockworkers' song remembered, solo accordion and men's humming, warm and nostalgic, a little rough"
+  },
+  {
+   "id": "tale_kasimir",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "a letter to a dead wife, solo cello and soft piano, quiet regret and tenderness, sparse"
+  },
+  {
+   "id": "tale_malin",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "an inspector's old notebook, music box and celesta over cold strings, fragile and sad"
+  },
+  {
+   "id": "tale_lotse",
+   "type": "oneshot",
+   "seconds": 90,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "a machine noticing itself for the first time during a harbour festival, shimmering synthesizer arpeggios, distant fireworks, wonder"
   }
  ]
 }

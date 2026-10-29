@@ -21,3 +21,5 @@ note.tm_1        = Water at 06:00 and 18:00. Deviations: 14. The computer's reas
 note.tm_2.title  = Note in the greenhouse
 note.tm_2        = Who watered the tomatoes at night again? Never mind. They're bigger than ever this year. – K.
 speaker.rechner  = Irrigation computer
+tm_champ = A crystal crawler the size of a dog. It ate all the tomatoes.
+tm_note  = Note for later: the drones water at night, when nobody is watching. Who is watering for whom?

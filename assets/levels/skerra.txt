@@ -71,6 +71,15 @@ l15_deep | d | hero
 l15_hall | g | hero
 l15_ysolde | bossstart | hero
 l15_end | bossdead | hero
+l15_champ | champion | hero
+l15_storm2 | flarewarn | hero
+l15_lotse | b | lotse
+l15_ys2 | bossstart | ysolde
+l15_ys3 | bossdead | ysolde
+l15_radio_k | d | kasimir
+l15_radio_h | d | hedda
+l15_radio_m | d | malin
+l15_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

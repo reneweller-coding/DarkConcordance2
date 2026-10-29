@@ -69,6 +69,14 @@ l11_deep | d | hero
 l11_hall | g | hero
 l11_jens | bossstart | hero
 l11_end | bossdead | hero
+l11_champ | champion | hero
+l11_lotse | b | lotse
+l11_jens2 | bossstart | jens
+l11_jens3 | bossdead | jens
+l11_radio_k | d | kasimir
+l11_radio_h | d | hedda
+l11_radio_m | d | malin
+l11_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

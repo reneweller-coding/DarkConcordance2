@@ -61,6 +61,13 @@ l1_deep  | d         | hero
 l1_hall  | g         | hero
 l1_team  | bossstart | hero
 l1_end   | bossdead  | hero
+l1_champ | champion | hero
+l1_team2 | bossstart | bergung
+l1_gone | bossdead | bergung
+l1_radio_k | d | kasimir
+l1_radio_h | d | hedda
+l1_radio_m | d | malin
+l1_pa | b | durchsage
 
 [hints]
 # Schlüssel | Auslöser

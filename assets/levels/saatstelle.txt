@@ -78,6 +78,15 @@ l12_deep | d | hero
 l12_hall | g | hero
 l12_lab | bossstart | hero
 l12_end | bossdead | hero
+l12_champ | champion | hero
+l12_cut | cutwarn | hero
+l12_lotse | b | lotse
+l12_lind2 | bossstart | lind
+l12_lind3 | bossdead | lind
+l12_radio_k | d | kasimir
+l12_radio_h | d | hedda
+l12_radio_m | d | malin
+l12_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

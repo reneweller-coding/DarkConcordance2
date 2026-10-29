@@ -28,3 +28,7 @@ pf13_a = Someone who knew what they were doing.
 note.pf_manifest.title = Passenger list, Gesine Hartmann
 note.pf_manifest       = Passengers: 186. Crew: 14. Copies on deposit: 3 (cabins 1, 2 and 5). Cargo: copper wire from Brandt, seed for Hallig, a piano (addressee: Mrs E. Thal – returned, addressee deceased).
 pf.intro     = At the same time. Aboard the Gesine Hartmann, an old freighter approaching Sund. Two hundred people on the converted passenger deck.|One of them is Kasimir Thal. He sits with his back to the wall, as always, an old doctor's bag on his knees.
+pf_kid   = You there, with the bag. Are you a doctor?
+pf_bag   = It's Ebba's bag. I'm no doctor. But I still know where she kept the bandages.
+pf_saved = Attention. Sund traffic control has taken over our helm. Please remain calm.
+pf_kid2 = We're not spinning any more. Did someone steer?

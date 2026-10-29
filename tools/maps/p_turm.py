@@ -120,6 +120,10 @@ SECTIONS = [
         "pt_drones | b          | hero",
         "pt_dome   | c          | hero",
         "pt_ctrl   | d          | hero",
+        "pt_page | a | hero",
+        "pt_lotse | c | lotse",
+        "pt_alarm | d | alarm",
+        "pt_lotse2 | d | lotse",
     ]),
     ("hints", [
         "# Schlüssel | Auslöser",

@@ -71,6 +71,14 @@ l10_deep | d | hero
 l10_hall | g | hero
 l10_gentle | bossstart | hero
 l10_end | bossdead | hero
+l10_swarm | swarm | hero
+l10_lotse | b | lotse
+l10_gw | bossstart | gewaltlos
+l10_gw2 | bossdead | gewaltlos
+l10_radio_k | c | kasimir
+l10_radio_h | c | hedda
+l10_radio_m | c | malin
+l10_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

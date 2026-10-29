@@ -107,6 +107,8 @@ lt1  | lotse     | - | comp.bye>-
 [lines]
 # Schlüssel | Auslöser | Sprecher
 l22_start | start | hero
+l22_bell | start | durchsage
+l22_rohw | start | rohwedder
 
 [hints]
 # Schlüssel | Auslöser

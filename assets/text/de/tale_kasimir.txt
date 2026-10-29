@@ -14,3 +14,5 @@ note.tk_2.title    = Einsatzprotokoll, ein Jahr zuvor
 note.tk_2          = Leichter Gute Hoffnung von Abschöpfern geentert. Befehl: beobachten, nicht eingreifen. Ausgeführt. Scharfschütze Thal meldet: Kinder an Bord. Antwort: nicht unsere Angelegenheit.
 note.tk_3.title    = Der erste Brief
 note.tk_3          = An jemanden, den ich noch nicht kenne: Wenn du das liest, bin ich alt. Ich hoffe, du lachst über mich.
+tk_champ  = Ein Sicherheitsoffizier. Ich habe gestern noch mit ihm gegessen.
+tk_ysolde = Thal, mein Lieber. Wohin so spät? Die Beiboote sind nur für Übungen.

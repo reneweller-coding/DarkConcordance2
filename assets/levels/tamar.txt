@@ -68,6 +68,16 @@ l7_deep | d | hero
 l7_hall | g | hero
 l7_relay | bossstart | hero
 l7_end | bossdead | hero
+l7_champ | champion | hero
+l7_ring | crystalring | hero
+l7_heat | lowmeter | hero
+l7_lotse | b | lotse
+l7_post | bossstart | alarm
+l7_quiet | bossdead | saat
+l7_radio_k | d | kasimir
+l7_radio_h | d | hedda
+l7_radio_m | d | malin
+l7_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

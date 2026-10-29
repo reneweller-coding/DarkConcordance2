@@ -39,3 +39,7 @@ pt26_a = Damn.
 
 note.pt_protocol.title = Inspection records, traffic control Sund
 note.pt_protocol       = Inspection 1 (six years ago): 9 %. Inspection 2: 12 %. Inspection 3: 8 %. The inspector's remark (Esser): "Answers every question that is not a traffic request with the same formula. Conspicuously uniform. No finding."
+pt_page  = A fresh page in the notebook. I hope it stays empty.
+pt_lotse = Inspector Esser, I must interrupt the inspection. A ship is falling.
+pt_alarm = Collision warning. Clamp nine. Collision warning.
+pt_lotse2 = Inspector, please hold on. I am about to change something I am not permitted to change.

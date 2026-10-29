@@ -65,6 +65,14 @@ l17c_deep | d | hero
 l17c_hall | g | hero
 l17c_flag | bossstart | hero
 l17c_end | bossdead | hero
+l17c_champ | champion | hero
+l17c_lotse | b | lotse
+l17c_flag2 | bossstart | miliz
+l17c_flag3 | bossdead | miliz
+l17c_radio_k | d | kasimir
+l17c_radio_h | d | hedda
+l17c_radio_m | d | malin
+l17c_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

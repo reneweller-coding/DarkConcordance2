@@ -14,3 +14,5 @@ note.th_1.title  = Schichtplan
 note.th_1        = Nachtschicht Speicherstadt, Gang Brock: Brock, H. (Vorarbeiter), 11 Mann, Brock, H. (Lehrling, erste Schicht).
 note.th_2.title  = Der Liedtext, mit Bleistift
 note.th_2        = Wir laden, was ihr bringt, wir bringen, was ihr braucht, und wenn die Grete singt, dann singt der ganze Hafen auch.
+th_champ = Der Anführer der Diebe. Opa sagt, der hat schon mal eine ganze Klammer leergeräumt.
+th_opa   = Lass die Diebe! Die Grete zuerst, Mädchen, die Grete!

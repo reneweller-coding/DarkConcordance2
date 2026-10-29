@@ -70,6 +70,14 @@ l16_deep | d | hero
 l16_hall | g | hero
 l16_guard | bossstart | hero
 l16_end | bossdead | hero
+l16_champ | champion | hero
+l16_lotse | b | lotse
+l16_guard2 | bossstart | waechter
+l16_guard3 | bossdead | waechter
+l16_radio_k | d | kasimir
+l16_radio_h | d | hedda
+l16_radio_m | d | malin
+l16_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

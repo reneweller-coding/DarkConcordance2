@@ -80,6 +80,15 @@ l8_ship | bossstart | hero
 l8_help | zaehler.helps | zaehler
 l8_alone | zaehler.away | hero
 l8_end | bossdead | hero
+l8_champ | champion | hero
+l8_gust | gustwarn | hero
+l8_lotse | b | lotse
+l8_captain | bossstart | vorarbeiter
+l8_captain2 | bossdead | vorarbeiter
+l8_radio_k | d | kasimir
+l8_radio_h | d | hedda
+l8_radio_m | d | malin
+l8_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

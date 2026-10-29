@@ -21,7 +21,7 @@ LEVELS = {
 # wie weiße Laternen und bieten Strom an. Manche Habitate leuchten, andere sind dunkel: ein Schachbrett aus Hell und
 # Dunkel. Schlangen vor den Medizinstationen. Durch Barrikaden zur Prüfstelle; die Unbedingten suchen an Kontroll-
 # punkten mit Sondenbögen nach wachen Maschinen, LOTSE muss unentdeckt bleiben.""",
-        keys=["name     l18.name", "bossname l18.boss", "act      act.4", "intro    l18.intro", "gravity  9.0", "skycolor 0.08 0.1 0.14",
+        keys=["film     act4_start", "name     l18.name", "bossname l18.boss", "act      act.4", "intro    l18.intro", "gravity  9.0", "skycolor 0.08 0.1 0.14",
               "view     ring", "vista    10", "fog      0.002 0.008 0.5 0.9", "fogcolor 0.003 0.003 0.004",
               "ambient  0.07 0.07 0.08 0.035 0.035 0.04", "walls    4.2", "faction  security", "crowd    24",
               "area     21", "arches   4", "next     pruefstelle.txt", "gate     bossdead", "ambience street", "music    sund2", "bunting  1", "ringstyle city", "walltex  street kontor", "floortex street harbourstone",
@@ -32,7 +32,7 @@ LEVELS = {
                 "genpack       EEE     1", "gendensity    1.20", "genelite      0.35",
                 "genthing      arch 0.5 door", "gennote       note.l18_queue note.l18_checkpoint"],
         lines=["l18_start | a | hero", "l18_chess | b | hero", "l18_queue | c | hero", "l18_soup | e | hero",
-               "l18_deep | d | hero", "l18_hall | g | hero", "l18_arch | bossstart | hero", "l18_end | bossdead | hero"],
+               "l18_deep | d | hero", "l18_hall | g | hero", "l18_arch | bossstart | hero", "l18_end | bossdead | hero", "l18_champ | champion | hero", "l18_alarm2 | archalarm | hero", "l18_fooled | archfooled | hero", "l18_lotse | b | lotse", "l18_post | bossstart | miliz", "l18_post2 | bossdead | miliz", "l18_radio_k | d | kasimir", "l18_radio_h | d | hedda", "l18_radio_m | d | malin", "l18_lotse2 | bossdead | lotse", "l18_pa | a | durchsage"],
         hints=["h_crowd | a", "h_arch | archnear", "h_stim | hurt", "h_champion | champion"]),
     "pruefstelle": dict(
         head="""# Level 19: Die Prüfstelle (Akt IV). Das alte Gebäude der Behörde, in dem seit 200 Jahren geprüft wird: Glasräume mit
@@ -52,7 +52,7 @@ LEVELS = {
                 "gennote       note.l19_verdicts note.l19_window"],
         lines=["l19_start | a | hero", "l19_glass | b | hero", "l19_cranks | c | hero", "l19_chair | e | hero",
                "l19_deep | d | hero", "l19_hall | g | hero", "l19_oltmanns | bossstart | hero",
-               "l19_end | bossdead | hero"],
+               "l19_end | bossdead | hero", "l19_champ | champion | hero", "l19_crank | crank | hero", "l19_lotse | b | lotse", "l19_olt2 | bossstart | oltmanns", "l19_olt3 | bossdead | oltmanns", "l19_radio_k | d | kasimir", "l19_radio_h | d | hedda", "l19_radio_m | d | malin", "l19_lotse2 | bossdead | lotse", "l19_pa | a | alarm"],
         hints=["h_arch | archnear", "h_stim | hurt", "h_champion | champion"],
         npcs=["tiedemann | -1 -1 | tiedemann | tm1"],
         talk=["tm1 | tiedemann | - | tm1_a>tm2", "tm2 | tiedemann | - | tm2_a>tm3a tm2_b>tm3b",
@@ -77,7 +77,7 @@ LEVELS = {
         lines=["l20_start | a | hero", "l20_fuses | b | hero", "l20_crowd | c | hero", "l20_cry | e | hero",
                "l20_deep | d | hero", "l20_hall | g | hero", "l20_concern | bossstart | hero",
                "l20_jens | jenshelps | jens", "l20_blown | chargeblown | hero", "l20_still | charges.done | hero",
-               "l20_end | bossdead | hero"],
+               "l20_end | bossdead | hero", "l20_champ | champion | hero", "l20_cold | lowmeter | hero", "l20_lotse | b | lotse", "l20_sorge2 | bossstart | sorge", "l20_sorge3 | bossdead | sorge", "l20_radio_k | d | kasimir", "l20_radio_h | d | hedda", "l20_radio_m | d | malin", "l20_lotse2 | bossdead | lotse"],
         hints=["h_warmth | a", "h_charges | b", "h_stim | hurt", "h_champion | champion"],
         npcs=["lotse | -1 -1 | spider | pl1"],
         talk=["pl1 | lotse | - | pl1_a>pl2", "pl2 | lotse | archive.saved | pl2_a>-"]),
@@ -97,7 +97,7 @@ LEVELS = {
                 "gennote       note.l21_seats note.l21_drum"],
         lines=["l21_start | a | hero", "l21_crowd | b | hero", "l21_fake | c | hero", "l21_bomb | e | hero",
                "l21_deep | d | hero", "l21_hall | g | hero", "l21_swarm | bossstart | hero",
-               "l21_end | bossdead | hero"],
+               "l21_end | bossdead | hero", "l21_champ | champion | hero", "l21_lotse | b | lotse", "l21_fake2 | bossstart | editor", "l21_open | bossdead | rohwedder", "l21_radio_k | d | kasimir", "l21_radio_h | d | hedda", "l21_radio_m | d | malin", "l21_lotse2 | bossdead | lotse"],
         hints=["h_crowd | a", "h_stim | hurt", "h_champion | champion"],
         npcs=["jens | -1 -1 | jens | sj1 | jens.spared:sj2"],
         talk=["sj1 | jens | - | sj1_a>-", "sj2 | jens | - | sj2_a>-"]),
@@ -189,7 +189,7 @@ SECTIONS = [
               "td1  | tiedemann | - | comp.bye>-",
               "ld1  | lind      | - | comp.bye>-",
               "lt1  | lotse     | - | comp.bye>-"]),
-    ("lines", ["# Schlüssel | Auslöser | Sprecher", "l22_start | start | hero"]),
+    ("lines", ["# Schlüssel | Auslöser | Sprecher", "l22_start | start | hero", "l22_bell | start | durchsage", "l22_rohw | start | rohwedder"]),
     ("hints", ["# Schlüssel | Auslöser", "h_talk | start"]),
 ]
 g.write(os.path.join(ROOT, "assets", "levels", "hansetag.txt"), HEAD, KEYS, SECTIONS)

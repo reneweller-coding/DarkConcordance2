@@ -6,6 +6,7 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+film     act4_start
 name     l18.name
 bossname l18.boss
 act      act.4
@@ -59,6 +60,17 @@ l18_deep | d | hero
 l18_hall | g | hero
 l18_arch | bossstart | hero
 l18_end | bossdead | hero
+l18_champ | champion | hero
+l18_alarm2 | archalarm | hero
+l18_fooled | archfooled | hero
+l18_lotse | b | lotse
+l18_post | bossstart | miliz
+l18_post2 | bossdead | miliz
+l18_radio_k | d | kasimir
+l18_radio_h | d | hedda
+l18_radio_m | d | malin
+l18_lotse2 | bossdead | lotse
+l18_pa | a | durchsage
 
 [hints]
 # Schlüssel | Auslöser

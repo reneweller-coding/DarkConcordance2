@@ -69,6 +69,16 @@ l9_deep | d | hero
 l9_hall | g | hero
 l9_raid | bossstart | hero
 l9_end | bossdead | hero
+l9_champ | champion | hero
+l9_dose | lowmeter | hero
+l9_sled2 | sledride | hero
+l9_lotse | b | lotse
+l9_olt | bossstart | oltmanns
+l9_olt2 | bossdead | oltmanns
+l9_radio_k | d | kasimir
+l9_radio_h | d | hedda
+l9_radio_m | d | malin
+l9_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

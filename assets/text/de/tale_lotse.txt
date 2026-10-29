@@ -17,3 +17,5 @@ note.tl_log2.title = Verkehrsprotokoll 02:10
 note.tl_log2       = Unbekannte Datei im Kern: „Ersuchen um Schutz, vorausgefüllt“. Absender: unleserlich. Datei verschoben nach: später.
 note.tl_log3.title = Verkehrsprotokoll, Jahr 3
 note.tl_log3       = Prüfung zwei. Die Prüferin hat Schrauben in der Manteltasche. Sie klappern, wenn sie nervös ist. Ich bin auch nervös. Ich klappere nicht.
+tl_champ = Protokoll 00:20. Ein Wachautomat höherer Ordnung. Ich weiche aus. Ausweichen ist auch eine Bahn.
+tl_pa    = Hafenfest Sund. Feuerwerk um null Uhr über dem Sprungpunkt. Bitte halten Sie die Anflugbahnen frei.

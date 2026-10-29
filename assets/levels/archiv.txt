@@ -76,6 +76,14 @@ l5_deep  | d         | hero
 l5_hall  | g         | hero
 l5_fenja | bossstart | hero
 l5_end   | bossdead  | hero
+l5_champ | champion | hero
+l5_cold2 | lowmeter | hero
+l5_fenja2 | bossstart | fenja
+l5_fenja3 | bossdead | fenja
+l5_radio_k | d | kasimir
+l5_radio_h | d | hedda
+l5_radio_m | d | malin
+l5_pa | a | alarm
 
 [hints]
 # Schlüssel | Auslöser

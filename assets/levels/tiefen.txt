@@ -40,6 +40,10 @@ d_start     | a           | hero
 d_champion  | champion    | hero
 d_guard     | g           | hero
 d_end       | bossdead    | hero
+d_mid | c | hero
+d_b | b | hero
+d_e | e | hero
+d_d | d | hero
 
 [hints]
 h_depths    | a

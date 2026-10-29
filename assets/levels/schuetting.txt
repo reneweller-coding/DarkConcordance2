@@ -62,6 +62,14 @@ l21_deep | d | hero
 l21_hall | g | hero
 l21_swarm | bossstart | hero
 l21_end | bossdead | hero
+l21_champ | champion | hero
+l21_lotse | b | lotse
+l21_fake2 | bossstart | editor
+l21_open | bossdead | rohwedder
+l21_radio_k | d | kasimir
+l21_radio_h | d | hedda
+l21_radio_m | d | malin
+l21_lotse2 | bossdead | lotse
 
 [hints]
 # Schlüssel | Auslöser

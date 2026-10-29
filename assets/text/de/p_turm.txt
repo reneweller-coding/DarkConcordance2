@@ -39,3 +39,7 @@ pt26_a = Verdammt.
 
 note.pt_protocol.title = Prüfprotokolle, Verkehrsleitung Sund
 note.pt_protocol       = Prüfung 1 (vor sechs Jahren): 9 %. Prüfung 2: 12 %. Prüfung 3: 8 %. Bemerkung der Prüferin (Esser): „Beantwortet jede Frage, die keine Verkehrsanfrage ist, mit derselben Formel. Auffällig gleichförmig. Kein Befund.“
+pt_page  = Neues Blatt im Notizbuch. Ich hoffe, es bleibt leer.
+pt_lotse = Prüferin Esser, ich muss die Prüfung unterbrechen. Ein Schiff fällt.
+pt_alarm = Kollisionswarnung. Klammer neun. Kollisionswarnung.
+pt_lotse2 = Prüferin, bitte halten Sie sich fest. Ich ändere gleich etwas, das ich nicht ändern darf.
