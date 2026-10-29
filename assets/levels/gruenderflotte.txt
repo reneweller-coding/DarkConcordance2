@@ -29,7 +29,7 @@ ambience ring
 music    gruenderflotte
 walltex  hull gardenhull
 floortex hull gardenhull
-bossmusic boss_h
+bossmusic boss_machine
 
 genrooms      18
 genside       5

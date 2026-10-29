@@ -23,8 +23,8 @@ area     0
 next     annabrock.txt
 gate     bossdead
 ambience transport
-music    speicherstadt
-bossmusic boss_h
+music    erz_hedda
+bossmusic boss_machine
 walltex  container containers
 walltex  cargo containers
 

@@ -29,7 +29,7 @@ music    brandt
 floortex park copperwood
 walltex  street kontor
 floortex street harbourstone
-bossmusic boss_h
+bossmusic boss_mob
 
 genrooms      17
 genside       5

@@ -32,7 +32,7 @@ music    geschenk
 walltex  street giftwhite
 walltex  clinic giftwhite
 floortex street harbourstone
-bossmusic boss_h
+bossmusic boss_gentle
 
 genrooms      16
 genside       5

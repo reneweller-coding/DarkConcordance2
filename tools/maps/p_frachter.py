@@ -74,7 +74,7 @@ KEYS = [
     "walls    5.0",
     "sky      nebula",
     "ambience ship",
-    "music    prolog2",
+    "music    prolog_frachter",
     "walltex  cargo containers",
     "zone     18 3 28 20 cargo",
     "zone     6 6 10 30 gangway",

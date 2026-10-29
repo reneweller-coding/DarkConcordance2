@@ -34,7 +34,7 @@ music    spiegelfeld
 floortex hull mirrorfoil
 floortex yard mirrorfoil
 walltex  service hanseplate
-bossmusic boss_h
+bossmusic boss_machine
 
 genrooms      11
 genside       3

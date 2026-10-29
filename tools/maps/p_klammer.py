@@ -66,7 +66,7 @@ KEYS = [
     "walls    6.0",
     "sky      nebula",
     "ambience yard",
-    "music    prolog2",
+    "music    prolog_klammer",
     "walltex  service hanseplate",
     "floortex service hansefloor",
     "walltex  cargo containers",

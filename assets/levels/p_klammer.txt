@@ -19,7 +19,7 @@ ambient  0.1 0.09 0.08 0.055 0.05 0.05
 walls    6.0
 sky      nebula
 ambience yard
-music    prolog2
+music    prolog_klammer
 walltex  service hanseplate
 floortex service hansefloor
 walltex  cargo containers

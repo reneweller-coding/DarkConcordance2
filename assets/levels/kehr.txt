@@ -28,7 +28,7 @@ next     annabrock.txt
 gate     bossdead
 ambience ice
 music    kehr
-bossmusic boss_h
+bossmusic boss_kin
 
 genrooms      17
 genside       5

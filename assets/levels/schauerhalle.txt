@@ -29,7 +29,7 @@ music    schauerhalle
 bunting  1
 walltex  street kontor
 floortex street harbourstone
-bossmusic boss_h
+bossmusic boss_mob
 
 genrooms      10
 genside       3

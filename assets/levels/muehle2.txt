@@ -26,8 +26,8 @@ endcard  act3.end act3end2 act3done
 next     end sund2.txt
 gate     bossdead
 ambience furnace
-music    abwrack
-bossmusic boss_h
+music    muehle2
+bossmusic boss_mob
 
 genrooms      18
 genside       5

@@ -677,6 +677,8 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     m_scrap = m_progress.m_scrap;
     for ( const std::string &f : m_progress.m_flags ) m_fired.insert( f );
     loadStory();
+    for ( const auto &[flag, piece] : m_level.m_musicAfter )
+        if ( m_fired.count( flag ) ) m_level.m_music = piece;
 
     loadFont();
     renderBoard();
@@ -828,7 +830,7 @@ std::vector<std::string> Game::musicPieces() const
     if ( !m_level.m_talkMusic.empty() ) ids.push_back( m_level.m_talkMusic );
     if ( !m_level.m_whiteout.empty() ) ids.push_back( m_level.m_endMusic );
     if ( !m_level.m_epilogue.empty() )
-        for ( const char *id : { "end_a", "end_b", "end_c", "epilogue" } ) ids.push_back( id );
+        for ( const char *id : { "end_1", "end_2", "end_3", "end_4", "epilogue" } ) ids.push_back( id );
     if ( m_level.m_thrust ) ids.push_back( "loss" );   // the prologue ends in the clinic
     if ( m_level.m_peaceful ) ids.push_back( "actend" ), ids.push_back( "act2end" );
     return ids;

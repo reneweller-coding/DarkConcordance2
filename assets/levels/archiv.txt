@@ -29,7 +29,7 @@ next     end annabrock.txt
 gate     bossdead
 ambience vault
 music    archiv
-bossmusic boss_h
+bossmusic boss_kin
 
 genrooms      12
 genside       4

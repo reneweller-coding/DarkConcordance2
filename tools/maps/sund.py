@@ -72,6 +72,7 @@ HEAD = """# Hub von Akt I: der Freihafen Sund, ein Ring aus rotierenden Habitate
 """
 
 KEYS = [
+    "musicafter done.schauerhalle sund_late",
     "name      sund.name",
     "act       act.1hub",
     "intro     sund.intro",

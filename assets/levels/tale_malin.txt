@@ -22,7 +22,7 @@ npcafter rechner bossdead
 next     annabrock.txt
 gate     bossdead
 ambience dusk
-music    tamar
+music    erz_malin
 bossmusic boss_h
 floortex dusk crystalfield
 

@@ -31,7 +31,7 @@ bunting  1
 ringstyle city
 walltex  street kontor
 floortex street harbourstone
-bossmusic boss_h
+bossmusic boss_mob
 
 genrooms      17
 genside       5

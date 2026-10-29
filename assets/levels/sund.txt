@@ -10,6 +10,7 @@
 #
 #   Ottla fragt, wie der Saum ausging, wenn kein Spielstand aus Teil 1 es sagt (var.a, var.b, var.c).
 
+musicafter done.schauerhalle sund_late
 name      sund.name
 act       act.1hub
 intro     sund.intro

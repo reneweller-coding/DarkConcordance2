@@ -27,7 +27,7 @@ gate     bossdead
 ambience snow
 music    skerra
 floortex snow blackglass
-bossmusic boss_h
+bossmusic boss_kin
 
 genrooms      17
 genside       5

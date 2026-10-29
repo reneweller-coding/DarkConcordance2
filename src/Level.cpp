@@ -677,6 +677,13 @@ bool Level::loadText( const std::string &text )
             kv >> m_bandHotF >> m_bandColdF;
         else if ( key == "talkmusic" )
             kv >> m_talkMusic;
+        else if ( key == "musicafter" )
+        {
+            // A hub that sounds different later in the story: once the flag is set, this piece instead.
+            std::string flag, piece;
+            kv >> flag >> piece;
+            m_musicAfter.push_back( { flag, piece } );
+        }
         else if ( key == "skycolor" )
             kv >> m_skyColor.x >> m_skyColor.y >> m_skyColor.z;
         else if ( key == "wind" )

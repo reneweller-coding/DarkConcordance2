@@ -28,7 +28,7 @@ gate     bossdead
 ambience dusk
 music    tamar
 floortex dusk crystalfield
-bossmusic boss_h
+bossmusic boss_machine
 
 genrooms      17
 genside       5

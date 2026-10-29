@@ -941,7 +941,7 @@ first last` with `genthing charge <rate> main` (GameCharges.cpp): n charges (usa
 out from the nearest (first s) to the farthest (last s); stilled by staying at one 2.2 s, a fuse run out blows its
 row (a blast of 40 round 3.4 m); with `jens.spared` a third of them (the farthest) are still from the start and Jens
 says so on the radio (`jenshelps`); the HUD names how many and the next fuse; the outcome goes into the save
-(`archive.whole` or `archive.scarred`, the epilogue's card "The Charges"). `mirrors n` with `genthing mirror <rate> main`
+(`archive.whole` or `archive.scarred`, the epilogue's card "The Charges"). `musicafter flag piece` (Level.cpp, applied at the load in Game.cpp): a hub that sounds different later in the story (Sund after the dockers' hall, the Anna Brock in Act III). `mirrors n` with `genthing mirror <rate> main`
 (GameMirrors.cpp): steering mirrors (usables of kind 5) in a level with `pulses`; each one turned sends the next 3
 beams along the row or column through the enemy with the most others in it (within 22 m, seven cells either way),
 never along the hero's own (`mirrorCut`). The autopilot (`autoWork`) goes to a winch, a charge or a mirror within

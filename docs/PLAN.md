@@ -165,6 +165,11 @@ Breaker, the crane hacker, the founders' guard, the irrigation computer), LOTSE 
 announcements, lines for the mechanics; the heroes' own words where the base line was Malin's or two of three had
 theirs; conversations: three new topics per companion on the Anna Brock and two for LOTSE, three per companion in
 Sund, Ottla, Kiri and the envoy (talk text 1.16 times part 1's). Voices and films come out of gpu_queue 11.
+The music grew too (90 pieces planned, part 1: 85): part 2's own stingers and epilogue instead of part 1's, six kinds
+of boss fight (machines, militia, people one knows, the gentle fight in the Gift, the finale, the harbour) instead of
+one piece for all 26 bosses, the four tales, the Mill, the Depths and two sides of the prologue their own pieces, Sund
+and the Anna Brock a second piece later in the story (`musicafter`), a piece for each new film; the epilogue now
+preloads part 2's endings (it asked for part 1's end_a..c).
 
 Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 

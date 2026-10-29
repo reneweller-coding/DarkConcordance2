@@ -45,6 +45,7 @@ HEAD = """# Hub von Akt II und III: die Anna Brock, ein alter Küstenfrachter de
 """
 
 KEYS = [
+    "musicafter act2done annabrock2",
     "name      ab.name",
     "act       act.2hub",
     "intro     ab.intro",

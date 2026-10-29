@@ -501,6 +501,7 @@ public:
     int         m_bandCold = 1 << 20;    ///< ... east of this one the night side freezes
     float       m_bandHotF = 0.0f, m_bandColdF = 0.0f;   ///< "climate a b": the band as shares of the width
     std::string m_talkMusic;                             ///< the piece while someone talks in a fight's level (Hale)
+    std::vector<std::pair<std::string, std::string>> m_musicAfter;   ///< "musicafter flag piece": later in the story
     Vector3     m_skyColor = { -1, -1, -1 };             ///< a sky of one colour instead of a picture (x < 0: none)
     Vector3     m_windDir = { 0, 0, 0 };                 ///< where the wind blows to
     float       m_windStrength = 0.0f;                   ///< how hard it bends what flies (m/s²)

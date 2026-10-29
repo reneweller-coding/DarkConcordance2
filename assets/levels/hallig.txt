@@ -29,7 +29,7 @@ ambience water
 music    hallig
 walltex  service hanseplate
 floortex service hansefloor
-bossmusic boss_h
+bossmusic boss_mob
 flares   75
 tide     1
 

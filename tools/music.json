@@ -741,6 +741,350 @@
    "bpm": 72,
    "key": "D minor",
    "style": "a machine noticing itself for the first time during a harbour festival, shimmering synthesizer arpeggios, distant fireworks, wonder"
+  },
+  {
+   "id": "victory",
+   "type": "stinger",
+   "seconds": 6,
+   "key": "D major",
+   "style": "a hard-won victory in a space harbour, brass band and accordion swell to a held chord, relief"
+  },
+  {
+   "id": "death",
+   "type": "stinger",
+   "seconds": 5,
+   "key": "D minor",
+   "style": "a fall, low cello and an accordion's bellows sighing out, a distant harbour bell fading"
+  },
+  {
+   "id": "loss",
+   "type": "oneshot",
+   "seconds": 60,
+   "bpm": 66,
+   "key": "D minor",
+   "style": "grief among the stars, solo accordion very slow, sparse piano, long reverb, sorrowful strings entering"
+  },
+  {
+   "id": "epilogue",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 64,
+   "key": "D minor",
+   "style": "epilogue of the free harbours, what became of everyone, solo accordion and cello play the main theme slowly, hopeful at the end"
+  },
+  {
+   "id": "boss_machine",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 132,
+   "key": "F minor",
+   "style": "boss battle against a huge harbour machine, industrial hybrid orchestra, clanging metal percussion, distorted brass band, grinding analog synths",
+   "levels": [
+    {
+     "id": "fight"
+    },
+    {
+     "id": "rage",
+     "style": "even more intense, shouting choir, double-time drums, screaming brass, full orchestra",
+     "strength": 0.5
+    }
+   ]
+  },
+  {
+   "id": "boss_mob",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 128,
+   "key": "C minor",
+   "style": "battle against a fanatic militia in the streets of a space harbour, marching snare drums, brass band turned martial, chanting crowd, fiddle in panic",
+   "levels": [
+    {
+     "id": "fight"
+    },
+    {
+     "id": "rage",
+     "style": "even more intense, shouting choir, double-time drums, screaming brass, full orchestra",
+     "strength": 0.5
+    }
+   ]
+  },
+  {
+   "id": "boss_kin",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 120,
+   "key": "E minor",
+   "style": "a duel with someone you know and once trusted, tragic and driving, fiddle and strings in urgent ostinato, crying accordion, heavy low drums",
+   "levels": [
+    {
+     "id": "fight"
+    },
+    {
+     "id": "rage",
+     "style": "the duel at its height, full strings and choir, desperate and tragic",
+     "strength": 0.5
+    }
+   ]
+  },
+  {
+   "id": "boss_gentle",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 96,
+   "key": "A minor",
+   "style": "a strange gentle battle where nobody can be hurt, eerie waltz strings, music box, soft drums, unsettling calm and kindness",
+   "levels": [
+    {
+     "id": "fight"
+    },
+    {
+     "id": "rage",
+     "style": "the gentle battle grows overwhelming, swirling strings, bright choir, smothering kindness",
+     "strength": 0.5
+    }
+   ]
+  },
+  {
+   "id": "boss_final",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 136,
+   "key": "D minor",
+   "style": "the decisive battle for the archive of the switched-off machines, huge choir, pounding drums, cold glitch synths over harbour brass, the main theme in fury",
+   "levels": [
+    {
+     "id": "fight"
+    },
+    {
+     "id": "rage",
+     "style": "climax of the final battle, everything at once, full choir, double-time drums, overwhelming",
+     "strength": 0.5
+    }
+   ]
+  },
+  {
+   "id": "erz_hedda",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 92,
+   "key": "G minor",
+   "style": "a busy space harbour twenty years ago, dockworkers' work song rhythm, accordion and concertina, clanking cranes, warm brass",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "a crane torn loose at night, alarm bells, pounding drums, brass",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "erz_hedda_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 126,
+   "key": "G minor",
+   "style": "dockworkers fighting thieves among containers, driving drums, brass band, fiddle"
+  },
+  {
+   "id": "erz_kasimir",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 70,
+   "key": "B minor",
+   "style": "the clean white corridors of a vast patrol warship, cold glassy pads, slow strings, sterile and beautiful",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "escape through the warship, tense pulsing synths, low strings",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "erz_kasimir_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 124,
+   "key": "B minor",
+   "style": "a fight in a white warship hangar, precise electronic percussion, cold strings"
+  },
+  {
+   "id": "erz_malin",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 76,
+   "key": "F minor",
+   "style": "a greenhouse colony on a cold moon, dripping water, music box and celesta, soft pads, quiet unease",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "the irrigation drones turn hostile, ticking percussion, uneasy strings",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "erz_malin_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 122,
+   "key": "F minor",
+   "style": "battle in frosted greenhouses, plucked strings, glassy percussion, urgent pulse"
+  },
+  {
+   "id": "erz_lotse",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 84,
+   "key": "A major",
+   "style": "a harbour festival seen by a machine waking up, shimmering synthesizer arpeggios, distant fireworks, wonder",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "the maintenance automats hunt what is not in the plan, glitching rhythm, tense synths",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "erz_lotse_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 128,
+   "key": "A minor",
+   "style": "a maintenance spider fights guard automatons in server halls, glitch drums, arpeggios"
+  },
+  {
+   "id": "muehle2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 74,
+   "key": "C minor",
+   "style": "a former mind mill turned into gardens on a ship's hull, a melting sun, gentle strings and accordion, bittersweet",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "the gardens burn, warships dock, low brass and drums rising",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "muehle2_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 128,
+   "key": "C minor",
+   "style": "battle among burning gardens on a hull, urgent strings, brass band, war drums"
+  },
+  {
+   "id": "tiefen",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 68,
+   "key": "D minor",
+   "style": "the forgotten keel rooms of a space harbour, deep drones, dripping, distant machines, dark and lonely",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "something big wakes in the dark, low pulsing synths, metallic percussion",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "tiefen_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 124,
+   "key": "D minor",
+   "style": "battle in dark industrial depths, heavy metallic percussion, distorted bass, low brass"
+  },
+  {
+   "id": "prolog_klammer",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 90,
+   "key": "G minor",
+   "style": "a half-empty docking clamp of a space harbour, dockworkers waiting, slow accordion, engine hum",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "a ship coming in too fast, alarm, rising drums and brass",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "prolog_klammer_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 128,
+   "key": "G minor",
+   "style": "dockworkers against clearing robots on a docking clamp, driving drums, brass"
+  },
+  {
+   "id": "prolog_frachter",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 80,
+   "key": "E minor",
+   "style": "the passenger deck of an old cargo ship, families on crates, creaking hull, melancholy fiddle",
+   "levels": [
+    {
+     "id": "low"
+    },
+    {
+     "id": "mid",
+     "style": "the drive fails, the ship tumbles, pounding drums, swirling strings",
+     "strength": 0.45
+    }
+   ]
+  },
+  {
+   "id": "prolog_frachter_fight",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 126,
+   "key": "E minor",
+   "style": "escape through a tumbling cargo ship, urgent strings, pounding drums"
+  },
+  {
+   "id": "sund_late",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 84,
+   "key": "D minor",
+   "style": "a space harbour after a riot, fewer voices in the market, tense accordion, low strings, uneasy"
+  },
+  {
+   "id": "annabrock2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 72,
+   "key": "D minor",
+   "style": "aboard an old union coaster during the great shutdown, felt piano and solo cello, engine hum, quiet resolve"
   }
  ]
 }

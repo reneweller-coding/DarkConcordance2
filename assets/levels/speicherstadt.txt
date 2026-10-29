@@ -33,7 +33,7 @@ music    speicherstadt
 walltex  container containers
 walltex  cargo containers
 floortex cargo hansefloor
-bossmusic boss_h
+bossmusic boss_machine
 
 genrooms      12
 genside       3

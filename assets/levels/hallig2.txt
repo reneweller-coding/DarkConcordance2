@@ -26,7 +26,7 @@ next     annabrock.txt
 gate     bossdead
 ambience rain
 music    hallig2
-bossmusic boss_h
+bossmusic boss_mob
 
 genrooms      18
 genside       4

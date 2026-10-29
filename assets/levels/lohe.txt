@@ -29,7 +29,7 @@ ambience furnace
 music    lohe
 floortex moon sulphur
 floortex furnace sulphur
-bossmusic boss_h
+bossmusic boss_kin
 
 genrooms      17
 genside       5

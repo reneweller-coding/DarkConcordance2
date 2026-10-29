@@ -19,7 +19,7 @@ area     0
 next     annabrock.txt
 gate     bossdead
 ambience shiphub
-music    lotsenturm
+music    erz_kasimir
 bossmusic boss_h
 
 genrooms      11

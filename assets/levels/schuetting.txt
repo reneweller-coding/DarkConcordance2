@@ -26,7 +26,7 @@ music    schuetting
 bunting  1
 walltex  street kontor
 floortex street harbourstone
-bossmusic boss_h
+bossmusic boss_final
 
 genrooms      16
 genside       5

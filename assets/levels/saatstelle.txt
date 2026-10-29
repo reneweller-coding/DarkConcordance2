@@ -33,7 +33,7 @@ next     end annabrock.txt
 gate     bossdead
 ambience ice
 music    saatstelle
-bossmusic boss_h
+bossmusic boss_machine
 
 genrooms      18
 genside       5

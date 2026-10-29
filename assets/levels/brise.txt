@@ -30,7 +30,7 @@ next     annabrock.txt
 gate     bossdead
 ambience clouds
 music    brise
-bossmusic boss_h
+bossmusic boss_machine
 
 genrooms      16
 genside       4

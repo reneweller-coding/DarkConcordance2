@@ -29,8 +29,8 @@ next     annabrock.txt
 cranes   2
 gate     bossdead
 ambience servers
-music    lotsenturm
-bossmusic boss_h
+music    erz_lotse
+bossmusic boss_machine
 walltex  bridge hanseplate
 floortex bridge hansefloor
 walltex  service hanseplate
