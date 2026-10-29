@@ -648,7 +648,7 @@ bool Level::loadText( const std::string &text )
         }
         else if ( key == "view" || key == "vista" || key == "waves" || key == "evidence" || key == "shadow" ||
                   key == "crust" || key == "cuts" || key == "pulses" || key == "jetfuel" || key == "reluctant" ||
-                  key == "waterfalls" || key == "swarm" || key == "clock" || key == "tide" || key == "arches" || key == "zaps" || key == "crowd" ||
+                  key == "waterfalls" || key == "swarm" || key == "clock" || key == "tide" || key == "arches" || key == "rafts" || key == "sleds" || key == "cranes" || key == "zaps" || key == "crowd" ||
                   key == "pressureafter" || key == "ventlook" || key == "lava" || key == "duel" || key == "squad" ||
                   key == "shadow" || key == "teller" || key == "grade" || key == "rain" || key == "census" ||
                   key == "bossname" || key == "film" || key == "endfilm" || key == "pressuremax" || key == "gentle" ||

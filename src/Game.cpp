@@ -318,6 +318,7 @@ void Game::loadSurfaces( Gfx &gfx, const std::string &assets )
     tile( S_VARN, "armor", 1.6f, { 0.6f, 1.0f, 1.5f, 0.0f }, 0.15f, { 70, 46, 96, 255 } );
     tile( S_MENDER, "armor", 1.6f, { 0.8f, 1.0f, 1.5f, 0.0f }, 0.15f, { 214, 220, 228, 255 } );
     tile( S_IONE, "armor", 1.6f, { 0.7f, 1.0f, 1.5f, 0.0f }, 0.15f, { 92, 118, 138, 255 } );
+    tile( S_DRIFTER, "fabric", 0.8f, { 0.8f, 0.0f, 1.0f, 0.0f }, 0.35f, { 214, 128, 124, 255 } );
 }
 
 bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, bool sound )
@@ -645,6 +646,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     loadTug();
     loadElements();
     loadAct34();
+    loadRides();
     loadSwarm();
     loadVault();
     loadBreakables();
@@ -999,6 +1001,9 @@ float Game::groundAt( Vector3 p ) const
     // The lift's platform covers its well.
     if ( m_liftMax.x > m_liftMin.x && p.x > m_liftMin.x && p.x < m_liftMax.x && p.z > m_liftMin.z && p.z < m_liftMax.z )
         return m_liftY;
+    // A raft or a sled over the void.
+    float ride;
+    if ( !m_rides.empty() && rideUnder( p, ride ) ) return fmaxf( ride, m_level.floorAt( p.x, p.z ) );
     return m_level.floorAt( p.x, p.z );
 }
 
@@ -3200,6 +3205,25 @@ void Game::autopilot( float dt, GameInput &in )
         }
         return;
     }
+    // Out from under a crane's load once its frame glows (Hedda's cranes drop on her foes).
+    if ( m_heroKind != HeroE::HEDDA )
+        for ( const Crane &k : m_cranes )
+        {
+            Vector2 away = { m_pos.x - k.m_hook.x, m_pos.z - k.m_hook.z };
+            float   len = Vector2Length( away );
+            if ( ( k.m_state != 1 && k.m_state != 2 ) || len > 3.2f || !m_ground ) continue;
+            away = len > 0.1f ? Vector2Scale( away, 1.0f / len ) : Vector2{ 1.0f, 0.0f };
+            if ( groundAt( { m_pos.x + away.x * 1.5f, 0.0f, m_pos.z + away.y * 1.5f } ) < -100.0f )
+                away = { -away.y, away.x };
+            in.m_move = away;
+            if ( best.m_kind >= 0 )
+            {
+                Vector3 p = targetPoint( best );
+                in.m_stick = Vector2Normalize( { p.x - m_pos.x, p.z - m_pos.z } );
+                in.m_fire = !m_overheat && m_heat < 92.0f;
+            }
+            return;
+        }
     if ( m_heroKind != HeroE::HEDDA && best.m_kind >= 0 )
     {
         Vector3 p = targetPoint( best );
@@ -3428,6 +3452,7 @@ void Game::update( float dt, const GameInput &inRaw )
     if ( updateHub( dt, in ) ) in = GameInput();
     updateThrust( dt );
     updateAct34( dt, in );
+    updateRides( dt );
     useSkills( dt, in );
     updateHero( dt, in );
     updateBoreHoles();
@@ -3839,6 +3864,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     poseWorld( m_dynamic );
     poseElements( m_dynamic );
     poseAct34( m_dynamic );
+    poseRides( m_dynamic );
     poseTug( m_dynamic );
     poseVault( m_dynamic );
     poseBreakables( m_dynamic );

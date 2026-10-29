@@ -1315,6 +1315,37 @@ private:
     std::vector<Ally>     m_allies;
     std::vector<Vector3>  m_spinners, m_falls;
     std::vector<Arch>     m_arches;
+
+    // GameRides.cpp: the living rafts, the lava sleds and the gantry cranes (see there).
+    struct Ride
+    {
+        Vector3 m_a = {}, m_b = {};           ///< its middle when docked at either landing
+        Vector3 m_landA = {}, m_landB = {};   ///< the landings (their cells' middles)
+        Vector3 m_pos = {}, m_half = {};      ///< where it is now (y: its deck); half its deck
+        float   m_t = 0.0f;                   ///< 0 at a, 1 at b
+        float   m_wait = 0.0f, m_on = 0.0f, m_phase = 0.0f;
+        int     m_dir = 0;                    ///< 0 resting, +1 on its way to b, -1 to a
+        bool    m_sled = false;               ///< a lava sled (it goes when stood on), else a raft (it drifts)
+        bool    m_alongX = false;             ///< it travels along x
+    };
+    struct Crane
+    {
+        Vector3 m_min = {}, m_max = {};   ///< its yard
+        Vector3 m_hook = {};              ///< where its load hangs (y: the load's bottom)
+        float   m_floor = 0.0f, m_t = 0.0f, m_vy = 0.0f;
+        int     m_state = 0;              ///< 0 hunting, 1 locked (the frame glows), 2 dropping, 3 down, 4 hauled up
+        int     m_name = 1;               ///< crane.name.<n>
+        bool    m_alongX = false;         ///< its rails run along x
+        bool    m_met = false;            ///< the hero has come into its yard
+    };
+    void               loadRides();
+    void               updateRides( float dt );
+    void               craneDrop( const Crane &k );
+    void               poseRides( std::vector<Drawable> &out );
+    bool               rideUnder( Vector3 p, float &y ) const;
+    std::vector<Ride>  m_rides;
+    std::vector<Crane> m_cranes;
+    Mesh               m_rideMesh = {}, m_rideGlow = {};
     struct Regrow
     {
         int   m_r, m_c;

@@ -43,19 +43,20 @@ LEVELS = {
               "fog      0.0015 0.006 0.4 0.8", "fogcolor 0.003 0.003 0.004",
               "ambient  0.08 0.08 0.09 0.04 0.045 0.05", "walls    5.5", "sky      nebula",
               "star     3000 -6000 -9000 3600", "sundir   -0.3 -0.8 0.5", "suncolor 2.4 2.25 2.0",
-              "faction  collegium", "bossvariant 7", "bossname l2.boss", "area     2", "next     sund.txt",
+              "faction  collegium", "bossvariant 7", "bossname l2.boss", "area     2", "cranes   3", "next     sund.txt",
               "gate     bossdead", "ambience transport", "music    speicherstadt", "walltex  container containers", "walltex  cargo containers", "floortex cargo hansefloor", "bossmusic boss_h"],
         recipe=["genrooms      12", "genside       3", "gensize       10 16 9 14",
                 "gentheme      container cargo yard container", "genoutdoor    container yard",
                 "genstarttheme cargo", "genarenatheme yard", "genarena      taxator", "genvoid       1",
-                "genfeature    ]  0.3",
+                "genfeature    ]  0.3", "genthing      crane 0.6 main",
                 "genpack       ***?    2", "genpack       ^^^     1.6", "genpack       ETT     1.5",
                 "genpack       %T      0.8", "gendensity    0.9", "genelite      0.22",
                 "gennote       note.l2_letter note.l2_manifest"],
         lines=["l2_start | a         | hero", "l2_canyon | b        | hero", "l2_homes | c         | hero",
                "l2_cranes | e        | hero", "l2_deep  | d         | hero", "l2_hall  | g         | hero",
                "l2_crane | bossstart | hero", "l2_end   | bossdead  | hero"],
-        hints=["h_jump     | a", "h_stim     | hurt", "h_champion | champion", "h_lift     | bossdead"]),
+        hints=["h_jump     | a", "h_crane    | cranenear", "h_stim     | hurt", "h_champion | champion",
+               "h_lift     | bossdead"]),
     "schauerhalle": dict(
         head="""# Level 3: Die Halle der Schauerleute (Akt I). Gebaut aus der Rumpfpanzerung eines der 40 Gründerschiffe; unter
 # der Decke die Gewerkschaftsfahnen aller 14 Häfen aus 600 Jahren. Die Unbedingten halten eine Kundgebung, die

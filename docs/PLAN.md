@@ -130,8 +130,11 @@ back in the texts. The manual (DE/EN, `tools/manual`, PDF in `docs/manual`) and 
 
 Campaign test after all of it (`work/campaign_full4.txt`): 3 x 25 stations finish, no stalls, 0-7 deaths a place.
 
-Not yet: more of the places' own mechanics (the living rafts of Brise, the lava sled of Lohe,
-cranes), films for the act ends and the endings, balance after the user's play, Sund's photo views for the manual's
+The morning after (29.10.2026): the living rafts of Brise, the lava sleds of Lohe (Lohe's rooms now stand in a lava
+sea, `genvoid`), the gantry cranes of the Speicherstadt and the breakers' yard (Hedda's by name), all in
+`src/GameRides.cpp`. Test runs: `work/rides_runs.txt`, `work/rides_runs2.txt`.
+
+Not yet: films for the act ends and the endings, balance after the user's play, Sund's photo views for the manual's
 cover.
 
 ## Order of work

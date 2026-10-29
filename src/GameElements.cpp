@@ -108,18 +108,23 @@ void Game::loadElements()
             m_colonies.push_back( { lo.x - 20.0f + rnd() * ( hi.x - lo.x + 40.0f ), -0.9f - rnd() * 0.6f,
                                     lo.z - 20.0f + rnd() * ( hi.z - lo.z + 40.0f ), rnd() * 6.283f } );
     }
-    // Clouds below: balloons the size of quarters hang about the refinery, on cables.
+    // Clouds below: the herds of Treibende, bladders the size of quarters, drifting in the haze below the decks (over
+    // the abyss, never at the camera's height: one there hid the hero).
     if ( m_level.m_below == "clouds" )
     {
         MeshBuilder balloon;
         balloon.roundedBox( place( { 0.0f, 0.0f, 0.0f } ), { 1.0f, 0.62f, 1.6f }, 0.6f, 4 );
         m_balloonMesh = balloon.build().front();
-        for ( int i = 0; i < 9; ++i )
+        for ( int tries = 0; tries < 400 && m_balloons.size() < 14; ++tries )
         {
-            int     r = (int)( rnd() * m_level.rows() ), c = (int)( rnd() * m_level.cols() );
+            int r = (int)( rnd() * m_level.rows() ), c = (int)( rnd() * m_level.cols() );
+            if ( m_level.cell( r, c ).m_kind != CellE::VOID || m_level.cell( r + 2, c ).m_kind != CellE::VOID ||
+                 m_level.cell( r - 2, c ).m_kind != CellE::VOID || m_level.cell( r, c + 2 ).m_kind != CellE::VOID ||
+                 m_level.cell( r, c - 2 ).m_kind != CellE::VOID )
+                continue;
             Vector3 p = m_level.centre( r, c );
-            m_balloons.push_back( { p.x + ( rnd() - 0.5f ) * 30.0f, 9.0f + rnd() * 9.0f, p.z + ( rnd() - 0.5f ) * 30.0f,
-                                    6.0f + rnd() * 7.0f } );
+            float   size = 4.0f + rnd() * 6.0f;
+            m_balloons.push_back( { p.x, -size * 0.62f - 3.0f - rnd() * 9.0f, p.z, size } );
         }
     }
     // A river of star matter through the sky: blobs along a great arc far off.
@@ -635,12 +640,12 @@ void Game::poseElements( std::vector<Drawable> &out )
             out.push_back( d );
         }
     }
-    // Balloons over the refinery.
+    // The herds below the decks.
     for ( const Vector4 &b : m_balloons )
     {
         Drawable bd;
         bd.m_mesh = m_balloonMesh;
-        bd.m_surface = S_CLOTH;
+        bd.m_surface = S_DRIFTER;
         bd.m_transform = MatrixMultiply( MatrixScale( b.w, b.w, b.w ), MatrixTranslate( b.x, b.y, b.z ) );
         out.push_back( bd );
     }

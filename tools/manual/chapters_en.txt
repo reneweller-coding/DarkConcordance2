@@ -175,6 +175,7 @@ The **locker** in a station's inventory has sixty slots and is the same in all s
 - **Lockers and terminals**: `E` searches lockers and reads terminals; notes go into the codex.
 - **Doors** open with `E`; some only once power flows somewhere else.
 - **The place's dangers**: vacuum, flood, radiation, cold, heat, burning focus spots, molten rock. The gauge on the screen says when it gets tight.
+- **What carries you, what falls**: on Brise living rafts drift to and fro between the decks; step on when one docks. On Lohe a lava sled crosses the lava once you stand on it a moment, and comes over when you wait at the far landing. Gantry cranes run above open yards: where a red frame glows on the ground, a container is about to drop. Hedda knows every crane by name; for her they drop on the enemies.
 
 [shot map] The map shows what you have seen.
 

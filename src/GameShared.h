@@ -107,6 +107,7 @@ enum SurfE
     S_VARN,         ///< Ysolde's frame: violet
     S_MENDER,       ///< the computing moon's maintenance robots: white
     S_IONE,         ///< Malin's maintenance suit: grey-blue
+    S_DRIFTER,      ///< a Treibender's skin over its bladders: leathery rose
     S_COUNT
 };
 

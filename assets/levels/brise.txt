@@ -22,6 +22,7 @@ sundir   -0.3 -0.6 0.7
 suncolor 2.5 1.9 1.5
 wind     270 3.0 24
 faction  clearance
+rafts    4
 area     9
 npcafter zaehler bossdead
 next     annabrock.txt
@@ -77,5 +78,6 @@ l8_end | bossdead | hero
 [hints]
 # Schlüssel | Auslöser
 h_wind | a
+h_raft | raftnear
 h_stim | hurt
 h_champion | champion

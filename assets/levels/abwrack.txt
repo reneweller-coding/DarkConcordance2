@@ -22,6 +22,7 @@ faction  clearance
 bossvariant 4
 bossname l17.boss
 area     19
+cranes   2
 npcafter lind bossdead
 whiteout act3done
 endcard  act3.end act1end2 act3done
@@ -41,6 +42,7 @@ genarenatheme hold
 genarena      taxator
 genvoid       1
 genoxygen     0.6
+genthing      crane 0.5 main
 natives       glitch spider
 genpack       ETT     2
 genpack       %T      1.2
@@ -73,5 +75,6 @@ l17_end | bossdead | hero
 [hints]
 # Schlüssel | Auslöser
 h_air | a
+h_crane | cranenear
 h_stim | hurt
 h_champion | champion

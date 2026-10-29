@@ -25,6 +25,7 @@ faction  collegium
 bossvariant 7
 bossname l2.boss
 area     2
+cranes   3
 next     sund.txt
 gate     bossdead
 ambience transport
@@ -44,6 +45,7 @@ genarenatheme yard
 genarena      taxator
 genvoid       1
 genfeature    ]  0.3
+genthing      crane 0.6 main
 genpack       ***?    2
 genpack       ^^^     1.6
 genpack       ETT     1.5
@@ -66,6 +68,7 @@ l2_end   | bossdead  | hero
 [hints]
 # Schlüssel | Auslöser
 h_jump     | a
+h_crane    | cranenear
 h_stim     | hurt
 h_champion | champion
 h_lift     | bossdead

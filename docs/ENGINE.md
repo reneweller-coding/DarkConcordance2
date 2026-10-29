@@ -908,7 +908,15 @@ storm cycle as a flood tide: blue-green, spray over the open decks, its own text
 boss into the codex. `genthing ... door` places a thing in a room's way in. Heroes: Kasimir's guided fire (no spread,
 round shields) and sticky mine (`MineWait`), Hedda's thrown crates and magnet hooks, Malin's harpoon cables and two
 survey drones, LOTSE as a spider in its tale. A guardian's or a leader's "shielded" gift is smaller and comes back
-slower than a champion's. A crystal cluster (the breakable) rings when it breaks: enemies within five metres are hit and dazed. A stall in an autopilot run logs the level's seed and the boss (`--seed` repeats the map).
+slower than a champion's. A crystal cluster (the breakable) rings when it breaks: enemies within five metres are hit and dazed.
+`rafts <n>` / `sleds <n>` (GameRides.cpp): up to n platforms over gaps of 6-16 m straight across the void between two
+landings, where the way round on foot is at least 24 m longer and not near the guardian's hall; a raft (a Treibender,
+`S_DRIFTER`) drifts to and fro by itself, a sled crosses when stood on 0.6 s and comes when one waits at the far
+landing; `groundAt` knows them, the hero standing on one is carried. `cranes <n>` with `genthing crane <rate> main`:
+gantry cranes over open yards (rails along the longer side), the load hunts the hero, locks (a red frame, 1 s), drops
+(30 % of the hero's health, 60 % of an ordinary foe's, 20 % a champion's, 6 % a guardian's); for Hedda they hunt her
+foes and never hit her; the autopilot steps out of a glowing frame. `below clouds`: the herds of Treibende hang in the
+haze below the decks over the abyss (they used to hang at the camera's height and could hide the hero). A stall in an autopilot run logs the level's seed and the boss (`--seed` repeats the map).
 
 ## Credits and licences
 

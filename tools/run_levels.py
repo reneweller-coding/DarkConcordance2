@@ -1,4 +1,4 @@
-"""Plays levels with the autopilot, three at a time below normal priority, each from its own copy of the game (its
+"""Plays levels with the autopilot, two at a time below normal priority, each from its own copy of the game (its
 own log), silent, and writes one line per run: level, hero, seed, the report (and the deaths' lines).
 
     py -3 tools/run_levels.py OUT level:hero:herolevel[:seed] ...
@@ -15,7 +15,7 @@ import threading
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 JOBS = [j.split(":") for j in sys.argv[2:]]
-WORKERS = 3
+WORKERS = 2   # more next to a GPU job crashed the PC (29.10.2026)
 lock = threading.Lock()
 
 
@@ -42,12 +42,13 @@ def worker(k):
             m = re.findall(r"RUN: (.*)", log)
             line = m[-1] if m else "NO REPORT"
             deaths = re.findall(r"DEATH.*", log)
+            deaths = re.findall(r"(?:ARCHES|RIDES|CRANES): .*", log) + deaths   # what the level set up
         except subprocess.TimeoutExpired:
             line, deaths = "TIMEOUT", []
         with lock:
             with open(OUT, "a", encoding="utf-8") as f:
                 f.write("%s %s %s: %s\n" % (level, hero, seed, line))
-                for dl in deaths[:6]:
+                for dl in deaths[:8]:
                     f.write("    %s\n" % dl)
 
 
