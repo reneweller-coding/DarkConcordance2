@@ -479,6 +479,8 @@ private:
     {
         Vector3 m_pos, m_vel;
         float   m_life;
+        int     m_kind = 0;       ///< 0 molten metal, 1 sulphur, 2 a bottle of fire, 3 spores
+        float   m_hurt = 14.0f;   ///< what a direct hit does
     };
     struct Tracer
     {
@@ -558,7 +560,9 @@ private:
         Vector3 m_pos, m_vel;
         float   m_life;
         float   m_hurt = 0.0f;   ///< what it does (0: a carbine's)
-        int     m_kind = 0;      ///< 0 a bolt, 1 crystal shard, 2 frost, 3 acid, 4 torpedo (bursts), 5 web, 6 memory
+        int     m_kind = 0;      ///< 0 a bolt, 1 crystal shard, 2 frost, 3 acid, 4 torpedo (bursts), 5 web, 6 memory,
+                                 ///< 7 an aurora spark, 8 a net, 9 a shutdown pulse, 10 a harpoon
+        Vector3 m_from = { 0.0f, 0.0f, 0.0f };   ///< where a harpoon was fired (its line pulls there)
     };
     /** @brief Burning, corroding or freezing ground (a magma crawler's trail, a fiery champion's steps). */
     struct Hazard
@@ -722,6 +726,12 @@ private:
     float creatureRadius( const Foe &f ) const;
     float creatureHeight( const Foe &f ) const;
     int creatureXp( const Foe &f ) const;
+    /** @return whether it flies as a drone does (a cloud ray) */
+    bool flier( const Foe &f ) const;
+    /** @return whether it is under the mud, where nothing reaches it (a mud worm) */
+    bool burrowed( const Foe &f ) const;
+    /** @return whether its wind-up shows a line of light where it will burn (a glass moth) */
+    bool prismLine( const Foe &f ) const;
     void giftsOnHit( float amount );
     int nativeTier();
     void updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
@@ -740,6 +750,33 @@ private:
     void updateHazards( float dt );
     void updateAilments( float dt );
     void enemyShot( Vector3 muzzle, Vector3 at, float speed, float hurt, int kind, float spread );
+    /**
+     * @brief Throws something in an arc onto where the hero stands.
+     * @param[in] from  where it leaves the hand or the mouth
+     * @param[in] to    where the hero stands
+     * @param[in] kind  Blob::m_kind (1 sulphur, 2 a bottle of fire, 3 spores)
+     * @param[in] hurt  what a direct hit does
+     */
+    void lob( Vector3 from, Vector3 to, int kind, float hurt );
+    /**
+     * @brief What a lob leaves where it comes down.
+     * @param[in] b   the lob
+     * @param[in] at  where it came down
+     */
+    void blobLands( const Blob &b, Vector3 at );
+    /**
+     * @brief Mud thrown up (a mud worm coming up, going down, its mound running).
+     * @param[in] at     where
+     * @param[in] count  how many clods
+     * @param[in] speed  how high they fly
+     */
+    void mudSpray( Vector3 at, int count, float speed );
+    /**
+     * @brief A cloud of spores (a puffball puffing, bursting).
+     * @param[in] at      its middle
+     * @param[in] radius  how far it spreads
+     */
+    void sporeCloud( Vector3 at, float radius );
     void shotEffect( const Shot &s );
     void callout( const Foe &f, const char *key, Color c );
     void drawCallouts( int w, int h, float s );
@@ -753,7 +790,7 @@ private:
         Mesh m_body = {}, m_part = {}, m_glow = {};
         Mesh m_limb = {};   ///< a second moving part (the beast's shins)
     };
-    FamilyLook           m_familyLook[16][3];   ///< by family and tier
+    FamilyLook           m_familyLook[24][3];   ///< by family and tier
     LouseModel           m_spider, m_crab;      ///< the ice spiders' and crust crabs' legs
     std::vector<Hazard>  m_hazards;             ///< burning, corroding, freezing ground
     std::vector<Callout> m_callouts;            ///< words over enemies
@@ -772,6 +809,55 @@ private:
     int balloonOnRay( Vector3 from, Vector3 dir, float &t ) const;
     void poseVariants( std::vector<Drawable> &out );
     const char *foeNoun( const Foe &f ) const;
+    // Part 2's foot soldiers and factions (GameFoes3.cpp).
+    void buildFoes3();
+    /**
+     * @brief Part 2's foot soldier by its name (level files' "foevariant", --hunt).
+     * @param[in]  name     holder, cloak, roper, mirrorshield, netter, pulser, harpooner, firebrand
+     * @param[out] kind     the kind it is made from
+     * @param[out] variant  its variant
+     * @return whether there is one of that name
+     */
+    static bool foeVariantNamed( const std::string &name, FoeE &kind, int &variant );
+    /** @return a faction's armour surface (-1 none) */
+    int factionArmour( const std::string &faction ) const;
+    /** @return a faction's visor glow */
+    Vector4 factionVisor( const std::string &faction ) const;
+    void foeVariants();
+    void updateRopers();
+    bool updateFoes3( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
+    void updateHolder( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
+    void poseFoes3( std::vector<Drawable> &out );
+    /** @return whether the hero's aim passes it over (a worm under the mud, a cloaked agent) */
+    bool unseen( const Foe &f ) const;
+    /** @brief What a net, a shutdown pulse or a harpoon does to the hero. */
+    void partTwoShotEffect( const Shot &s );
+    void updateHeroBinds( float dt );
+    Figure m_netterFigure, m_pulserFigure, m_harpoonFigure, m_firebrandFigure;   ///< the new gunners
+    Figure m_cloakFigure, m_roperFigure, m_mirrorFigure;                         ///< the new baton men, the mirror
+    Mesh   m_holderClaws = {};                                                   ///< a holding drone's claws
+    Figure m_dykeFigure, m_jensFigure, m_oltmannsFigure, m_enforcerFigure, m_fenjaFigure;   ///< part 2's frames
+    /** @return a part 2 frame's name key (variant 9 .. 13) */
+    static const char *bossKey2( int variant );
+    Figure &bossFigure2( int variant );
+    void bossHelp2( Foe &f, int stage );
+    void bossStomp2( Foe &f, float dist, Vector3 dir );
+    void bossExtra2( Foe &f, float dt, float dist );
+    void updateRings( float dt );
+    /** @return a creature family's index by its name (-1 none) */
+    int familyIndex( const std::string &name ) const;
+    /** @brief A ring running out over the floor (a shutdown pulse, a surge of water). */
+    struct Ring
+    {
+        Vector3 m_at;
+        float   m_r, m_speed, m_max;
+        int     m_kind;   ///< 0 shutdown, 1 water
+        bool    m_hit;    ///< it caught the hero already
+    };
+    std::vector<Ring>    m_rings;
+    float                m_netted = 0.0f;     ///< seconds the hero still crawls in a net
+    float                m_shutdown = 0.0f;   ///< seconds the hero's skills stay dark
+    float                m_gripped = 0.0f;    ///< a holding drone has the hero (refreshed while it holds)
     LouseModel           m_hound;   ///< the clearance squads' hounds
     Mesh                 m_turretBase = {}, m_turretHead = {}, m_guardBalloon = {}, m_guardPallet = {};
     std::vector<Vector3> m_boreHoles;          ///< holes in the ice where the pump drones wait

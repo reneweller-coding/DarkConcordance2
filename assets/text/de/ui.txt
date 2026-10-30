@@ -265,3 +265,6 @@ speaker.vorarbeiter  = Kapitän der Erntefirma
 speaker.worker       = Schauermann
 speaker.kind         = Kind
 speaker.editor = Getarnte Drohnen
+hud.net      = Im Netz
+hud.shutdown = Abgeschaltet
+hud.grip     = Gepackt

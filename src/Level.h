@@ -162,40 +162,54 @@ struct LevelSurfaces
 /** @brief The character of an area: colours, lining, pipes, props. */
 enum class ThemeE : uint8_t
 {
-    SERVICE,     ///< maintenance access: clean panels, crates
-    EXCHANGER,   ///< heat exchangers: cold blue, many pipes, puddles
-    SHAFT,       ///< the cooling shaft: raw rock, rust, cable drums
-    COLDSTORE,   ///< the cold store: pale frosted panels, frost
-    WORKS,       ///< the drone works: hazard paint, scrap, barrels
-    CARGO,       ///< a ship's hold: walls of stacked containers, tie-down rails, bundles
-    GANGWAY,     ///< a ship's gangway: bulkheads, cable trays, lockers
-    BRIDGE,      ///< the bridge deck: clean bulkheads, consoles
-    BAR,         ///< a bar: warm panels, round tables with stools
-    STREET,      ///< a habitat's alley: house fronts with windows and doors, roofs, lights strung across, clutter
-    HULL,        ///< out on a station's skin: plates, radiators, masts, hazard edges over open space
-    VAULT,       ///< a bank's vaults: clean pale bulkheads, polished floors (the racks of cores are the level's)
-    ICE,         ///< an ice moon: ridges of blue ice, snow, pump housings (the open floors are clear ice)
-    DECK,        ///< a refinery deck in the clouds: rust-red plating, tanks, valves
-    DUSK,        ///< the twilight belt: warm rock, dust, boulders
-    PODS,        ///< an ark's sleeper halls: white bulkheads, rows of pods with blue windows
-    STATION,     ///< the star lifter's station: dark plates, coolant tanks with glowing bands
-    SNOW,        ///< a dark world of nitrogen snow: black rock, white ground, floodlight masts
-    HOLD,        ///< a transport's hold: container walls, crates of cores glowing blue
-    ALIEN,       ///< the object of Tesh: black smooth walls with faint lines of light, terraces, crystal nodes
-    PARK,        ///< the ring's gardens: grass, hedges, trees, benches
-    CLINIC,      ///< the clinic of new bodies: white walls, beds, plants
-    ARENA,       ///< the dying gardens' arena: sand, sandstone tiers, banners
-    YARD,        ///< the gate's yard: yellow plating over open space, girder stacks, welding rigs
-    HALL,        ///< the hearing's hall in an asteroid: polished stone, rows of benches
-    CRYO,        ///< the computing moon: frosted blue bulkheads, blocks of computers
-    PRISON,      ///< vault zero: scorched plating, cells with bars
-    MOON,        ///< Brannt being peeled: grey regolith, boulders
-    CONTAINER,   ///< the ore stream: container roofs over open space
-    FURNACE,     ///< inside the Mill: dark rock, plating, crucibles glowing
-    SERVER,      ///< the control room: dark bulkheads, racks of lights
-    NET,         ///< the night shift's world: pale walls, a canteen, a classroom, a kitchen
-    COUNT        ///< number of themes
+    SERVICE,       ///< maintenance access: clean panels, crates
+    EXCHANGER,     ///< heat exchangers: cold blue, many pipes, puddles
+    SHAFT,         ///< the cooling shaft: raw rock, rust, cable drums
+    COLDSTORE,     ///< the cold store: pale frosted panels, frost
+    WORKS,         ///< the drone works: hazard paint, scrap, barrels
+    CARGO,         ///< a ship's hold: walls of stacked containers, tie-down rails, bundles
+    GANGWAY,       ///< a ship's gangway: bulkheads, cable trays, lockers
+    BRIDGE,        ///< the bridge deck: clean bulkheads, consoles
+    BAR,           ///< a bar: warm panels, round tables with stools
+    STREET,        ///< a habitat's alley: house fronts with windows and doors, roofs, lights strung across, clutter
+    HULL,          ///< out on a station's skin: plates, radiators, masts, hazard edges over open space
+    VAULT,         ///< a bank's vaults: clean pale bulkheads, polished floors (the racks of cores are the level's)
+    ICE,           ///< an ice moon: ridges of blue ice, snow, pump housings (the open floors are clear ice)
+    DECK,          ///< a refinery deck in the clouds: rust-red plating, tanks, valves
+    DUSK,          ///< the twilight belt: warm rock, dust, boulders
+    PODS,          ///< an ark's sleeper halls: white bulkheads, rows of pods with blue windows
+    STATION,       ///< the star lifter's station: dark plates, coolant tanks with glowing bands
+    SNOW,          ///< a dark world of nitrogen snow: black rock, white ground, floodlight masts
+    HOLD,          ///< a transport's hold: container walls, crates of cores glowing blue
+    ALIEN,         ///< the object of Tesh: black smooth walls with faint lines of light, terraces, crystal nodes
+    PARK,          ///< the ring's gardens: grass, hedges, trees, benches
+    CLINIC,        ///< the clinic of new bodies: white walls, beds, plants
+    ARENA,         ///< the dying gardens' arena: sand, sandstone tiers, banners
+    YARD,          ///< the gate's yard: yellow plating over open space, girder stacks, welding rigs
+    HALL,          ///< the hearing's hall in an asteroid: polished stone, rows of benches
+    CRYO,          ///< the computing moon: frosted blue bulkheads, blocks of computers
+    PRISON,        ///< vault zero: scorched plating, cells with bars
+    MOON,          ///< Brannt being peeled: grey regolith, boulders
+    CONTAINER,     ///< the ore stream: container roofs over open space
+    FURNACE,       ///< inside the Mill: dark rock, plating, crucibles glowing
+    SERVER,        ///< the control room: dark bulkheads, racks of lights
+    NET,           ///< the night shift's world: pale walls, a canteen, a classroom, a kitchen
+    MUDFLAT,       ///< Hallig's mudflats: wet mud, tidal pools glowing, stakes and beacons, dyke stone
+    SLUICE,        ///< Hallig's dyke works: sluice gates, pump houses, stilt sheds, tarred timber, turquoise steel
+    CRYSTALWOOD,   ///< Tamar: towers of glass, shards, light in two colours
+    RAFT,          ///< Brise: the rafts' living weave, rigging, gas bladders, rope, the company's hooks
+    SULPHUR,       ///< Lohe: sulphur in yellow, red and green, smoking vents, crystals, sleds
+    AURORA,        ///< Skerra: black glass, magnetic masts with coils, shielded boxes, instrument huts
+    HULLGARDEN,    ///< the founders' fleet: beds of earth on hull plates, greenhouses, verdigris
+    KONTOR,        ///< the Hanse: merchant houses, market stalls, the ports' flags, painted containers
+    COUNT          ///< number of themes
 };
+
+/** @brief The pennants of the Hanse's fourteen ports (strung across a free port's streets, its flags). */
+extern const Color PortColours[14];
+
+/** @return whether a theme is one of part 2's open worlds (mudflat, crystal wood, raft, sulphur, aurora) */
+bool outdoor2( ThemeE t );
 
 /**
  * @brief A theme by its name in a level file.
@@ -502,6 +516,8 @@ public:
     float       m_bandHotF = 0.0f, m_bandColdF = 0.0f;   ///< "climate a b": the band as shares of the width
     std::string m_talkMusic;                             ///< the piece while someone talks in a fight's level (Hale)
     std::vector<std::pair<std::string, std::string>> m_musicAfter;   ///< "musicafter flag piece": later in the story
+    std::vector<std::pair<std::string, float>>
+                m_foeVariants;                           ///< "foevariant netter 0.3": part 2's foot soldiers by share
     Vector3     m_skyColor = { -1, -1, -1 };             ///< a sky of one colour instead of a picture (x < 0: none)
     Vector3     m_windDir = { 0, 0, 0 };                 ///< where the wind blows to
     float       m_windStrength = 0.0f;                   ///< how hard it bends what flies (m/s²)
@@ -628,6 +644,36 @@ private:
      * @param[in,out] kit    the builders
      */
     void showPiece( int group, unsigned h, Vector3 at, DressKit &kit );
+    /**
+     * @brief A show piece of part 2's places (LevelDress2.cpp): a stranded boat, a sluice gate, a crystal cluster, a
+     *        mast with its bladder, a sulphur cone, a coil tower, a greenhouse, the ports' flags round a fountain.
+     * @param[in]     t    the place's theme
+     * @param[in]     h    a hash: which one
+     * @param[in]     at   where (on the floor)
+     * @param[in,out] kit  the builders
+     */
+    void showPiece2( ThemeE t, unsigned h, Vector3 at, DressKit &kit );
+    /**
+     * @brief A prop by a wall of part 2's places (LevelDress2.cpp).
+     * @param[in]     t     the place's theme
+     * @param[in]     r     the cell's row
+     * @param[in]     c     its column
+     * @param[in]     at    where (on the floor, before the wall)
+     * @param[in]     n     the wall's normal (into the room)
+     * @param[in]     turn  a little turn
+     * @param[in,out] kit   the builders
+     */
+    void wallProp2( ThemeE t, int r, int c, Vector3 at, Vector3 n, float turn, DressKit &kit );
+    /**
+     * @brief A waist-high counter of part 2's places (LevelDress2.cpp): a market counter, a workbench, a planter, a
+     *        stranded boat's hull, a rock, a case.
+     * @param[in]     t    the place's theme
+     * @param[in]     r    the cell's row
+     * @param[in]     c    its column
+     * @param[in]     mid  the cell's middle on the floor
+     * @param[in,out] kit  the builders
+     */
+    void counter2( ThemeE t, int r, int c, Vector3 mid, DressKit &kit );
 
     /**
      * @brief Plans the rooms' shapes before they are built: which outer corners of the walls are cut off, which inner

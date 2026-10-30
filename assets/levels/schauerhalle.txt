@@ -8,6 +8,9 @@
 #   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
 #   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
 
+floortex  hall dockplank
+walltex  hall hansebrick
+foevariant netter 0.3
 name     l3.name
 act      act.1
 intro    l3.intro
@@ -19,7 +22,7 @@ walls    7.0
 faction  security
 crowd    40
 riot     1
-bossvariant 2
+bossvariant 12
 bossname l3.boss
 area     3
 next     sund.txt
@@ -34,7 +37,7 @@ bossmusic boss_mob
 genrooms      10
 genside       3
 gensize       11 17 10 15
-gentheme      hall street hall works
+gentheme      hall kontor hall works
 genstarttheme street
 genarenatheme hall
 genarena      taxator

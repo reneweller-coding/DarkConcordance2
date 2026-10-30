@@ -6,19 +6,23 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+walltex  container hulkwall
+walltex  hold scrapplate
+floortex  yard scrapplate
+foevariant harpooner 0.25
 name     l17.name
 act      act.3
 intro    l17.intro
 gravity  2.2
 space    1
 vacuum   1
-sky      nebula
+sky      skyabwrack
 fog      0.0015 0.006 0.4 0.8
 fogcolor 0.002 0.002 0.003
 ambient  0.05 0.055 0.065 0.025 0.03 0.035
 walls    4.5
 dark     1
-faction  clearance
+faction  salvage
 bossvariant 4
 bossname l17.boss
 area     19

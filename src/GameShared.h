@@ -109,8 +109,33 @@ enum SurfE
     S_IONE,         ///< Malin's maintenance suit: grey-blue
     S_DRIFTER,      ///< a Treibender's skin over its bladders: leathery rose
     S_HIDE,         ///< a creature's leathery hide (the vertices' colour on it)
+    S_HARVEST,      ///< the harvest company's oilskin: yellow-green
+    S_UNBEDINGT,    ///< the Unconditionals' black
+    S_FOUNDERS,     ///< the founders' guard: verdigris
+    S_SALVAGE,      ///< the salvagers' patched yellow
+    S_DYKE,         ///< the Dyke Breaker: tar black, Hallig's turquoise
+    S_INSPECTOR,    ///< Inspector Oltmanns' frame: grey and gold
+    S_ARCHIVE,      ///< Fenja Roloff's archive frame: frost blue
     S_COUNT
 };
+
+/** @brief Part 2's foot soldiers: the variant numbers of the kinds they are made from (GameFoes3.cpp). */
+namespace v2
+{
+constexpr int Netter = 5;      ///< a gunner: throws nets
+constexpr int Pulser = 6;      ///< a gunner: the shutdown pulse
+constexpr int Harpooner = 7;   ///< a gunner: the harpoon on a line
+constexpr int Firebrand = 8;   ///< a gunner: bottles of fire
+constexpr int Cloak = 2;       ///< a baton man: cloaked
+constexpr int Roper = 3;       ///< a baton man: drops on a rope
+constexpr int Mirror = 1;      ///< a shield: throws shots back
+constexpr int Holder = 7;      ///< a drone: grips and carries off
+constexpr int Dyke = 9;        ///< a man in a frame: the Dyke Breaker
+constexpr int Jens = 10;       ///< Jens Brock in the shutdown exoskeleton
+constexpr int Oltmanns = 11;   ///< Inspector Oltmanns with the heavy shutdown device
+constexpr int Enforcer = 12;   ///< the militia's enforcer walker
+constexpr int Fenja = 13;      ///< Fenja Roloff's archive frame
+}   // namespace v2
 
 /** @brief A direction turned about the vertical by `a` radians (towards a larger yaw, yaw = atan2( x, z )). */
 inline Vector3 turnYaw( Vector3 v, float a )

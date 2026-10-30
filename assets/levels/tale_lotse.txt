@@ -15,7 +15,7 @@ fog      0.0025 0.009 0.5 0.9
 fogcolor 0.003 0.0035 0.005
 ambient  0.08 0.085 0.1 0.04 0.045 0.055
 walls    4.5
-sky      nebula
+sky      skysund
 faction  collegium
 area     0
 next     annabrock.txt

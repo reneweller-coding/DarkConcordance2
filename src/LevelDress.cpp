@@ -56,7 +56,14 @@ int dressOf( ThemeE t )
     case ThemeE::MOON:
     case ThemeE::SNOW: return OUTDOOR;
     case ThemeE::ALIEN: return ALIEN;
-    case ThemeE::PARK: return GARDEN;
+    case ThemeE::PARK:
+    case ThemeE::HULLGARDEN: return GARDEN;
+    case ThemeE::KONTOR: return STREET;
+    case ThemeE::MUDFLAT:
+    case ThemeE::CRYSTALWOOD:
+    case ThemeE::RAFT:
+    case ThemeE::SULPHUR:
+    case ThemeE::AURORA: return OUTDOOR;
     default: return INDUSTRIAL;
     }
 }
@@ -409,8 +416,12 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
             if ( abs( o.first - sp.first ) + abs( o.second - sp.second ) < 10 ) apart = false;
         if ( !apart ) continue;
         shown.push_back( sp );
-        showPiece( dressOf( theme( sp.first, sp.second ) ), hashCell( sp.first, sp.second, 232 ),
-                   { ( sp.second + 0.5f ) * CellSize, 0.0f, ( sp.first + 0.5f ) * CellSize }, kit );
+        ThemeE  th = theme( sp.first, sp.second );
+        Vector3 at = { ( sp.second + 0.5f ) * CellSize, 0.0f, ( sp.first + 0.5f ) * CellSize };
+        if ( th >= ThemeE::MUDFLAT )
+            showPiece2( th, hashCell( sp.first, sp.second, 232 ), at, kit );   // part 2's places their own
+        else
+            showPiece( dressOf( th ), hashCell( sp.first, sp.second, 232 ), at, kit );
         TraceLog( LOG_WARNING, "DRESS: show piece at %.1f,%.1f", ( sp.second + 0.5f ) * CellSize,
                   ( sp.first + 0.5f ) * CellSize );
     }

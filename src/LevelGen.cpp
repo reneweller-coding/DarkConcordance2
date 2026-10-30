@@ -690,6 +690,28 @@ private:
             for ( int k = m_rng.range( 1, 3 ); k > 0; --k ) block( r, anywhere( r, 2, 2 ), 'F' );
             return;
         }
+        if ( t == "mudflat" || t == "crystalwood" || t == "sulphur" || t == "aurora" || t == "raft" ||
+             t == "hullgarden" || t == "sluice" )
+        {
+            // Part 2's worlds: sandbanks and dyke stones on the mudflat; towers of glass; sulphur rock with its vents;
+            // black rock and instrument cases under the aurora; holes in the rafts' weave (the haze below); raised
+            // beds on the hulls; pump houses at the sluices. Their counters stand waist high (Level::counter2).
+            bool rocky = t == "mudflat" || t == "crystalwood" || t == "sulphur" || t == "aurora";
+            for ( int k = m_rng.range( 1, 3 ); k > 0; --k )
+                block( r, m_rng.chance( 0.5f ) ? anywhere( r, 2, 2 ) : anywhere( r, 1, m_rng.range( 2, 3 ) ),
+                       rocky || t == "sluice" ? '#' : '+' );
+            if ( big && m_rng.chance( 0.5f ) && t != "raft" )
+                block( r, anywhere( r, m_rng.range( 3, 4 ), m_rng.range( 3, 5 ) ), '1' );
+            if ( t == "raft" && big && m_rng.chance( 0.5f ) ) block( r, anywhere( r, 2, m_rng.range( 2, 3 ) ), '~' );
+            if ( t == "sulphur" )
+                for ( int k = m_rng.range( 1, 2 ); k > 0; --k )
+                {
+                    Rect v = anywhere( r, 1, 1 );
+                    if ( m_g[v.m_r0][v.m_c0] == '.' ) m_g[v.m_r0][v.m_c0] = 'V';
+                }
+            for ( int k = m_rng.range( 0, 2 ); k > 0; --k ) block( r, anywhere( r, 1, m_rng.range( 1, 2 ) ), '+' );
+            return;
+        }
         if ( t == "ice" || t == "dusk" || t == "snow" || t == "moon" )
         {
             // Out in the open: ridges of pressure ice, boulders, black rock; mounds one can stand on.
@@ -755,7 +777,7 @@ private:
         {
             for ( int k = m_rng.range( 2, 4 ); k > 0; --k ) block( r, anywhere( r, 2, m_rng.range( 2, 3 ) ), 'F' );
         }
-        else if ( t == "street" )
+        else if ( t == "street" || t == "kontor" )
         {
             // Market stalls in rows (waist high: one shoots over them), a few against the walls.
             for ( int y = r.m_r0 + 3; y <= r.m_r1 - 3; y += 4 )

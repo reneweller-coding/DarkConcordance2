@@ -23,6 +23,7 @@ next     annabrock.txt
 gate     bossdead
 ambience dusk
 music    erz_malin
+sky      skymalin
 bossmusic boss_h
 floortex dusk crystalfield
 
@@ -35,7 +36,7 @@ genstarttheme works
 genarenatheme works
 genarena      guardian
 genguard      ^
-natives       crystal
+natives       prism crystal
 genpack       ^^      1.6
 genpack       11      1.6
 genpack       ***     1

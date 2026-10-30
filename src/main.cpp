@@ -100,7 +100,7 @@ struct Options
     bool                     m_choose = false;    ///< tests: open the hero's choice after the prologue (--menutest)
     bool                     m_parade = false;    ///< with --shot: people walking and running to and fro (gaits)
     std::string              m_hunt;              ///< with --shot: these enemies come at an untouchable hero
-    int                      m_creatures = -1;    ///< with --shot: the creatures in front of the hero (page 0 or 1)
+    int                      m_creatures = -1;    ///< with --shot: the creatures in front of the hero (page 0, 1 or 2)
     int                      m_figures = -1;   ///< with --shot: figures in their poses in front of the hero (page 0, 1)
     std::string              m_pad;   ///< keys, xbox, ps, deck: the buttons shown in the texts (else the device used)
     int                      m_cycle = 0;          ///< tests: a new game+'s cycle

@@ -6,6 +6,10 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  clinic pearlfloor
+floortex  park giftgarden
+sky      skygift
+foevariant holder 0.5
 name     l10.name
 bossname l10.boss
 act      act.2

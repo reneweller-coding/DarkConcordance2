@@ -265,3 +265,6 @@ speaker.vorarbeiter  = Harvest company captain
 speaker.worker       = Docker
 speaker.kind         = Child
 speaker.editor = Disguised drones
+hud.net      = Netted
+hud.shutdown = Shut down
+hud.grip     = Gripped

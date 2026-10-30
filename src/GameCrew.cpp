@@ -680,6 +680,15 @@ void Game::poseCrew( std::vector<Drawable> &out )
         if ( f.m_elite ) visor = { 4.5f, 3.2f, 0.6f, 0.0f };
         if ( f.m_kind == FoeE::TAXATOR && f.m_state == FoeStateE::LEAP ) visor = { 9.0f, 0.4f, 0.2f, 0.0f };
         visor = Vector4Add( visor, { 4.0f * f.m_flash, 4.0f * f.m_flash, 4.0f * f.m_flash, 0.0f } );
+        if ( f.m_kind == FoeE::BATON && f.m_variant == v2::Cloak && f.m_stage == 0 )
+        {
+            // Cloaked: now and then a glassy outline, otherwise only the shimmer (its particles).
+            if ( fmodf( m_time * 0.8f + f.m_id * 0.37f, 1.0f ) > 0.1f ) continue;
+            std::vector<Drawable> ghost;
+            foeFigure( f ).pose( p, { 0.3f, 0.6f, 1.2f, 0.0f }, ghost );
+            for ( Drawable &d : ghost ) d.m_surface = S_ICE, out.push_back( d );
+            continue;
+        }
         foeFigure( f ).pose( p, visor, out );
     }
 }

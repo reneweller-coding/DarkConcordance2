@@ -6,6 +6,10 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  hall inspectionfloor
+walltex  clinic inspection
+walltex  hall inspection
+foevariant pulser 0.3
 name     l19.name
 act      act.4
 intro    l19.intro
@@ -15,7 +19,7 @@ fogcolor 0.004 0.004 0.005
 ambient  0.1 0.1 0.11 0.05 0.05 0.055
 walls    5.0
 faction  citizen
-bossvariant 3
+bossvariant 11
 bossname l19.boss
 area     22
 arches   3

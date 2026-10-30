@@ -69,6 +69,14 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         { "furnace", "slag", "scorched" },
         { "server", "serverwall", "serverfloor" },
         { "net", "netwall", "netgrid" },
+        { "mudflat", "dykestone", "mudflat" },
+        { "sluice", "sluicewood", "tarplank" },
+        { "crystalwood", "glasscliff", "crystalfield" },
+        { "raft", "bladder", "raftweave" },
+        { "sulphur", "sulphurrock", "sulphur" },
+        { "aurora", "magnethut", "blackglass" },
+        { "hullgarden", "gardenhull", "soilbed" },
+        { "kontor", "kontor", "harbourstone" },
     };
     std::string dir = m_assets + "/textures/";
     auto        surface = [&]( const std::string &name ) -> int
@@ -135,6 +143,15 @@ struct SharedTexture
 };
 std::map<std::string, SharedTexture> SharedTextures;   ///< by path (they outlive each Game: one per level)
 int                                  LoadRound = 0;    ///< counts the loads
+
+/** @brief A lob's colours by Blob::m_kind: molten metal, sulphur, a bottle of fire, spores. */
+const Color BlobCore[4] = {
+    { 255, 220, 150, 255 }, { 255, 245, 140, 255 }, { 255, 210, 120, 255 }, { 220, 240, 180, 255 }
+};
+const Color BlobHalo[4] = { { 255, 120, 40, 120 }, { 230, 210, 40, 120 }, { 255, 110, 30, 140 }, { 150, 210, 90, 90 } };
+const Color BlobTrail[4] = {
+    { 255, 150, 60, 255 }, { 240, 220, 70, 255 }, { 255, 130, 40, 255 }, { 170, 210, 110, 160 }
+};
 
 }   // namespace
 
@@ -308,7 +325,7 @@ void Game::loadSurfaces( Gfx &gfx, const std::string &assets )
     tile( S_TAXATOR, "armor", 1.6f, { 1.2f, 1.0f, 1.5f, 0.0f }, 0.15f, { 182, 138, 58, 255 } );
     tile( S_CONCESSION, "armor", 1.6f, { 1.0f, 1.0f, 1.5f, 0.0f }, 0.15f, { 210, 200, 186, 255 } );
     tile( S_CLEARANCE, "armor", 1.6f, { 0.9f, 1.0f, 1.5f, 0.0f }, 0.15f, { 96, 100, 74, 255 } );
-    tile( S_SECURITY, "armor", 1.6f, { 0.8f, 1.0f, 1.5f, 0.0f }, 0.15f, { 34, 36, 42, 255 } );
+    tile( S_SECURITY, "armor", 1.6f, { 0.8f, 1.0f, 1.5f, 0.0f }, 0.15f, { 64, 76, 96, 255 } );   // the militia
     tile( S_ICE, "rock", 0.25f, { 0.6f, 0.0f, 1.0f, 0.0f }, 0.6f, { 196, 222, 240, 255 } );
     tile( S_SNOW, "rock", 0.25f, { 0.9f, 0.0f, 1.0f, 0.0f }, 0.5f, { 232, 236, 244, 255 } );
     tile( S_COLLEGIUM, "armor", 1.6f, { 0.7f, 1.0f, 1.5f, 0.0f }, 0.15f, { 188, 192, 198, 255 } );
@@ -320,6 +337,13 @@ void Game::loadSurfaces( Gfx &gfx, const std::string &assets )
     tile( S_IONE, "armor", 1.6f, { 0.7f, 1.0f, 1.5f, 0.0f }, 0.15f, { 92, 118, 138, 255 } );
     tile( S_DRIFTER, "fabric", 0.8f, { 0.8f, 0.0f, 1.0f, 0.0f }, 0.35f, { 214, 128, 124, 255 } );
     tile( S_HIDE, "rock", 0.9f, { 0.9f, 0.0f, 1.0f, 0.0f }, 0.3f, { 226, 186, 150, 255 } );
+    tile( S_HARVEST, "fabric", 1.6f, { 0.7f, 0.0f, 1.2f, 0.0f }, 0.35f, { 150, 156, 64, 255 } );
+    tile( S_UNBEDINGT, "armor", 1.6f, { 0.8f, 1.0f, 1.5f, 0.0f }, 0.15f, { 30, 30, 33, 255 } );
+    tile( S_FOUNDERS, "armor", 1.6f, { 0.9f, 1.0f, 1.5f, 0.0f }, 0.15f, { 66, 124, 104, 255 } );
+    tile( S_SALVAGE, "armor", 1.6f, { 1.1f, 1.0f, 1.5f, 0.0f }, 0.15f, { 168, 132, 46, 255 } );
+    tile( S_DYKE, "armor", 1.6f, { 1.0f, 1.0f, 1.5f, 0.0f }, 0.15f, { 36, 92, 96, 255 } );
+    tile( S_INSPECTOR, "armor", 1.6f, { 1.0f, 1.0f, 1.5f, 0.0f }, 0.15f, { 132, 124, 104, 255 } );
+    tile( S_ARCHIVE, "armor", 1.6f, { 0.7f, 1.0f, 1.5f, 0.0f }, 0.15f, { 150, 186, 214, 255 } );
 }
 
 bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, bool sound )
@@ -406,6 +430,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     m_welder.build( S_RUST, S_METAL, S_GLOW, true );
     buildFoes();
     buildFoes2();
+    buildFoes3();
 
     MeshBuilder chunk;
     chunk.box( MatrixIdentity(), { 0.07f, 0.04f, 0.09f } );
@@ -636,6 +661,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     // The places' own creatures (the generator's digits), the leaders' escorts.
     buildFamilies();
     spawnNatives();
+    foeVariants();
     assignEscorts();
     loadSkins( gfx );
     bodyFigures();
@@ -924,7 +950,8 @@ float Game::runSpeed() const
 {
     return ( m_heroKind == HeroE::HEDDA ? HeddaSpeed : ( m_heroKind == HeroE::LOTSE ? RunSpeed * 1.15f : RunSpeed ) ) *
            ( m_haste > 0.0f ? 1.35f : 1.0f ) * Clamp( 1.0f + stat( StatE::SPEED ) / 100.0f, 0.7f, 1.5f ) *
-           ( m_inWater ? 0.55f : 1.0f ) * ( m_chill > 0.0f ? 0.6f : 1.0f );
+           ( m_inWater ? 0.55f : 1.0f ) * ( m_chill > 0.0f ? 0.6f : 1.0f ) * ( m_netted > 0.0f ? 0.3f : 1.0f ) *
+           ( m_gripped > 0.0f ? 0.35f : 1.0f );
 }
 
 float Game::foeRadius( const Foe &f ) const
@@ -1312,8 +1339,19 @@ void Game::hurtFoe( Foe &f, float amount, Vector3 dir, DamageE kind )
     amount *= damageScale( f, kind, dir );
     Vector3 face = { sinf( f.m_yaw ), 0.0f, cosf( f.m_yaw ) };
     bool guided = m_heroKind == HeroE::KASIMIR && m_overcharge > 0.0f;   // guided rounds curve round a shield
-    if ( f.m_kind == FoeE::SHIELD && f.m_swingT < 0.0f && f.m_stun <= 0.0f && !guided &&
-         -( face.x * dir.x + face.z * dir.z ) > 0.4f )
+    if ( f.m_kind == FoeE::BATON && f.m_variant == v2::Cloak ) f.m_stage = 1, f.m_crouch = fmaxf( f.m_crouch, 4.0f );
+    bool front = -( face.x * dir.x + face.z * dir.z ) > 0.4f;
+    if ( f.m_kind == FoeE::SHIELD && f.m_variant == v2::Mirror && f.m_stun <= 0.0f && !guided && front &&
+         Vector3Distance( f.m_pos, m_pos ) > 3.5f )
+    {
+        // The mirror: a shot from afar goes back where it came from.
+        Vector3 from = Vector3Add( f.m_pos, Vector3Add( Vector3Scale( face, 0.6f ), { 0.0f, 1.2f, 0.0f } ) );
+        enemyShot( from, Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ), 26.0f, fminf( 18.0f, amount * 0.5f ), 0, 0.6f );
+        callout( f, "callout.mirror", { 220, 235, 255, 255 } );
+        fire( "mirrorshield" );
+        amount *= 0.05f;
+    }
+    else if ( f.m_kind == FoeE::SHIELD && f.m_swingT < 0.0f && f.m_stun <= 0.0f && !guided && front )
     {
         // On the shield: sparks, a clang, little gets through (the ram hammer gets more through than slugs).
         amount *= m_heroKind == HeroE::HEDDA ? 0.5f : 0.25f;
@@ -1391,7 +1429,7 @@ Game::Target Game::findTarget( Vector3 from, Vector3 dir, float cone ) const
         }
     };
     for ( int i = 0; i < (int)m_foes.size(); ++i )
-        if ( m_foes[i].m_alive && !m_foes[i].m_hidden ) consider( { 0, i, {} } );
+        if ( m_foes[i].m_alive && !m_foes[i].m_hidden && !unseen( m_foes[i] ) ) consider( { 0, i, {} } );
     if ( m_pressActive && !m_pressDead && !m_pressDying )
     {
         if ( m_tank[0] > 0.0f ) consider( { 1, 0, {} } );
@@ -2141,7 +2179,8 @@ void Game::updateFoes( float dt )
         Vector3 want = { 0, 0, 0 };
         float   faceYaw = f.m_yaw;
         bool    chase = f.m_awake && !m_dead && !m_finished && m_scene == 0 && !stunned;
-        bool    drone = f.m_kind == FoeE::DRONE || ( f.m_kind == FoeE::GUNNER && f.m_variant == 4 && f.m_stage == 0 );
+        bool    drone =
+            f.m_kind == FoeE::DRONE || ( f.m_kind == FoeE::GUNNER && f.m_variant == 4 && f.m_stage == 0 ) || flier( f );
         if ( f.m_hacked > 0.0f )
         {
             // Taken over by Malin's swarm: it goes for its own instead (updateHacked fires for it).
@@ -2689,15 +2728,29 @@ void Game::updateEffects( float dt )
         bool    done = b.m_life <= 0.0f;
         if ( !done && Vector3Distance( b.m_pos, Vector3Add( m_pos, { 0, 1.0f, 0 } ) ) < 0.75f && !m_dead )
         {
-            hurtHero( 14.0f, { b.m_vel.x * 0.15f, 0.5f, b.m_vel.z * 0.15f }, Vector3Subtract( b.m_pos, b.m_vel ) );
+            hurtHero( b.m_hurt, { b.m_vel.x * 0.15f, 0.5f, b.m_vel.z * 0.15f }, Vector3Subtract( b.m_pos, b.m_vel ) );
+            if ( b.m_kind == 1 || b.m_kind == 3 ) m_corrode = fmaxf( m_corrode, 2.5f );
+            if ( b.m_kind == 2 ) m_scorch = fmaxf( m_scorch, 2.0f ), m_scorchDps = fmaxf( m_scorchDps, 6.0f );
+            blobLands( b, { m_pos.x, m_pos.y + 0.05f, m_pos.z } );
             done = true;
         }
         if ( !done && m_level.raycast( prev, b.m_pos, hit, n ) )
         {
-            sparks( hit, n, 14, { 255, 140, 50, 255 }, 2.0f );
-            m_flashes.push_back(
-                { Vector3Add( hit, Vector3Scale( n, 0.3f ) ), { 14.0f, 6.0f, 1.5f }, 4.0f, 0.4f, 0.4f } );
-            m_audio.play( SfxE::SIZZLE, hit, m_camTarget, 0.5f );
+            if ( b.m_kind == 0 )
+            {
+                sparks( hit, n, 14, { 255, 140, 50, 255 }, 2.0f );
+                m_flashes.push_back(
+                    { Vector3Add( hit, Vector3Scale( n, 0.3f ) ), { 14.0f, 6.0f, 1.5f }, 4.0f, 0.4f, 0.4f } );
+                m_audio.play( SfxE::SIZZLE, hit, m_camTarget, 0.5f );
+            }
+            else
+            {
+                // Against a wall it runs down to the floor at its foot.
+                Vector3 at = Vector3Add( hit, Vector3Scale( { n.x, 0.0f, n.z }, 0.4f ) );
+                float   floor = groundAt( at );
+                if ( floor > -100.0f && floor <= hit.y + 0.1f ) at.y = floor;
+                blobLands( b, at );
+            }
             done = true;
         }
         if ( rnd() < dt * 30.0f )
@@ -2706,8 +2759,8 @@ void Game::updateEffects( float dt )
                                      0.4f,
                                      0.4f,
                                      0.03f,
-                                     { 255, 150, 60, 255 },
-                                     3 } );
+                                     BlobTrail[std::clamp( b.m_kind, 0, 3 )],
+                                     b.m_kind == 3 ? 1 : 3 } );
         if ( done )
         {
             m_blobs[i] = m_blobs.back();
@@ -3467,13 +3520,17 @@ void Game::update( float dt, const GameInput &inRaw )
     updateRides( dt );
     updateHerds( dt );
     updateCharges( dt );
+    // Shut down by a pulse: no skill answers (the dodge still does).
+    if ( m_shutdown > 0.0f ) in.m_special = in.m_skill2 = in.m_skill3 = false;
     useSkills( dt, in );
     updateHero( dt, in );
     updateBoreHoles();
+    updateRopers();
     updateFoes( dt * m_foeTempo );
     updateAnomalies( dt );
     updateHazards( dt );
     updateAilments( dt );
+    updateHeroBinds( dt );
     updateSwarm( dt );
     updateTale( dt );
     updateGear( dt );
@@ -3641,6 +3698,8 @@ Lighting Game::lighting() const
                          s.m_kind == 1   ? Vector3{ 4.0f, 1.6f, 8.0f }
                          : s.m_kind == 2 ? Vector3{ 3.0f, 5.0f, 8.0f }
                          : s.m_kind == 3 ? Vector3{ 2.0f, 7.0f, 1.2f }
+                         : s.m_kind == 7 ? Vector3{ 2.0f, 8.0f, 5.0f }
+                         : s.m_kind == 9 ? Vector3{ 2.0f, 4.0f, 12.0f }
                                          : Vector3{ 8.0f, 2.0f, 0.6f },
                          1.0f } );
     for ( const Bolt &b : m_bolts ) all.push_back( { b.m_pos, 3.0f, { 9.0f, 4.0f, 1.0f }, 1.0f } );
@@ -3662,7 +3721,8 @@ Lighting Game::lighting() const
                          c.m_active ? Vector3{ 2.0f, 9.0f, 4.0f } : Vector3{ 0.3f, 1.5f, 0.6f }, 0.6f } );
     for ( const Flash &f : m_flashes )
         all.push_back( { f.m_pos, f.m_radius, Vector3Scale( f.m_color, f.m_life / f.m_max ), 1.0f } );
-    for ( const Blob &b : m_blobs ) all.push_back( { b.m_pos, 4.0f, { 12.0f, 5.0f, 1.2f }, 1.0f } );
+    for ( const Blob &b : m_blobs )
+        if ( b.m_kind != 3 ) all.push_back( { b.m_pos, 4.0f, { 12.0f, b.m_kind == 1 ? 10.0f : 5.0f, 1.2f }, 1.0f } );
     for ( const Foe &f : m_foes )
         if ( f.m_alive && f.m_torch > 0.05f )
             all.push_back( { Vector3Add( f.m_pos, { sinf( f.m_yaw ) * 1.4f, 0.8f, cosf( f.m_yaw ) * 1.4f } ), 4.0f,
@@ -3804,8 +3864,10 @@ void Game::drawParticles( Gfx &gfx )
     }
     for ( const Blob &b : m_blobs )
     {
-        billboard( b.m_pos, 0.12f, { 255, 220, 150, 255 } );
-        billboard( b.m_pos, 0.35f, { 255, 120, 40, 120 } );
+        // Molten metal and fire burn orange, sulphur yellow, spores a pale green.
+        int k = std::clamp( b.m_kind, 0, 3 );
+        billboard( b.m_pos, 0.12f, BlobCore[k] );
+        billboard( b.m_pos, 0.35f, BlobHalo[k] );
     }
     // Hedda's blast bolts, the carbines' bolts, and the laser of a carbine taking aim.
     for ( const Bolt &b : m_bolts )
@@ -3844,17 +3906,23 @@ void Game::drawParticles( Gfx &gfx )
     for ( const Shot &s : m_shotsInFlight )
     {
         // A creature's shot in its own colour: shards violet, frost white-blue, acid green, a torpedo amber, webs
-        // white, memories pale.
-        const Color core[7] = { { 255, 235, 200, 255 }, { 230, 200, 255, 255 }, { 230, 245, 255, 255 },
-                                { 210, 255, 170, 255 }, { 255, 230, 150, 255 }, { 245, 245, 250, 255 },
-                                { 220, 235, 255, 255 } };
-        const Color halo[7] = { { 255, 90, 40, 130 },  { 170, 90, 255, 140 }, { 120, 190, 255, 140 },
-                                { 90, 220, 60, 140 },  { 255, 150, 40, 150 }, { 200, 220, 255, 110 },
-                                { 120, 170, 255, 120 } };
-        int         k = std::clamp( s.m_kind, 0, 6 );
+        // white, memories pale, an aurora spark green.
+        // Part 2's: a net pale, a shutdown pulse a big blue ball, a harpoon steel on its line.
+        const Color core[11] = { { 255, 235, 200, 255 }, { 230, 200, 255, 255 }, { 230, 245, 255, 255 },
+                                 { 210, 255, 170, 255 }, { 255, 230, 150, 255 }, { 245, 245, 250, 255 },
+                                 { 220, 235, 255, 255 }, { 220, 255, 235, 255 }, { 235, 230, 215, 255 },
+                                 { 200, 225, 255, 255 }, { 210, 215, 225, 255 } };
+        const Color halo[11] = { { 255, 90, 40, 130 },   { 170, 90, 255, 140 },  { 120, 190, 255, 140 },
+                                 { 90, 220, 60, 140 },   { 255, 150, 40, 150 },  { 200, 220, 255, 110 },
+                                 { 120, 170, 255, 120 }, { 100, 255, 190, 150 }, { 200, 190, 160, 90 },
+                                 { 80, 140, 255, 170 },  { 150, 160, 180, 80 } };
+        int         k = std::clamp( s.m_kind, 0, 10 );
         Vector3     tail = Vector3Subtract( s.m_pos, Vector3Scale( s.m_vel, k == 4 ? 0.12f : 0.045f ) );
-        streak( s.m_pos, tail, k == 4 ? 0.07f : 0.03f, core[k] );
-        streak( s.m_pos, tail, k == 4 ? 0.2f : 0.1f, halo[k] );
+        float       wide = k == 4 ? 0.07f : ( k == 8 ? 0.12f : ( k == 9 ? 0.09f : 0.03f ) );
+        streak( s.m_pos, tail, wide, core[k] );
+        streak( s.m_pos, tail, wide * 3.0f, halo[k] );
+        if ( k == 9 ) billboard( s.m_pos, 0.45f, { 90, 150, 255, 150 } );
+        if ( k == 10 ) streak( s.m_pos, s.m_from, 0.008f, { 120, 110, 100, 200 } );   // the line
     }
     for ( const Foe &f : m_foes )
     {
@@ -3866,6 +3934,62 @@ void Game::drawParticles( Gfx &gfx )
         unsigned char a = (unsigned char)( 200 * f.m_aim );
         streak( to, from, 0.012f, { 255, 40, 30, a } );
         billboard( to, 0.06f + 0.06f * f.m_aim, { 255, 60, 40, a } );
+    }
+    for ( const Foe &f : m_foes )
+    {
+        if ( !f.m_alive || f.m_hidden ) continue;
+        Vector3 ahead = { sinf( f.m_yaw ), 0.0f, cosf( f.m_yaw ) };
+        Vector3 muzzle = Vector3Add( f.m_pos, { ahead.x * 0.7f, 1.35f, ahead.z * 0.7f } );
+        if ( f.m_kind == FoeE::DRONE && f.m_variant == v2::Holder && f.m_stage == 1 )
+            for ( int i = 0; i < 4; ++i )
+            {
+                float a = PI * 0.25f + i * PI * 0.5f + m_time;
+                streak( Vector3Add( f.m_pos, { cosf( a ) * 0.3f, -0.6f, sinf( a ) * 0.3f } ),
+                        Vector3Add( m_pos, { cosf( a ) * 0.35f, 1.3f, sinf( a ) * 0.35f } ), 0.015f,
+                        { 150, 200, 255, 180 } );
+            }
+        if ( f.m_kind == FoeE::BATON && f.m_variant == v2::Roper && f.m_stage == 1 )
+            streak( Vector3Add( f.m_pos, { 0.0f, 1.9f, 0.0f } ), Vector3Add( f.m_home, { 0.0f, 9.0f, 0.0f } ), 0.02f,
+                    { 140, 120, 90, 255 } );
+        if ( f.m_kind == FoeE::GUNNER && f.m_variant == v2::Pulser && f.m_torch > 0.0f )
+        {
+            unsigned char a = (unsigned char)( 120 + 120 * f.m_torch );
+            billboard( muzzle, 0.15f + 0.35f * f.m_torch, { 90, 150, 255, a } );
+            billboard( muzzle, 0.05f + 0.1f * f.m_torch, { 230, 240, 255, a } );
+        }
+        if ( f.m_kind == FoeE::GUNNER && f.m_variant == v2::Harpooner && f.m_torch > 0.0f )
+        {
+            Vector3 to = Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } );
+            Vector3 hit, n;
+            if ( m_level.raycast( muzzle, to, hit, n ) ) to = hit;
+            streak( to, muzzle, 0.01f, { 255, 200, 60, (unsigned char)( 200 * f.m_torch ) } );
+        }
+    }
+    // The rings out over the floor: a shutdown pulse blue, a surge of water blue-green.
+    for ( const Ring &r : m_rings )
+    {
+        unsigned char a = (unsigned char)( 220 * ( 1.0f - r.m_r / r.m_max ) );
+        Color         c = r.m_kind == 0 ? Color{ 110, 160, 255, a } : Color{ 120, 220, 210, a };
+        int           n = 24 + (int)( r.m_r * 6.0f );
+        for ( int i = 0; i < n; ++i )
+        {
+            float t = i * 2.0f * PI / n;
+            billboard( { r.m_at.x + cosf( t ) * r.m_r, r.m_at.y + 0.25f, r.m_at.z + sinf( t ) * r.m_r }, 0.18f, c );
+        }
+    }
+    // A glass moth gathering light: a thin line where it will burn.
+    for ( const Foe &f : m_foes )
+    {
+        if ( !f.m_alive || f.m_hidden || f.m_kind != FoeE::CREATURE || f.m_state != FoeStateE::WINDUP ||
+             f.m_torch <= 0.02f || !prismLine( f ) )
+            continue;
+        Vector3 from = Vector3Add( f.m_pos, { 0.0f, creatureHeight( f ), 0.0f } );
+        Vector3 to = Vector3Add( from, Vector3Scale( Vector3Normalize( Vector3Subtract( f.m_rush, from ) ), 18.0f ) );
+        Vector3 hit, n;
+        if ( m_level.raycast( from, to, hit, n ) ) to = hit;
+        unsigned char a = (unsigned char)( 160 * f.m_torch );
+        streak( to, from, 0.01f + 0.02f * f.m_torch, { 255, 245, 200, a } );
+        billboard( to, 0.08f + 0.1f * f.m_torch, { 255, 230, 160, a } );
     }
     rlEnd();
     rlSetTexture( 0 );
@@ -3891,6 +4015,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     poseGear( m_dynamic );
     poseFoes( m_dynamic );
     poseVariants( m_dynamic );
+    poseFoes3( m_dynamic );
     poseCreatures( m_dynamic );
     poseHazards( m_dynamic );
     poseWorld( m_dynamic );

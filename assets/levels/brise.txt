@@ -6,6 +6,10 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  deck airdeck
+walltex  deck harvestplate
+sky      skybrise
+foevariant harpooner 0.3
 name     l8.name
 bossname l8.boss
 act      act.2
@@ -21,7 +25,7 @@ walls    5.0
 sundir   -0.3 -0.6 0.7
 suncolor 2.5 1.9 1.5
 wind     270 3.0 24
-faction  clearance
+faction  harvest
 rafts    4
 winches  5
 area     9
@@ -35,14 +39,14 @@ bossmusic boss_machine
 genrooms      16
 genside       4
 gensize       10 16 9 14
-gentheme      deck deck park
-genoutdoor    deck park
+gentheme      raft deck raft
+genoutdoor    raft deck
 genstarttheme deck
 genarenatheme deck
 genarena      bell
 genvoid       1
 genhover      {  0.8
-natives       phantom vine
+natives       skyray phantom
 genpack       ETT     1.6
 genpack       %T      1
 genpack       ^^^     1.4

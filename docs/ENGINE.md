@@ -443,8 +443,8 @@ the hero. The guards, the heavies, the drones and the bosses keep their own ways
 
 The weapon's kind is in its description; the enemy one aims at shows its name and what it is weak to, tough
 against or immune to; a hit on a weakness calls it out. Burning ground, acid and frost hurt, eat at the armour or
-slow the hero (shown under the stock line). `--creatures 0|1` with `--shot` lines them all up
-(`--level ../../tools/creatures.txt`, a plain hall for that).
+slow the hero (shown under the stock line). `--creatures 0|1|2` with `--shot` lines them all up (the third row is
+part 2's; `--level ../../tools/creatures.txt`, a plain hall for that).
 
 ## Items, levels, skills
 
@@ -948,6 +948,56 @@ beams along the row or column through the enemy with the most others in it (with
 never along the hero's own (`mirrorCut`). The autopilot (`autoWork`) goes to a winch, a charge or a mirror within
 12 m on its floor when no foe is awake within 10 m. `below clouds`: the herds of Treibende hang in the
 haze below the decks over the abyss (they used to hang at the camera's height and could hide the hero). A stall in an autopilot run logs the level's seed and the boss (`--seed` repeats the map).
+
+
+**The second expansion** (29.10.2026). Six creature families of part 2's worlds (GameFamilies.cpp; `natives`): `mudworm`
+(Hallig: a mound under the mud that nothing reaches runs at the hero, the worm comes up beside them, bites and whips two
+or three times and goes down again; the grown ones drag the hero in; arch BURROW), `prism` (Tamar, Malin's tale: a glass
+moth whose beam shows as a line for 0.9 s and then burns along it), `skyray` (Brise: circles 3.4 m over the hero, marks
+its dive with a shadow, swoops through and climbs; it flies as a drone does; arch SWOOP), `brimstone` (Lohe: hops, lobs
+sulphur that leaves corroding pools), `wisp` (Skerra: sparks within 8 m of each other are joined by an arc that hurts
+whoever crosses it; slow green orbs; a shock ring when one goes out), `puffball` (the founders' fleet, Brandt: rooted;
+puffs a corroding cloud of spores when the hero comes within 3 m, lobs spores from afar, bursts). Lobs are `Blob`s with
+a kind (molten metal, sulphur, a bottle of fire, spores) that leave their ground where they come down. Eight foot
+soldiers (GameFoes3.cpp), made from the soldiers a level already has by `foevariant <name> <share>`: `holder` (a
+Collegium drone that grips the hero from above and carries them back where it came from; a dodge or a quarter of its
+health shot off frees them; it hurts nobody), `cloak` (unseen but a shimmer until 5 m or a hit, passed over by the aim;
+its first blow out of the cloak hits twice), `mirrorshield` (shots from the front and from afar go back where they came
+from), `netter` (a weighted net: the hero at 30 % speed for 2.2 s, a dodge tears it sooner), `pulser` (a blue ring
+charges 1.2 s, then a slow pulse: the hero's skills dark for 4 s), `harpooner` (aims 0.8 s, then a harpoon on a line
+pulls the hero in), `firebrand` (bottles of fire), `roper` (waits 7 m up out of sight and drops when the hero comes
+within 7 m, the landing a blow all round). The factions `harvest`, `unbedingt`, `founders` and `salvage` have their
+colours; `security` is now the militia's blue-grey. Five bosses in their own frames (`bossvariant 9..13`): the Dyke
+Breaker (its stomp sends a surge of water that throws the hero out; calls net throwers, then mud worms), Jens Brock (a
+shutdown ring at each stage), Inspector Oltmanns (rings that shut the skills every 9 s, fewer as he weakens), the
+militia's enforcer walker (nets from its cannon), Fenja Roloff (her stomp leaves frost; calls holding drones, then frost
+cores). A ring runs out over the floor and catches who stands on the ground where it passes (a jump or a dodge clears
+it). Eight room themes with their own props by the walls, waist-high counters and show pieces (LevelDress2.cpp), the
+rest of their dressing from a kin of part 1's: `mudflat` (beacon poles, mussel beds by glowing tidal pools, groynes; a
+stranded cutter, a beacon tower), `sluice` (sluice wheels, turquoise pump housings; a sluice gate), `crystalwood`
+(towers of glass in both suns' colours; a cluster as tall as a house), `raft` (gas bladders on their lines, rope and
+harvest hooks; a mast with its bladder), `sulphur` (smoking vents, sulphur needles, vents that hurt in the generated
+rooms; a sulphur cone), `aurora` (magnetic masts with glowing coils, shielded boxes; a coil tower), `hullgarden` (trees
+in verdigris tubs, brass lamps, raised beds; a greenhouse dome), `kontor` (merchant fronts with bulbs and pennants as a
+street's, painted containers, barrels, flag poles, market counters; the fourteen ports' flags round a fountain). Their
+walls and floors by theme in `Game::themeSurfaces` (dyke stone and mudflat, tarred timber and planks, glass cliff and
+crystal field, bladder and raft weave, sulphur rock and sulphur, instrument hut and black glass, garden hull and earth
+beds, merchant house and harbour stone; the common ones until they are painted), and the places that had none their own
+by `walltex`/`floortex` (the archive's brass drawers, Kehr's ring ice and plates, the Prüfstelle's inspection tiles, the
+Saatstelle's comet crust, the Depths' keel rust, the breakers' scrap plate, the warship's white, the Mill's earth).
+
+
+**Second round** (30.10.2026, the user: few materials for places this different): every world its own sky (`sky`: a 16:9
+picture the sky shader lays round the scene, seen mostly where the camera looks down past the floors; Hallig's tidal sea
+under its moon, Tamar's crystal plain under two suns, Brise's cloud sea, Lohe's gas giant, Skerra's aurora, Kehr's ice
+ring, the Saatstelle's comet, Brandt's copper forest, the Gift's pearl sky, the founders' fleet, the breakers' field,
+the Mill's melting sun, Malin's ice moon, Sund's harbour ring; only the freighter and the warship keep part 1's nebula),
+25 more walls and floors given to the places' other themes by `walltex`/`floortex` (stilt steel and wet sand, sandstone
+and survey decks, airship decking and the slaughter ship's plates, lava crust and mine plates, frost ferns and station
+panels, founders' brass and rope planks, violet bark and the company's floor, ring snow, lawn and pearl tiles, lab white
+and comet ice, the archive's grating, the inspection floor, hulks, the Mill's plates, warehouse brick and dock planks)
+with two variants each, and decals of the new worlds in their own groups (`tidal`, `crystal`, `raftdeck`,
+`sulphurfields`, `auroranight`, `founders`, `hanse`).
 
 ## Credits and licences
 

@@ -1,12 +1,19 @@
 # made by tools/make_dress.py: group <name> <themes...>
 # decal <name> <floor|wall> <width m> <height m> <centre height m> <roughness> <glow> <a|m: alpha or multiply> <r> <g> <b> <groups...>
-group industrial service exchanger shaft works cargo gangway deck station hold yard furnace container prison hull
-group street street bar
+group industrial service exchanger shaft works cargo gangway deck station hold yard furnace container prison hull sluice
+group street street bar kontor
 group clean bridge vault pods clinic server hall cryo net
 group cold coldstore ice snow cryo
-group outdoor dusk arena moon snow
+group outdoor dusk arena moon snow mudflat crystalwood raft sulphur aurora
 group alien alien
-group garden park
+group garden park hullgarden
+group tidal mudflat sluice
+group crystal crystalwood
+group raftdeck raft
+group sulphurfields sulphur
+group auroranight aurora
+group founders hullgarden
+group hanse kontor street
 decal oil_1 floor 1.60 1.60 1.60 0.25 0.0 m 0.10 0.02 0.00 industrial street
 decal oil_2 floor 1.40 1.40 1.60 0.25 0.0 m 0.04 0.02 0.00 industrial
 decal oil_3 floor 1.20 1.20 1.60 0.25 0.0 m 0.28 0.10 0.00 industrial
@@ -153,3 +160,27 @@ decal ivy_2 wall 1.09 1.40 1.80 0.80 0.0 a 0.33 0.10 0.30 garden street
 decal ivy_3 wall 1.60 0.91 2.40 0.80 0.0 a 0.31 0.35 0.00 garden
 decal moss_1 wall 1.20 1.20 0.80 0.80 0.0 a 0.23 0.29 0.00 garden outdoor
 decal moss_2 wall 1.00 1.00 2.00 0.80 0.0 a 0.73 0.38 0.00 garden
+decal crest_1 wall 1.20 1.20 2.20 0.80 0.0 a 0.01 0.11 0.32 street
+decal crest_2 wall 1.20 1.20 2.20 0.80 0.0 a 0.58 0.18 0.00 street
+decal pennants_1 wall 1.80 1.03 3.00 0.80 0.0 a 0.50 0.38 0.19 street
+decal fishnet_1 wall 1.60 0.91 1.60 0.80 0.0 a 0.27 0.14 0.00 tidal
+decal shells_1 floor 1.20 1.20 1.60 0.80 0.0 a 0.41 0.20 0.00 tidal
+decal wormcast_1 floor 1.20 1.20 1.60 0.80 0.0 a 0.20 0.09 0.00 tidal
+decal seaweed_1 floor 1.40 1.40 1.60 0.80 0.0 a 0.19 0.13 0.00 tidal
+decal tidemark_1 wall 1.80 1.03 0.80 0.80 0.0 a 0.21 0.12 0.00 tidal
+decal buoy_1 wall 1.00 1.00 1.80 0.80 0.0 a 0.62 0.04 0.00 tidal
+decal crystalgrowth_1 wall 1.20 1.20 1.20 0.80 1.2 a 0.97 0.61 0.56 crystal
+decal mineralcrust_1 floor 1.40 1.40 1.60 0.80 0.0 a 0.32 0.32 0.03 crystal
+decal raftmoss_1 floor 1.40 1.40 1.60 0.80 0.0 a 0.39 0.30 0.00 raftdeck
+decal tendrils_1 wall 1.24 1.60 1.60 0.80 0.0 a 0.74 0.10 0.00 raftdeck
+decal hooks_1 wall 1.60 0.91 2.00 0.80 0.0 a 0.27 0.08 0.00 raftdeck
+decal sulphurstain_1 floor 1.60 1.60 1.60 0.80 0.0 a 0.78 0.38 0.00 sulphurfields
+decal sulphurcrystal_1 wall 1.20 1.20 1.00 0.80 0.0 a 0.86 0.74 0.00 sulphurfields
+decal radiation_1 wall 0.80 0.80 1.80 0.80 0.0 a 0.63 0.52 0.07 sulphurfields
+decal frostferns_1 wall 1.60 1.60 1.20 0.80 0.0 a 0.91 0.95 1.00 auroranight
+decal hazardring_1 floor 1.60 1.60 1.60 0.80 0.0 a 0.99 0.47 0.17 auroranight
+decal childdrawing_1 wall 1.20 1.20 1.30 0.80 0.0 a 0.30 0.45 0.54 founders
+decal mossplate_1 floor 1.40 1.40 1.60 0.80 0.0 a 0.23 0.16 0.00 founders
+decal founderemblem_1 wall 1.20 1.20 2.20 0.80 0.0 a 0.16 0.25 0.04 founders
+decal guildsign_1 wall 1.00 1.00 2.60 0.80 0.0 a 0.34 0.14 0.01 hanse
+decal flowerbox_1 wall 1.20 0.68 1.60 0.80 0.0 a 0.33 0.15 0.03 hanse

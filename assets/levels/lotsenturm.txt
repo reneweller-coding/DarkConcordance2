@@ -8,6 +8,7 @@
 #   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
 #   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
 
+foevariant cloak 0.3
 name     l1.name
 act      act.1
 intro    l1.intro
@@ -16,7 +17,7 @@ fog      0.003 0.012 0.6 1.2
 fogcolor 0.003 0.0035 0.0045
 ambient  0.085 0.085 0.095 0.045 0.05 0.06
 walls    5.0
-sky      nebula
+sky      skysund
 faction  collegium
 bossname l1.boss
 evidence 5 200 640

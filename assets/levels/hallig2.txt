@@ -6,18 +6,21 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  works wetsand
+walltex  works stiltsteel
+foevariant firebrand 0.3
 film     act3_start
 name     l13.name
 act      act.3
 intro    l13.intro
 gravity  9.0
-sky      nebula
+sky      skyhallig
 fog      0.003 0.012 0.6 1.0
 fogcolor 0.002 0.004 0.005
 ambient  0.05 0.08 0.09 0.03 0.05 0.06
 walls    5.0
 dark     1
-faction  security
+faction  unbedingt
 bossvariant 3
 bossname l13.boss
 area     15
@@ -28,15 +31,16 @@ ambience rain
 music    hallig2
 bossmusic boss_mob
 
+genoutdoor    mudflat
 genrooms      18
 genside       4
 gensize       10 16 9 14
-gentheme      exchanger service works exchanger
+gentheme      sluice mudflat works sluice
 genstarttheme service
-genarenatheme works
+genarenatheme sluice
 genarena      taxator
 genwater      0.6
-natives       eel crab
+natives       mudworm eel
 genpack       ETT     2
 genpack       $T      1.3
 genpack       %T      1

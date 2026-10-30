@@ -8,6 +8,10 @@
 #   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
 #   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
 
+floortex  vault archivefloor
+walltex  cryo archivebrass
+walltex  vault archivebrass
+foevariant holder 0.3
 name     l5.name
 act      act.1
 intro    l5.intro
@@ -18,7 +22,7 @@ ambient  0.075 0.08 0.095 0.04 0.045 0.055
 walls    5.0
 meter    warmth 160 0
 faction  security
-bossvariant 3
+bossvariant 13
 bossname l5.boss
 area     5
 npcafter lotse bossdead

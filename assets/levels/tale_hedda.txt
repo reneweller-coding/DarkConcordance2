@@ -14,7 +14,7 @@ fog      0.0015 0.006 0.4 0.8
 fogcolor 0.003 0.003 0.004
 ambient  0.08 0.08 0.09 0.04 0.045 0.05
 walls    5.5
-sky      nebula
+sky      skysund
 star     3000 -6000 -9000 3600
 faction  security
 bossvariant 7

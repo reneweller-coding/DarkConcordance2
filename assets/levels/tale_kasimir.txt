@@ -15,11 +15,15 @@ ambient  0.12 0.125 0.13 0.06 0.065 0.07
 walls    4.2
 sky      nebula
 faction  collegium
+foevariant cloak 0.3
 area     0
 next     annabrock.txt
 gate     bossdead
 ambience shiphub
 music    erz_kasimir
+walltex  gangway warshipwhite
+walltex  bridge warshipwhite
+walltex  clinic warshipwhite
 bossmusic boss_h
 
 genrooms      11

@@ -6,6 +6,10 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  hall companyfloor
+walltex  park violetbark
+sky      skybrandt
+foevariant cloak 0.25
 name     l14.name
 act      act.3
 intro    l14.intro
@@ -34,12 +38,12 @@ bossmusic boss_mob
 genrooms      17
 genside       5
 gensize       10 16 9 14
-gentheme      street park hall street
+gentheme      kontor park hall kontor
 genoutdoor    park
 genstarttheme street
 genarenatheme hall
 genarena      taxator
-natives       vine beast
+natives       puffball beast
 genpack       ETT     2
 genpack       $$T     1.2
 genpack       ^^^     1.2

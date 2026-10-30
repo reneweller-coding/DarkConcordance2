@@ -64,7 +64,7 @@ KEYS = [
     "fogcolor 0.004 0.0035 0.003",
     "ambient  0.1 0.09 0.08 0.055 0.05 0.05",
     "walls    6.0",
-    "sky      nebula",
+    "sky      skysund",
     "ambience yard",
     "music    prolog_klammer",
     "walltex  service hanseplate",

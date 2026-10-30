@@ -46,6 +46,12 @@ enum FamilyE
     PHANTOM,
     GLITCH,
     CRAB,
+    MUDWORM,     ///< Hallig: under the mud, up beside the hero
+    PRISM,       ///< Tamar: a glass moth that burns with gathered light
+    SKYRAY,      ///< Brise: glides high, dives through the hero
+    BRIMSTONE,   ///< Lohe: a toad that hops and lobs sulphur
+    WISP,        ///< Skerra: sparks of the aurora, arcs between them
+    PUFFBALL,    ///< the founders' gardens, Brandt's woods: spores
     FAMILIES
 };
 
@@ -57,7 +63,9 @@ enum ArchE
     LUNGER,    ///< runs in and leaps
     CHARGER,   ///< charges in a line, swipes or slams close by
     ROOTED,    ///< stays where it grew: whips close, spits far
-    SWARM      ///< small and quick, splits when it dies
+    SWARM,     ///< small and quick, splits when it dies
+    BURROW,    ///< under the ground to the hero, up for a few bites, down again
+    SWOOP      ///< flies high, dives through the hero
 };
 
 /** @brief The champions' gifts (Foe::m_affix, m_affix2). */
@@ -237,12 +245,83 @@ const FamilyDef Families[FAMILIES] = {
       0,
       22,
       { { 3.6f, 2.6f, 1.0f }, { 1.0f, 3.6f, 3.0f }, { 4.4f, 1.0f, 3.6f } } },
+    { "mudworm",
+      BURROW,
+      72.0f,
+      4.0f,
+      13.0f,
+      0.45f,
+      1.1f,
+      { 50, 0, -50, 0 },
+      0,
+      17,
+      { { 3.6f, 1.2f, 1.0f }, { 4.4f, 0.8f, 1.6f }, { 1.0f, 4.0f, 3.2f } } },
+    { "prism",
+      CASTER,
+      55.0f,
+      2.8f,
+      14.0f,
+      0.45f,
+      1.4f,
+      { -50, 100, 0, 25 },
+      0,
+      16,
+      { { 4.6f, 4.0f, 2.4f }, { 4.8f, 2.2f, 0.8f }, { 2.0f, 3.4f, 5.0f } } },
+    { "skyray",
+      SWOOP,
+      70.0f,
+      5.0f,
+      15.0f,
+      0.6f,
+      0.0f,
+      { 0, -50, 50, 0 },
+      0,
+      18,
+      { { 0.8f, 3.0f, 4.4f }, { 3.4f, 1.2f, 4.4f }, { 4.6f, 4.0f, 1.4f } } },
+    { "brimstone",
+      LUNGER,
+      75.0f,
+      3.0f,
+      12.0f,
+      0.55f,
+      0.5f,
+      { -25, 50, 0, 100 },
+      3,
+      15,
+      { { 4.2f, 4.0f, 0.4f }, { 4.6f, 1.6f, 0.4f }, { 1.4f, 4.6f, 0.8f } } },
+    { "wisp",
+      CASTER,
+      40.0f,
+      3.2f,
+      10.0f,
+      0.4f,
+      1.6f,
+      { -50, 0, 100, 50 },
+      7,
+      12,
+      { { 1.0f, 4.6f, 2.6f }, { 4.0f, 1.0f, 4.0f }, { 2.6f, 3.4f, 5.0f } } },
+    { "puffball",
+      ROOTED,
+      90.0f,
+      0.0f,
+      10.0f,
+      0.6f,
+      0.9f,
+      { 25, -75, 0, 100 },
+      3,
+      16,
+      { { 2.6f, 4.4f, 1.0f }, { 4.0f, 4.4f, 0.8f }, { 3.6f, 1.4f, 4.6f } } },
 };
 
 constexpr float TierHp[3] = { 1.0f, 1.6f, 2.4f };
 constexpr float TierHurt[3] = { 1.0f, 1.3f, 1.7f };
 constexpr float TierSize[3] = { 1.0f, 1.12f, 1.25f };
 constexpr float TierPace[3] = { 1.0f, 0.85f, 0.7f };   ///< how long it waits between attacks
+constexpr float PrismAim = 0.9f;                       ///< a glass moth's line shows this long before it burns
+constexpr float PrismReach = 18.0f;                    ///< and reaches this far
+constexpr float WispReach = 8.0f;                      ///< sparks this close are joined by an arc
+constexpr float SkyrayHeight = 3.4f;                   ///< a cloud ray circles this high over the hero
+constexpr float SkyrayDive = 13.0f;                    ///< and dives this fast
 
 /** @brief A gift as a colour (the champion's ring, its name). */
 const Color GiftColor[GIFTS] = { { 120, 255, 150, 255 }, { 140, 185, 255, 255 }, { 255, 200, 60, 255 },
@@ -608,6 +687,181 @@ void Game::buildFamilies()
                 glow.box( MatrixIdentity(), { h * 0.8f, h * 0.8f, h * 0.8f } );
                 break;
             }
+            case MUDWORM:
+            {
+                // A ringed column standing out of the mud, a round mouth full of teeth at its top; the mound it pushes
+                // along under the mud.
+                body.m_color = t == 2 ? Color{ 92, 62, 70, 255 } : Color{ 126, 88, 80, 255 };
+                body.lathe( MatrixIdentity(),
+                            { { 0.0f, 0.0f },
+                              { 0.3f, 0.0f },
+                              { 0.28f, 0.45f },
+                              { 0.25f, 0.9f },
+                              { 0.26f, 1.3f },
+                              { 0.31f, 1.5f },
+                              { 0.22f, 1.6f },
+                              { 0.0f, 1.58f } },
+                            14 );
+                body.m_color = t == 1 ? Color{ 150, 96, 86, 255 } : Color{ 108, 74, 70, 255 };
+                for ( int i = 0; i < 5; ++i )
+                    body.lathe( place( { 0.0f, 0.2f + i * 0.24f, 0.0f } ),
+                                { { 0.27f, 0.0f }, { 0.315f, 0.04f }, { 0.27f, 0.08f } }, 14 );
+                body.m_color = { 222, 212, 190, 255 };   // the teeth
+                for ( int i = 0; i < 8 + 2 * t; ++i )
+                {
+                    float a = i * 2.0f * PI / ( 8 + 2 * t );
+                    beam( body, { cosf( a ) * 0.26f, 1.52f, sinf( a ) * 0.26f },
+                          { cosf( a ) * 0.11f, 1.72f + 0.03f * t, sinf( a ) * 0.11f }, 0.022f );
+                }
+                glow.cylinder( place( { 0.0f, 1.5f, 0.0f } ), 0.17f, 0.05f, 12 );
+                for ( int i = 0; i < t; ++i )
+                    glow.lathe( place( { 0.0f, 0.55f + i * 0.48f, 0.0f } ),
+                                { { 0.318f, 0.0f }, { 0.322f, 0.03f }, { 0.318f, 0.06f } }, 14 );
+                part.m_color = { 74, 62, 52, 255 };
+                part.roundedBox( place( { 0.0f, 0.1f, 0.0f } ), { 0.55f, 0.14f, 0.7f }, 0.13f, 2 );
+                part.roundedBox( place( { 0.0f, 0.05f, -0.75f } ), { 0.35f, 0.07f, 0.4f }, 0.06f, 1 );
+                break;
+            }
+            case PRISM:
+            {
+                // A moth of glass: a slender body, feelers, and four wings drawn apart (the right pair, the left pair);
+                // the light it gathers burns in its body.
+                body.m_color = { 205, 226, 240, 255 };
+                body.lathe( along( { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, -0.35f } ),
+                            { { 0.0f, 0.0f }, { 0.06f, 0.05f }, { 0.09f, 0.3f }, { 0.07f, 0.55f }, { 0.0f, 0.62f } },
+                            10 );
+                body.roundedBox( place( { 0.0f, 0.02f, 0.33f } ), { 0.07f, 0.06f, 0.07f }, 0.04f, 2 );
+                for ( float x : { -1.0f, 1.0f } )
+                    beam( body, { x * 0.03f, 0.06f, 0.38f }, { x * 0.16f, 0.22f, 0.6f + 0.05f * t }, 0.008f );
+                for ( int side = 0; side < 2; ++side )
+                {
+                    MeshBuilder &w = side ? limb : part;
+                    float        x = side ? -1.0f : 1.0f;
+                    w.m_color = t == 2 ? Color{ 196, 214, 255, 255 } : Color{ 232, 236, 226, 255 };
+                    w.box( place( { x * 0.36f, 0.0f, 0.05f }, { 0.0f, x * 0.25f, 0.0f } ),
+                           { 0.34f + 0.04f * t, 0.008f, 0.22f + 0.03f * t } );
+                    w.box( place( { x * 0.26f, -0.01f, -0.25f }, { 0.0f, -x * 0.3f, 0.0f } ),
+                           { 0.22f + 0.03f * t, 0.008f, 0.14f } );
+                }
+                glow.roundedBox( place( { 0.0f, 0.0f, -0.02f } ), { 0.045f, 0.045f, 0.2f }, 0.04f, 2 );
+                for ( float x : { -0.045f, 0.045f } )
+                    glow.box( place( { x, 0.05f, 0.38f } ), { 0.018f, 0.018f, 0.01f } );
+                break;
+            }
+            case SKYRAY:
+            {
+                // A ray of the cloud sea: a flat diamond body, a long tail (the grown ones' with a sting), the wings
+                // apart (they beat slowly).
+                body.m_color = t == 1 ? Color{ 112, 82, 124, 255 }
+                                      : ( t == 2 ? Color{ 64, 62, 74, 255 } : Color{ 84, 100, 126, 255 } );
+                body.roundedBox( MatrixIdentity(), { 0.32f, 0.09f, 0.55f }, 0.08f, 2 );
+                body.roundedBox( place( { 0.0f, 0.02f, 0.5f } ), { 0.16f, 0.06f, 0.14f }, 0.05f, 2 );
+                for ( float x : { -1.0f, 1.0f } )
+                    beam( body, { x * 0.1f, -0.02f, 0.6f }, { x * 0.16f, -0.08f, 0.82f }, 0.025f );   // the horns
+                beam( body, { 0.0f, 0.0f, -0.5f }, { 0.0f, 0.04f, -1.3f - 0.2f * t }, 0.024f );
+                if ( t == 2 ) glow.roundedBox( place( { 0.0f, 0.05f, -1.52f } ), { 0.05f, 0.03f, 0.1f }, 0.02f, 1 );
+                for ( int side = 0; side < 2; ++side )
+                {
+                    MeshBuilder &w = side ? limb : part;
+                    float        x = side ? -1.0f : 1.0f;
+                    w.m_color = body.m_color;
+                    w.box( place( { x * 0.32f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } ), { 0.32f, 0.035f, 0.42f } );
+                    w.box( place( { x * 0.78f, 0.0f, -0.12f }, { 0.0f, -x * 0.35f, 0.0f } ),
+                           { 0.22f + 0.03f * t, 0.025f, 0.24f } );
+                }
+                for ( float x : { -0.07f, 0.07f } ) glow.box( place( { x, 0.07f, 0.62f } ), { 0.03f, 0.02f, 0.02f } );
+                for ( int i = 0; i < 3; ++i )
+                    for ( float x : { -1.0f, 1.0f } )
+                        glow.box( place( { x * ( 0.12f + 0.08f * i ), -0.095f, 0.2f - i * 0.18f } ),
+                                  { 0.03f, 0.005f, 0.03f } );
+                break;
+            }
+            case BRIMSTONE:
+            {
+                // A squat toad crusted with sulphur: a broad back, a flat head, folded hind legs, a throat that swells
+                // before it spits (drawn apart); warts that glow.
+                body.m_color = t == 1 ? Color{ 176, 96, 44, 255 }
+                                      : ( t == 2 ? Color{ 96, 70, 52, 255 } : Color{ 178, 148, 52, 255 } );
+                body.roundedBox( place( { 0.0f, 0.36f, -0.05f } ), { 0.38f, 0.24f, 0.42f }, 0.18f, 3 );
+                body.roundedBox( place( { 0.0f, 0.42f, 0.38f }, { -0.1f, 0.0f, 0.0f } ), { 0.27f, 0.14f, 0.2f }, 0.1f,
+                                 2 );
+                for ( float x : { -1.0f, 1.0f } )
+                {
+                    body.roundedBox( place( { x * 0.36f, 0.2f, -0.3f } ), { 0.14f, 0.16f, 0.26f }, 0.1f, 2 );
+                    beam( body, { x * 0.24f, 0.3f, 0.3f }, { x * 0.32f, 0.02f, 0.46f }, 0.05f );
+                    body.roundedBox( place( { x * 0.33f, 0.02f, 0.5f } ), { 0.08f, 0.02f, 0.08f }, 0.02f, 1 );
+                    body.roundedBox( place( { x * 0.15f, 0.56f, 0.45f } ), { 0.06f, 0.06f, 0.06f }, 0.03f, 2 );
+                }
+                part.m_color = { 214, 190, 90, 255 };
+                part.roundedBox( MatrixIdentity(), { 0.16f, 0.1f, 0.1f }, 0.08f, 2 );
+                for ( int i = 0; i < 5 + 2 * t; ++i )
+                {
+                    unsigned h = (unsigned)( i * 2654435761u );
+                    glow.roundedBox( place( { ( ( h % 7 ) - 3 ) * 0.08f, 0.58f, ( ( ( h >> 4 ) % 7 ) - 3 ) * 0.08f } ),
+                                     { 0.03f, 0.02f, 0.03f }, 0.015f, 1 );
+                }
+                for ( float x : { -0.15f, 0.15f } ) glow.box( place( { x, 0.6f, 0.5f } ), { 0.025f, 0.02f, 0.01f } );
+                break;
+            }
+            case WISP:
+            {
+                // A spark of the aurora: a dark core in a ball of light trailing streamers, a ring that turns.
+                body.m_color = { 30, 34, 40, 255 };
+                body.roundedBox( MatrixIdentity(), { 0.07f, 0.07f, 0.07f }, 0.035f, 2 );
+                glow.roundedBox( MatrixIdentity(), { 0.17f + 0.02f * t, 0.17f + 0.02f * t, 0.17f + 0.02f * t }, 0.1f,
+                                 2 );
+                for ( int i = 0; i < 3 + t; ++i )
+                {
+                    float a = i * 2.0f * PI / ( 3 + t );
+                    beam( glow, { cosf( a ) * 0.08f, -0.08f, sinf( a ) * 0.08f },
+                          { cosf( a ) * 0.18f, -0.55f - 0.12f * ( i % 2 ), sinf( a ) * 0.18f }, 0.018f );
+                }
+                part.lathe(
+                    MatrixIdentity(),
+                    { { 0.34f + 0.04f * t, -0.015f }, { 0.37f + 0.04f * t, 0.0f }, { 0.34f + 0.04f * t, 0.015f } },
+                    20 );
+                break;
+            }
+            case PUFFBALL:
+            {
+                // A puffball as tall as a child on a short stem, spotted, its pores glowing; sacs round its foot.
+                Color skin = t == 1 ? Color{ 150, 168, 108, 255 }
+                                    : ( t == 2 ? Color{ 128, 92, 136, 255 } : Color{ 206, 194, 152, 255 } );
+                body.m_color = { 170, 160, 130, 255 };
+                body.lathe( MatrixIdentity(), { { 0.0f, 0.0f }, { 0.14f, 0.0f }, { 0.11f, 0.35f }, { 0.0f, 0.4f } },
+                            10 );
+                body.m_color = skin;
+                body.lathe( place( { 0.0f, 0.28f, 0.0f } ),
+                            { { 0.0f, 0.0f },
+                              { 0.42f, 0.06f },
+                              { 0.54f, 0.34f },
+                              { 0.46f, 0.66f },
+                              { 0.22f, 0.84f },
+                              { 0.0f, 0.88f } },
+                            16 );
+                body.m_color = { (unsigned char)( skin.r * 0.6f ), (unsigned char)( skin.g * 0.6f ),
+                                 (unsigned char)( skin.b * 0.6f ), 255 };
+                for ( int i = 0; i < 9; ++i )
+                {
+                    float a = i * 2.4f, y = 0.45f + ( i % 3 ) * 0.17f;
+                    float r = 0.5f - fabsf( y - 0.62f ) * 0.5f;
+                    body.roundedBox( place( { cosf( a ) * r, y, sinf( a ) * r }, { 0.0f, -a, 0.0f } ),
+                                     { 0.06f, 0.05f, 0.02f }, 0.02f, 1 );
+                }
+                for ( int i = 0; i < 5 + 2 * t; ++i )
+                {
+                    float a = i * 2.0f * PI / ( 5 + 2 * t );
+                    glow.box( place( { cosf( a ) * 0.16f, 1.12f, sinf( a ) * 0.16f } ), { 0.025f, 0.012f, 0.025f } );
+                }
+                part.m_color = skin;
+                for ( int i = 0; i < 4 + t; ++i )
+                {
+                    float a = i * 2.0f * PI / ( 4 + t ) + 0.4f;
+                    part.roundedBox( place( { cosf( a ) * 0.6f, 0.12f, sinf( a ) * 0.6f } ), { 0.13f, 0.11f, 0.13f },
+                                     0.09f, 2 );
+                }
+                break;
+            }
             default: break;
             }
             m_familyLook[fam][t] = { meshOf( body ), meshOf( part ), meshOf( glow ), meshOf( limb ) };
@@ -652,7 +906,8 @@ void Game::giftsOnHit( float amount )
 
 void Game::creatureLineup( int page )
 {
-    int first = page == 0 ? 0 : 7, last = page == 0 ? 7 : FAMILIES;
+    // Three rows of families: part 1's first seven, its other six, part 2's six.
+    int first = page == 0 ? 0 : ( page == 1 ? 7 : MUDWORM ), last = page == 0 ? 7 : ( page == 1 ? MUDWORM : FAMILIES );
     for ( int fam = first; fam < last; ++fam )
         for ( int t = 0; t < 3; ++t )
         {
@@ -699,6 +954,28 @@ void Game::hunt( const std::string &kinds )
                 made = true;
             }
         if ( !made && familyNamed( name ) >= 0 ) spawnNative( familyNamed( name ), at, tier ), made = true;
+        FoeE kind;
+        int  variant;
+        if ( !made && foeVariantNamed( name, kind, variant ) )
+        {
+            spawnFoe( kind, kind == FoeE::DRONE ? Vector3Add( at, { 0.0f, 1.75f, 0.0f } ) : at, true );
+            m_foes.back().m_variant = variant;
+            m_foes.back().m_home = at;
+            made = true;
+        }
+        // Part 2's men in frames by name (dyke, jens, oltmanns, enforcer, fenja).
+        static const std::pair<const char *, int> frames[] = {
+            { "dyke", v2::Dyke }, { "jens", v2::Jens }, { "oltmanns", v2::Oltmanns }, { "enforcer", v2::Enforcer },
+            { "fenja", v2::Fenja }
+        };
+        for ( const auto &[n, v] : frames )
+            if ( !made && name == n )
+            {
+                spawnFoe( FoeE::TAXATOR, at, true );
+                m_foes.back().m_variant = v;
+                m_foes.back().m_home = at;
+                made = true;
+            }
         if ( !made ) continue;
         shellBody( m_foes.back() );
         m_foes.back().m_awake = true;
@@ -810,11 +1087,37 @@ float Game::creatureHeight( const Foe &f ) const
 int Game::creatureXp( const Foe &f ) const
 {
     const float more[3] = { 1.0f, 1.6f, 2.4f };
-    return (int)( Families[f.m_family].m_xp * more[f.m_tier] * ( f.m_stage ? 0.5f : 1.0f ) );
+    return (int)( Families[f.m_family].m_xp * more[f.m_tier] * ( f.m_family == GLITCH && f.m_stage ? 0.5f : 1.0f ) );
+}
+
+int Game::familyIndex( const std::string &name ) const
+{
+    return familyNamed( name );
+}
+
+bool Game::flier( const Foe &f ) const
+{
+    return f.m_kind == FoeE::CREATURE && f.m_family == SKYRAY;
+}
+
+bool Game::burrowed( const Foe &f ) const
+{
+    return f.m_kind == FoeE::CREATURE && f.m_family == MUDWORM && f.m_stage == 0;
+}
+
+bool Game::prismLine( const Foe &f ) const
+{
+    return f.m_kind == FoeE::CREATURE && f.m_family == PRISM;
 }
 
 float Game::damageScale( Foe &f, DamageE kind, Vector3 dir )
 {
+    // A mud worm under the mud: nothing reaches it.
+    if ( burrowed( f ) )
+    {
+        callout( f, "callout.mud", { 170, 150, 120, 255 } );
+        return 0.0f;
+    }
     float scale = fmaxf( 0.0f, 1.0f - resist( f, kind ) / 100.0f );
     // A crust crab's front is its shield.
     if ( f.m_kind == FoeE::CREATURE && f.m_family == CRAB )
@@ -892,22 +1195,78 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
             float   a = ( i - ( count - 1 ) * 0.5f ) * fan;
             Vector3 to = Vector3Subtract( chest, me );
             Vector3 at = Vector3Add( me, turnYaw( to, a ) );
-            float   speed2 = d.m_shot == 4 ? 7.0f : ( d.m_shot == 2 ? 11.0f : ( d.m_shot == 3 ? 10.0f : 15.0f ) );
+            float   speed2 = d.m_shot == 4   ? 7.0f
+                             : d.m_shot == 7 ? 6.5f
+                                             : ( d.m_shot == 2 ? 11.0f : ( d.m_shot == 3 ? 10.0f : 15.0f ) );
             enemyShot( me, at, speed2, hurt, d.m_shot, 0.4f );
         }
     };
+    // A spark of the aurora: the arcs to its kin close by hurt whoever steps through them (each pair drawn once).
+    if ( f.m_family == WISP )
+    {
+        f.m_aim = fmaxf( 0.0f, f.m_aim - dt );
+        for ( const Foe &o : m_foes )
+        {
+            if ( &o == &f || !o.m_alive || o.m_hidden || o.m_kind != FoeE::CREATURE || o.m_family != WISP ||
+                 o.m_id < f.m_id )
+                continue;
+            Vector3 b = Vector3Add( o.m_pos, { 0.0f, creatureHeight( o ), 0.0f } );
+            if ( Vector3Distance( me, b ) > WispReach ) continue;
+            if ( rnd() < dt * 18.0f ) m_tracers.push_back( { me, b, 0.07f } );
+            Vector3 ab = Vector3Subtract( b, me );
+            float   u = Clamp( Vector3DotProduct( Vector3Subtract( chest, me ), ab ) /
+                                   fmaxf( 1e-4f, Vector3DotProduct( ab, ab ) ),
+                               0.0f, 1.0f );
+            Vector3 near = Vector3Add( me, Vector3Scale( ab, u ) );
+            if ( Vector3Distance( near, chest ) < 0.7f && f.m_aim <= 0.0f && !m_dead )
+            {
+                m_hurtBy = "shock";
+                hurtHero( hurt * 0.8f, { 0.0f, 0.3f, 0.0f }, near );
+                sparks( chest, { 0.0f, 1.0f, 0.0f }, 12, { 140, 255, 200, 255 }, 3.0f );
+                m_audio.play( SfxE::CRACKLE, chest, m_camTarget, 0.6f );
+                f.m_aim = 0.6f;
+            }
+        }
+    }
 
     switch ( d.m_arch )
     {
     case CASTER:
     {
-        // Keeps its distance and circles; winds up (its glow swells) and fires.
-        float keep = f.m_family == DIVER ? 9.0f : 7.0f;
+        // Keeps its distance and circles; winds up (its glow swells) and fires. A glass moth lays its beam on the
+        // spot the hero stood on when it began and burns along that line.
+        float keep =
+            f.m_family == DIVER ? 9.0f : ( f.m_family == PRISM ? 10.0f : ( f.m_family == WISP ? 8.0f : 7.0f ) );
         faceYaw = atan2f( dir.x, dir.z );
         if ( f.m_state == FoeStateE::WINDUP )
         {
-            f.m_torch = fminf( 1.0f, f.m_torch + dt * 2.5f );
-            if ( f.m_timer <= 0.0f )
+            f.m_torch = fminf( 1.0f, f.m_torch + dt * ( f.m_family == PRISM ? 1.4f : 2.5f ) );
+            if ( f.m_family == PRISM ) faceYaw = atan2f( f.m_rush.x - f.m_pos.x, f.m_rush.z - f.m_pos.z );
+            if ( f.m_timer <= 0.0f && f.m_family == PRISM )
+            {
+                Vector3 along = Vector3Normalize( Vector3Subtract( f.m_rush, me ) );
+                Vector3 end = Vector3Add( me, Vector3Scale( along, PrismReach ) );
+                Vector3 hit, n;
+                if ( m_level.raycast( me, end, hit, n ) ) end = hit;
+                Vector3 ab = Vector3Subtract( end, me );
+                float   u = Clamp( Vector3DotProduct( Vector3Subtract( chest, me ), ab ) /
+                                       fmaxf( 1e-4f, Vector3DotProduct( ab, ab ) ),
+                                   0.0f, 1.0f );
+                if ( Vector3Distance( Vector3Add( me, Vector3Scale( ab, u ) ), chest ) < 0.75f && !m_dead )
+                {
+                    m_hurtBy = "laser";
+                    hurtHero( hurt * ( t == 2 ? 1.3f : 1.0f ), { along.x, 0.2f, along.z }, me );
+                    m_scorch = fmaxf( m_scorch, 1.2f ), m_scorchDps = fmaxf( m_scorchDps, 4.0f );
+                }
+                m_tracers.push_back( { me, end, 0.25f } );
+                m_flashes.push_back( { end, { 14.0f, 12.0f, 6.0f }, 4.0f, 0.25f, 0.25f } );
+                sparks( end, Vector3Negate( along ), 10, { 255, 240, 190, 255 }, 3.0f );
+                m_audio.play( SfxE::ZAP, me, m_camTarget, 0.7f );
+                f.m_state = FoeStateE::RECOVER;
+                f.m_timer = 0.6f;
+                f.m_spit = ( 2.6f + rnd() ) * TierPace[t];
+            }
+            else if ( f.m_timer <= 0.0f )
             {
                 int count = f.m_family == CRYSTAL ? 1 + 2 * t : ( f.m_family == DIVER ? 1 + ( t == 2 ) : 1 + t );
                 volley( count, f.m_family == CRYSTAL ? 0.16f : 0.25f );
@@ -932,7 +1291,8 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
         if ( f.m_spit <= 0.0f && sees && dist < 15.0f && f.m_state == FoeStateE::CHASE )
         {
             f.m_state = FoeStateE::WINDUP;
-            f.m_timer = 0.55f;
+            f.m_timer = f.m_family == PRISM ? PrismAim : 0.55f;
+            f.m_rush = chest;   // a glass moth's line (its light shows it)
             m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.5f );
         }
         break;
@@ -996,15 +1356,21 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
                 f.m_giftT = 0.45f;
             }
         }
-        if ( f.m_family == SPIDER && t >= 1 && f.m_state == FoeStateE::CHASE && sees && dist > 5.0f && dist < 11.0f )
+        if ( ( ( f.m_family == SPIDER && t >= 1 ) || f.m_family == BRIMSTONE ) && f.m_state == FoeStateE::CHASE &&
+             sees && dist > 5.0f && dist < 11.0f )
         {
             f.m_spit -= dt;
             if ( f.m_spit <= 0.0f )
             {
-                volley( 1, 0.0f );
-                f.m_spit = 3.5f * TierPace[t];
+                // A sulphur toad lobs its spit: where it lands the ground corrodes.
+                if ( f.m_family == BRIMSTONE )
+                    lob( me, m_pos, 1, hurt * 0.8f ), f.m_torch = 1.0f;
+                else
+                    volley( 1, 0.0f );
+                f.m_spit = ( f.m_family == BRIMSTONE ? 2.8f : 3.5f ) * TierPace[t];
             }
         }
+        if ( f.m_family == BRIMSTONE ) f.m_torch = fmaxf( 0.0f, f.m_torch - dt * 2.0f );
         switch ( f.m_state )
         {
         case FoeStateE::CHASE:
@@ -1042,12 +1408,16 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
                 if ( f.m_family == EEL ) sparks( chest, { 0.0f, 1.0f, 0.0f }, 14, { 130, 210, 255, 255 }, 3.0f );
                 if ( f.m_family == SPIDER ) m_chill = fmaxf( m_chill, 1.0f + 0.5f * t );
                 if ( f.m_family == MAGMA ) m_scorch = fmaxf( m_scorch, 1.5f ), m_scorchDps = fmaxf( m_scorchDps, 5.0f );
+                if ( f.m_family == BRIMSTONE ) m_corrode = fmaxf( m_corrode, 2.5f );
                 f.m_vel = { -dir.x * 2.0f, 1.0f, -dir.z * 2.0f };
             }
             if ( f.m_ground )
             {
                 f.m_state = FoeStateE::RECOVER;
                 f.m_timer = 0.55f * TierPace[t];
+                // A grown sulphur toad lands in a splash that corrodes.
+                if ( f.m_family == BRIMSTONE && t >= 1 )
+                    m_hazards.push_back( { f.m_pos, 0.9f + 0.2f * t, 3.0f, 3.0f, 5.0f * TierHurt[t], 1 } );
             }
             break;
         default:
@@ -1200,13 +1570,24 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
         faceYaw = atan2f( dir.x, dir.z );
         if ( f.m_state == FoeStateE::WINDUP )
         {
-            f.m_crouch = fminf( 1.0f, f.m_crouch + dt * 4.0f );
+            f.m_crouch = fminf( 1.0f, f.m_crouch + dt * ( f.m_family == PUFFBALL ? 1.8f : 4.0f ) );
             if ( f.m_timer <= 0.0f )
             {
-                if ( dist < 4.4f ) hurtHero( hurt, { dir.x * 3.0f, 0.8f, dir.z * 3.0f }, f.m_pos );
-                m_audio.play( SfxE::SWING, f.m_pos, m_camTarget, 0.7f );
+                if ( f.m_family == PUFFBALL )
+                {
+                    // It swells and puffs: a cloud of spores that eats at suits lies round it for a while.
+                    m_hazards.push_back( { f.m_pos, 2.4f + 0.3f * t, 3.5f, 3.5f, 4.0f * TierHurt[t], 1 } );
+                    sporeCloud( Vector3Add( f.m_pos, { 0.0f, 1.0f, 0.0f } ), 2.4f + 0.3f * t );
+                    m_audio.play( SfxE::BURST, f.m_pos, m_camTarget, 0.5f );
+                    f.m_timer = 3.4f * TierPace[t];
+                }
+                else
+                {
+                    if ( dist < 4.4f ) hurtHero( hurt, { dir.x * 3.0f, 0.8f, dir.z * 3.0f }, f.m_pos );
+                    m_audio.play( SfxE::SWING, f.m_pos, m_camTarget, 0.7f );
+                    f.m_timer = 1.2f * TierPace[t];
+                }
                 f.m_state = FoeStateE::RECOVER;
-                f.m_timer = 1.2f * TierPace[t];
             }
             break;
         }
@@ -1214,15 +1595,158 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
         if ( f.m_state == FoeStateE::RECOVER && f.m_timer <= 0.0f ) f.m_state = FoeStateE::CHASE;
         if ( f.m_state != FoeStateE::CHASE ) break;
         f.m_spit -= dt;
-        if ( dist < 4.0f )
+        if ( dist < ( f.m_family == PUFFBALL ? 3.2f : 4.0f ) )
         {
             f.m_state = FoeStateE::WINDUP;
-            f.m_timer = 0.35f;
+            f.m_timer = f.m_family == PUFFBALL ? 0.6f : 0.35f;
         }
         else if ( sees && dist < 12.0f && f.m_spit <= 0.0f )
         {
-            volley( 1 + ( t == 2 ), 0.2f );
+            if ( f.m_family == PUFFBALL )
+                lob( me, m_pos, 3, hurt * 0.7f );
+            else
+                volley( 1 + ( t == 2 ), 0.2f );
             f.m_spit = 2.6f * TierPace[t];
+        }
+        break;
+    }
+    case BURROW:
+    {
+        // Under the mud a mound runs at the hero (nothing reaches it there); beside the hero the worm comes up and
+        // bites, whips a few times (a grown one drags the hero in) and goes down again.
+        float dy = fabsf( m_pos.y - f.m_pos.y );
+        if ( f.m_stage == 0 )
+        {
+            f.m_torch = fmaxf( 0.0f, f.m_torch - dt * 3.0f );
+            f.m_crouch = 0.0f;
+            want = Vector3Scale( path, f.m_timer > 0.0f ? speed * 0.4f : speed );
+            faceYaw = atan2f( path.x, path.z );
+            if ( rnd() < dt * 10.0f * fminf( 1.0f, Vector3Length( f.m_vel ) ) ) mudSpray( f.m_pos, 2, 1.2f );
+            if ( f.m_timer <= 0.0f && dist < 1.9f && dy < 1.2f )
+            {
+                f.m_stage = 1;
+                f.m_state = FoeStateE::WINDUP;
+                f.m_timer = 0.35f;
+                f.m_burst = 2 + ( t >= 1 );
+                mudSpray( f.m_pos, 26, 3.5f );
+                m_audio.play( SfxE::BURST, f.m_pos, m_camTarget, 0.6f );
+                fire( "mudworm" );
+            }
+            break;
+        }
+        f.m_torch = fminf( 1.0f, f.m_torch + dt * 4.0f );   // how far out of the mud
+        want = { 0.0f, 0.0f, 0.0f };
+        f.m_vel.x = f.m_vel.z = 0.0f;
+        faceYaw = atan2f( dir.x, dir.z );
+        if ( f.m_state == FoeStateE::WINDUP )
+        {
+            f.m_crouch = fminf( 1.0f, f.m_crouch + dt * 4.0f );
+            if ( f.m_timer <= 0.0f )
+            {
+                if ( dist < 3.0f && dy < 1.5f )
+                {
+                    float in = t == 2 ? -3.0f : 2.0f;   // a grown one drags the hero to itself
+                    hurtHero( hurt, { dir.x * in, 0.6f, dir.z * in }, f.m_pos );
+                }
+                m_audio.play( SfxE::SWING, f.m_pos, m_camTarget, 0.7f );
+                f.m_state = FoeStateE::RECOVER;
+                f.m_timer = 0.9f * TierPace[t];
+            }
+            break;
+        }
+        f.m_crouch = fmaxf( 0.0f, f.m_crouch - dt * 2.5f );
+        if ( f.m_state == FoeStateE::RECOVER && f.m_timer <= 0.0f )
+        {
+            if ( --f.m_burst <= 0 || dist > 4.0f )
+            {
+                // Down again (it comes up somewhere else).
+                f.m_stage = 0;
+                f.m_state = FoeStateE::CHASE;
+                f.m_timer = 1.4f + rnd();
+                mudSpray( f.m_pos, 18, 2.5f );
+            }
+            else
+            {
+                f.m_state = FoeStateE::WINDUP;
+                f.m_timer = 0.4f;
+            }
+        }
+        break;
+    }
+    case SWOOP:
+    {
+        // High over the hero it circles; it hangs a moment over the spot it marked (its shadow lies there), then
+        // folds its wings, dives through it and climbs again. It flies (Game.cpp: like a drone).
+        float cruise = m_pos.y + SkyrayHeight + 0.3f * sinf( m_time + f.m_id );
+        switch ( f.m_state )
+        {
+        case FoeStateE::WINDUP:
+            want = { 0.0f, ( cruise + 0.6f - f.m_pos.y ) * 2.0f, 0.0f };
+            faceYaw = atan2f( f.m_rush.x - f.m_pos.x, f.m_rush.z - f.m_pos.z );
+            f.m_crouch = fminf( 1.0f, f.m_crouch + dt * 1.5f );
+            if ( f.m_timer <= 0.0f )
+            {
+                Vector3 to = Vector3Subtract( Vector3Add( f.m_rush, { 0.0f, 0.9f, 0.0f } ), f.m_pos );
+                f.m_vel = Vector3Scale( Vector3Normalize( to ), SkyrayDive );
+                f.m_state = FoeStateE::LEAP;
+                f.m_timer = 1.5f;
+                f.m_burst = 1;   // one hit a dive
+                m_audio.play( SfxE::THRUST, f.m_pos, m_camTarget, 0.6f );
+            }
+            break;
+        case FoeStateE::LEAP:
+        {
+            // The dive keeps its line; low over the ground it levels out and shoots on.
+            want = f.m_vel;
+            want.y = fmaxf( want.y, ( f.m_rush.y + 0.9f - f.m_pos.y ) * 6.0f );
+            faceYaw = atan2f( f.m_vel.x, f.m_vel.z );
+            if ( f.m_burst > 0 && Vector3Distance( f.m_pos, chest ) < 1.3f && !m_dead )
+            {
+                hurtHero( hurt * 1.3f, { f.m_vel.x * 0.35f, 1.2f, f.m_vel.z * 0.35f }, f.m_pos );
+                if ( t >= 1 )
+                {
+                    // The tail's sting.
+                    sparks( chest, { 0.0f, 1.0f, 0.0f }, 12, { 200, 160, 255, 255 }, 3.0f );
+                    m_corrode = fmaxf( m_corrode, 1.5f );
+                }
+                f.m_burst = 0;
+            }
+            if ( f.m_timer <= 0.0f )
+            {
+                f.m_state = FoeStateE::RECOVER;
+                f.m_timer = 1.2f;
+            }
+            break;
+        }
+        case FoeStateE::RECOVER:
+            want = { f.m_vel.x * 0.5f, ( cruise - f.m_pos.y ) * 2.5f, f.m_vel.z * 0.5f };
+            faceYaw = atan2f( want.x, want.z );
+            f.m_crouch = fmaxf( 0.0f, f.m_crouch - dt * 2.0f );
+            if ( f.m_timer <= 0.0f )
+            {
+                f.m_state = FoeStateE::CHASE;
+                f.m_spit = ( 2.4f + rnd() * 1.6f ) * TierPace[t];
+            }
+            break;
+        default:
+        {
+            float   side = ( f.m_id % 2 ) ? 1.0f : -1.0f;
+            Vector3 round = { -dir.z * side, 0.0f, dir.x * side };
+            want = Vector3Add( Vector3Scale( round, speed ),
+                               Vector3Scale( dir, Clamp( ( dist - 6.5f ) * 0.8f, -speed, speed ) ) );
+            if ( !f.m_los && dist > 9.0f ) want = Vector3Scale( path, speed );
+            want.y = ( cruise - f.m_pos.y ) * 2.0f;
+            faceYaw = atan2f( want.x, want.z );
+            f.m_spit -= dt;
+            if ( f.m_spit <= 0.0f && f.m_los && dist < 12.0f )
+            {
+                f.m_state = FoeStateE::WINDUP;
+                f.m_timer = 0.9f;
+                f.m_rush = m_pos;   // where it dives
+                m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.6f );
+            }
+            break;
+        }
         }
         break;
     }
@@ -1464,6 +1988,92 @@ void Game::poseCreatures( std::vector<Drawable> &out )
             }
             break;
         }
+        case MUDWORM:
+        {
+            // Under the mud only its mound shows, the mud heaving; up, it stands out of a ring of mud, sways, and
+            // bends to bite.
+            Matrix ground = at( 0.0f );
+            float  heave = 1.0f + 0.12f * sinf( m_time * 6.0f + f.m_id );
+            add( look.m_part, S_HIDE,
+                 MatrixMultiply( MatrixScale( 1.0f + 0.3f * f.m_torch, heave * ( 1.0f - 0.5f * f.m_torch ), 1.0f ),
+                                 ground ) );
+            if ( f.m_torch < 0.02f ) break;
+            Matrix up = MatrixMultiply(
+                MatrixMultiply( MatrixScale( 1.0f, f.m_torch, 1.0f ),
+                                MatrixRotateX( 0.75f * f.m_crouch + 0.12f * sinf( m_time * 2.5f + f.m_id ) ) ),
+                ground );
+            add( look.m_body, S_HIDE, up );
+            add( look.m_glow, S_GLOW, up, glow );
+            break;
+        }
+        case PRISM:
+        {
+            // Wings beat fast; winding up, they spread still and the body burns brighter.
+            Matrix m = at( 1.4f + bob );
+            float  flap = f.m_state == FoeStateE::WINDUP ? 0.05f : 0.55f * sinf( m_time * 14.0f + f.m_id );
+            add( look.m_body, S_ICE, m );
+            add( look.m_glow, S_GLOW, m, glow );
+            add( look.m_part, S_ICE, MatrixMultiply( MatrixRotateZ( flap ), m ) );
+            add( look.m_limb, S_ICE, MatrixMultiply( MatrixRotateZ( -flap ), m ) );
+            break;
+        }
+        case SKYRAY:
+        {
+            // It flies where it is: banked into its turn, nose down in the dive; the wings beat slowly, folded in the
+            // dive. Its shadow marks where it will come down.
+            float  pitch = Clamp( -f.m_vel.y * 0.08f, -0.7f, 0.7f );
+            Matrix m = MatrixMultiply( MatrixRotateX( pitch ), at( 0.0f ) );
+            float  flap = f.m_state == FoeStateE::LEAP ? -0.5f : 0.35f * sinf( m_time * 3.0f + f.m_id );
+            add( look.m_body, S_HIDE, m );
+            add( look.m_glow, S_GLOW, m, glow );
+            add( look.m_part, S_HIDE, MatrixMultiply( MatrixRotateZ( flap ), m ) );
+            add( look.m_limb, S_HIDE, MatrixMultiply( MatrixRotateZ( -flap ), m ) );
+            if ( f.m_state == FoeStateE::WINDUP || f.m_state == FoeStateE::LEAP )
+            {
+                float r = 0.6f + 0.8f * f.m_crouch;
+                add( m_hazardDisc, S_DARK,
+                     MatrixMultiply( MatrixScale( r, 1.0f, r ),
+                                     MatrixTranslate( f.m_rush.x, f.m_rush.y + 0.03f, f.m_rush.z ) ) );
+            }
+            break;
+        }
+        case BRIMSTONE:
+        {
+            // Crouched to hop, stretched in the air; its throat swells before it spits.
+            float  squash = 1.0f - 0.22f * f.m_crouch + ( f.m_ground ? 0.0f : 0.12f );
+            Matrix m = MatrixMultiply(
+                MatrixMultiply( MatrixScale( 1.0f, squash, 1.0f ), MatrixRotateX( f.m_ground ? 0.0f : -0.3f ) ),
+                at( 0.0f ) );
+            add( look.m_body, S_HIDE, m );
+            add( look.m_glow, S_GLOW, m, glow );
+            float throat = 1.0f + 0.9f * f.m_torch;
+            add(
+                look.m_part, S_HIDE,
+                MatrixMultiply(
+                    MatrixMultiply( MatrixScale( throat, throat, throat ), MatrixTranslate( 0.0f, 0.3f, 0.5f ) ), m ) );
+            break;
+        }
+        case WISP:
+        {
+            // A spark drifts, its light breathing between two colours; the ring turns.
+            Matrix m = at( 1.6f + bob * 2.0f );
+            float  breathe = 0.75f + 0.25f * sinf( m_time * 3.0f + f.m_id );
+            add( look.m_body, S_DARK, m );
+            add( look.m_glow, S_GLOW, m, { glow.x * breathe, glow.y * breathe, glow.z * ( 2.0f - breathe ), 0.0f } );
+            add( look.m_part, S_GLOW, MatrixMultiply( MatrixRotateX( f.m_spin * 1.7f ), m ),
+                 { glow.x * 0.5f, glow.y * 0.5f, glow.z * 0.5f, 0.0f } );
+            break;
+        }
+        case PUFFBALL:
+        {
+            // It breathes; before it puffs it swells.
+            float  puff = 1.0f + 0.04f * sinf( m_time * 2.0f + f.m_id ) + 0.22f * f.m_crouch;
+            Matrix m = MatrixMultiply( MatrixScale( puff, puff * ( 1.0f - 0.05f * f.m_crouch ), puff ), at( 0.0f ) );
+            add( look.m_body, S_HIDE, m );
+            add( look.m_glow, S_GLOW, m, glow );
+            add( look.m_part, S_HIDE, at( 0.0f ) );
+            break;
+        }
         case GLITCH:
         default:
         {
@@ -1519,6 +2129,34 @@ void Game::creatureDown( Foe &f, bool drops )
     case GOLEM:
         explode( mid, 1.2f );
         if ( f.m_tier >= 1 ) m_hazards.push_back( { f.m_pos, 1.8f, 3.0f, 3.0f, 8.0f, 0 } );
+        break;
+    case WISP:
+    {
+        // A spark goes out in a ring of shock: close by, it hurts.
+        sparks( mid, { 0.0f, 1.0f, 0.0f }, 36, c, 6.0f );
+        m_flashes.push_back( { mid, { c.r / 20.0f, c.g / 20.0f, c.b / 20.0f }, 6.0f, 0.3f, 0.3f } );
+        m_audio.play( SfxE::CRACKLE, mid, m_camTarget, 0.9f );
+        if ( Vector3Distance( mid, Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ) ) < 3.0f && !m_dead )
+        {
+            m_hurtBy = "shock";
+            hurtHero( 8.0f * TierHurt[f.m_tier], { 0.0f, 0.5f, 0.0f }, mid );
+        }
+        break;
+    }
+    case PUFFBALL:
+        // It bursts: one last cloud.
+        m_hazards.push_back( { f.m_pos, 2.2f + 0.3f * f.m_tier, 3.0f, 3.0f, 4.0f * TierHurt[f.m_tier], 1 } );
+        sporeCloud( mid, 2.4f );
+        m_audio.play( SfxE::BURST, mid, m_camTarget, 0.8f );
+        break;
+    case BRIMSTONE:
+        sparks( mid, { 0.0f, 1.0f, 0.0f }, 24, { 230, 220, 80, 255 }, 3.0f );
+        m_hazards.push_back( { f.m_pos, 1.2f, 3.0f, 3.0f, 4.0f * TierHurt[f.m_tier], 1 } );
+        m_audio.play( SfxE::POP, mid, m_camTarget, 0.8f );
+        break;
+    case MUDWORM:
+        mudSpray( f.m_pos, 30, 3.5f );
+        m_audio.play( SfxE::POP, mid, m_camTarget, 0.8f );
         break;
     default:
         sparks( mid, { 0.0f, 1.0f, 0.0f }, 30, c, 4.0f );
@@ -1719,11 +2357,85 @@ void Game::enemyShot( Vector3 muzzle, Vector3 at, float speed, float hurt, int k
     m_audio.play( kind == 4 ? SfxE::THROW : ( kind == 3 ? SfxE::SPIT : SfxE::ZAP ), muzzle, m_camTarget, 0.45f );
 }
 
+void Game::lob( Vector3 from, Vector3 to, int kind, float hurt )
+{
+    // In an arc onto where the hero stands (a little short or long): sulphur, a bottle of fire, spores.
+    Vector3 aim =
+        Vector3Add( to, { m_vel.x * 0.4f + ( rnd() - 0.5f ) * 1.4f, 0.2f, m_vel.z * 0.4f + ( rnd() - 0.5f ) * 1.4f } );
+    Vector3 d = Vector3Subtract( aim, from );
+    float   flat = sqrtf( d.x * d.x + d.z * d.z );
+    float   t = fmaxf( 0.6f, flat / 8.0f ), g = m_level.m_gravity;
+    Blob    b = { from, { d.x / t, ( d.y + 0.5f * g * t * t ) / t, d.z / t }, 4.0f };
+    b.m_kind = kind;
+    b.m_hurt = hurt * m_hitScale;
+    m_blobs.push_back( b );
+    m_audio.play( kind == 2 ? SfxE::THROW : SfxE::SPIT, from, m_camTarget, 0.6f );
+}
+
+void Game::blobLands( const Blob &b, Vector3 at )
+{
+    // Where a lob comes down: molten metal fizzles; sulphur and spores leave ground that eats at suits, a bottle burns.
+    switch ( b.m_kind )
+    {
+    case 1:
+        m_hazards.push_back( { at, 1.1f, 4.0f, 4.0f, 5.0f, 1 } );
+        sparks( at, { 0.0f, 1.0f, 0.0f }, 10, { 230, 220, 80, 255 }, 2.0f );
+        break;
+    case 2:
+        m_hazards.push_back( { at, 1.6f, 5.0f, 5.0f, 7.0f, 0 } );
+        m_flashes.push_back( { Vector3Add( at, { 0.0f, 0.4f, 0.0f } ), { 14.0f, 6.0f, 1.5f }, 5.0f, 0.5f, 0.5f } );
+        m_audio.play( SfxE::BURST, at, m_camTarget, 0.6f );
+        break;
+    case 3:
+        m_hazards.push_back( { at, 1.4f, 3.5f, 3.5f, 4.0f, 1 } );
+        sporeCloud( Vector3Add( at, { 0.0f, 0.4f, 0.0f } ), 1.4f );
+        break;
+    default: break;
+    }
+}
+
+void Game::mudSpray( Vector3 at, int count, float speed )
+{
+    for ( int i = 0; i < count; ++i )
+    {
+        float a = rnd() * 2.0f * PI, v = speed * ( 0.4f + rnd() * 0.6f );
+        m_particles.push_back( { Vector3Add( at, { 0.0f, 0.1f, 0.0f } ),
+                                 { cosf( a ) * v * 0.5f, v, sinf( a ) * v * 0.5f },
+                                 0.7f,
+                                 0.7f,
+                                 0.06f + rnd() * 0.05f,
+                                 { 70, 58, 46, 230 },
+                                 1 } );
+    }
+}
+
+void Game::sporeCloud( Vector3 at, float radius )
+{
+    for ( int i = 0; i < 26; ++i )
+    {
+        float a = rnd() * 2.0f * PI, r = sqrtf( rnd() ) * radius;
+        m_particles.push_back( { Vector3Add( at, { cosf( a ) * r * 0.3f, rnd() * 0.5f, sinf( a ) * r * 0.3f } ),
+                                 { cosf( a ) * r * 0.9f, 0.3f + rnd() * 0.5f, sinf( a ) * r * 0.9f },
+                                 1.6f,
+                                 1.6f,
+                                 0.25f + rnd() * 0.2f,
+                                 { 170, 210, 110, 120 },
+                                 1 } );
+    }
+}
+
 void Game::shotEffect( const Shot &s )
 {
     // What a creature's shot does besides hurting.
     switch ( s.m_kind )
     {
+    case 7:
+        sparks( s.m_pos, { 0.0f, 1.0f, 0.0f }, 12, { 140, 255, 200, 255 }, 3.0f );
+        m_audio.play( SfxE::CRACKLE, s.m_pos, m_camTarget, 0.5f );
+        break;
+    case 8:
+    case 9:
+    case 10: partTwoShotEffect( s ); break;
     case 2:
     case 5: m_chill = fmaxf( m_chill, s.m_kind == 5 ? 2.0f : 1.5f ); break;
     case 3: m_corrode = fmaxf( m_corrode, 3.0f ); break;
@@ -1944,6 +2656,9 @@ void Game::drawAilments( float x, float y, float s )
         line += tr( key );
     };
     add( m_chill, "hud.chill" );
+    add( m_netted, "hud.net" );
+    add( m_shutdown, "hud.shutdown" );
+    add( m_gripped, "hud.grip" );
     add( m_scorch, "hud.scorch" );
     add( m_corrode, "hud.corrode" );
     if ( line.empty() ) return;

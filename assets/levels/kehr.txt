@@ -6,12 +6,16 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  snow ringsnow
+walltex  station kehrplate
+floortex  ice ringice
+foevariant netter 0.25
 name     l11.name
 act      act.2
 intro    l11.intro
 gravity  3.0
 space    1
-sky      nebula
+sky      skykehr
 view     planet
 fog      0.001 0.004 0.4 0.7
 fogcolor 0.004 0.005 0.007
@@ -20,7 +24,7 @@ walls    4.5
 sundir   -0.2 -0.8 0.5
 suncolor 2.3 2.2 2.0
 faction  security
-bossvariant 2
+bossvariant 10
 bossname l11.boss
 area     12
 npcafter jens bossdead

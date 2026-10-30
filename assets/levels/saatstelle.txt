@@ -6,13 +6,18 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+walltex  ice cometice
+walltex  clinic labwhite
+walltex  works cometcrust
+floortex  ice cometcrust
+foevariant holder 0.3
 name     l12.name
 bossname l12.boss
 act      act.2
 intro    l12.intro
 gravity  1.9
 space    1
-sky      nebula
+sky      skysaat
 fog      0.0015 0.006 0.4 0.8
 fogcolor 0.004 0.0045 0.006
 ambient  0.09 0.1 0.12 0.045 0.05 0.06

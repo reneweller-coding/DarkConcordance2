@@ -17,6 +17,9 @@ next     sund.txt
 gate     bossdead
 ambience depths
 music    tiefen
+floortex service keelrust
+walltex  works keelrust
+walltex  shaft keelrust
 bossmusic boss_machine
 
 genrooms      9

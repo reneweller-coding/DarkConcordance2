@@ -6,6 +6,9 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  hall dockplank
+walltex  hall hansebrick
+foevariant cloak 0.25
 name     l21.name
 bossname l21.boss
 act      act.4
@@ -31,7 +34,7 @@ bossmusic boss_final
 genrooms      16
 genside       5
 gensize       11 17 10 15
-gentheme      hall street hall bar
+gentheme      hall kontor hall bar
 genstarttheme street
 genarenatheme hall
 genarena      guardian

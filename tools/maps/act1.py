@@ -17,9 +17,9 @@ LEVELS = {
 # stauen sich die Schiffe zu Trauben aus Positionslichtern. Die Gruppe verfolgt LOTSE durch Rechnerhallen und
 # Kabelschächte. Eine Stunde nach der Flucht stoßen zwei Schlepper zusammen: neun Tote. Am Ende greift ein
 # Bergungstrupp des Kollegiums in Tarnanzügen nach LOTSEs Kern; Kasimir erkennt die Ausrüstung als Erster.""",
-        keys=["name     l1.name", "act      act.1", "intro    l1.intro", "gravity  8.5",
+        keys=["foevariant cloak 0.3", "name     l1.name", "act      act.1", "intro    l1.intro", "gravity  8.5",
               "fog      0.003 0.012 0.6 1.2", "fogcolor 0.003 0.0035 0.0045",
-              "ambient  0.085 0.085 0.095 0.045 0.05 0.06", "walls    5.0", "sky      nebula",
+              "ambient  0.085 0.085 0.095 0.045 0.05 0.06", "walls    5.0", "sky      skysund",
               "faction  collegium", "bossname l1.boss", "evidence 5 200 640", "area     1", "next     sund.txt",
               "gate     bossdead", "ambience servers", "music    lotsenturm", "walltex  bridge hanseplate", "floortex bridge hansefloor", "walltex  service hanseplate", "floortex service hansefloor", "bossmusic boss_h"],
         recipe=["genrooms      11", "genside       3", "gensize       9 15 8 13",
@@ -39,9 +39,9 @@ LEVELS = {
 # Schluchten aus gestapelten Containern in den Farben ihrer Herkunftshäfen (Ocker aus Lohe, Türkis aus Hallig, Kupfer
 # aus Brandt). Portalkräne laufen wie langbeinige Insekten an Schienen. Die meisten Container sind leer, arbeitslose
 # Schauerleute wohnen darin. LOTSE versteckt sich im Netz der Kräne; das Kollegium lenkt Kran Nummer 4.""",
-        keys=["name     l2.name", "act      act.1", "intro    l2.intro", "gravity  2.6", "space    1",
+        keys=["foevariant roper 0.25", "name     l2.name", "act      act.1", "intro    l2.intro", "gravity  2.6", "space    1",
               "fog      0.0015 0.006 0.4 0.8", "fogcolor 0.003 0.003 0.004",
-              "ambient  0.08 0.08 0.09 0.04 0.045 0.05", "walls    5.5", "sky      nebula",
+              "ambient  0.08 0.08 0.09 0.04 0.045 0.05", "walls    5.5", "sky      skysund",
               "star     3000 -6000 -9000 3600", "sundir   -0.3 -0.8 0.5", "suncolor 2.4 2.25 2.0",
               "faction  collegium", "bossvariant 7", "bossname l2.boss", "area     2", "cranes   3", "next     sund.txt",
               "gate     bossdead", "ambience transport", "music    speicherstadt", "walltex  container containers", "walltex  cargo containers", "floortex cargo hansefloor", "bossmusic boss_machine"],
@@ -62,13 +62,13 @@ LEVELS = {
 # der Decke die Gewerkschaftsfahnen aller 14 Häfen aus 600 Jahren. Die Unbedingten halten eine Kundgebung, die
 # Beitrittler eine Gegendemonstration, ein Gesandter der Konkordanz soll sprechen. Die Kundgebung kippt in einen
 # Aufstand: Kampf in der Menge. LOTSE steckt in der alten Signalanlage der Halle.""",
-        keys=["name     l3.name", "act      act.1", "intro    l3.intro", "gravity  9.0",
+        keys=["floortex  hall dockplank", "walltex  hall hansebrick", "foevariant netter 0.3", "name     l3.name", "act      act.1", "intro    l3.intro", "gravity  9.0",
               "fog      0.0015 0.006 0.5 0.9", "fogcolor 0.006 0.005 0.004",
               "ambient  0.11 0.1 0.09 0.06 0.055 0.05", "walls    7.0", "faction  security",
-              "crowd    40", "riot     1", "bossvariant 2", "bossname l3.boss", "area     3", "next     sund.txt",
+              "crowd    40", "riot     1", "bossvariant 12", "bossname l3.boss", "area     3", "next     sund.txt",
               "gate     bossdead", "ambience hearing", "music    schauerhalle", "bunting  1", "walltex  street kontor", "floortex street harbourstone", "bossmusic boss_mob"],
         recipe=["genrooms      10", "genside       3", "gensize       11 17 10 15",
-                "gentheme      hall street hall works", "genstarttheme street", "genarenatheme hall",
+                "gentheme      hall kontor hall works", "genstarttheme street", "genarenatheme hall",
                 "genarena      taxator",
                 "genpack       ETT     2.5", "genpack       $E      1.5", "genpack       $$T     1",
                 "genpack       %T      0.8", "genpack       EEE     1", "gendensity    1.0", "genelite      0.25",
@@ -82,9 +82,9 @@ LEVELS = {
 # einige übernommen und auf ein Wohnviertel gerichtet: Es soll aussehen, als drohe LOTSE. Man läuft über Spiegelfolie,
 # kilometerbreit, dünner als Papier; der gebündelte Sonnenstrahl steht als leuchtende Säule im Staub. Ein Wohnring
 # brennt. Am Ende die Brennlinse, eine Fokusplattform unter der Kontrolle des Kollegiums.""",
-        keys=["name     l4.name", "bossname l4.boss", "act      act.1", "intro    l4.intro", "gravity  3.0", "space    1",
+        keys=["foevariant cloak 0.2", "foevariant mirrorshield 0.5", "name     l4.name", "bossname l4.boss", "act      act.1", "intro    l4.intro", "gravity  3.0", "space    1",
               "vacuum   1", "pulses   11", "fog      0.001 0.004 0.4 0.7", "fogcolor 0.004 0.0038 0.0034",
-              "ambient  0.1 0.095 0.085 0.05 0.05 0.05", "walls    4.0", "sky      nebula",
+              "ambient  0.1 0.095 0.085 0.05 0.05 0.05", "walls    4.0", "sky      skysund",
               "star     1500 -4200 -7000 4600", "sundir   -0.2 -0.9 0.35", "suncolor 3.0 2.8 2.4",
               "faction  collegium", "area     4", "mirrors  4", "next     sund.txt", "gate     bossdead",
               "ambience suit", "music    spiegelfeld", "floortex hull mirrorfoil", "floortex yard mirrorfoil", "walltex  service hanseplate", "bossmusic boss_machine"],
@@ -104,10 +104,10 @@ LEVELS = {
 # Maschinenbewusstseine lagern: Regale aus Speicherblöcken, jede mit einer Plakette (Datum, Ort, die letzten Worte).
 # Kälte, enge Gänge. LOTSE ist hergekommen, um die anderen zu sehen; die Gruppe holt es ein. Fenja Roloff, Archivarin
 # und heimlich Agentin des Kollegiums, kämpft mit den Abwehranlagen ihres Archivs. Danach Szene 2: Ohne Sonde.""",
-        keys=["name     l5.name", "act      act.1", "intro    l5.intro", "gravity  7.0",
+        keys=["floortex  vault archivefloor", "walltex  cryo archivebrass", "walltex  vault archivebrass", "foevariant holder 0.3", "name     l5.name", "act      act.1", "intro    l5.intro", "gravity  7.0",
               "fog      0.003 0.012 0.6 1.0", "fogcolor 0.0025 0.003 0.0042",
               "ambient  0.075 0.08 0.095 0.04 0.045 0.055", "walls    5.0", "meter    warmth 160 0",
-              "faction  security", "bossvariant 3", "bossname l5.boss", "area     5",
+              "faction  security", "bossvariant 13", "bossname l5.boss", "area     5",
               "npcafter lotse bossdead", "whiteout act1done", "endfilm  act1", "endcard  act1.end act1end2 act1done", "next     end annabrock.txt", "gate     bossdead", "ambience vault",
               "music    archiv", "bossmusic boss_kin"],
         recipe=["genrooms      12", "genside       4", "gensize       10 16 9 14",

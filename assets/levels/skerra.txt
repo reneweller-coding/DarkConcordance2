@@ -6,6 +6,9 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+walltex  station stationpanel
+walltex  snow frostfern
+sky      skyskerra
 name     l15.name
 act      act.3
 intro    l15.intro
@@ -32,12 +35,12 @@ bossmusic boss_kin
 genrooms      17
 genside       5
 gensize       10 16 9 14
-gentheme      snow station snow server
-genoutdoor    snow
+gentheme      aurora station snow server
+genoutdoor    aurora snow
 genstarttheme station
 genarenatheme server
 genarena      taxator
-natives       shade glitch
+natives       wisp shade
 genpack       ETT     2
 genpack       ^^^     1.4
 genpack       $T      1.2

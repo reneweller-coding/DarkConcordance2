@@ -6,6 +6,9 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+sky      skysund
+foevariant pulser 0.15
+foevariant netter 0.2
 film     act4_start
 name     l18.name
 bossname l18.boss
@@ -36,7 +39,7 @@ bossmusic boss_mob
 genrooms      17
 genside       5
 gensize       10 16 9 14
-gentheme      street street bar works
+gentheme      kontor street bar works
 genstarttheme street
 genarenatheme street
 genarena      guardian

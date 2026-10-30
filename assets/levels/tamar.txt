@@ -6,6 +6,10 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  works minedeck
+walltex  works minedeck
+walltex  dusk twinsunrock
+sky      skytamar
 name     l7.name
 act      act.2
 intro    l7.intro
@@ -33,12 +37,12 @@ bossmusic boss_machine
 genrooms      17
 genside       5
 gensize       11 17 10 15
-gentheme      dusk dusk alien works
-genoutdoor    dusk
+gentheme      crystalwood dusk crystalwood works
+genoutdoor    crystalwood dusk
 genstarttheme works
-genarenatheme dusk
+genarenatheme crystalwood
 genarena      column
-natives       crystal
+natives       prism crystal
 genpack       ETT     1.8
 genpack       ^^^     1.5
 genpack       $T      1

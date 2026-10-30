@@ -142,8 +142,9 @@ Figure &Game::foeFigure( const Foe &f )
 {
     switch ( f.m_kind )
     {
-    case FoeE::BATON: return m_boarderBaton;
-    case FoeE::SHIELD: return m_guardFigure;
+    case FoeE::BATON:
+        return f.m_variant == v2::Cloak ? m_cloakFigure : ( f.m_variant == v2::Roper ? m_roperFigure : m_boarderBaton );
+    case FoeE::SHIELD: return f.m_variant == v2::Mirror ? m_mirrorFigure : m_guardFigure;
     case FoeE::HEAVY: return m_heavyFigure;
     case FoeE::TAXATOR:
         return f.m_variant == 1   ? m_hydraFigure
@@ -154,7 +155,14 @@ Figure &Game::foeFigure( const Foe &f )
                : f.m_variant == 6 ? m_chiefFigure
                : f.m_variant == 7 ? m_foremanFigure
                : f.m_variant == 8 ? m_varnFigure
+               : f.m_variant >= 9 ? bossFigure2( f.m_variant )
                                   : m_taxatorFigure;
+    case FoeE::GUNNER:
+        return f.m_variant == v2::Netter      ? m_netterFigure
+               : f.m_variant == v2::Pulser    ? m_pulserFigure
+               : f.m_variant == v2::Harpooner ? m_harpoonFigure
+               : f.m_variant == v2::Firebrand ? m_firebrandFigure
+                                              : m_boarderGun;
     default: return m_boarderGun;
     }
 }
@@ -363,6 +371,7 @@ void Game::updateTaxator( Foe &f, float dt, Vector3 dir, float dist, Vector3 pat
             help = stage == 1 ? std::vector<FoeE>{ FoeE::BATON, FoeE::BATON, FoeE::SHIELD }
                               : std::vector<FoeE>{ FoeE::GUNNER, FoeE::GUNNER, FoeE::BATON },
             helpVariant = stage == 1 ? 1 : 0;
+        if ( f.m_variant >= 9 ) help.clear(), bossHelp2( f, stage );   // part 2's call their own
         for ( size_t i = 0; i < help.size(); ++i )
         {
             // From the room's edges, where there is floor.
@@ -385,7 +394,10 @@ void Game::updateTaxator( Foe &f, float dt, Vector3 dir, float dist, Vector3 pat
     float speed = stage == 2 ? 2.5f : 1.9f;
     if ( f.m_variant == 5 || f.m_variant == 8 ) speed *= 1.35f;   // the duellists are quick on their feet
     if ( f.m_variant == 7 ) speed *= 0.85f;                       // the crane walker is not
+    if ( f.m_variant == v2::Dyke ) speed *= 0.8f;                 // nor the Dyke Breaker
+    if ( f.m_variant == v2::Jens || f.m_variant == v2::Fenja ) speed *= 1.15f;
     f.m_aim = fmaxf( 0.0f, f.m_aim - dt );                        // until he may charge again
+    if ( f.m_variant >= 9 ) bossExtra2( f, dt, dist );
     f.m_spit -= dt;
     switch ( f.m_state )
     {
@@ -412,6 +424,7 @@ void Game::updateTaxator( Foe &f, float dt, Vector3 dir, float dist, Vector3 pat
             m_shake = fmaxf( m_shake, 0.6f );
             if ( dist < StompRadius && fabsf( m_pos.y - f.m_pos.y ) < 1.5f )
                 hurtHero( StompDamage, { dir.x * 6.0f, 2.0f, dir.z * 6.0f }, f.m_pos );
+            if ( f.m_variant >= 9 ) bossStomp2( f, dist, dir );
             f.m_state = FoeStateE::RECOVER;
             f.m_timer = 0.9f;
         }
@@ -692,7 +705,8 @@ void Game::poseFoes( std::vector<Drawable> &out )
             // Tilted into its flight; rotors spinning; the eye red, white when hit.
             Matrix tilt = MatrixMultiply( MatrixRotateX( Clamp( f.m_vel.z * 0.06f, -0.3f, 0.3f ) ),
                                           MatrixRotateZ( Clamp( -f.m_vel.x * 0.06f, -0.3f, 0.3f ) ) );
-            float  size = f.m_variant == 5 ? 0.55f : ( f.m_variant == 6 ? 2.4f : 1.0f );
+            float  size =
+                f.m_variant == 5 ? 0.55f : ( f.m_variant == 6 ? 2.4f : ( f.m_variant == v2::Holder ? 1.3f : 1.0f ) );
             Matrix at = MatrixMultiply( MatrixMultiply( MatrixMultiply( MatrixScale( size, size, size ), turn ), tilt ),
                                         MatrixTranslate( f.m_pos.x, f.m_pos.y, f.m_pos.z ) );
             add( m_droneBody, f.m_variant >= 5 && m_level.m_faction == "collegium" ? S_COLLEGIUM : S_DARK, at );
@@ -807,6 +821,7 @@ void Game::drawFoeHud( int w, int h, float s )
                                                      : f.m_variant == 6 ? "boss.chief"
                                                      : f.m_variant == 7 ? "boss.foreman"
                                                      : f.m_variant == 8 ? "boss.varn"
+                                                     : f.m_variant >= 9 ? bossKey2( f.m_variant )
                                                                         : "boss.taxator" ) )
                            : std::string( TextFormat( tr( "boss.guardian" ), foeName( f ).c_str() ) );
     if ( !m_level.word( "bossname" ).empty() ) name = bossTitle( m_level.word( "bossname" ) );   // a place's own

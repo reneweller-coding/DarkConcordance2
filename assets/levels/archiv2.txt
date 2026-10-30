@@ -6,6 +6,11 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  vault archivefloor
+walltex  cryo archivebrass
+walltex  vault archivebrass
+foevariant holder 0.25
+foevariant mirrorshield 0.4
 name     l20.name
 act      act.4
 intro    l20.intro

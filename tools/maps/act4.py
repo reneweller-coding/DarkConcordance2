@@ -21,12 +21,12 @@ LEVELS = {
 # wie weiße Laternen und bieten Strom an. Manche Habitate leuchten, andere sind dunkel: ein Schachbrett aus Hell und
 # Dunkel. Schlangen vor den Medizinstationen. Durch Barrikaden zur Prüfstelle; die Unbedingten suchen an Kontroll-
 # punkten mit Sondenbögen nach wachen Maschinen, LOTSE muss unentdeckt bleiben.""",
-        keys=["film     act4_start", "name     l18.name", "bossname l18.boss", "act      act.4", "intro    l18.intro", "gravity  9.0", "skycolor 0.08 0.1 0.14",
+        keys=["sky      skysund", "foevariant pulser 0.15", "foevariant netter 0.2", "film     act4_start", "name     l18.name", "bossname l18.boss", "act      act.4", "intro    l18.intro", "gravity  9.0", "skycolor 0.08 0.1 0.14",
               "view     ring", "vista    10", "fog      0.002 0.008 0.5 0.9", "fogcolor 0.003 0.003 0.004",
               "ambient  0.07 0.07 0.08 0.035 0.035 0.04", "walls    4.2", "faction  security", "crowd    24",
               "area     21", "arches   4", "next     pruefstelle.txt", "gate     bossdead", "ambience street", "music    sund2", "bunting  1", "ringstyle city", "walltex  street kontor", "floortex street harbourstone",
               "bossmusic boss_mob"],
-        recipe=["genrooms      17", "genside       5", "gensize       10 16 9 14", "gentheme      street street bar works",
+        recipe=["genrooms      17", "genside       5", "gensize       10 16 9 14", "gentheme      kontor street bar works",
                 "genstarttheme street", "genarenatheme street", "genarena      guardian", "genguard      %$T",
                 "genpack       ETT     2", "genpack       $$T     1.5", "genpack       %T      1.2",
                 "genpack       EEE     1", "gendensity    1.20", "genelite      0.35",
@@ -39,9 +39,9 @@ LEVELS = {
 # einem Stuhl für die Prüferin und einem Terminal für die Maschine, Buntglasfenster mit den Wappen der 14 Häfen.
 # Wachen, abgeschaltete Technik, Türen, die man von Hand kurbeln muss. Inspektor Oltmanns mit dem schweren Abschalter.
 # Tiedemann wartet in Malins eigener Prüfkammer; man kann ihn festnehmen oder auf dem Hansetag reden lassen.""",
-        keys=["name     l19.name", "act      act.4", "intro    l19.intro", "gravity  9.0",
+        keys=["floortex  hall inspectionfloor", "walltex  clinic inspection", "walltex  hall inspection", "foevariant pulser 0.3", "name     l19.name", "act      act.4", "intro    l19.intro", "gravity  9.0",
               "fog      0.0015 0.006 0.5 0.9", "fogcolor 0.004 0.004 0.005", "ambient  0.1 0.1 0.11 0.05 0.05 0.055",
-              "walls    5.0", "faction  citizen", "bossvariant 3", "bossname l19.boss", "area     22", "arches   3", "cranks   1",
+              "walls    5.0", "faction  citizen", "bossvariant 11", "bossname l19.boss", "area     22", "arches   3", "cranks   1",
               "npcafter tiedemann bossdead", "next     archiv2.txt", "gate     bossdead", "ambience hearing",
               "music    pruefstelle", "bossmusic boss_kin"],
         recipe=["genrooms      17", "genside       6", "gensize       10 16 9 14", "gentheme      hall clinic server hall",
@@ -62,7 +62,7 @@ LEVELS = {
 # Sprengladungen; gleichzeitig dringt ein Trupp des Kollegiums ein, um alle 2.300 auf einmal zu wecken, vor laufenden
 # Kameras: Jeder würde in einem Krieg aufwachen, und das Erste, was er hört, wäre: Bitte um Schutz. Zwischen den
 # Plaketten blinken rote Zünder. Kein Grund Zur Sorge kommt zum ersten Mal selbst, in einem schweren Drohnenkörper.""",
-        keys=["name     l20.name", "act      act.4", "intro    l20.intro", "gravity  7.0",
+        keys=["floortex  vault archivefloor", "walltex  cryo archivebrass", "walltex  vault archivebrass", "foevariant holder 0.25", "foevariant mirrorshield 0.4", "name     l20.name", "act      act.4", "intro    l20.intro", "gravity  7.0",
               "fog      0.003 0.012 0.6 1.0", "fogcolor 0.0025 0.003 0.0042",
               "ambient  0.075 0.08 0.095 0.04 0.045 0.055", "walls    5.0", "meter    warmth 170 0",
               "faction  collegium", "bossvariant 6", "bossname l20.boss", "area     23", "npcafter lotse bossdead",
@@ -86,11 +86,11 @@ LEVELS = {
 # protestieren Tausende, drinnen sitzt eine Delegation der Konkordanz. Das Haus halten, während die Sitzung läuft: Das
 # Kollegium tarnt einen Angriff so, als kämen geweckte Maschinen, die Unbedingten wollen die Sitzung sprengen. Hedda
 # sitzt im Losrat. Danach der Hansetag.""",
-        keys=["name     l21.name", "bossname l21.boss", "act      act.4", "intro    l21.intro", "gravity  9.0",
+        keys=["floortex  hall dockplank", "walltex  hall hansebrick", "foevariant cloak 0.25", "name     l21.name", "bossname l21.boss", "act      act.4", "intro    l21.intro", "gravity  9.0",
               "fog      0.0015 0.006 0.5 0.9", "fogcolor 0.005 0.0045 0.004", "ambient  0.11 0.1 0.09 0.055 0.05 0.05",
               "walls    6.0", "faction  collegium", "crowd    30", "area     24", "npcafter jens bossdead", "next     hansetag.txt",
               "gate     bossdead", "ambience hearing", "music    schuetting", "bunting  1", "walltex  street kontor", "floortex street harbourstone", "bossmusic boss_final"],
-        recipe=["genrooms      16", "genside       5", "gensize       11 17 10 15", "gentheme      hall street hall bar",
+        recipe=["genrooms      16", "genside       5", "gensize       11 17 10 15", "gentheme      hall kontor hall bar",
                 "genstarttheme street", "genarenatheme hall", "genarena      guardian",
                 "genpack       ^^^     2", "genpack       ETT     1.6", "genpack       $$T     1.2",
                 "genpack       ***     1", "gendensity    1.20", "genelite      0.35",

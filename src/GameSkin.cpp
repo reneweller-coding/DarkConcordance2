@@ -202,11 +202,15 @@ void Game::bodyFigures()
         m_hero.body( b );
     }
     // Men in suits; the frames twice a man's height move as men do, but nobody is seen inside their plates.
-    for ( Figure *f : { &m_boarderBaton, &m_boarderGun, &m_guardFigure, &m_heavyFigure } )
+    for ( Figure *f :
+          { &m_boarderBaton, &m_boarderGun, &m_guardFigure, &m_heavyFigure, &m_netterFigure, &m_pulserFigure,
+            &m_harpoonFigure, &m_firebrandFigure, &m_cloakFigure, &m_roperFigure, &m_mirrorFigure } )
         put( *f, 0, 0, 1, 0, suit, true );
     // Where a soldier's body is made: a whole one under the plates' helmet, the armour in the faction's colour.
     int soldier = dressed( "soldier" ), heavy = dressed( "heavy" );
-    for ( Figure *f : { &m_boarderBaton, &m_boarderGun, &m_guardFigure, &m_heavyFigure } )
+    for ( Figure *f :
+          { &m_boarderBaton, &m_boarderGun, &m_guardFigure, &m_heavyFigure, &m_netterFigure, &m_pulserFigure,
+            &m_harpoonFigure, &m_firebrandFigure, &m_cloakFigure, &m_roperFigure, &m_mirrorFigure } )
     {
         int k = f == &m_heavyFigure && heavy >= 0 ? heavy : soldier;
         if ( k < 0 ) continue;
@@ -218,7 +222,8 @@ void Game::bodyFigures()
         f->body( b );
     }
     for ( Figure *f : { &m_taxatorFigure, &m_hydraFigure, &m_okaforFigure, &m_leaderFigure, &m_salvagerFigure,
-                        &m_lammFigure, &m_chiefFigure, &m_foremanFigure, &m_varnFigure } )
+                        &m_lammFigure, &m_chiefFigure, &m_foremanFigure, &m_varnFigure, &m_dykeFigure, &m_jensFigure,
+                        &m_oltmannsFigure, &m_enforcerFigure, &m_fenjaFigure } )
         put( *f, 0, 0, -1, 0, suit, false );
     // People in clothes: the worn ones, Ilka (a girl), Ysolde (grey), Kiri (black), the crowd's, the child.
     const int body[FolkCount] = { 0, 1, 0, 1, 1, 1, 0, 1, 0 };

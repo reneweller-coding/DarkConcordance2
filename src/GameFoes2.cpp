@@ -37,17 +37,8 @@ void Game::buildFoes2()
 {
     // A faction's colours for the men: the Concession's white and orange, the clearance squads' olive, the works
     // security's black (their visors too).
-    int     armour = m_level.m_faction == "concession"  ? S_CONCESSION
-                     : m_level.m_faction == "clearance" ? S_CLEARANCE
-                     : m_level.m_faction == "security"  ? S_SECURITY
-                     : m_level.m_faction == "collegium" ? S_COLLEGIUM
-                     : m_level.m_faction == "citizen"   ? S_CITIZEN
-                                                        : -1;
-    Vector4 visor = m_level.m_faction == "collegium"   ? Vector4{ 2.6f, 3.0f, 3.6f, 0.0f }
-                    : m_level.m_faction == "citizen"   ? Vector4{ 3.4f, 2.2f, 0.6f, 0.0f }
-                    : m_level.m_faction == "security"  ? Vector4{ 3.6f, 3.0f, 0.4f, 0.0f }
-                    : m_level.m_faction == "clearance" ? Vector4{ 2.5f, 3.2f, 0.6f, 0.0f }
-                                                       : Vector4{ 3.8f, 1.6f, 0.3f, 0.0f };
+    int     armour = factionArmour( m_level.m_faction );
+    Vector4 visor = factionVisor( m_level.m_faction );
     if ( armour >= 0 )
     {
         FigureSurfaces guard = { armour, S_DARK, S_METAL, S_GLOW };
@@ -181,6 +172,7 @@ bool Game::updateVariant( Foe &f, float dt, Vector3 dir, float dist, Vector3 pat
 {
     if ( f.m_variant == 0 ) return false;
     fire( foeNoun( f ) + 4 );   // the first one met: its hint ("flamer", "sniper", ...)
+    if ( updateFoes3( f, dt, dir, dist, path, want, faceYaw ) ) return true;   // part 2's
     if ( f.m_kind == FoeE::DRONE && f.m_variant >= 5 ) return updateSwarmUnit( f, dt, dir, dist, path, want, faceYaw );
     if ( f.m_kind == FoeE::SAW && f.m_variant == 3 ) return false;   // a robot runs in like a saw bot
     if ( f.m_kind == FoeE::GUNNER && f.m_variant == 2 )
@@ -398,6 +390,16 @@ void Game::poseVariants( std::vector<Drawable> &out )
 
 const char *Game::foeNoun( const Foe &f ) const
 {
+    // Part 2's foot soldiers first (their variant numbers follow part 1's).
+    if ( f.m_kind == FoeE::GUNNER && f.m_variant >= v2::Netter && f.m_variant <= v2::Firebrand )
+        return f.m_variant == v2::Netter      ? "foe.netter"
+               : f.m_variant == v2::Pulser    ? "foe.pulser"
+               : f.m_variant == v2::Harpooner ? "foe.harpooner"
+                                              : "foe.firebrand";
+    if ( f.m_kind == FoeE::BATON && f.m_variant == v2::Cloak ) return "foe.cloak";
+    if ( f.m_kind == FoeE::BATON && f.m_variant == v2::Roper ) return "foe.roper";
+    if ( f.m_kind == FoeE::SHIELD && f.m_variant == v2::Mirror ) return "foe.mirrorshield";
+    if ( f.m_kind == FoeE::DRONE && f.m_variant == v2::Holder ) return "foe.holder";
     if ( f.m_kind == FoeE::GUNNER && f.m_variant )
         return f.m_variant == 1   ? "foe.shocker"
                : f.m_variant == 2 ? "foe.flamer"
@@ -413,11 +415,12 @@ const char *Game::foeNoun( const Foe &f ) const
     if ( f.m_kind == FoeE::CREATURE )
     {
         // A creature by its family and tier (foe.crystal.0 .. 2).
-        static const char *const     fams[] = { "crystal", "shade", "eel",   "diver",   "beast",  "vine", "frost",
-                                                "spider",  "golem", "magma", "phantom", "glitch", "crab" };
+        static const char *const fams[] = { "crystal", "shade",  "eel",       "diver",   "beast",   "vine", "frost",
+                                            "spider",  "golem",  "magma",     "phantom", "glitch",  "crab", "mudworm",
+                                            "prism",   "skyray", "brimstone", "wisp",    "puffball" };
         static std::set<std::string> named;
-        std::string                  key =
-            std::string( "foe." ) + fams[std::clamp( f.m_family, 0, 12 )] + "." + std::to_string( f.m_tier );
+        std::string key = std::string( "foe." ) + fams[std::clamp( f.m_family, 0, (int)std::size( fams ) - 1 )] + "." +
+                          std::to_string( f.m_tier );
         return named.insert( key ).first->c_str();
     }
     // A faction's men by its own name (the Concession's guards and the Collegium's cleaners are no Skimmers).

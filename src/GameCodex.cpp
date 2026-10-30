@@ -28,11 +28,16 @@ namespace
 {
 
 /** @brief The codex's entries: the creature families, the foes, the bosses (their name keys). */
-const char *const Families[] = { "foe.crystal", "foe.shade", "foe.eel",   "foe.beast",   "foe.vine",   "foe.frost",
-                                 "foe.spider",  "foe.golem", "foe.magma", "foe.phantom", "foe.glitch", "foe.crab" };
-const char *const Foes[] = { "foe.louse",  "foe.welder", "foe.baton",  "foe.gunner",  "foe.shield",    "foe.heavy",
-                             "foe.drone",  "foe.saw",    "foe.bomber", "foe.taxator", "foe.flamer",    "foe.sniper",
-                             "foe.balloon", "foe.hound", "foe.swarmling", "foe.hive" };
+const char *const Families[] = {
+    "foe.crystal", "foe.shade", "foe.eel",    "foe.beast",     "foe.vine",   "foe.frost",
+    "foe.spider",  "foe.golem", "foe.magma",  "foe.phantom",   "foe.glitch", "foe.crab",
+    "foe.mudworm", "foe.prism", "foe.skyray", "foe.brimstone", "foe.wisp",   "foe.puffball"
+};
+const char *const Foes[] = { "foe.louse",  "foe.welder",    "foe.baton",     "foe.gunner",       "foe.shield",
+                             "foe.heavy",  "foe.drone",     "foe.saw",       "foe.bomber",       "foe.taxator",
+                             "foe.flamer", "foe.sniper",    "foe.balloon",   "foe.hound",        "foe.swarmling",
+                             "foe.hive",   "foe.holder",    "foe.cloak",     "foe.mirrorshield", "foe.netter",
+                             "foe.pulser", "foe.harpooner", "foe.firebrand", "foe.roper" };
 const char *const Bosses[] = { "l1.boss",  "l2.boss",  "l3.boss",  "l4.boss",  "l5.boss",   "l6.boss",
                                "l7.boss",  "l8.boss",  "l9.boss",  "l10.boss", "l11.boss",  "l12.boss",
                                "l13.boss", "l14.boss", "l15.boss", "l16.boss", "l17.boss",  "l17c.boss",

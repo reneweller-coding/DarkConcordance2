@@ -6,11 +6,14 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
+floortex  works minerplate
+walltex  works minerplate
+foevariant pulser 0.2
 name     l9.name
 act      act.2
 intro    l9.intro
 gravity  5.5
-sky      nebula
+sky      skylohe
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.008 0.006 0.002
 ambient  0.13 0.1 0.05 0.07 0.05 0.03
@@ -19,7 +22,7 @@ lava     1
 sleds    3
 meter    dose 130 0
 faction  citizen
-bossvariant 3
+bossvariant 11
 bossname l9.boss
 area     10
 npcafter corvin2 bossdead
@@ -28,19 +31,19 @@ gate     bossdead
 ambience furnace
 music    lohe
 floortex moon sulphur
-floortex furnace sulphur
+floortex furnace lavacrust
 bossmusic boss_kin
 
 genrooms      17
 genside       5
 gensize       10 16 9 14
-gentheme      furnace moon works
-genoutdoor    moon
+gentheme      sulphur furnace sulphur works
+genoutdoor    sulphur
 genstarttheme works
 genarenatheme furnace
 genarena      taxator
 genvoid       1
-natives       magma golem
+natives       brimstone magma
 genpack       ETT     2
 genpack       $T      1.3
 genpack       %T      1

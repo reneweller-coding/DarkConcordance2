@@ -70,7 +70,7 @@ KEYS = [
     "fogcolor 0.0035 0.0035 0.0045",
     "ambient  0.09 0.085 0.08 0.05 0.05 0.06",
     "walls    5.0",
-    "sky      nebula",
+    "sky      skysund",
     "view     harbour",
     "planet   yellowstar 2.6",
     "star     5200 -9000 -16000 2200",

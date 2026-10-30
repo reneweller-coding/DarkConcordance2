@@ -363,6 +363,80 @@ const Look Looks[(int)ThemeE::COUNT] = {
       { 64, 74, 96, 255 },
       { 255, 255, 255, 255 },
       0.3f },
+    // Part 2: the mudflat's dyke stone, the sluice works' turquoise, Tamar's warm glass, the rafts' reed and rope,
+    // Lohe's sulphur, Skerra's black glass, the founders' verdigris, the Hanse's merchant houses.
+    { 0,
+      { 120, 128, 112, 255 },
+      0.15f,
+      0.0f,
+      0,
+      { 255, 255, 255, 255 },
+      { 150, 138, 122, 255 },
+      { 132, 138, 128, 255 },
+      0.24f },
+    { 2,
+      { 46, 132, 132, 255 },
+      0.75f,
+      0.2f,
+      2,
+      { 70, 150, 150, 255 },
+      { 196, 186, 168, 255 },
+      { 120, 110, 100, 255 },
+      0.24f },
+    { 0,
+      { 210, 196, 236, 255 },
+      0.1f,
+      0.0f,
+      0,
+      { 255, 255, 255, 255 },
+      { 255, 238, 224, 255 },
+      { 214, 178, 160, 255 },
+      0.26f },
+    { 0,
+      { 176, 152, 110, 255 },
+      0.4f,
+      0.0f,
+      1,
+      { 160, 128, 84, 255 },
+      { 222, 204, 164, 255 },
+      { 164, 142, 118, 255 },
+      0.26f },
+    { 0,
+      { 226, 196, 84, 255 },
+      0.15f,
+      0.0f,
+      0,
+      { 255, 255, 255, 255 },
+      { 255, 236, 172, 255 },
+      { 206, 164, 84, 255 },
+      0.22f },
+    { 0,
+      { 64, 64, 74, 255 },
+      0.3f,
+      0.25f,
+      1,
+      { 210, 96, 44, 255 },
+      { 150, 160, 182, 255 },
+      { 52, 56, 66, 255 },
+      0.22f },
+    { 2,
+      { 92, 144, 122, 255 },
+      0.6f,
+      0.1f,
+      1,
+      { 176, 144, 84, 255 },
+      { 200, 190, 160, 255 },
+      { 150, 140, 120, 255 },
+      0.28f },
+    { 2,
+      { 176, 84, 64, 255 },
+      0.5f,
+      0.05f,
+      1,
+      { 200, 160, 90, 255 },
+      { 236, 222, 206, 255 },
+      { 170, 120, 100, 255 },
+      0.3f },
 };
 
 /** @brief Paint of the house fronts in a habitat, faded. */
@@ -374,13 +448,6 @@ const Color FrontPaint[5] = {
 const Color Washing[5] = {
     { 190, 185, 170, 255 }, { 70, 90, 130, 255 }, { 160, 60, 50, 255 }, { 200, 170, 90, 255 }, { 90, 120, 80, 255 }
 };
-
-/** @brief The pennants of the Hanse's fourteen ports, strung across a free port's streets ("bunting 1"). */
-const Color PortColours[14] = { { 200, 40, 40, 255 },   { 235, 235, 225, 255 }, { 40, 80, 170, 255 },
-                                { 235, 190, 40, 255 },  { 40, 140, 80, 255 },   { 40, 160, 160, 255 },
-                                { 200, 130, 40, 255 },  { 170, 90, 50, 255 },   { 120, 60, 150, 255 },
-                                { 20, 30, 50, 255 },    { 230, 110, 140, 255 }, { 100, 170, 220, 255 },
-                                { 150, 160, 60, 255 },  { 240, 140, 60, 255 } };
 
 /** @brief Paint colours of the containers in a hold. */
 const Color ContainerPaint[6] = { { 170, 70, 40, 255 },  { 60, 95, 140, 255 },   { 75, 120, 80, 255 },
@@ -420,10 +487,24 @@ ThemeE themeOf( const std::string &name )
     if ( name == "furnace" ) return ThemeE::FURNACE;
     if ( name == "server" ) return ThemeE::SERVER;
     if ( name == "net" ) return ThemeE::NET;
+    if ( name == "mudflat" ) return ThemeE::MUDFLAT;
+    if ( name == "sluice" ) return ThemeE::SLUICE;
+    if ( name == "crystalwood" ) return ThemeE::CRYSTALWOOD;
+    if ( name == "raft" ) return ThemeE::RAFT;
+    if ( name == "sulphur" ) return ThemeE::SULPHUR;
+    if ( name == "aurora" ) return ThemeE::AURORA;
+    if ( name == "hullgarden" ) return ThemeE::HULLGARDEN;
+    if ( name == "kontor" ) return ThemeE::KONTOR;
     return ThemeE::SERVICE;
 }
 
 }   // namespace
+
+const Color PortColours[14] = { { 200, 40, 40, 255 },  { 235, 235, 225, 255 }, { 40, 80, 170, 255 },
+                                { 235, 190, 40, 255 }, { 40, 140, 80, 255 },   { 40, 160, 160, 255 },
+                                { 200, 130, 40, 255 }, { 170, 90, 50, 255 },   { 120, 60, 150, 255 },
+                                { 20, 30, 50, 255 },   { 230, 110, 140, 255 }, { 100, 170, 220, 255 },
+                                { 150, 160, 60, 255 }, { 240, 140, 60, 255 } };
 
 ThemeE themeNamed( const std::string &name )
 {
@@ -677,6 +758,13 @@ bool Level::loadText( const std::string &text )
             kv >> m_bandHotF >> m_bandColdF;
         else if ( key == "talkmusic" )
             kv >> m_talkMusic;
+        else if ( key == "foevariant" )
+        {
+            std::string name;
+            float       share = 0.0f;
+            kv >> name >> share;
+            m_foeVariants.push_back( { name, share } );
+        }
         else if ( key == "musicafter" )
         {
             // A hub that sounds different later in the story: once the flag is set, this piece instead.
@@ -1545,9 +1633,10 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     ThemeE       th = theme( r + CR[q], c + CC[q] );
                     bool         natural = th == ThemeE::DUSK || th == ThemeE::SNOW || th == ThemeE::ICE ||
                                            th == ThemeE::ALIEN || th == ThemeE::PARK || th == ThemeE::ARENA ||
-                                           th == ThemeE::MOON || th == ThemeE::HALL;
+                                           th == ThemeE::MOON || th == ThemeE::HALL || outdoor2( th );
                     bool         plated = th == ThemeE::DECK || th == ThemeE::STATION || th == ThemeE::YARD ||
-                                          th == ThemeE::CONTAINER || th == ThemeE::FURNACE || th == ThemeE::PRISON;
+                                          th == ThemeE::CONTAINER || th == ThemeE::FURNACE || th == ThemeE::PRISON ||
+                                          th == ThemeE::SLUICE || th == ThemeE::HULLGARDEN;
                     MeshBuilder &fb = natural ? ground : ( plated ? plate : floor );
                     float        h = cell( r + CR[q], c + CC[q] ).m_height;
                     Vector2      corner = { mid.x + CC[q] * CellSize * 0.5f, mid.z + CR[q] * CellSize * 0.5f };
@@ -1712,6 +1801,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                                            { 0.06f, 0.03f, 0.01f },
                                            g } );
                 }
+                else if ( t == ThemeE::KONTOR || t == ThemeE::SLUICE || t == ThemeE::HULLGARDEN || outdoor2( t ) )
+                    counter2( t, r, c, mid, kit );
                 else if ( t == ThemeE::NET )
                 {
                     // Remembered furniture: a school desk, a kitchen table, a canteen bench; a little unsure of itself.
@@ -1847,10 +1938,12 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 // Out in nature the ground is stone, dust or snow; a refinery's or a station's deck is hull plating.
                 float  h = k.m_height;
                 ThemeE th = theme( r, c );
-                bool   natural = th == ThemeE::DUSK || th == ThemeE::SNOW || th == ThemeE::ICE || th == ThemeE::ALIEN ||
-                                 th == ThemeE::PARK || th == ThemeE::ARENA || th == ThemeE::MOON || th == ThemeE::HALL;
-                bool   plated = th == ThemeE::DECK || th == ThemeE::STATION || th == ThemeE::YARD ||
-                                th == ThemeE::CONTAINER || th == ThemeE::FURNACE || th == ThemeE::PRISON;
+                bool natural = th == ThemeE::DUSK || th == ThemeE::SNOW || th == ThemeE::ICE || th == ThemeE::ALIEN ||
+                               th == ThemeE::PARK || th == ThemeE::ARENA || th == ThemeE::MOON || th == ThemeE::HALL ||
+                               outdoor2( th );
+                bool plated = th == ThemeE::DECK || th == ThemeE::STATION || th == ThemeE::YARD ||
+                              th == ThemeE::CONTAINER || th == ThemeE::FURNACE || th == ThemeE::PRISON ||
+                              th == ThemeE::SLUICE || th == ThemeE::HULLGARDEN;
                 MeshBuilder &fb = natural ? ground : ( plated ? plate : floor );
                 fb.m_color = look.m_floor;
                 fb.box( place( { mid.x, ( h - 0.5f ) * 0.5f, mid.z } ),
@@ -1924,7 +2017,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 }
                 float yaw = DC[d] != 0 ? PI * 0.5f : 0.0f;   // a box's x along the face
                 float y0 = k.m_kind == CellE::VOID ? -PitDepth + 2.0f : base;
-                if ( theme( r, c ) == ThemeE::STREET && k.m_kind != CellE::VOID )
+                if ( ( theme( r, c ) == ThemeE::STREET || theme( r, c ) == ThemeE::KONTOR ) && k.m_kind != CellE::VOID )
                 {
                     front( r, c, d, face, n, yaw, base );
                     continue;
@@ -1997,7 +2090,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             }
 
             // Across a street, every third column: a string of bulbs from house to house, now and then washing.
-            if ( theme( r, c ) == ThemeE::STREET && k.m_kind == CellE::FLOOR && !open( r - 1, c ) && c % 3 == 1 )
+            if ( ( theme( r, c ) == ThemeE::STREET || theme( r, c ) == ThemeE::KONTOR ) && k.m_kind == CellE::FLOOR &&
+                 !open( r - 1, c ) && c % 3 == 1 )
             {
                 int run = 0;
                 while ( run < 9 && open( r + run, c ) ) ++run;
@@ -2463,6 +2557,14 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 m_props.push_back( { at, 0.55f } );
                 break;
             }
+            case ThemeE::MUDFLAT:
+            case ThemeE::SLUICE:
+            case ThemeE::CRYSTALWOOD:
+            case ThemeE::RAFT:
+            case ThemeE::SULPHUR:
+            case ThemeE::AURORA:
+            case ThemeE::HULLGARDEN:
+            case ThemeE::KONTOR: wallProp2( theme( r, c ), r, c, at, n, turn, kit ); break;
             case ThemeE::ALIEN:
             {
                 // A crystal node grown out of the wall's foot, a faint light inside it.

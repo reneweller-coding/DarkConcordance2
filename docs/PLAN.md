@@ -181,6 +181,89 @@ near death), a stinger when the first champion steps out. All 91 pieces are made
 
 Not yet: balance after the user's play, Sund's photo views for the manual's cover.
 
+## The second expansion: enemies, places, materials (29.10.2026)
+
+The user asked whether part 2 has enough new enemies and places. It had not: the stories, films, voices and music
+grew, but the fights and the rooms were part 1's. The same 16 foot soldiers and 13 creature families (part 2's worlds
+borrowed crabs, eels, magma crawlers and crystals), the bosses part 1's eight frames under new names, the same 30 room
+themes, `LevelDress` unchanged line for line; 13 materials of its own with one variant each (part 1: three), the
+mudflat painted and never laid, 11 of 33 places without a material of their own. What comes now:
+
+**Creature families** (`GameFamilies.cpp`, three tiers each, codex, names DE/EN), one for each new world:
+
+| Family | World | How it fights | Weak / tough |
+|---|---|---|---|
+| `mudworm` (Wattwurm) | Hallig | burrows: a mound of mud that cannot be hit runs at the hero, the worm comes up beside the hero and bites, whips for a few seconds, dives again; the grown ones pull | shock / kinetic |
+| `prism` (Prismenfalter) | Tamar, Malin's tale | a glass moth that gathers sunlight: its beam shows as a thin line, then burns along it | kinetic / heat |
+| `skyray` (Wolkenrochen) | Brise | glides in circles high up, its shadow marks the dive, then a swoop through the hero and up again | heat / shock |
+| `brimstone` (Schwefelkröte) | Lohe | hops and lobs sulphur that leaves corroding pools | kinetic / acid |
+| `wisp` (Polarlichtfunke) | Skerra | drifts in twos and threes; the arcs between them hurt whoever crosses; slow orbs; dies in a shock ring | kinetic / shock |
+| `puffball` (Sporenbovist) | Gründerflotte, Brandt | rooted; puffs a corroding spore cloud when the hero comes close, spits spores from afar, bursts when it dies | heat / acid |
+
+**Foot soldiers**, eight new kinds (variants of the engine's kinds, a map symbol each, codex, hints):
+
+| Kind | Faction, places | What it does |
+|---|---|---|
+| holding drone (Haltedrohne) | Collegium: the Gift, the archive's return, the Saatstelle | grips the hero and drags them slowly off; hits or a dodge break the grip; it hurts nobody |
+| cloaked agent (Tarnanzug) | Collegium: Lotsenturm, mirror field, Schütting, Kasimir's tale | a shimmer until five metres or a hit; the first blow from the cloak hurts twice |
+| mirror shield (Spiegelschild) | Collegium: mirror field, the archive's return | its shield throws shots back from the front; go round it |
+| net thrower (Netzwerfer) | militia: the dockers' hall, Kehr, Sund in the emergency, Hallig | a weighted net: the hero crawls for two seconds (a dodge frees them sooner) |
+| shutdown agent (Abschalter) | Prüfstelle guards: Prüfstelle, Sund in the emergency, the archive, Lohe | a blue pulse after a long tell; hit, the hero's skills go dark for four seconds |
+| harpooner (Harpunier) | the harvest company: Brise, the breakers' yard | a harpoon on a line pulls the hero in, then the gaff |
+| fire thrower (Brandstifter) | the Unconditionals: Hallig's return, the Mill, Brandt | lobs bottles that leave burning ground |
+| rope dropper (Seilspringer) | the founders' guard: Gründerflotte, Speicherstadt | waits out of sight above and drops on a rope, the landing a blow all round |
+
+**Factions in their own colours**: the militia (patched blue-grey, orange armbands), the harvest company (oilskin
+yellow-green), the Unconditionals (black, white paint), the founders' guard (verdigris and brass), the salvagers
+(patched hazard yellow); the places' `faction` set by who fights there.
+
+**Bosses in their own bodies** (the frame's ways, their own looks, their own blow, their own help):
+the Dyke Breaker (Hallig: mud-black walker in Hallig's turquoise, a pile driver; its stomp sends a surge of water),
+Jens Brock in the shutdown exoskeleton (Kehr, the Schütting: the shutdown pulse at each stage), Inspector Oltmanns
+with the heavy shutdown device (Lohe, Prüfstelle: a growing ring that shuts the hero's skills), the militia's
+enforcer walker (the dockers' hall: plates in militia colours, a net cannon), Fenja Roloff (the archive: a frost-blue
+archive frame whose slam freezes the ground).
+
+**Places**: eight new room themes with their own clutter, floor things, things that break, show pieces, wall kits
+and crowns (`Level.cpp`, `LevelDress.cpp`), each with its walls and floors:
+
+| Theme | World | What stands there |
+|---|---|---|
+| `mudflat` | Hallig | wet mud, tidal pools glowing blue-green, stakes and beacon poles, a wrecked boat, mussel beds; dyke stone |
+| `sluice` | Hallig | sluice gates, pump houses, stilt sheds, tarred timber and turquoise steel |
+| `crystalwood` | Tamar | towers of glass, shards, light in two colours |
+| `raft` | Brise | the rafts' living weave, rigging, gas bladders, rope coils, the company's hooks |
+| `sulphur` | Lohe | sulphur in yellow, red and green, smoking vents, crystals, mining sleds |
+| `aurora` | Skerra | black glass, magnetic masts with coils, shielded boxes, instrument huts |
+| `hullgarden` | Gründerflotte | beds of earth on hull plates, greenhouses, verdigris, rope bridges |
+| `kontor` | the Hanse (Sund, Brandt, the dockers' hall, the Schütting) | merchant houses, market stalls with awnings, the fourteen ports' flags, painted containers in ochre, turquoise and copper |
+
+**Materials** (FLUX.2 locally after the films): a wall and a floor for each new theme (dyke stone, the mudflat,
+tarred timber, glass cliff, bladder, raft weave, sulphur rock, instrument hut, earth bed), and the places without
+their own: the archive (cold brass racks), Kehr (glittering ring ice, the ring's plates), the Prüfstelle (white
+inspection tiles with gold seams), the Saatstelle (comet crust), the Depths (keel rust), the breakers' yard (scrap
+plate), Kasimir's warship (white hull); two variants of every part 2 material (`tools/make_dress.py`), decals of the
+Hanse (port crests, chalk prices, nets, guild signs; no lettering).
+
+Order: the plan; the families; the foot soldiers and factions; the bosses; the themes and their dressing; the levels
+told what to use, texts DE/EN, codex, manual; built and run once. The GPU's part (materials, variants, decals) and the
+autopilot's test of every changed place after the films (a game would stop them).
+
+Done the same evening (code, levels, texts; built without warnings, `docs/ENGINE.md` "The second expansion"): the six
+families, the eight foot soldiers by `foevariant` in 20 places, the factions' colours (Hallig and its return the
+Unconditionals', Brise the harvest company's, the founders' fleet the founders' guard's, the breakers' yard the
+salvagers'), the five frames (Hallig, Kehr, Lohe and the Prüfstelle, the dockers' hall, the archive), the eight themes
+in Hallig, Hallig's return, Tamar, Brise, Lohe, Skerra, the founders' fleet, Brandt, Sund in the emergency, the
+dockers' hall and the Schütting; 17 new materials and two variants of each part 2 material queued for FLUX after the
+films; 137 texts (names, codex). Not yet: painted, played by the autopilot.
+
+Second round (the user: 17 materials are few for places this different): a sky for every world (all 26 places had
+shown part 1's nebula or a plain colour), 25 more walls and floors for the places' other themes, two variants each,
+20 decals of the new worlds. Also the films went through for part 1's errors: 22 shots showed sea harbours, yachts, a
+naval warship, a road with cars, real flags and arms or branded drones; the style's "busy space harbour" brought the
+water into every window (FLUX does not heed "no water"), so the style and the shots now say what to show (starships
+with engines in docking rings, the black of space, invented emblems). Queues 14-16 paint them again.
+
 ## Order of work
 
 1. Repository, identity, this plan, part 1's content out, the heroes renamed in code (done 29.10.2026 night).

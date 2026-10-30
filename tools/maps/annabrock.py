@@ -55,7 +55,7 @@ KEYS = [
     "ambient   0.1 0.09 0.08 0.05 0.045 0.045",
     "walls     3.6",
     "peaceful  1",
-    "sky       nebula",
+    "sky      skysund",
     "view      planet",
     "ambience  shiphub",
     "music     annabrock", "walltex   cargo containers", "floortex  cargo hansefloor", "walltex   bridge hanseplate", "floortex  bridge hansefloor",

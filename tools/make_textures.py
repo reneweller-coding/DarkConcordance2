@@ -98,6 +98,218 @@ TEXTURES = {
                   "Seamless tileable texture, orthographic front view of a flawless white and pale gold wall panel of "
                   "a perfect gift habitat, soft rounded seams, a delicate leaf pattern inlaid, spotless, " + FLAT,
                   0.2, 0.3, 1.5),
+    # The second expansion: the new places' walls and floors and the places that had none of their own.
+    "dykestone": ("tile", "1:1",
+           "Seamless tileable texture, flat orthographic front view of a sea dyke's stone face filling the whole frame: big grey-green basalt blocks fitted tightly in even courses, white salt tide lines, barnacles and dark seaweed in some joints, no grass, no sky, no horizon, "
+           + FLAT,
+           0.0, 0.8, 3.5),
+    "sluicewood": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of a sluice house wall: tarred black timber planks bolted to turquoise painted steel frames, rust at the bolts, salt crust, '
+           + FLAT,
+           0.3, 0.7, 3.0),
+    "tarplank": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of a jetty deck of tarred dark planks, galvanised nails, wet patches, a few small shells and sand in the gaps, '
+           + FLAT,
+           0.1, 0.65, 3.0),
+    "glasscliff": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of a cliff of fused glassy rock on an alien world, translucent amber and lilac layers, embedded crystals catching light, '
+           + FLAT,
+           0.0, 0.25, 3.0),
+    "bladder": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of the living skin of a giant floating raft creature: taut translucent pink-beige membrane with fine veins, lashed with hemp ropes, '
+           + FLAT,
+           0.0, 0.45, 2.0),
+    "raftweave": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of the deck of a living floating raft: a thick woven mat of pale reeds and fibrous tendrils, some still green, damp, '
+           + FLAT,
+           0.0, 0.8, 3.0),
+    "sulphurrock": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of a cliff on a sulphur moon: layered rock crusted in bright yellow, orange and white sulphur, red streaks, small crystals, '
+           + FLAT,
+           0.0, 0.85, 3.5),
+    "magnethut": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of the wall of a polar research hut: insulated orange and grey composite panels, frost at the seams, a small heater grille, cable clips, '
+           + FLAT,
+           0.2, 0.6, 2.5),
+    "soilbed": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of dark garden soil in beds laid on old hull plates, small seedlings in rows, straw mulch, a brass irrigation pipe, '
+           + FLAT,
+           0.0, 0.9, 3.0),
+    "archivebrass": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of an archive wall of countless small brass-framed drawers with frosted glass fronts, faint blue light behind the glass, rime on the metal, '
+           + FLAT,
+           0.7, 0.4, 2.5),
+    "ringice": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of glittering ice of a ring world, clear blue ice with trapped bubbles and fine cracks, a dusting of sparkling frost, '
+           + FLAT,
+           0.0, 0.15, 2.0),
+    "kehrplate": ("tile", "1:1",
+           "Seamless tileable texture, orthographic front view of an old ring town's wall: riveted steel plates painted faded red and cream, frost in the seams, a bolted street number plate without text, "
+           + FLAT,
+           0.6, 0.55, 3.0),
+    "inspection": ("tile", "1:1",
+           'Seamless tileable texture, flat orthographic front view of a wall of glossy white square ceramic tiles filling the whole frame, thin gold grout lines in a perfect grid, faint even sheen, no room, no perspective, no lamps, '
+           + FLAT,
+           0.2, 0.15, 1.5),
+    "cometcrust": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of the crust of a comet: black dusty ice, pale frost fans, small pits venting, tiny glittering grains, '
+           + FLAT,
+           0.0, 0.7, 3.0),
+    "keelrust": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of the keel rooms of an old space harbour: heavy rusted ribs and plates, flaking paint in old harbour colours, dripping condensation, '
+           + FLAT,
+           0.7, 0.75, 3.5),
+    "scrapplate": ("tile", "1:1",
+           "Seamless tileable texture, top-down orthographic view of a ship-breaking yard's floor: cut steel plates of different colours laid side by side, torch cut edges, scattered bolts, oil, "
+           + FLAT,
+           0.75, 0.65, 3.5),
+    "warshipwhite": ("tile", "1:1",
+           'Seamless tileable texture, flat orthographic front view of clean white composite wall panels filling the whole frame, soft grey seams in a regular grid, small flush bolts, a thin blue stripe across, no corridor, no perspective, no lamps, '
+           + FLAT,
+           0.3, 0.3, 1.5),
+    # The second expansion, second round: a sky for every world, more walls and floors.
+    "skyhallig": ("picture", "16:9",
+           'Seen from high above at dusk: a vast dark blue-green tidal sea filling the whole frame, long lines of surf and white foam, glints of glowing blue-green plankton, banks of mist, the reflection of a huge pale moon on the water, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skytamar": ("picture", "16:9",
+           'Seen from high above: a plain of giant crystal towers and steaming mineral springs in an amber haze filling the whole frame, lit by two suns, one orange and one blue-white, every tower casting two shadows, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skybrise": ("picture", "16:9",
+           'Seen from above: an endless sea of sunlit pink and gold clouds filling the whole frame, towering cloud columns, deep blue gaps, a few tiny floating rafts far away, warm haze, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skylohe": ("picture", "16:9",
+           'Deep space filling the whole frame: a huge invented gas giant filling half of it, swirling bands of ochre, sulphur yellow and deep teal with a long white storm streak, no red spot, a thin yellow glow on its rim, a black starry sky, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skyskerra": ("picture", "16:9",
+           'A black night sky filling the whole frame with rippling curtains of green, violet and red aurora, dense stars, faint reflections on a plain of black glass far below, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skykehr": ("picture", "16:9",
+           'Deep space filling the whole frame: a glittering ring of ice fragments arcing across the black, a pale blue planet, sunlight sparkling on the ice, stars, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skysaat": ("picture", "16:9",
+           "Deep space filling the whole frame: a blazing sun very close, a comet's long white and blue tail streaming across the black, glittering dust, stars, cinematic, photorealistic, no text",
+           0.0, 0.0, 0.0),
+    "skybrandt": ("picture", "16:9",
+           'Seen from above at evening: a dense forest canopy of copper-coloured and violet trees filling the whole frame, wisps of mist, two small moons reflected in a winding river, warm light, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skygift": ("picture", "16:9",
+           'Inside a vast habitat cylinder: a soft pearl-white sky filling the whole frame with gentle bands of golden light, perfect gardens curving up into the haze, dreamy and too perfect, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skyfounders": ("picture", "16:9",
+           'Deep space filling the whole frame: forty ancient generation ships drifting close together, gardens glowing green on their hulls, ropes of light between them, a distant red nebula, stars, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skyabwrack": ("picture", "16:9",
+           'Deep space filling the whole frame: a field of broken ship hulks and debris drifting in the black, a dim red dwarf star, sparks of cutting torches far away, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skymill": ("picture", "16:9",
+           'Deep space filling the whole frame: a huge melting orange sun very close, plasma streamers and flares, glowing debris, the black of space at the edges, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skymalin": ("picture", "16:9",
+           'The black sky of an icy moon filling the whole frame: a huge ringed gas giant in pale blue and cream, stars, frost glittering on a white plain far below, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "skysund": ("picture", "16:9",
+           'Deep space filling the whole frame: a great harbour ring station far below, thousands of ship lights on lanes round it, a warm yellow star, a teal and gold nebula, stars, cinematic, photorealistic, no text',
+           0.0, 0.0, 0.0),
+    "wetsand": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of wet sand of a tidal flat, ripples, shallow puddles reflecting, small shells and worm holes, '
+           + FLAT,
+           0.0, 0.35, 2.5),
+    "stiltsteel": ("tile", "1:1",
+           'Seamless tileable texture, flat orthographic front view of riveted steel plates filling the whole frame, painted turquoise above and white below, salt crust, small barnacles along the lower seams, rust runs, no towers, no structures, '
+           + FLAT,
+           0.6, 0.55, 3.0),
+    "twinsunrock": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of a warm sandstone cliff of an alien world, layers in ochre and rose, small embedded crystals glinting violet, '
+           + FLAT,
+           0.0, 0.8, 3.5),
+    "minedeck": ("tile", "1:1",
+           "Seamless tileable texture, top-down orthographic view of a mining survey station's deck: sand-coloured composite plates, dust in the seams, worn orange guide stripes, "
+           + FLAT,
+           0.4, 0.6, 2.5),
+    "airdeck": ("tile", "1:1",
+           "Seamless tileable texture, top-down orthographic view of an airship's deck of bleached timber boards with brass fittings, rope burns, tie-down rings, "
+           + FLAT,
+           0.1, 0.65, 3.0),
+    "harvestplate": ("tile", "1:1",
+           "Seamless tileable texture, orthographic front view of a harvest company's slaughter ship wall: dull green-yellow steel plates, hooks rails, stains, heavy bolts, "
+           + FLAT,
+           0.7, 0.6, 3.5),
+    "lavacrust": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of cooled black basalt crust on a lava field with glowing orange cracks and sulphur-yellow rims, '
+           + FLAT,
+           0.0, 0.85, 3.5),
+    "minerplate": ("tile", "1:1",
+           "Seamless tileable texture, orthographic front view of a sulphur mine's wall: steel plates stained yellow and orange by sulphur fumes, pitted, a small vent grille, "
+           + FLAT,
+           0.6, 0.7, 3.0),
+    "frostfern": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of dark rock covered in delicate white frost ferns and rime, faint green reflections of aurora, '
+           + FLAT,
+           0.0, 0.5, 2.5),
+    "stationpanel": ("tile", "1:1",
+           "Seamless tileable texture, orthographic front view of a polar research station's wall: dark grey insulated panels, orange safety trim, frost at the seams, cable clips, "
+           + FLAT,
+           0.5, 0.55, 2.5),
+    "founderbrass": ("tile", "1:1",
+           "Seamless tileable texture, orthographic front view of an ancient generation ship's corridor wall: aged brass and bronze panels with green patina, engraved vine patterns, rivets, "
+           + FLAT,
+           0.8, 0.45, 3.0),
+    "ropeplank": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of a walkway of old wooden planks lashed with thick ropes over a steel grate, '
+           + FLAT,
+           0.2, 0.7, 3.0),
+    "violetbark": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of the bark of a huge alien tree, deep violet and copper ridges, moss and small glowing fungi, '
+           + FLAT,
+           0.0, 0.8, 3.5),
+    "companyfloor": ("tile", "1:1",
+           "Seamless tileable texture, top-down orthographic view of a corporation's polished floor: grey-green stone slabs with copper inlaid lines, spotless, "
+           + FLAT,
+           0.2, 0.2, 1.5),
+    "ringsnow": ("tile", "1:1",
+           "Seamless tileable texture, top-down orthographic view of packed snow on a ring town's street, footprints, sparkling ice crystals, a few cobbles showing, "
+           + FLAT,
+           0.0, 0.6, 2.0),
+    "giftgarden": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of a perfect lawn of fine bright green grass with tiny white flowers, every blade alike, '
+           + FLAT,
+           0.0, 0.8, 2.0),
+    "pearlfloor": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of a floor of pearly white tiles with a faint golden sheen, soft rounded seams, '
+           + FLAT,
+           0.2, 0.2, 1.5),
+    "labwhite": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of a research laboratory wall: white panels, small hatches, frosted glass strips, clinical, '
+           + FLAT,
+           0.3, 0.3, 1.5),
+    "cometice": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of a cliff of dirty comet ice, layers of black dust and clear blue ice, frost crystals, '
+           + FLAT,
+           0.0, 0.3, 3.0),
+    "archivefloor": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of a frosted steel grating floor in a cold archive, rime on the bars, faint blue light from below, '
+           + FLAT,
+           0.85, 0.45, 3.0),
+    "inspectionfloor": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of polished black stone floor slabs with thin gold inlaid lines in a perfect grid, '
+           + FLAT,
+           0.3, 0.15, 1.5),
+    "hulkwall": ("tile", "1:1",
+           "Seamless tileable texture, flat orthographic front view of a ship's inner hull wall filling the whole frame: vertical steel ribs in a row, torn grey insulation between them, old paint layers, torch-cut edges, no perspective, "
+           + FLAT,
+           0.7, 0.7, 3.5),
+    "millplate": ("tile", "1:1",
+           "Seamless tileable texture, orthographic front view of the dark plates of a mind mill's interior with thin seams glowing amber, ominous, heavy, "
+           + FLAT,
+           0.75, 0.5, 3.0),
+    "hansebrick": ("tile", "1:1",
+           'Seamless tileable texture, orthographic front view of an old harbour warehouse wall of dark red brick with white painted loading door frames and iron hooks, '
+           + FLAT,
+           0.0, 0.8, 3.0),
+    "dockplank": ("tile", "1:1",
+           'Seamless tileable texture, top-down orthographic view of a warehouse floor of heavy worn oak planks with iron straps, chalk marks without letters, '
+           + FLAT,
+           0.1, 0.7, 3.0),
     "floor": ("tile", "1:1",
               "Seamless tileable texture, top-down orthographic view of worn industrial spaceship deck plating: large "
               "square riveted dark steel floor plates with a diamond-tread anti-slip pattern, narrow seams between the "
@@ -511,7 +723,7 @@ def main():
         if (args.only and name not in args.only) or args.lang is not None:
             continue
         raw = os.path.join( RAW, name + ".jpg" )
-        if not os.path.exists( raw ) or name in args.force:
+        if not os.path.exists( raw ) or ( name in args.force and not args.local ):   # --local painted them above
             generate( name, aspect, prompt )
         if kind == "tile":
             tile_maps( name, raw, metallic, roughness, strength )
