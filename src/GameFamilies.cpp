@@ -1580,8 +1580,8 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
                 if ( f.m_family == PUFFBALL )
                 {
                     // It swells and puffs: a cloud of spores that eats at suits lies round it for a while.
-                    m_hazards.push_back( { f.m_pos, 2.4f + 0.3f * t, 3.5f, 3.5f, 4.0f * TierHurt[t], 1 } );
-                    sporeCloud( Vector3Add( f.m_pos, { 0.0f, 1.0f, 0.0f } ), 2.4f + 0.3f * t );
+                    m_hazards.push_back( { f.m_pos, 1.7f + 0.2f * t, 3.0f, 3.0f, 4.0f * TierHurt[t], 1 } );
+                    sporeCloud( Vector3Add( f.m_pos, { 0.0f, 1.0f, 0.0f } ), 1.7f + 0.2f * t );
                     m_audio.play( SfxE::BURST, f.m_pos, m_camTarget, 0.5f );
                     f.m_timer = 3.4f * TierPace[t];
                 }
@@ -2149,8 +2149,8 @@ void Game::creatureDown( Foe &f, bool drops )
     }
     case PUFFBALL:
         // It bursts: one last cloud.
-        m_hazards.push_back( { f.m_pos, 2.2f + 0.3f * f.m_tier, 3.0f, 3.0f, 4.0f * TierHurt[f.m_tier], 1 } );
-        sporeCloud( mid, 2.4f );
+        m_hazards.push_back( { f.m_pos, 1.6f + 0.2f * f.m_tier, 3.0f, 3.0f, 4.0f * TierHurt[f.m_tier], 1 } );
+        sporeCloud( mid, 1.6f );
         m_audio.play( SfxE::BURST, mid, m_camTarget, 0.8f );
         break;
     case BRIMSTONE:
@@ -2386,7 +2386,7 @@ void Game::blobLands( const Blob &b, Vector3 at )
         sparks( at, { 0.0f, 1.0f, 0.0f }, 10, { 230, 220, 80, 255 }, 2.0f );
         break;
     case 2:
-        m_hazards.push_back( { at, 1.6f, 5.0f, 5.0f, 7.0f, 0 } );
+        m_hazards.push_back( { at, 1.1f, 4.0f, 4.0f, 7.0f, 0 } );
         m_flashes.push_back( { Vector3Add( at, { 0.0f, 0.4f, 0.0f } ), { 14.0f, 6.0f, 1.5f }, 5.0f, 0.5f, 0.5f } );
         m_audio.play( SfxE::BURST, at, m_camTarget, 0.6f );
         break;
@@ -2407,23 +2407,23 @@ void Game::mudSpray( Vector3 at, int count, float speed )
                                  { cosf( a ) * v * 0.5f, v, sinf( a ) * v * 0.5f },
                                  0.7f,
                                  0.7f,
-                                 0.06f + rnd() * 0.05f,
-                                 { 70, 58, 46, 230 },
+                                 0.05f + rnd() * 0.04f,
+                                 { 70, 58, 46, 70 },
                                  1 } );
     }
 }
 
 void Game::sporeCloud( Vector3 at, float radius )
 {
-    for ( int i = 0; i < 26; ++i )
+    for ( int i = 0; i < 14; ++i )
     {
         float a = rnd() * 2.0f * PI, r = sqrtf( rnd() ) * radius;
         m_particles.push_back( { Vector3Add( at, { cosf( a ) * r * 0.3f, rnd() * 0.5f, sinf( a ) * r * 0.3f } ),
                                  { cosf( a ) * r * 0.9f, 0.3f + rnd() * 0.5f, sinf( a ) * r * 0.9f },
-                                 1.6f,
-                                 1.6f,
-                                 0.25f + rnd() * 0.2f,
-                                 { 170, 210, 110, 120 },
+                                 1.4f,
+                                 1.4f,
+                                 0.14f + rnd() * 0.1f,
+                                 { 150, 200, 100, 26 },
                                  1 } );
     }
 }
