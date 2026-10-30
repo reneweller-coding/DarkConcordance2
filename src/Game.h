@@ -29,6 +29,7 @@
 
 #include <algorithm>
 #include <deque>
+#include <functional>
 #include <map>
 #include <set>
 #include <string>
@@ -134,6 +135,8 @@ public:
      * @return false if the level cannot be read
      */
     bool load( Gfx &gfx, const std::string &assets, const std::string &level, bool sound );
+    /** @brief Called while load() works: how far it is (0 to 1) and the place's name once known (a loading screen). */
+    std::function<void( float, const char * )> m_loading;
 
     /**
      * @brief Advances the game.
@@ -702,6 +705,12 @@ private:
     void drawParticles( Gfx &gfx );
     void autopilot( float dt, GameInput &in );
     /**
+     * @brief The autopilot's answer to a full resistance: the best weapon in the bag that the foe (and the boss, if
+     *        there is one) does not resist fully goes into the hand.
+     * @param[in] immune  the foe that resists the weapon in the hand fully (index in m_foes)
+     */
+    void autoSwap( int immune );
+    /**
      * @brief The campaign test's last resort: after four minutes without progress the hero is put on at the next
      *        waypoint (or the lift, the boss, the machine); counted, and logged as a STALL line.
      * @param[in] dt  seconds
@@ -723,6 +732,7 @@ private:
     void spawnNatives();
     /** @return what a weapon's hits are made of (DamageE) */
     static int weaponDamage( const Item &it );
+    static constexpr int MostResist = 75;   ///< the most of a hit a resistance takes (nothing is immune)
     float creatureRadius( const Foe &f ) const;
     float creatureHeight( const Foe &f ) const;
     int creatureXp( const Foe &f ) const;
@@ -1506,8 +1516,16 @@ private:
     void dressPerson( Person &q, unsigned seed );
     void updateSkins( float dt );
     void poseSkin( Person &q, std::vector<Drawable> &out );
-    bool      m_skins = false;   ///< the bodies are there
-    SkinModel m_body[2];         ///< a man, a woman
+    /**
+     * @brief Whether a figure standing there can show: in the picture or near enough to its edge to lay a shadow
+     *        into it. The ones that cannot are not posed (their bones cost the processor every frame).
+     * @param[in] at  the figure's feet
+     * @return true if it is to be posed
+     */
+    bool posed( Vector3 at ) const;
+    Gfx::Frustum m_poseView = {};   ///< this frame's camera, for posed()
+    bool         m_skins = false;   ///< the bodies are there
+    SkinModel    m_body[2];         ///< a man, a woman
     /** @brief A whole person made by tools/make_heroes.py: the body with the clips, a surface per mesh. */
     struct Dressed
     {
@@ -1844,6 +1862,7 @@ private:
     float             m_wpClose = 0.0f;   ///< seconds the autopilot has been close to its waypoint without reaching it
     float             m_stallTime = 0.0f;   ///< seconds without progress (tests, m_unstall)
     float             m_seekCool = 0.0f;    ///< the suit's needs found nothing in reach: seconds before looking again
+    float             m_swapCool = 0.0f;    ///< seconds before the autopilot looks for another weapon again
     Vector3           m_stuckAt = { 0, 0, 0 };   ///< where the autopilot last had to free itself
     int               m_stuckCount = 0;          ///< how often in a row at that place
     int               m_jumpFrom = -1;           ///< the cell the autopilot last jumped from

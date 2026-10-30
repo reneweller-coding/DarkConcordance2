@@ -137,9 +137,8 @@ bool Game::updateUse( float dt, GameInput &in )
         if ( d < ( u.m_kind == 0 ? DoorReach : UseReach ) && d < best ) best = d, m_near = (int)i;
     }
     if ( m_near >= 0 && m_usables[m_near].m_kind == 5 ) fire( "mirrornear" );
-    if ( m_near < 0 || !( in.m_use || in.m_jump ) || !m_ground ) return false;
+    if ( m_near < 0 || !in.m_use || !m_ground ) return false;
     in.m_use = false;
-    in.m_jump = false;
     Usable &u = m_usables[m_near];
     if ( u.m_kind == 0 )
     {

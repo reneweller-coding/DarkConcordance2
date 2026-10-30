@@ -16,7 +16,7 @@ This manual explains the controls, the screen, the heroes, the gear and the stat
 
 - **Windows**: unpack `DarkConcordance2-<version>-windows-x64.zip` anywhere and start `DarkConcordance2.exe`. On the first start Windows warns ("Windows protected your PC") because the game is not signed: "More info", then "Run anyway".
 - **Linux**: unpack `DarkConcordance2-<version>-linux-x86_64.tar.gz` and start `./DarkConcordance2`. Everything needed comes along, the library for the films too.
-- **Steam Deck**: copy the Linux version to the Deck and add it in Steam as a non-Steam game. On the Deck the window fills the whole screen and the graphics start on "Low".
+- **Steam Deck**: copy the Linux version to the Deck and add it in Steam as a non-Steam game. On the Deck the window fills the whole screen, the graphics start on "Low" and the game shows at most 40 frames a second. Set the screen to 40 Hz in the Deck's quick menu and they come evenly; "Frugal (battery)" spares the battery more.
 
 The `assets` folder must stay next to the program. The game needs OpenGL 3.3 and a graphics card from the last ten years; on Linux glibc 2.35 or newer (Ubuntu 22.04, SteamOS).
 
@@ -202,7 +202,7 @@ Under the ring of Sund lie the old maintenance levels: places made anew on every
 | Option | What it does |
 |---|---|
 | Difficulty | Easy, Normal, Hard, Nightmare (see "Combat") |
-| Brightness, graphics | Graphics in three steps: Low (Steam Deck), Medium, High |
+| Brightness, graphics | Graphics in four steps: Frugal (battery), Low (Steam Deck), Medium, High |
 | Music, voices, effects | The volumes |
 | Language | German or English: menus, subtitles, signs and voices |
 | Subtitles | Small, normal, large |
@@ -211,7 +211,7 @@ Under the ring of Sund lie the old maintenance levels: places made anew on every
 | Vibration | Off, weak, strong |
 | Loot filter | Keep everything, dismantle common finds, dismantle common and magic |
 | Key bindings | Rebind every action (see "Controls") |
-| Display | Window or borderless, window size, vertical sync, frame rate limit, size of the gauges (80 to 140 %), minimap |
+| Display | Window or borderless, window size, vertical sync, frame rate limit, text size (100 to 145 %, 130 % on the Steam Deck), size of the gauges (80 to 140 %), minimap |
 
 # Photo mode
 

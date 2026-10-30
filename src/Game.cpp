@@ -350,6 +350,19 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
 {
     m_assets = assets;
     m_levelFile = level;
+    // How long each part takes, into the log (a level that loads slowly on a Steam Deck says where).
+    double      start = GetTime(), mark = start;
+    std::string laps;
+    int         done = 0;
+    auto        lap = [&]( const char *what )
+    {
+        double now = GetTime();
+        laps += TextFormat( " %s %.0f", what, ( now - mark ) * 1000.0 );
+        mark = now;
+        // The loading screen: ten steps; the place's name as soon as the level is read.
+        if ( m_loading ) m_loading( ++done / 10.0f, m_level.m_name.empty() ? "" : tr( m_level.m_name ) );
+    };
+    if ( m_loading ) m_loading( 0.0f, "" );
     crash::context( level + " hero " + heroKey( m_heroKind ) + " level " + std::to_string( m_progress.m_heroLevel ) +
                     " cycle " + std::to_string( m_progress.m_cycle ) );
     // A generated level: the same seed builds the same layout (by default from the progress, so it differs per game).
@@ -363,6 +376,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     m_level.m_anomalyMin = level == "tiefen.txt" ? 1 + ( std::clamp( m_progress.m_depthTier, 1, 10 ) - 1 ) / 3 : 0;
     m_levelSeed = seed;
     if ( !m_level.load( assets + "/levels/" + level, seed ) ) return false;
+    lap( "map" );
     loadTale();
     // "area 0": as deep as the hero is strong (the depths).
     if ( m_level.m_area <= 0 ) m_level.m_area = std::max( 2, ( m_progress.m_heroLevel + 4 ) / 2 );
@@ -378,6 +392,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     m_areaHit = ( 1.0f + 0.12f * ( m_level.m_area - 1 ) ) * ( 1.0f + 0.05f * std::max( 0, m_level.m_area - 8 ) );
     applyAnomalies();
     loadSurfaces( gfx, assets );
+    lap( "surfaces" );
     // The lift's cell is part of its well.
     for ( const Marker &m : m_level.m_markers )
         if ( m.m_kind == 'X' ) m_level.setVoid( m.m_row, m.m_col );
@@ -389,6 +404,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     m_level.build( ls, m_static );
     buildDecals();
     freeUnusedTextures();
+    lap( "build" );
 
     // Signs: each picture its own surface, lit a little from within so it reads in the dark.
     for ( const Sign &sign : m_level.m_signs )
@@ -431,6 +447,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     buildFoes();
     buildFoes2();
     buildFoes3();
+    lap( "figures" );
 
     MeshBuilder chunk;
     chunk.box( MatrixIdentity(), { 0.07f, 0.04f, 0.09f } );
@@ -663,8 +680,10 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     spawnNatives();
     foeVariants();
     assignEscorts();
+    lap( "foes" );
     loadSkins( gfx );
     bodyFigures();
+    lap( "skins" );
     loadShip( gfx, assets );
     loadHub( gfx, assets );
     loadUsables();
@@ -680,8 +699,10 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     loadSwarm();
     loadVault();
     loadBreakables();
+    lap( "places" );
     // Everyone a skinned figure, a whole person where one is made (Ilka too).
     for ( size_t i = 0; i < m_people.size(); ++i ) dressPerson( m_people[i], (unsigned)( i * 7919u + 13u ) );
+    lap( "people" );
     // The opening card; a hub shows it on the first visits only (until its "back" event has happened).
     bool returning = m_level.m_peaceful && !m_level.m_back.empty() && m_progress.m_flags.count( m_level.m_back );
     if ( !m_level.m_intro.empty() && !returning ) m_intro = IntroTime;
@@ -707,9 +728,12 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
         if ( m_fired.count( flag ) ) m_level.m_music = piece;
 
     loadFont();
+    lap( "font" );
     renderBoard();
     m_audio.init( sound, m_level.m_ambience, assets );
     putHero( m_pos.x, m_pos.z, 0.0f );
+    lap( "rest" );
+    TraceLog( LOG_WARNING, "LOAD: %s in %.0f ms:%s", level.c_str(), ( GetTime() - start ) * 1000.0, laps.c_str() );
     return true;
 }
 
@@ -1508,6 +1532,22 @@ void Game::shootPellet( bool first )
                                                   foeRadius( f ) );
                 stop = u >= 0.0f && u < len;
             }
+            // So does anything else a slug can hit (a tug's weak point, a rack, a crate, a balloon): else it flies
+            // through it unless it is in the last piece.
+            for ( const BossPart &p : m_parts )
+            {
+                if ( stop || p.m_hp <= 0.0f || !partsLive() ) continue;
+                float u = raySphere( from, dir, p.m_pos, p.m_radius );
+                stop = u >= 0.0f && u < len;
+            }
+            for ( const auto &rack : m_racks )
+            {
+                if ( stop || !rack.m_alive ) continue;
+                float u = rayCylinder( from, dir, rack.m_pos, 0.5f, 2.3f );
+                stop = u >= 0.0f && u < len;
+            }
+            float t = len;
+            stop = stop || breakableOnRay( from, dir, t ) >= 0 || balloonOnRay( from, dir, t ) >= 0;
             if ( stop ) break;
             m_tracers.push_back( { from, to, 0.08f } );
             from = to;
@@ -2991,6 +3031,16 @@ void Game::plan()
                 for ( int c = 0; c < cols; ++c )
                     if ( Vector3Distance( m_level.centre( r, c ), { sp.x, m_level.centre( r, c ).y, sp.z } ) < 5.0f )
                         m_propCells[(size_t)r * cols + c] = 1;
+        // A wandering component's track as well: behind one the hero only creeps at its pace.
+        for ( const Mover &mv : m_movers )
+        {
+            int ar, ac, br, bc;
+            m_level.cellOf( mv.m_a, ar, ac );
+            m_level.cellOf( mv.m_b, br, bc );
+            for ( int r = std::max( 0, std::min( ar, br ) ); r <= std::min( rows - 1, std::max( ar, br ) ); ++r )
+                for ( int c = std::max( 0, std::min( ac, bc ) ); c <= std::min( cols - 1, std::max( ac, bc ) ); ++c )
+                    m_propCells[(size_t)r * cols + c] = 1;
+        }
     }
     // Out of air: to the nearest hut or air post first (until the suit is full); in a storm into the lee of something.
     std::function<bool( int, int )> want;
@@ -3120,6 +3170,23 @@ void Game::unstall( float dt )
     m_path.clear(), m_planTimer = 0.0f;
 }
 
+void Game::autoSwap( int immune )
+{
+    m_swapCool = 4.0f;
+    const Foe &f = m_foes[immune];
+    int        lead = boss(), pick = -1, worth = -1;
+    for ( int i = 0; i < (int)m_progress.m_bag.size(); ++i )
+    {
+        const Item     &it = m_progress.m_bag[i];
+        const ItemBase &b = itemBases()[it.m_base];
+        if ( gearIndex( it ) != 0 || ( b.m_hero >= 0 && b.m_hero != heroIndex() ) ) continue;
+        DamageE kind = (DamageE)weaponDamage( it );
+        if ( resist( f, kind ) >= 100 || ( lead >= 0 && resist( m_foes[lead], kind ) >= 100 ) ) continue;
+        if ( itemValue( it ) > worth ) worth = itemValue( it ), pick = i;
+    }
+    if ( pick >= 0 ) equip( pick );
+}
+
 void Game::autopilot( float dt, GameInput &in )
 {
     in = GameInput();
@@ -3172,7 +3239,7 @@ void Game::autopilot( float dt, GameInput &in )
             if ( dist > 1.8f )
                 in.m_move = Vector2Scale( to, 1.0f / dist );
             else if ( m_level.m_peaceful )
-                in.m_jump = true;
+                in.m_use = true;
             else
                 in.m_use = true, m_autoTalkTo = (int)( &n - m_npcs.data() );
             return;
@@ -3185,11 +3252,14 @@ void Game::autopilot( float dt, GameInput &in )
     {
         // A waypoint on the way counts from near by; the last one only when standing in it.
         // The last one: close by for a quarter of a minute counts too (a foe, a prop or the suit's needs can keep it
-        // from the very middle).
-        auto  wp = m_level.m_route[m_waypoint];
-        bool  last = m_waypoint + 1 >= m_level.m_route.size();
-        float near = last ? 0.6f : 1.6f;
-        float dist = Vector3Distance( m_pos, m_level.centre( wp.first, wp.second ) );
+        // from the very middle). One with a crate or a stall in its cell counts from beside it (the way goes round the
+        // prop, so the hero only ever stands by it).
+        auto   wp = m_level.m_route[m_waypoint];
+        bool   last = m_waypoint + 1 >= m_level.m_route.size();
+        size_t cell = (size_t)wp.first * m_level.cols() + wp.second;
+        bool   prop = cell < m_propCells.size() && m_propCells[cell];
+        float  near = prop ? 2.4f : ( last ? 0.6f : 1.6f );
+        float  dist = Vector3Distance( m_pos, m_level.centre( wp.first, wp.second ) );
         m_wpClose = last && dist < 3.0f ? m_wpClose + dt : 0.0f;
         if ( dist < near || m_wpClose > 15.0f ) ++m_waypoint, m_planTimer = 0.0f, m_wpClose = 0.0f;
     }
@@ -3203,19 +3273,31 @@ void Game::autopilot( float dt, GameInput &in )
     m_level.cellOf( m_pos, r, c );
     while ( m_ground && !m_path.empty() && m_path.front() == r * cols + c ) m_path.erase( m_path.begin() );
 
-    // Fight: aim at the nearest thing worth shooting, fire from the ground.
+    // Fight: aim at the nearest thing worth shooting, fire from the ground. One the weapon barely hurts (an eel and the
+    // spark, a fiery guardian and the ember: a quarter gets through) comes last; is it the boss, close by or the only
+    // one in sight, another weapon from the bag.
     Vector3 chest = Vector3Add( m_pos, { 0, 1.25f, 0 } );
     Target  best;
-    float   bestDist = 1e9f;
+    float   bestDist = 1e9f, immuneDist = 1e9f;
+    int     immune = -1;
+    DamageE kind = heroDamage();
     for ( int i = 0; i < (int)m_foes.size(); ++i )
     {
         const Foe &f = m_foes[i];
         if ( !f.m_alive || !f.m_awake || f.m_hidden ) continue;
         float d = Vector3Distance( f.m_pos, m_pos );
-        if ( d < bestDist && d < 18.0f && los( chest, targetPoint( { 0, i, {} } ) ) &&
-             !rackInWay( chest, targetPoint( { 0, i, {} } ) ) )
+        bool  barely = resist( f, kind ) >= 100;
+        if ( d >= 18.0f || d >= ( barely ? immuneDist : bestDist ) ) continue;
+        if ( !los( chest, targetPoint( { 0, i, {} } ) ) || rackInWay( chest, targetPoint( { 0, i, {} } ) ) ) continue;
+        if ( barely )
+            immuneDist = d, immune = i;
+        else
             bestDist = d, best = { 0, i, {} };
     }
+    m_swapCool -= dt;
+    if ( immune >= 0 && m_swapCool <= 0.0f && ( immune == boss() || immuneDist < 8.0f || best.m_kind < 0 ) )
+        autoSwap( immune );
+    if ( best.m_kind < 0 && immune >= 0 ) best = { 0, immune, {} }, bestDist = immuneDist;
     // A swarm: its carriers first (they make the rest; the units only dive and pull away again).
     if ( m_swarmAwake && !m_swarmDone )
     {
@@ -3392,15 +3474,17 @@ void Game::autopilot( float dt, GameInput &in )
         int b = boss();
         if ( b >= 0 && m_waypoint >= m_level.m_route.size() )
         {
-            // Round the boss at eight to twelve metres, the way changing now and then; never towards a shaft.
+            // Round the boss at eight to twelve metres, the way changing now and then; never towards a shaft. A weak
+            // point out of the weapon's reach (one on a catcher's far side, a short gun in the hand): closer in.
             Vector3 f = m_foes[b].m_pos;
             Vector2 to = { f.x - m_pos.x, f.z - m_pos.z };
             float   d = Vector2Length( to );
             if ( d > 1e-3f ) to = Vector2Scale( to, 1.0f / d );
             float   side = fmodf( m_time, 8.0f ) < 4.0f ? 1.0f : -1.0f;
             Vector2 move = { -to.y * side, to.x * side };
-            if ( d > 12.0f ) move = Vector2Add( move, to );
-            if ( d < 8.0f ) move = Vector2Subtract( move, to );
+            bool    far = best.m_kind == 5 && Vector3Distance( chest, targetPoint( best ) ) > m_stats.m_range - 1.5f;
+            if ( d > 12.0f || far ) move = Vector2Add( move, to );
+            if ( d < 8.0f && !far ) move = Vector2Subtract( move, to );
             move = Vector2Normalize( move );
             if ( groundAt( { m_pos.x + move.x * 1.5f, 0.0f, m_pos.z + move.y * 1.5f } ) > -100.0f ) in.m_move = move;
         }
@@ -3996,8 +4080,21 @@ void Game::drawParticles( Gfx &gfx )
     gfx.endParticles();
 }
 
+bool Game::posed( Vector3 at ) const
+{
+    // A figure's height and a shadow's length round it.
+    Vector3 c = Vector3Add( at, { 0.0f, 1.0f, 0.0f } );
+    for ( const Vector4 &p : m_poseView.m_planes )
+        if ( p.x * c.x + p.y * c.y + p.z * c.z + p.w < -8.0f ) return false;
+    return true;
+}
+
 void Game::render( Gfx &gfx, const RenderTexture2D *out )
 {
+    float  aspect = out ? (float)out->texture.width / out->texture.height : (float)GetScreenWidth() / GetScreenHeight();
+    Matrix view = MatrixLookAt( m_cam.position, m_cam.target, m_cam.up );
+    m_poseView =
+        Gfx::frustum( MatrixMultiply( view, MatrixPerspective( m_cam.fovy * DEG2RAD, aspect, 0.5, 30000.0 ) ) );
     m_dynamic.clear();
     Figure::frame();
     Figure::ground( [this]( float x, float z ) { return groundAt( { x, 0.0f, z } ); } );
@@ -4181,7 +4278,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
 
 void Game::drawHud( int w, int h )
 {
-    float s = h / 1080.0f * m_hudScale;
+    float s = textScale( h ) * m_hudScale;
     auto  text = [&]( const char *t, float x, float y, float size, Color c, bool centre = false )
     {
         Vector2 m = MeasureTextEx( m_font, t, size * s, 1.0f );
@@ -4513,8 +4610,35 @@ std::string Game::report() const
     for ( size_t i = 1; i < m_level.m_route.size(); ++i )
         route += CellSize * hypotf( (float)( m_level.m_route[i].first - m_level.m_route[i - 1].first ),
                                     (float)( m_level.m_route[i].second - m_level.m_route[i - 1].second ) );
-    return std::string( buf ) + TextFormat( " tactics=%d/%d/%d/%d/%d cells=%d route=%.0f", t[1] / 60, t[2] / 60,
-                                            t[3] / 60, t[4] / 60, t[5] / 60, cells, route );
+    // The boss's gifts and how much it resists the hero's weapon; what the hero aims at (kind, part or foe with its
+    // health and resistance).
+    std::string gifts = "-", aim = "-";
+    if ( boss() >= 0 )
+    {
+        const Foe &b = m_foes[boss()];
+        gifts = TextFormat( "%d/%d,dmg=%d,resist=%d,ward=%.0f", b.m_affix, b.m_affix2, (int)heroDamage(),
+                            resist( b, heroDamage() ), b.m_ward );
+    }
+    if ( m_target.m_kind == 0 && m_target.m_index >= 0 && m_target.m_index < (int)m_foes.size() )
+    {
+        const Foe &f = m_foes[m_target.m_index];
+        aim = TextFormat( "%s@%.0f,%.0f/hp%.0f/r%d", foeNoun( f ), f.m_pos.x, f.m_pos.z, f.m_hp,
+                          resist( f, heroDamage() ) );
+    }
+    else if ( m_target.m_kind > 0 )
+    {
+        Vector3 p = targetPoint( m_target );
+        aim = TextFormat( "kind%d/%d@%.1f,%.1f,%.1f/d%.1f/reach%.0f", m_target.m_kind, m_target.m_index, p.x, p.y, p.z,
+                          Vector3Distance( Vector3Add( m_pos, { 0.0f, 1.3f, 0.0f } ), p ), m_stats.m_range );
+    }
+    // The waypoint the autopilot goes for (its middle, its floor's height).
+    Vector3 goal = m_waypoint < m_level.m_route.size()
+                       ? m_level.centre( m_level.m_route[m_waypoint].first, m_level.m_route[m_waypoint].second )
+                       : Vector3{ 0.0f, 0.0f, 0.0f };
+    return std::string( buf ) + TextFormat( " tactics=%d/%d/%d/%d/%d cells=%d route=%.0f bossgifts=%s aim=%s "
+                                            "goal=%.1f,%.1f,%.1f y=%.1f",
+                                            t[1] / 60, t[2] / 60, t[3] / 60, t[4] / 60, t[5] / 60, cells, route,
+                                            gifts.c_str(), aim.c_str(), goal.x, goal.y, goal.z, m_pos.y );
 }
 
 }   // namespace spaceopera
