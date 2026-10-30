@@ -382,10 +382,10 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     if ( m_level.m_area <= 0 ) m_level.m_area = std::max( 2, ( m_progress.m_heroLevel + 4 ) / 2 );
     m_level.m_area += 12 * m_progress.m_cycle;   // a new game+: every place that much further on
     // The places keep up with the hero: a place is never more than a step or two below the hero's level (Leicht three,
-    // Normal one, Schwer and Albtraum none; in the first act of a first run one more, while the game is learnt), so
-    // whoever has grown strong meets foes that have too, and finds to match.
+    // Normal one, Schwer and Albtraum none; in the first act of a first run one more, on Schwer two, while the game is
+    // learnt and the gear is thin), so whoever has grown strong meets foes that have too, and finds to match.
     const int behind[(int)DifficultyE::COUNT] = { 3, 1, 0, 0 };
-    int       learning = m_progress.m_cycle == 0 && m_level.m_area < 10 ? 1 : 0;
+    int learning = m_progress.m_cycle == 0 && m_level.m_area < 10 ? ( m_difficulty >= DifficultyE::HARD ? 2 : 1 ) : 0;
     m_level.m_area = std::max( m_level.m_area, m_progress.m_heroLevel - behind[(int)m_difficulty] - learning );
     if ( depthTier() > 1 ) m_level.m_area += 2 * ( depthTier() - 1 );   // each tier of the Depths two areas deeper
     // What foes do more in a deeper place: an eighth each area, from the ninth a twentieth on top for each further one.
@@ -1228,15 +1228,9 @@ void Game::hurtHero( float amount, Vector3 push, Vector3 from )
         m_stings.push_back( "death" );
         if ( m_autoplay )
         {
-            // Who stood near: what killed the autopilot.
-            std::string near;
-            const char *kinds[] = { "louse", "welder", "baton",  "gunner",  "shield", "heavy",
-                                    "drone", "saw",    "bomber", "taxator", "shell",  "creature" };
-            for ( const Foe &f : m_foes )
-                if ( f.m_alive && !f.m_hidden && f.m_awake && Vector3Distance( f.m_pos, m_pos ) < 14.0f )
-                    near += std::string( " " ) + kinds[(int)f.m_kind] + ( f.m_elite ? "*" : "" );
+            // Who stood near: what killed the autopilot (by name: a creature's family, a variant, a faction's man).
             TraceLog( LOG_WARNING, "DEATH: hit at %.1f,%.1f t=%.0f [%s] by%s", m_pos.x, m_pos.z, m_time, m_hurtBy,
-                      near.c_str() );
+                      foesNear().c_str() );
         }
     }
 }
@@ -4051,11 +4045,13 @@ void Game::drawParticles( Gfx &gfx )
             streak( to, muzzle, 0.01f, { 255, 200, 60, (unsigned char)( 200 * f.m_torch ) } );
         }
     }
-    // The rings out over the floor: a shutdown pulse blue, a surge of water blue-green.
+    // The rings out over the floor: a shutdown pulse blue, a surge of water blue-green, frost pale.
     for ( const Ring &r : m_rings )
     {
         unsigned char a = (unsigned char)( 220 * ( 1.0f - r.m_r / r.m_max ) );
-        Color         c = r.m_kind == 0 ? Color{ 110, 160, 255, a } : Color{ 120, 220, 210, a };
+        Color         c = r.m_kind == 0   ? Color{ 110, 160, 255, a }
+                          : r.m_kind == 2 ? Color{ 215, 240, 255, a }
+                                          : Color{ 120, 220, 210, a };
         int           n = 24 + (int)( r.m_r * 6.0f );
         for ( int i = 0; i < n; ++i )
         {

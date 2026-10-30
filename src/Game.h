@@ -879,11 +879,12 @@ private:
     {
         Vector3 m_at;
         float   m_r, m_speed, m_max;
-        int     m_kind;   ///< 0 shutdown, 1 water
+        int     m_kind;   ///< 0 shutdown, 1 water, 2 frost
         bool    m_hit;    ///< it caught the hero already
     };
     std::vector<Ring>    m_rings;
     float                m_netted = 0.0f;     ///< seconds the hero still crawls in a net
+    float                m_netFree = 0.0f;    ///< seconds before another net can catch the hero
     float                m_shutdown = 0.0f;   ///< seconds the hero's skills stay dark
     float                m_gripped = 0.0f;    ///< a holding drone has the hero (refreshed while it holds)
     LouseModel           m_hound;   ///< the clearance squads' hounds

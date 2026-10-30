@@ -121,6 +121,7 @@ struct Options
     std::string              m_gear;       ///< tests: what the hero puts on at the start (--gear item.rail3,u12,s5)
     int                      m_xp = 0;     ///< tests: experience given at the start
     unsigned                 m_seed = 0;   ///< a generated level's seed (0: from the progress)
+    int                      m_runSeed = 0;   ///< tests: the run's seed for items and generated places (0: a new game's)
     std::string              m_dumpGen;    ///< write the generated level's file here
     int                      m_heroLevel = 0;   ///< tests: the hero's level at the start
     float                    m_trace = 0.0f;    ///< tests: log the run's state every so many seconds
@@ -277,6 +278,8 @@ Options parse( int argc, char **argv )
             o.m_gear = next();
         else if ( a == "--seed" )
             o.m_seed = (unsigned)strtoul( next().c_str(), nullptr, 10 );
+        else if ( a == "--runseed" )
+            o.m_runSeed = atoi( next().c_str() );
         else if ( a == "--dumpgen" )
             o.m_dumpGen = next();
         else if ( a == "--trace" )
@@ -1286,6 +1289,7 @@ int runGame( const Options &o, Gfx &gfx )
     if ( o.m_plus && !o.m_loadFile.empty() ) progress = carriedFrom( progress, level = o.m_level );
     if ( o.m_colours >= 0 ) settings.m_colours = o.m_colours;
     if ( o.m_lootFilter >= 0 ) settings.m_loot = o.m_lootFilter;
+    if ( o.m_runSeed > 0 ) progress.m_seed = o.m_runSeed;
     game->m_progress = progress;
     game->m_genSeed = o.m_seed;
     if ( o.m_crash )

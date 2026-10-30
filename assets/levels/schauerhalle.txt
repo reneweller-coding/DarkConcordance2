@@ -10,7 +10,7 @@
 
 floortex  hall dockplank
 walltex  hall hansebrick
-foevariant netter 0.3
+foevariant netter 0.2
 name     l3.name
 act      act.1
 intro    l3.intro
@@ -46,8 +46,8 @@ genpack       $E      1.5
 genpack       $$T     1
 genpack       %T      0.8
 genpack       EEE     1
-gendensity    1.0
-genelite      0.25
+gendensity    0.9
+genelite      0.22
 gennote       note.l3_flyer note.l3_banner
 
 [lines]

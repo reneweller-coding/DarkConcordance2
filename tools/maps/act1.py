@@ -62,7 +62,7 @@ LEVELS = {
 # der Decke die Gewerkschaftsfahnen aller 14 Häfen aus 600 Jahren. Die Unbedingten halten eine Kundgebung, die
 # Beitrittler eine Gegendemonstration, ein Gesandter der Konkordanz soll sprechen. Die Kundgebung kippt in einen
 # Aufstand: Kampf in der Menge. LOTSE steckt in der alten Signalanlage der Halle.""",
-        keys=["floortex  hall dockplank", "walltex  hall hansebrick", "foevariant netter 0.3", "name     l3.name", "act      act.1", "intro    l3.intro", "gravity  9.0",
+        keys=["floortex  hall dockplank", "walltex  hall hansebrick", "foevariant netter 0.2", "name     l3.name", "act      act.1", "intro    l3.intro", "gravity  9.0",
               "fog      0.0015 0.006 0.5 0.9", "fogcolor 0.006 0.005 0.004",
               "ambient  0.11 0.1 0.09 0.06 0.055 0.05", "walls    7.0", "faction  security",
               "crowd    40", "riot     1", "bossvariant 12", "bossname l3.boss", "area     3", "next     sund.txt",
@@ -71,7 +71,7 @@ LEVELS = {
                 "gentheme      hall kontor hall works", "genstarttheme street", "genarenatheme hall",
                 "genarena      taxator",
                 "genpack       ETT     2.5", "genpack       $E      1.5", "genpack       $$T     1",
-                "genpack       %T      0.8", "genpack       EEE     1", "gendensity    1.0", "genelite      0.25",
+                "genpack       %T      0.8", "genpack       EEE     1", "gendensity    0.9", "genelite      0.22",
                 "gennote       note.l3_flyer note.l3_banner"],
         lines=["l3_start | a         | hero", "l3_flags | b         | hero", "l3_riot  | c         | hero",
                "l3_boy   | e         | hero", "l3_rough | rough     | hero", "l3_harder | riot     | hero", "l3_deep  | d         | hero", "l3_hall  | g         | hero",

@@ -271,13 +271,13 @@ inline void pushOutCircle( Vector3 &p, float r, float cx, float cz, float cr )
 /** @brief How much an enemy can take, by difficulty. */
 inline float toughness( DifficultyE d )
 {
-    return d == DifficultyE::EASY ? 0.75f : d == DifficultyE::HARD ? 1.3f : d == DifficultyE::NIGHTMARE ? 1.9f : 1.0f;
+    return d == DifficultyE::EASY ? 0.75f : d == DifficultyE::HARD ? 1.4f : d == DifficultyE::NIGHTMARE ? 1.9f : 1.1f;
 }
 
 /** @brief How hard Kasimir is hit, by difficulty. */
 inline float harm( DifficultyE d )
 {
-    return d == DifficultyE::EASY ? 0.55f : d == DifficultyE::HARD ? 1.35f : d == DifficultyE::NIGHTMARE ? 1.7f : 1.0f;
+    return d == DifficultyE::EASY ? 0.55f : d == DifficultyE::HARD ? 1.7f : d == DifficultyE::NIGHTMARE ? 1.9f : 1.15f;
 }
 
 }   // namespace play

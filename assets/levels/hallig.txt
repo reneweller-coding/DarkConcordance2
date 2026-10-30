@@ -47,14 +47,14 @@ genstarttheme service
 genarenatheme sluice
 genarena      taxator
 genwater      0.45
-natives       mudworm crab
+natives       crab mudworm
 genpack       ETT     2
 genpack       $T      1.2
 genpack       %T      0.8
 genpack       12      1.5
 genpack       11      1
-gendensity    1.12
-genelite      0.30
+gendensity    1.05
+genelite      0.26
 gennote       note.l6_council note.l6_fisher
 
 [npcs]

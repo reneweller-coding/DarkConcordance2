@@ -99,14 +99,15 @@ save whose run with them is through), the difficulty chosen on the same page –
 on Normal with everything gained.
 
 **The places keep up with the hero:** a place is never more than a step or two below the hero's level – Leicht three,
-Normal one, Schwer and Albtraum none; in the first act of a first run one more – so foes, their blows and the finds grow with a hero who has outgrown the story's
+Normal one, Schwer and Albtraum none; in the first act of a first run one more, on Schwer two (part 2: the early
+places were Schwer's walls while the gear is thin) – so foes, their blows and the finds grow with a hero who has outgrown the story's
 pace (the campaign test had the hero five to nine levels above the places, and nobody died). From the ninth area on
 foes also grow faster than a straight line – 10 % more health and 5 % more harm for each further area,
 since a hero's gear grows that way too; the bosses, guardians, leaders and machines keep the straight line (their
 fights are long as it is), and a blow that takes a share of the
 hero's health (the cutting platform's line) is no longer multiplied by the place's depth. Salvaging brings a fifth
 of an item's worth (it was a third); the workshop's ten levels, Kiri's work on items and Ottla's crates take it. „Albtraum“ then may be chosen as a difficulty: foes 1.9 times as tough,
-hitting 1.7 times as hard, finds four levels higher and the rare ones more often.
+hitting 1.9 times as hard, finds four levels higher and the rare ones more often.
 
 **Codex and awards** (the inventory's fifth and sixth pages, kept in `journal.txt` in the player's folder across all
 games): every creature family (with its three grades), every foe and boss met, with what is known of it and how many
@@ -701,6 +702,8 @@ heat) every s seconds. `--silent` runs the sound (device, music, backgrounds) at
 `--level` on with what is gained carried on – between them better finds put on, the rest salvaged, stims, the
 workshop, Kiri's work and crates bought – and logs a `CAMPAIGN:` line per place (hero level, area, time, deaths, kills, scrap, the gear's worth);
 `--savefile FILE` keeps the hero at the end, `--loadfile FILE --plus` begins a run with them carried over, `--difficulty leicht|normal|schwer|albtraum`;
+`--runseed n` starts the run from another seed (the items and the generated places; a run is otherwise the same each
+time, so `tools/run_campaign.py OUT hero:difficulty:seed ...` judges a balance by the mean of several seeds);
 `--keep DIR` keeps the hero as they come to each place (`DIR/<place>.txt`, to play that place again with
 `--loadfile`), `--places n` stops after n places; where the autopilot makes no progress for four minutes, the campaign
 test puts the hero on at the next waypoint (or the lift, the boss, the machine), logs a `STALL:` line and counts it
@@ -953,8 +956,8 @@ haze below the decks over the abyss (they used to hang at the camera's height an
 
 
 **The second expansion** (29.10.2026). Six creature families of part 2's worlds (GameFamilies.cpp; `natives`): `mudworm`
-(Hallig: a mound under the mud that nothing reaches runs at the hero, the worm comes up beside them, bites and whips two
-or three times and goes down again; the grown ones drag the hero in; arch BURROW), `prism` (Tamar, Malin's tale: a glass
+(Hallig: a mound under the mud that nothing reaches runs at the hero, the worm comes up beside them, bites and whips once
+or twice and goes down again; the grown ones drag the hero in; arch BURROW), `prism` (Tamar, Malin's tale: a glass
 moth whose beam shows as a line for 0.9 s and then burns along it), `skyray` (Brise: circles 3.4 m over the hero, marks
 its dive with a shadow, swoops through and climbs; it flies as a drone does; arch SWOOP), `brimstone` (Lohe: hops, lobs
 sulphur that leaves corroding pools), `wisp` (Skerra: sparks within 8 m of each other are joined by an arc that hurts
@@ -965,15 +968,16 @@ soldiers (GameFoes3.cpp), made from the soldiers a level already has by `foevari
 Collegium drone that grips the hero from above and carries them back where it came from; a dodge or a quarter of its
 health shot off frees them; it hurts nobody), `cloak` (unseen but a shimmer until 5 m or a hit, passed over by the aim;
 its first blow out of the cloak hits twice), `mirrorshield` (shots from the front and from afar go back where they came
-from), `netter` (a weighted net: the hero at 30 % speed for 2.2 s, a dodge tears it sooner), `pulser` (a blue ring
+from), `netter` (a weighted net: the hero at 30 % speed for 2.2 s, a dodge tears it sooner; for 3 s after it no other net
+catches them), `pulser` (a blue ring
 charges 1.2 s, then a slow pulse: the hero's skills dark for 4 s), `harpooner` (aims 0.8 s, then a harpoon on a line
 pulls the hero in), `firebrand` (bottles of fire), `roper` (waits 7 m up out of sight and drops when the hero comes
 within 7 m, the landing a blow all round). The factions `harvest`, `unbedingt`, `founders` and `salvage` have their
 colours; `security` is now the militia's blue-grey. Five bosses in their own frames (`bossvariant 9..13`): the Dyke
 Breaker (its stomp sends a surge of water that throws the hero out; calls net throwers, then mud worms), Jens Brock (a
 shutdown ring at each stage), Inspector Oltmanns (rings that shut the skills every 9 s, fewer as he weakens), the
-militia's enforcer walker (nets from its cannon), Fenja Roloff (her stomp leaves frost; calls holding drones, then frost
-cores). A ring runs out over the floor and catches who stands on the ground where it passes (a jump or a dodge clears
+militia's enforcer walker (nets from its cannon), Fenja Roloff (her stomp sends a ring of frost out that slows whom it
+catches, and leaves rime where she stood; calls holding drones, then frost cores). A ring runs out over the floor and catches who stands on the ground where it passes (a jump or a dodge clears
 it). Eight room themes with their own props by the walls, waist-high counters and show pieces (LevelDress2.cpp), the
 rest of their dressing from a kin of part 1's: `mudflat` (beacon poles, mussel beds by glowing tidal pools, groynes; a
 stranded cutter, a beacon tower), `sluice` (sluice wheels, turquoise pump housings; a sluice gate), `crystalwood`
@@ -1000,6 +1004,22 @@ panels, founders' brass and rope planks, violet bark and the company's floor, ri
 and comet ice, the archive's grating, the inspection floor, hulks, the Mill's plates, warehouse brick and dock planks)
 with two variants each, and decals of the new worlds in their own groups (`tidal`, `crystal`, `raftdeck`,
 `sulphurfields`, `auroranight`, `founders`, `hanse`).
+
+**Balance** (30.10.2026, the user: play every difficulty until it is right). The campaign test is the same each time
+for a seed (`--runseed`), and a small change shifts every later dice roll, so one run says little (Malin on Schwer: 11,
+27, 18 and 55 deaths for four near-identical builds); the balance is judged by the mean of several seeds. Changed: the
+mud worm (it hurts 10 instead of 13, the mud heaves 0.55 s before it bites, the young bite once and the grown twice
+instead of two and three times, 2-3 s under the mud before it comes again; Kasimir had died 48 times in Hallig on Schwer), Hallig's natives crabs before
+worms, its density 1.05 and champions 26 % (an act's first place jumped from 0.95 to 1.12 and 30 %), the dockers'
+hall 0.9 and 22 % with a fifth net throwers (it was the Schwer wall at the third place), a grace after a net, Fenja's
+frost a ring instead of a pool under her (Hedda fought her standing in it); the factors toughness 0.75 / 1.1 / 1.4 / 1.9
+and harm 0.55 / 1.15 / 1.7 / 1.9 (Leicht / Normal / Schwer / Albtraum; they were 1.0 / 1.3 and 1.0 / 1.35 / 1.7), and on
+Schwer two areas' allowance in the first act of a first run instead of one, while the gear is thin. Deaths per
+campaign (Kasimir / Hedda / Malin, mean of the seeds) against part 1's (Corvin / Dorra / Ione): Leicht 0.5 / 0 / 0.5
+(1 / 0 / 0), Normal 1.7 / 8.3 / 7.7 (2 / 9 / 7), Schwer 22 / 43 / 11 (24 / 43 / 17); every place finished on every
+difficulty. Hedda's deaths are mostly the bosses' stomps (the autopilot never dodges; Dorra's were the same); Malin
+hangs once in a while in Hallig's return on Leicht (the stall helper moves her on; not seen when the place is played
+alone).
 
 ## Credits and licences
 

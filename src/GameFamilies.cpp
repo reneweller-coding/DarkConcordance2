@@ -249,7 +249,7 @@ const FamilyDef Families[FAMILIES] = {
       BURROW,
       72.0f,
       4.0f,
-      13.0f,
+      10.0f,
       0.45f,
       1.1f,
       { 50, 0, -50, 0 },
@@ -1630,8 +1630,8 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
             {
                 f.m_stage = 1;
                 f.m_state = FoeStateE::WINDUP;
-                f.m_timer = 0.35f;
-                f.m_burst = 2 + ( t >= 1 );
+                f.m_timer = 0.55f;   // the mud heaves before it bites: time to step away
+                f.m_burst = 1 + ( t >= 1 );
                 mudSpray( f.m_pos, 26, 3.5f );
                 m_audio.play( SfxE::BURST, f.m_pos, m_camTarget, 0.6f );
                 fire( "mudworm" );
@@ -1666,7 +1666,7 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
                 // Down again (it comes up somewhere else).
                 f.m_stage = 0;
                 f.m_state = FoeStateE::CHASE;
-                f.m_timer = 1.4f + rnd();
+                f.m_timer = 2.0f + rnd();
                 mudSpray( f.m_pos, 18, 2.5f );
             }
             else

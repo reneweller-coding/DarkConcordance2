@@ -264,6 +264,13 @@ naval warship, a road with cars, real flags and arms or branded drones; the styl
 water into every window (FLUX does not heed "no water"), so the style and the shots now say what to show (starships
 with engines in docking rings, the black of space, invented emblems). Queues 14-16 paint them again.
 
+Balance (30.10.2026, the user: play every difficulty until it is right; `docs/ENGINE.md` "Balance"): eight rounds of
+the campaign test, the last ones over several seeds (`--runseed`, since one run's dice decide too much). Part 2 was
+easier than part 1 at first but for one wall (the mud worm in Hallig); now Leicht, Normal and Schwer die about as
+often as part 1's heroes, the early places on Schwer no longer walls (the dockers' hall, Hallig, the archive), the
+net throwers no longer chain their nets and Fenja's frost no longer holds a fighter at her feet. Open: Hedda dies most
+to the bosses' stomps (the autopilot does not dodge), Malin's rare stall in Hallig's return on Leicht.
+
 ## Order of work
 
 1. Repository, identity, this plan, part 1's content out, the heroes renamed in code (done 29.10.2026 night).

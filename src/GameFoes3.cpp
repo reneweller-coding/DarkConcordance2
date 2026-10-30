@@ -25,6 +25,7 @@ namespace
 
 constexpr float NetReach = 12.0f;     ///< a net thrower throws this far
 constexpr float NetTime = 2.2f;       ///< the hero crawls this long in a net
+constexpr float NetGrace = 3.0f;      ///< after a net no other catches the hero this long
 constexpr float PulseCharge = 1.2f;   ///< a shutdown gunner's pulse charges this long (a blue ring shows it)
 constexpr float PulseTime = 4.0f;     ///< the hero's skills stay dark this long
 constexpr float HarpoonAim = 0.8f;    ///< a harpooner aims this long
@@ -221,7 +222,8 @@ void Game::bossHelp2( Foe &f, int stage )
 
 void Game::bossStomp2( Foe &f, float dist, Vector3 dir )
 {
-    // The Dyke Breaker's stomp sends a surge of water out; Fenja's leaves frost.
+    // The Dyke Breaker's stomp sends a surge of water out; Fenja's a ring of frost (a jump or a dodge clears it: a pool
+    // at her feet held whoever fought her up close in the cold) and a little rime where she stood.
     (void)dist, (void)dir;
     if ( f.m_variant == v2::Dyke )
     {
@@ -238,7 +240,11 @@ void Game::bossStomp2( Foe &f, float dist, Vector3 dir )
                                      1 } );
         }
     }
-    if ( f.m_variant == v2::Fenja ) m_hazards.push_back( { f.m_pos, 3.4f, 5.0f, 5.0f, 0.0f, 2 } );
+    if ( f.m_variant == v2::Fenja )
+    {
+        m_rings.push_back( { f.m_pos, 0.5f, 7.0f, 9.0f, 2, false } );
+        m_hazards.push_back( { f.m_pos, 1.5f, 3.0f, 3.0f, 0.0f, 2 } );
+    }
 }
 
 void Game::bossExtra2( Foe &f, float dt, float dist )
@@ -252,7 +258,7 @@ void Game::bossExtra2( Foe &f, float dt, float dist )
         m_audio.play( SfxE::HACK, f.m_pos, m_camTarget, 1.0f );
         f.m_zapT = 9.0f - 2.0f * f.m_stage;
     }
-    else if ( f.m_variant == v2::Enforcer && dist > 4.0f && dist < 15.0f && f.m_los && m_netted <= 0.0f )
+    else if ( f.m_variant == v2::Enforcer && dist > 4.0f && dist < 15.0f && f.m_los && m_netFree <= 0.0f )
     {
         Vector3 fwd = { sinf( f.m_yaw ), 0.0f, cosf( f.m_yaw ) };
         enemyShot( Vector3Add( f.m_pos, { fwd.x * 1.5f, 2.6f, fwd.z * 1.5f } ),
@@ -267,7 +273,7 @@ void Game::bossExtra2( Foe &f, float dt, float dist )
 void Game::updateRings( float dt )
 {
     // A ring runs out over the floor; who stands on the ground where it passes is caught (a jump or a dodge clears it):
-    // a shutdown ring darkens the skills, a surge of water throws the hero out.
+    // a shutdown ring darkens the skills, a surge of water throws the hero out, frost slows them.
     for ( size_t i = 0; i < m_rings.size(); )
     {
         Ring &r = m_rings[i];
@@ -284,6 +290,12 @@ void Game::updateRings( float dt )
                 hurtHero( 6.0f, { out.x * 2.0f, 0.4f, out.z * 2.0f }, r.m_at );
                 m_shutdown = PulseTime;
                 fire( "shutdown" );
+            }
+            else if ( r.m_kind == 2 )
+            {
+                m_hurtBy = "frost";
+                hurtHero( 6.0f, { out.x * 1.5f, 0.3f, out.z * 1.5f }, r.m_at );
+                m_chill = fmaxf( m_chill, 2.5f );
             }
             else
                 hurtHero( 10.0f, { out.x * 7.0f, 2.0f, out.z * 7.0f }, r.m_at );
@@ -452,7 +464,7 @@ bool Game::updateFoes3( Foe &f, float dt, Vector3 dir, float dist, Vector3 path,
     {
     case v2::Netter:
         // Between the carbine's bursts it throws a weighted net (not at one already caught).
-        if ( f.m_crouch <= 0.0f && f.m_los && dist > 3.5f && dist < NetReach && m_netted <= 0.0f && f.m_burst == 0 )
+        if ( f.m_crouch <= 0.0f && f.m_los && dist > 3.5f && dist < NetReach && m_netFree <= 0.0f && f.m_burst == 0 )
         {
             faceYaw = atan2f( dir.x, dir.z );
             enemyShot( muzzle, Vector3Add( chest, { m_vel.x * 0.3f, 0.0f, m_vel.z * 0.3f } ), 15.0f, 4.0f, 8, 0.4f );
@@ -608,7 +620,9 @@ void Game::partTwoShotEffect( const Shot &s )
     switch ( s.m_kind )
     {
     case 8:
+        if ( m_netFree > 0.0f ) break;   // one net at a time, and a breath after it: no chain of nets
         m_netted = NetTime;
+        m_netFree = NetTime + NetGrace;
         sparks( s.m_pos, { 0.0f, 1.0f, 0.0f }, 16, { 230, 225, 210, 255 }, 2.0f );
         fire( "netted" );
         break;
@@ -641,6 +655,7 @@ void Game::updateHeroBinds( float dt )
 {
     updateRings( dt );
     m_netted = fmaxf( 0.0f, m_netted - dt * ( m_dash > 0.0f ? 6.0f : 1.0f ) );   // a dodge tears it sooner
+    m_netFree = fmaxf( 0.0f, m_netFree - dt );
     m_shutdown = fmaxf( 0.0f, m_shutdown - dt );
     m_gripped = fmaxf( 0.0f, m_gripped - dt );
     if ( m_netted > 0.0f && rnd() < dt * 10.0f )
