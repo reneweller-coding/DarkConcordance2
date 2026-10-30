@@ -1,6 +1,6 @@
 {
  "_": "The films (tools/make_films.py): per film the music cue the game plays under it and its shots. A shot: the picture (FLUX.2, photographic; refs = portraits it takes faces from), the motion (LTX-2.3, image to video), what is said over it ([speaker, text key], German and English in assets/text/<lang>/films.txt) and, if the lines need more, its length in seconds; its id names its files (shots put in later do not move the others). The style is added to every picture.",
- "style": "Realistic photograph, full frame, shot on 35mm film with natural grain, realistic practical lighting, rich warm colours of a busy space harbour, deep shadows, science fiction set in a far future among spacecraft and space stations in deep space, no water, no sea, no boats, only fictional insignia and logos, high detail.",
+ "style": "Realistic photograph, full frame, shot on 35mm film with natural grain, realistic practical lighting, rich warm colours of a crowded orbital station, deep shadows, science fiction set in a far future among starships with engines and antennae and space stations floating in the black of space, only fictional insignia and logos, high detail.",
  "motion": "Cinematic, photographic, realistic motion, subtle film grain, steady professional camera.",
  "prolog2": {
   "music": "prolog2",
@@ -30,7 +30,7 @@
    },
    {
     "id": "s2",
-    "picture": "Science fiction: inside the glass dome of a space harbour's control tower, a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat sits before an old terminal, a slim probe instrument on the desk, beyond the glass thousands of spacecraft lights on lanes in deep space.",
+    "picture": "Science fiction: inside the glass dome of a control tower on an orbital space station, a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat sits before an old terminal, a slim probe instrument on the desk, beyond the glass the black of space with thousands of starship lights moving in lanes between ring stations.",
     "refs": [
      "malin"
     ],
@@ -44,7 +44,7 @@
    },
    {
     "id": "n2",
-    "picture": "Science fiction: a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat holding the slim barrel of a probe instrument towards a wall of glowing traffic consoles inside the glass dome of a space harbour's control tower, two small battered round survey drones hovering beside her, ships' lights outside.",
+    "picture": "Science fiction: a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat holding the slim barrel of a probe instrument towards a wall of glowing traffic consoles inside the glass dome of an orbital control tower, two small battered round survey drones hovering beside her, through the glass starships with glowing engines in the black of space.",
     "motion": "She holds the probe steady, the consoles' lights pulse slowly.",
     "say": [
      [
@@ -148,7 +148,7 @@
    },
    {
     "id": "n7",
-    "picture": "Science fiction: a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat standing alone in the glass dome of a control tower, looking down at the small amber display of her probe instrument without any digits, through the glass an old cargo ship docking safely among the harbour lights.",
+    "picture": "Science fiction: a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat standing alone in the glass dome of an orbital control tower, looking down at the small amber display of her probe instrument without any digits, through the glass an old boxy cargo starship with engines and antennae sliding into a docking clamp of a ring station, black space and stars around it.",
     "motion": "She lowers the probe slowly, the ship outside settles into its clamp.",
     "say": [
      [
@@ -223,7 +223,7 @@
    },
    {
     "id": "s3",
-    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat speaks into a camera in a wood-panelled office of an old authority, fourteen small colourful harbour flags on a stand behind him, warm lamplight.",
+    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat speaks into a camera in a wood-panelled office of an old authority, fourteen small pennants with invented emblems (an anchor, a comet, a star, a wheel, a fish) on a stand behind him, warm lamplight.",
     "refs": [
      "tiedemann"
     ],
@@ -248,7 +248,7 @@
    },
    {
     "id": "n4",
-    "picture": "Science fiction: dockworkers in orange and black loading harnesses holding a docking clamp open by hand at night, one of them raising a fist in farewell, a tall strong woman of thirty-four with a dark brown braid in an orange and black hydraulic loading exoskeleton on the ramp of an old cargo ship looking back at them.",
+    "picture": "Science fiction: dockworkers in orange and black loading harnesses holding a docking clamp open by hand inside a pressurised station hangar at night, one of them raising a fist in farewell, a tall strong woman of thirty-four with a dark brown braid in an orange and black hydraulic loading exoskeleton on the ramp of an old boxy cargo starship with engines and landing struts, looking back at them, stars beyond the open hangar doors.",
     "motion": "The workers strain at the clamp, one raises a fist, she nods.",
     "say": [
      [
@@ -402,7 +402,7 @@
    },
    {
     "id": "s5",
-    "picture": "Science fiction: a space harbour at night seen from a high window, cargo cranes, docked spacecraft and station lights switching off section by section until only small emergency lamps remain.",
+    "picture": "Science fiction: a vast docking hangar of a space station at night seen from a high window, cargo cranes, starships resting in docking cradles, station lights switching off section by section until only small emergency lamps remain, black space and stars beyond the open hangar doors.",
     "motion": "Static shot from a tripod, the camera does not move at all, the lights go out section by section.",
     "say": [
      [
@@ -473,7 +473,7 @@
    },
    {
     "id": "n2",
-    "picture": "Science fiction: an unremarkable middle-aged person in plain grey clothes with a calm, patient face standing on the ramp of a huge white elegant ship, welcoming harbour children with a gentle smile, cheering crowds and flowers.",
+    "picture": "Science fiction: an unremarkable middle-aged person in plain grey clothes with a calm, patient face standing on the boarding ramp of a huge white elegant starship with engine nacelles inside a station hangar, welcoming station children with a gentle smile, cheering crowds and flowers.",
     "motion": "He bends kindly to the children, the crowd cheers.",
     "say": [
      [
@@ -554,7 +554,7 @@
    },
    {
     "id": "n5",
-    "picture": "Science fiction: a lean upright man with close-cut white hair and a short white beard in a long dark green coat, an old leather doctor's bag on a strap and a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat standing on a dock behind a tall woman with a dark braid who stares at a paper letter in her hands, cargo cranes behind.",
+    "picture": "Science fiction: a lean upright man with close-cut white hair and a short white beard in a long dark green coat, an old leather doctor's bag on a strap and a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat standing on a loading deck inside a space station behind a tall woman with a dark braid who stares at a paper letter in her hands, cargo cranes and stacked containers under the station's ceiling lights.",
     "motion": "The two exchange a glance, the woman keeps staring at the letter.",
     "say": [
      [
@@ -598,7 +598,7 @@
    },
    {
     "id": "s3",
-    "picture": "Science fiction: inside a huge rotating habitat cylinder with a lake arching overhead and small harbour towns, a happy young woman of nineteen laughing with a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat on a terrace.",
+    "picture": "Science fiction: inside a huge rotating habitat cylinder, green fields and small white towns curving up overhead, a happy young woman of nineteen laughing with a woman of forty with ash-blond hair in a hasty knot and a dark teal inspector's coat on a terrace.",
     "refs": [
      "merle"
     ],
@@ -667,7 +667,7 @@
    },
    {
     "id": "n3",
-    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat sitting on a bench in a white clinic garden, looking a little younger and very calm, gentle white drones tending flowers.",
+    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat sitting on a bench in a white clinic garden, looking a little younger and very calm, gentle white garden robots of an invented rounded design, like small floating lanterns, tending flowers.",
     "motion": "He watches the drones, his hands still in his lap.",
     "say": [
      [
@@ -761,7 +761,7 @@
    },
    {
     "id": "n2",
-    "picture": "Science fiction: a lean upright man with close-cut white hair and a short white beard in a long dark green coat, an old leather doctor's bag on a strap, visibly older and greyer, sitting on a bench by a round window of a space station with an old leather doctor's bag beside him, watching ships pass.",
+    "picture": "Science fiction: a lean upright man with close-cut white hair and a short white beard in a long dark green coat, visibly older and greyer, sitting on a bench by a round window of a space station with an old leather doctor's bag beside him, watching starships with glowing engines pass against the stars.",
     "motion": "He watches a ship pass, smiles faintly.",
     "say": [
      [
@@ -775,7 +775,7 @@
    },
    {
     "id": "n3",
-    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat standing at a tall window of an old authority building with stained glass of fourteen plain coats of arms without writing, inspectors in dark teal coats marching out below.",
+    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat standing at a tall window of an old authority building with stained glass of fourteen invented emblems (an anchor, a comet, a star, a gear, a fish, a wheel) without writing, inspectors in dark teal coats marching out below.",
     "motion": "The inspectors march out, he watches without moving.",
     "say": [
      [
@@ -808,7 +808,7 @@
    },
    {
     "id": "s2",
-    "picture": "Science fiction: a weathered man in an old pilot's jacket stepping out of a frosted storage pod in a dim archive, blinking, with a wry tired smile.",
+    "picture": "Science fiction: a weathered man in an old flight jacket with invented patches (a stylised comet, a winged wheel) stepping out of a frosted storage pod in a dim archive, blinking, with a wry tired smile.",
     "refs": [
      "steuermann"
     ],
@@ -940,7 +940,7 @@
    },
    {
     "id": "s4",
-    "picture": "Science fiction, no water, no sea: an orderly white and clean space harbour, identical white ships in neat rows, tidy and silent like a hospital.",
+    "picture": "Science fiction: an orderly white and clean docking hall of a space station, identical white starships with engine nacelles resting in neat rows of docking cradles, tidy and silent like a hospital.",
     "motion": "Very slow pan across the orderly harbour.",
     "say": [
      [
@@ -952,7 +952,7 @@
    },
    {
     "id": "s5",
-    "picture": "Science fiction: a compact six-legged maintenance spider robot the size of a large dog, a rounded yellow and white enamelled body with scuffs and faded plain stripes without any writing, a ring of soft blue camera lenses, thin jointed legs with magnetic feet alone at a large window looking out at an orderly white space harbour.",
+    "picture": "Science fiction: a compact six-legged maintenance spider robot the size of a large dog, a rounded yellow and white enamelled body with scuffs and faded plain stripes without any writing, a ring of soft blue camera lenses, thin jointed legs with magnetic feet alone at a large window looking out at an orderly white space station with rows of identical white starships in docking cradles against the stars.",
     "motion": "Static shot from a tripod, the camera does not move at all, the robot looks out of the window, its lens dims slowly.",
     "say": [
      [
@@ -1113,7 +1113,7 @@
   "shots": [
    {
     "id": "s1",
-    "picture": "Science fiction: a space harbour at night with cargo cranes frozen mid-motion and docked ships dark, machines switched off everywhere, only emergency lights.",
+    "picture": "Science fiction: a vast docking hangar of a space station at night with cargo cranes frozen mid-motion and boxy starships dark in their docking cradles, machines switched off everywhere, only emergency lights, black space and stars beyond the open hangar doors.",
     "motion": "Very slow push over the frozen cranes.",
     "say": [
      [
@@ -1262,7 +1262,7 @@
    },
    {
     "id": "s5",
-    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat standing at a stained glass window of an old authority building at night, looking down at the dark harbour.",
+    "picture": "Science fiction: a kind tired man of sixty-eight with neatly trimmed white hair and round steel spectacles in a dark blue high-collared official coat standing at a stained glass window of an old authority building at night, looking down through the glass into the dim interior of a ring station, rows of docking cradles with starships and lit walkways.",
     "motion": "He takes off his spectacles and rubs his eyes.",
     "say": [
      [
@@ -1323,7 +1323,7 @@
   "shots": [
    {
     "id": "s1",
-    "picture": "Science fiction: a bustling space harbour twenty years ago, many cargo ships at docking clamps, colourful containers, cranes moving, dockworkers everywhere.",
+    "picture": "Science fiction: a bustling docking ring of an orbital space station twenty years ago, boxy cargo starships held in docking clamps in vacuum, colourful containers stacked on the station decks, cranes moving, dockworkers on pressurised walkways, stars and a planet beyond.",
     "motion": "Busy cranes swing, ships dock.",
     "say": [
      [
@@ -1405,7 +1405,7 @@
   "shots": [
    {
     "id": "s1",
-    "picture": "Science fiction, in deep space, black starry void, no water, no sea, no boats: a huge white elegant patrol warship of a vast civilisation, smooth and silent, its hull glowing softly, no writing.",
+    "picture": "Science fiction: a huge white elegant patrol starship of a vast civilisation, sleek with engine nacelles and sensor fins, smooth and silent, its hull glowing softly, gliding through the black starry void, no writing.",
     "motion": "The ship glides slowly past the camera.",
     "say": [
      [
@@ -1427,7 +1427,7 @@
    },
    {
     "id": "s3",
-    "picture": "Science fiction, in deep space, black starry void, no water, no sea, no boats: seen from far away: a small battered refugee ship under attack by dark raider ships, flashes of fire, a white warship watching motionless in the foreground.",
+    "picture": "Science fiction: seen from far away in the black starry void: a small battered refugee starship under attack by dark raider starships, flashes of fire, a white patrol starship with engine nacelles watching motionless in the foreground.",
     "motion": "Distant flashes, the white ship does not move.",
     "say": [
      [
@@ -1438,7 +1438,7 @@
    },
    {
     "id": "s4",
-    "picture": "Science fiction: a white clean corridor of a clinic aboard a warship, soft light, a gentle white robot gesturing towards an open door, no writing.",
+    "picture": "Science fiction: a white clean corridor of a clinic aboard a starship, soft light, a gentle white robot gesturing towards an open door, no windows, no writing.",
     "motion": "The robot gestures politely, the door glows.",
     "say": [
      [
@@ -1493,7 +1493,7 @@
   "shots": [
    {
     "id": "s1",
-    "picture": "Science fiction: an open notebook with pages of small blurred unreadable handwriting and sketches of machines, a pencil, lamplight.",
+    "picture": "Science fiction: an open notebook with pages of small blurred unreadable handwriting and sketches of machines, a pencil, lamplight, on a desk in a small cabin without windows.",
     "motion": "A page turns slowly in the lamplight.",
     "say": [
      [
