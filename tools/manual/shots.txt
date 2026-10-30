@@ -10,9 +10,9 @@ malin       | --level speicherstadt.txt --hero malin --warm 7 --photo 2.6,-0.5,-
 hud         | --level schauerhalle.txt --hero hedda --herolevel 4 --autoplay --warm 45
 fight       | --level speicherstadt.txt --hero kasimir --herolevel 4 --autoplay --warm 70
 inventory   | --level sund.txt --hero kasimir --herolevel 9 --loot 14 --warm 3 --panel 0 --flags done.lotsenturm
-skills      | --level sund.txt --hero kasimir --herolevel 9 --warm 3 --panel 1 --flags done.lotsenturm
-character   | --level sund.txt --hero kasimir --herolevel 9 --loot 14 --warm 3 --panel 2 --flags done.lotsenturm
-map         | --level lotsenturm.txt --hero kasimir --herolevel 3 --autoplay --warm 120 --panel 3
+skills      | --level sund.txt --hero kasimir --herolevel 9 --warm 3 --panel 4 --flags done.lotsenturm
+character   | --level sund.txt --hero kasimir --herolevel 9 --loot 14 --warm 3 --panel 5 --flags done.lotsenturm
+map         | --level lotsenturm.txt --hero kasimir --herolevel 3 --autoplay --warm 120 --panel 7
 hub         | --level sund.txt --hero hedda --warm 8 --flags done.lotsenturm
 talk        | --level sund.txt --hero hedda --warm 9 --talk tiedemann --flags done.lotsenturm
 trader      | --level sund.txt --hero kasimir --warm 9 --shop 1 --flags done.lotsenturm
