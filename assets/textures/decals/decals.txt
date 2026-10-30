@@ -160,7 +160,7 @@ decal ivy_2 wall 1.09 1.40 1.80 0.80 0.0 a 0.33 0.10 0.30 garden street
 decal ivy_3 wall 1.60 0.91 2.40 0.80 0.0 a 0.31 0.35 0.00 garden
 decal moss_1 wall 1.20 1.20 0.80 0.80 0.0 a 0.23 0.29 0.00 garden outdoor
 decal moss_2 wall 1.00 1.00 2.00 0.80 0.0 a 0.73 0.38 0.00 garden
-decal crest_1 wall 1.20 1.20 2.20 0.80 0.0 a 0.01 0.11 0.32 street
+decal crest_1 wall 1.20 1.20 2.20 0.80 0.0 a 0.14 0.19 0.26 street
 decal crest_2 wall 1.20 1.20 2.20 0.80 0.0 a 0.58 0.18 0.00 street
 decal pennants_1 wall 1.80 1.03 3.00 0.80 0.0 a 0.50 0.38 0.19 street
 decal fishnet_1 wall 1.60 0.91 1.60 0.80 0.0 a 0.27 0.14 0.00 tidal
@@ -176,10 +176,10 @@ decal tendrils_1 wall 1.24 1.60 1.60 0.80 0.0 a 0.74 0.10 0.00 raftdeck
 decal hooks_1 wall 1.60 0.91 2.00 0.80 0.0 a 0.27 0.08 0.00 raftdeck
 decal sulphurstain_1 floor 1.60 1.60 1.60 0.80 0.0 a 0.78 0.38 0.00 sulphurfields
 decal sulphurcrystal_1 wall 1.20 1.20 1.00 0.80 0.0 a 0.86 0.74 0.00 sulphurfields
-decal radiation_1 wall 0.80 0.80 1.80 0.80 0.0 a 0.63 0.52 0.07 sulphurfields
+decal radiation_1 wall 0.80 0.80 1.80 0.80 0.0 a 0.83 0.66 0.08 sulphurfields
 decal frostferns_1 wall 1.60 1.60 1.20 0.80 0.0 a 0.91 0.95 1.00 auroranight
 decal hazardring_1 floor 1.60 1.60 1.60 0.80 0.0 a 0.99 0.47 0.17 auroranight
-decal childdrawing_1 wall 1.20 1.20 1.30 0.80 0.0 a 0.30 0.45 0.54 founders
+decal childdrawing_1 wall 1.20 1.20 1.30 0.80 0.0 a 0.30 0.40 0.38 founders
 decal mossplate_1 floor 1.40 1.40 1.60 0.80 0.0 a 0.23 0.16 0.00 founders
 decal founderemblem_1 wall 1.20 1.20 2.20 0.80 0.0 a 0.16 0.25 0.04 founders
 decal guildsign_1 wall 1.00 1.00 2.60 0.80 0.0 a 0.34 0.14 0.01 hanse
