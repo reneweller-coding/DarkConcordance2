@@ -1,7 +1,7 @@
-DARK CONCORDANCE - credits and licences
-=======================================
+DARK CONCORDANCE II - credits and licences
+==========================================
 
-DARK CONCORDANCE is written, directed and assembled by Rene Weller. The program is free software under the GNU
+DARK CONCORDANCE II is written, directed and assembled by Rene Weller. The program is free software under the GNU
 Affero General Public License 3.0 (LICENSE). Its levels, texts, pictures, films, music and voices were made for it
 with the tools named below and are passed on with it under the same licence. All persons, places and companies in
 the story are fictional.
@@ -33,8 +33,10 @@ People and their movements
 
 Made with these tools (the results belong to the game)
 ------------------------------------------------------
-- Surfaces, signs and portraits: Google's Gemini image model (Vertex AI), tools/make_textures.py and
-  tools/make_portraits.py.
+- Surfaces, signs and portraits of part 1 still in use: Google's Gemini image model (Vertex AI),
+  tools/make_textures.py and tools/make_portraits.py.
+- Part 2's materials and their variants, the skies of its worlds, its decals and portraits: FLUX.2 [dev] by Black
+  Forest Labs (run locally), tools/make_textures.py --local, tools/make_dress.py --local, tools/make_portraits.py.
 - Film pictures: FLUX.2 [dev] by Black Forest Labs (run locally); their motion: LTX-2.3 by Lightricks (run
   locally); encoded as AV1.
 - Music: ACE-Step 1.5 (run locally, the soundtrack mode of the AudioGenerator), tools/music.json.

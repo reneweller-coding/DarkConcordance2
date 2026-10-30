@@ -1902,6 +1902,7 @@ private:
     float             m_swapCool = 0.0f;    ///< seconds before the autopilot looks for another weapon again
     Vector3           m_stuckAt = { 0, 0, 0 };   ///< where the autopilot last had to free itself
     int               m_stuckCount = 0;          ///< how often in a row at that place
+    std::map<int, float> m_stuckCells;              ///< cells stuck at three times: no way through until then
     int               m_jumpFrom = -1;           ///< the cell the autopilot last jumped from
     float             m_jumpTime = -100.0f;      ///< and when
     std::set<int>     m_noJump;                  ///< cells it jumped from and fell: no jumps from there

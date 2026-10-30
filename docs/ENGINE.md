@@ -1017,9 +1017,22 @@ and harm 0.55 / 1.15 / 1.7 / 1.9 (Leicht / Normal / Schwer / Albtraum; they were
 Schwer two areas' allowance in the first act of a first run instead of one, while the gear is thin. Deaths per
 campaign (Kasimir / Hedda / Malin, mean of the seeds) against part 1's (Corvin / Dorra / Ione): Leicht 0.5 / 0 / 0.5
 (1 / 0 / 0), Normal 1.7 / 8.3 / 7.7 (2 / 9 / 7), Schwer 22 / 43 / 11 (24 / 43 / 17); every place finished on every
-difficulty. Hedda's deaths are mostly the bosses' stomps (the autopilot never dodges; Dorra's were the same); Malin
-hangs once in a while in Hallig's return on Leicht (the stall helper moves her on; not seen when the place is played
-alone).
+difficulty. These are the autopilot's as part 1's were measured: one that never dodged, so Hedda's deaths were mostly
+the bosses' stomps (Dorra's too).
+
+**Before the release** (30.10.2026, the user: fix what is open). The autopilot now rolls out of a frame's stomp when
+the leg is up and it stands within reach (Hedda on Schwer: 2, 10 and 10 deaths instead of 27, 32 and 77; the balance
+stays as it was matched, the game is the same). Its stalls, each caught with `--keep` and played again from the kept
+hero: a ranged hero backing off from a foe within 2.5 m backed into a wall for good (Malin against a sluice gate, a
+shield bearer in front taking every shot; Hallig, the founders' fleet, Sund in the emergency): it backs off only where
+no wall is, else aside with a roll; in the lee of a meter (the dose, the cold, the star) it now waits until the suit is
+full instead of going on along the way into the open and back (Hedda in Lohe for five minutes); a cell stuck at three
+times is no way through for 30 s, no longer for good. A boss's helpers come only onto floor at its own height. Whisper's
+check (`tools/check_voices.py`) leaves the game's names and what is heard in their place out, reads "94%" as the
+words, compares a short line also letter by letter (compounds, contractions, spellings) and takes `--only`: of the 41
+takes the second check had flagged, all were names, numbers, spellings or homophones; two were spoken again anyway,
+Malin's as "They were our people." Part 2's own icon: the series' eclipse with Hallig's turquoise round the corona and
+the Hanse's fourteen ports in their colours on the arc (`tools/make_icon.py`).
 
 ## Credits and licences
 

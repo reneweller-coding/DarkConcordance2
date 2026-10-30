@@ -268,8 +268,12 @@ Balance (30.10.2026, the user: play every difficulty until it is right; `docs/EN
 the campaign test, the last ones over several seeds (`--runseed`, since one run's dice decide too much). Part 2 was
 easier than part 1 at first but for one wall (the mud worm in Hallig); now Leicht, Normal and Schwer die about as
 often as part 1's heroes, the early places on Schwer no longer walls (the dockers' hall, Hallig, the archive), the
-net throwers no longer chain their nets and Fenja's frost no longer holds a fighter at her feet. Open: Hedda dies most
-to the bosses' stomps (the autopilot does not dodge), Malin's rare stall in Hallig's return on Leicht.
+net throwers no longer chain their nets and Fenja's frost no longer holds a fighter at her feet.
+
+Before the release (30.10.2026, the user: fix the open points, then prepare the release): the autopilot dodges the
+bosses' stomps and no longer stalls (four causes found and fixed, `docs/ENGINE.md` "Before the release"); Whisper's
+41 flagged takes were all false alarms, its check knows names and numbers now; part 2's own icon; version 1.0.0;
+`Deploy/build_release.ps1` packs Windows and, through WSL, Linux (its build directory apart from part 1's).
 
 ## Order of work
 

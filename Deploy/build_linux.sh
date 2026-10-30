@@ -4,10 +4,11 @@
 # rpath looks there first), the player's readme, the manual, the licence and the credits. Built on Ubuntu 22.04 it
 # runs on glibc 2.35 and newer, SteamOS included.
 #
-#   bash Deploy/build_linux.sh [BUILD_DIR]      (default ~/build/spaceopera-release; nice -n 15, four jobs)
+#   bash Deploy/build_linux.sh [BUILD_DIR]      (default ~/build/darkconcordance2-release, apart from part 1's;
+#                                               nice -n 15, four jobs)
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-build="${1:-$HOME/build/spaceopera-release}"
+build="${1:-$HOME/build/darkconcordance2-release}"
 version="$(sed -n 's/^project( SpaceOpera VERSION \([0-9.]*\).*/\1/p' "$root/CMakeLists.txt")"
 
 # raylib's source from the Windows build where there is one (no download), Ninja where there is one.

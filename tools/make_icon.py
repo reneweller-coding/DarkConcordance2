@@ -1,5 +1,6 @@
-"""Draws DARK CONCORDANCE's icon: a dark sun in eclipse with an amber corona, and under it the Fringe's nine poor
-stars on an arc.
+"""Draws DARK CONCORDANCE II's icon: part 1's dark sun in eclipse (the series' mark), its corona amber within and
+Hallig's turquoise without, and under it the Hanse's fourteen ports in their colours on an arc (part 1 had the Fringe's
+nine poor stars there).
 
 Writes res/darkconcordance.ico (16 to 256 px, the Windows program icon), res/darkconcordance.png (512 px) and
 src/IconPng.h (a 128 px PNG as bytes: the window's icon on every platform).
@@ -14,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = 2048   # drawn this large, then scaled down smoothly
+PORTS = [(200, 40, 40), (235, 235, 225), (40, 80, 170), (235, 190, 40), (40, 140, 80), (40, 160, 160), (200, 130, 40),
+         (170, 90, 50), (120, 60, 150), (60, 90, 150), (230, 110, 140), (100, 170, 220), (150, 160, 60), (240, 140, 60)]
 
 
 def icon():
@@ -31,7 +34,7 @@ def icon():
     # The corona: a bright ring, blurred into a halo, brightest at the lower right (where the light breaks through).
     corona = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(corona)
-    for k, (w, col) in enumerate(((S * 0.075, (200, 110, 30, 160)), (S * 0.035, (240, 160, 60, 220)),
+    for k, (w, col) in enumerate(((S * 0.075, (40, 150, 150, 150)), (S * 0.035, (240, 160, 60, 220)),
                                   (S * 0.016, (255, 214, 140, 255)))):
         d.ellipse([cx - r - w, cy - r - w, cx + r + w, cy + r + w], fill=col)
     corona = corona.filter(ImageFilter.GaussianBlur(S * 0.012))
@@ -45,15 +48,17 @@ def icon():
     img = Image.alpha_composite(img, flare)
     # The dark disc in front.
     ImageDraw.Draw(img).ellipse([cx - r, cy - r, cx + r, cy + r], fill=(10, 8, 7, 255))
-    # Nine stars on an arc under it, the middle one the largest.
+    # The fourteen ports on an arc under it, each in its colour (Level.cpp's PortColours, lightened to show on the
+    # dark ground), the middle ones the largest.
     stars = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     ds = ImageDraw.Draw(stars)
-    for i in range(9):
-        t = (i - 4) / 4.0
-        x = cx + t * S * 0.32
+    for i, c in enumerate(PORTS):
+        t = (i - 6.5) / 6.5
+        x = cx + t * S * 0.34
         y = S * 0.83 - (1.0 - t * t) * S * 0.07
-        s = S * (0.022 if i == 4 else 0.016 - 0.003 * abs(t))
-        ds.ellipse([x - s, y - s, x + s, y + s], fill=(255, 200, 120, 255))
+        s = S * (0.017 - 0.004 * abs(t))
+        lit = tuple(int(v + (255 - v) * 0.3) for v in c)
+        ds.ellipse([x - s, y - s, x + s, y + s], fill=lit + (255,))
     halo = stars.filter(ImageFilter.GaussianBlur(S * 0.012))
     img = Image.alpha_composite(img, halo)
     img = Image.alpha_composite(img, stars)

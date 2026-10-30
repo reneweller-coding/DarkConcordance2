@@ -10,23 +10,25 @@ the Concordance's reason to come.
 - Production plan, places, mechanics, state: [docs/PLAN.md](docs/PLAN.md)
 - The engine (part 1's README: every level key, every system): [docs/ENGINE.md](docs/ENGINE.md)
 
-## State (29.10.2026)
+## State: 1.0.0 (30.10.2026)
 
-The whole story plays through once (see `docs/PLAN.md`, "State after the first night"): prologue, Sund, Acts I-IV,
-the Anna Brock, LOTSE's tale, the Hansetag and four endings; German and English. The repository is a clone of part 1
-(`G:\Tools\Games\SpaceOpera`, remote `teil1`); target, namespace and file names are part 1's, so engine fixes
-cherry-pick between the two.
+The whole story plays through (see `docs/PLAN.md`): prologue, Sund, Acts I-IV, the Anna Brock, four tales, the
+Hansetag and four endings; German and English, voiced, with films and music; balanced on Leicht, Normal and Schwer
+against part 1 (`docs/ENGINE.md`, "Balance"); part 1's inventory, second weapon and Steam Deck work taken over.
+The repository is a clone of part 1 (`G:\Tools\Games\SpaceOpera`, remote `teil1`); target, namespace and file names
+are part 1's, so engine fixes cherry-pick between the two.
 
 ## Build and run
 
     .\build.ps1                       # Release, the game in bin\msvc
     bin\msvc\SpaceOpera.exe           # the title menu
+    .\Deploy\build_release.ps1        # dist\DarkConcordance2-<version>-windows-x64.zip and, through WSL, the Linux archive
 
 Tests (silent, the autopilot plays):
 
     bin\msvc\SpaceOpera.exe --level lotsenturm.txt --hero hedda --autoplay --report --shot work\x.png --warm 900 --silent
     py -3 tools\run_levels.py work\runs.txt lotsenturm:kasimir:2 archiv:malin:10
-    py -3 tools\run_campaign.py work\campaign.txt kasimir:normal hedda:normal malin:normal
+    py -3 tools\run_campaign.py work\campaign.txt kasimir:normal:0 hedda:normal:0 malin:normal:0   # hero:difficulty:seed
     py -3 tools\check_texts.py        # every key a level names has a German and an English text
 
 Written levels are carved by `tools/maps/*.py` (with `tools/mapkit.py`); Act I's places are recipes in

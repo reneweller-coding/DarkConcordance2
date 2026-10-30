@@ -20,7 +20,8 @@ Steuerung (Tastatur und Maus / Gamepad):
   Springen          Leertaste / A
   Ausweichen       Strg / Klick des linken Sticks
   Spezialfähigkeit  F / B          Fähigkeiten 2 und 3: R, G / Schultertasten
-  Stim              Q / Y          Benutzen, reden: E / A in Reichweite
+  Stim              Q / Y          Benutzen, reden: E / X in Reichweite
+  Zweitwaffe        T / Steuerkreuz rechts
   Ausrichtung halten (Hedda: Schild, Malin: Störnetz)  Umschalt / linker Trigger
   Karte M, Inventar I, Charakter C, Fotomodus P, Pause Esc / Start
   Alles lässt sich unter "Optionen > Tastenbelegung" ändern.
@@ -54,7 +55,8 @@ Controls (keyboard and mouse / gamepad):
   Jump              Space / A
   Dodge             Ctrl / click of the left stick
   Special           F / B          Skills 2 and 3: R, G / shoulder buttons
-  Stim              Q / Y          Use, talk: E / A when in reach
+  Stim              Q / Y          Use, talk: E / X when in reach
+  Second weapon     T / d-pad right
   Hold the facing (Hedda: shield, Malin: jamming net)  Shift / left trigger
   Map M, inventory I, character C, photo mode P, pause Esc / Start
   Everything can be rebound under "Options > Controls".
