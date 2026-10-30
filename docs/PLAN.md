@@ -275,6 +275,16 @@ bosses' stomps and no longer stalls (four causes found and fixed, `docs/ENGINE.m
 41 flagged takes were all false alarms, its check knows names and numbers now; part 2's own icon; version 1.0.0;
 `Deploy/build_release.ps1` packs Windows and, through WSL, Linux (its build directory apart from part 1's).
 
+The idea list (30.10.2026, the user: all of it but more subtitle languages; `docs/ENGINE.md` "The idea list"): the
+play log keeps each place's loading time and frame rates (for the play test on the Deck); one life (hardcore) with the
+fallen on later epilogues' memorial wall; a daily challenge in the Depths; `legacy.txt` with the ending and the great
+choices for a part 3; two at one screen (a second pad, one of the other heroes beside the first); the colour and ORM
+maps as DXT1 (an eighth of the graphics memory, the packages smaller); no missing files in the log and no GCC warning;
+each package started once by the release script. Part 2's fixes went to part 1 too (the autopilot, the bosses' help at
+their height, the voice check, the play log's performance, the Quaternius references, the GCC warnings). Found on the
+way: stims past the belt's limit (walked over), fixed in both; the autopilot jumping into Lohe's lava, fixed in both.
+Open, the user's to decide after the play test: a new game+ on Albtraum is easy (0 deaths in three runs).
+
 ## Order of work
 
 1. Repository, identity, this plan, part 1's content out, the heroes renamed in code (done 29.10.2026 night).

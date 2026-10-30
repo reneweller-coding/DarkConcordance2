@@ -26,9 +26,18 @@ Steuerung (Tastatur und Maus / Gamepad):
   Karte M, Inventar I, Charakter C, Fotomodus P, Pause Esc / Start
   Alles lässt sich unter "Optionen > Tastenbelegung" ändern.
 
+Zu zweit (ein Bildschirm, ein zweites Gamepad): Start auf dem zweiten Pad holt einen der beiden anderen Helden dazu,
+  noch einmal Start wechselt zum anderen, Ansicht 1,5 s gehalten lässt ihn gehen. Der erste Spieler führt (Gespräche,
+  Beute, Türen); der zweite folgt an der Leine und steht nach einem Sturz beim ersten wieder auf.
+Ein Leben (Hardcore): beim neuen Spiel unter den Speicherplätzen einschalten. Ein Tod beendet den Lauf, der
+  Spielstand bleibt als Erinnerung stehen, und spätere Epiloge zeigen die Gefallenen.
+Tagesherausforderung (Titel): jeden Tag ein anderer Held, eine andere Stufe und Tiefe der Kielräume, für alle gleich;
+  die Zeiten (mit einer halben Minute je Tod) stehen in challenge.txt im Spielstand-Ordner.
+
 Spielstände, Einstellungen und das Spielprotokoll liegen unter %APPDATA%\DarkConcordance2 (Windows) bzw.
 ~/.local/share/DarkConcordance2 (Linux). Vier Speicherplätze; wer das Spiel durch hat, kann den fertigen Helden in einen
-neuen Lauf mitnehmen (auch auf einer anderen Schwierigkeit).
+neuen Lauf mitnehmen (auch auf einer anderen Schwierigkeit). Das Spielprotokoll hält auch Ladezeiten und Bildraten
+je Ort fest; tools/playlog_report.py im Quelltext macht daraus eine Seite.
 
 Systemanforderungen: Windows 10/11 oder Linux (glibc 2.35 oder neuer, z. B. Ubuntu 22.04, SteamOS), OpenGL 3.3,
 eine Grafikkarte der letzten zehn Jahre; auf dem Steam Deck startet die Grafik auf "Niedrig" mit höchstens 40
@@ -61,9 +70,18 @@ Controls (keyboard and mouse / gamepad):
   Map M, inventory I, character C, photo mode P, pause Esc / Start
   Everything can be rebound under "Options > Controls".
 
+Two players (one screen, a second gamepad): Start on the second pad brings in one of the other two heroes, Start
+  again changes to the other one, View held for 1.5 s lets them go. The first player leads (talks, loot, doors); the
+  second follows on a leash and gets up again beside the first after a fall.
+One life (hardcore): switch it on below the save slots when beginning a new game. One death ends the run, the save
+  stays as a memory, and later epilogues show the fallen.
+Daily challenge (title): every day another hero, level and depth of the keel rooms, the same for everyone; the times
+  (with half a minute for each death) are kept in challenge.txt in the save folder.
+
 Saves, settings and the play log are in %APPDATA%\DarkConcordance2 (Windows) or ~/.local/share/DarkConcordance2
 (Linux). Four save slots; a hero who has finished the game can be carried into a new run (on another difficulty
-too).
+too). The play log also keeps the loading times and frame rates of each place; tools/playlog_report.py in the
+source turns it into a page.
 
 Requirements: Windows 10/11 or Linux (glibc 2.35 or newer, e.g. Ubuntu 22.04, SteamOS), OpenGL 3.3, a graphics card
 of the last ten years; on the Steam Deck the graphics start at "Low" with at most 40 frames a second (set the

@@ -14,7 +14,9 @@ the Concordance's reason to come.
 
 The whole story plays through (see `docs/PLAN.md`): prologue, Sund, Acts I-IV, the Anna Brock, four tales, the
 Hansetag and four endings; German and English, voiced, with films and music; balanced on Leicht, Normal and Schwer
-against part 1 (`docs/ENGINE.md`, "Balance"); part 1's inventory, second weapon and Steam Deck work taken over.
+against part 1 (`docs/ENGINE.md`, "Balance"); part 1's inventory, second weapon and Steam Deck work taken over. Two at
+one screen (a second pad), one life (hardcore), a daily challenge in the Depths, `legacy.txt` for a part 3, the play
+log's frame rates and the colour maps as DXT1 (`docs/ENGINE.md`, "The idea list").
 The repository is a clone of part 1 (`G:\Tools\Games\SpaceOpera`, remote `teil1`); target, namespace and file names
 are part 1's, so engine fixes cherry-pick between the two.
 
@@ -29,6 +31,8 @@ Tests (silent, the autopilot plays):
     bin\msvc\SpaceOpera.exe --level lotsenturm.txt --hero hedda --autoplay --report --shot work\x.png --warm 900 --silent
     py -3 tools\run_levels.py work\runs.txt lotsenturm:kasimir:2 archiv:malin:10
     py -3 tools\run_campaign.py work\campaign.txt kasimir:normal:0 hedda:normal:0 malin:normal:0   # hero:difficulty:seed
+    py -3 tools\run_campaign.py work\coop.txt hedda:normal:0:coop=malin malin:normal:0:flags=hardcore   # :extras
+    py -3 tools\make_dds.py           # the colour and ORM maps as DXT1 (the release script does it too)
     py -3 tools\check_texts.py        # every key a level names has a German and an English text
 
 Written levels are carved by `tools/maps/*.py` (with `tools/mapkit.py`); Act I's places are recipes in

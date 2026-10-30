@@ -30,6 +30,7 @@ The `assets` folder must stay next to the program. The game needs OpenGL 3.3 and
 | New game | Begin with the prologue |
 | Load game | Load one of the four save slots |
 | New Game+ | Appears once a save is finished: the story once more, with everything gained |
+| Daily challenge | The keel rooms under Sund, every day with another hero, level and depth – the same for everyone; beside it the day's best |
 | Options | Difficulty, graphics, sound, language, key bindings, display |
 | Quit | Leave the game |
 
@@ -48,6 +49,8 @@ A new game begins with the prologue: the same night in Sund, one after another f
 The game saves by itself, at the start of every place and at every rescue capsule you wake. There are four save slots: "New game" asks where to save, "Load game" shows them with hero, place and time. A used slot is only overwritten after a second confirmation.
 
 [shot slots] The four save slots.
+
+Below the slots of a new game is **One life (hardcore)**. Switched on, the first death ends the run: the hero stays down, the save stays in the list as a memory and cannot be continued, and the memorial wall in later games' epilogues has a plaque for them. Whoever gets through that way earns the award "One Life".
 
 Saves, settings, the journal (codex and awards), the locker and your photos are in the player folder: `%APPDATA%\DarkConcordance2` on Windows, `~/.local/share/DarkConcordance2` on Linux. The first part's player folder is only read, never changed.
 
@@ -118,6 +121,12 @@ Every world has creatures of its own: mud worms that nothing reaches under the s
 - **Stims**: inject in time, they heal at once.
 - **People**: citizens are about in many places. They flee and duck; whoever strikes in a crowd calls the militia.
 - **Death**: the hero gets up again at the last rescue capsule or at the start of the place, and keeps what was found.
+
+## Two players
+
+With a second gamepad a second player joins at the same screen. **Start** on the second pad brings in one of the other two heroes, **Start** again changes to the other one, **View** held for a second and a half lets them go. The second hero comes at the first one's level, with gear of their kind and their skills spent, and grows with them.
+
+The first player leads: talks, loot, doors and lifts are theirs, and what the second fells brings them the experience. The camera keeps both in the picture and draws back as they part; whoever strays too far stands beside the first again. The enemies go for whoever is nearer. If the second one falls, they get up beside the first after a few seconds. The co-op lasts from place to place until the second one leaves.
 
 ## Difficulty
 
@@ -199,7 +208,7 @@ Under the ring of Sund lie the old maintenance levels: places made anew on every
 - **New Game+**: the story once more, with level, gear, skills and scrap; every place lies twelve areas further on, with harder enemies and better finds.
 - **Nightmare**: the hardest difficulty, to be chosen once a game is finished.
 - **Taking the hero along**: see "The prologue and the choice" – a finished hero can begin a new save on another difficulty.
-- **Codex and awards**: the inventory's last two pages collect, across all games, every creature, every enemy and boss, every note read and 43 awards.
+- **Codex and awards**: the inventory's last two pages collect, across all games, every creature, every enemy and boss, every note read and 44 awards.
 
 # Options
 
@@ -227,7 +236,9 @@ Under the ring of Sund lie the old maintenance levels: places made anew on every
 
 - **Player folder**: `%APPDATA%\DarkConcordance2` (Windows), `~/.local/share/DarkConcordance2` (Linux). Saves (`save.txt`, `save2.txt` …), settings, journal, locker, photos.
 - **Crash**: if the game crashes it writes a report into `crashes` in the player folder; the title points to it on the next start. Whoever reports a bug adds this report.
-- **Play log**: `playlog.txt` in the player folder records where you were, what killed you and what you found – useful if you want to tell someone where it was too hard.
+- **Play log**: `playlog.txt` in the player folder records where you were, what killed you and what you found, and each place's loading time and its frame rates minute by minute – useful if you want to tell someone where it was too hard or where it stutters.
+- **Daily challenge**: the times are kept in `challenge.txt` in the player folder; the score is the time with half a minute more for each death.
+- **For a third part**: at the end of a game the second part writes `legacy.txt` into the player folder – the ending, the hero and the great choices.
 - **Performance**: if it stutters, set the graphics one step lower or limit the frame rate under "Display".
 
 # Credits and licence

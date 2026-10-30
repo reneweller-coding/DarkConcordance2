@@ -6,16 +6,19 @@
  *        choice and per figure), and the Collegium's mark on every respawn once one knows who prints the bodies.
  * @author Rene Weller
  */
+#include "Files.h"
 #include "Game.h"
 #include "GameShared.h"
 #include "Journal.h"
-
+#include "PlayLog.h"
 #include "Text.h"
 
 #include <raymath.h>
 
 #include <algorithm>
 #include <cmath>
+#include <ctime>
+#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -208,6 +211,8 @@ void Game::startEpilogue()
     if ( frozen > 0 || hero == std::string( "malin" ) )
         m_cards.push_back(
             { "epi.t.wall", frozen == 0 ? "epi.wall.none" : ( frozen < 10 ? "epi.wall.few" : "epi.wall.many" ) } );
+    // Beside them the heroes of other games who had one life and lost it.
+    if ( !journal::metWith( "fallen." ).empty() ) m_cards.push_back( { "epi.t.fallen", "epi.fallen" } );
     // The figures, by the ending: the hero and the other two, LOTSE (by what it chose), Tiedemann, Lind, Merle,
     // Ysolde (by how part 1 ended, where there is a card of its own).
     m_cards.push_back( { "hero." + hero, "epi." + hero + "." + m_ending } );
@@ -264,6 +269,8 @@ bool Game::updateEpilogue( float dt, GameInput &in )
             journal::win( "act4" );
             journal::win( "ending_" + m_ending );
             journal::win( std::string( "hero_" ) + heroKey( m_heroKind ) );
+            if ( m_progress.m_flags.count( "hardcore" ) ) journal::win( "one_life" );
+            if ( !m_autoplay || !m_legacyPath.empty() ) writeLegacy();
             if ( journal::won( "ending_1" ) && journal::won( "ending_2" ) && journal::won( "ending_3" ) &&
                  journal::won( "ending_4" ) )
                 journal::win( "all_endings" );
@@ -298,6 +305,111 @@ void Game::drawPlaques( int w, float y, float s, unsigned char a )
         const char *t = TextFormat( tr( "wall.more" ), (int)wall.size() - PlaqueRows );
         Vector2     m = MeasureTextEx( m_font, t, 19 * s, 1.0f );
         DrawTextEx( m_font, t, { w * 0.5f - m.x * 0.5f, y + 6 * s }, 19 * s, 1.0f, { 130, 160, 185, a } );
+    }
+}
+
+void Game::writeLegacy() const
+{
+    // One "key value" a line, the newest run through only (written whole: a part 3 reads it as part 2 reads part 1's
+    // saves). The keys stay as they are; new ones may come after them.
+    static const char *const Endings[5] = { "", "accession", "wall", "charter", "protection" };
+    static const char *const Difficulties[4] = { "easy", "normal", "hard", "nightmare" };
+    std::string out = "# DARK CONCORDANCE II: how a run ended, for part 3 (docs/ENGINE.md, \"For part 3\").\n";
+    auto        put = [&]( const std::string &key, const std::string &value ) { out += key + " " + value + "\n"; };
+    auto        has = [&]( const std::string &f ) { return m_fired.count( f ) || m_progress.m_flags.count( f ); };
+    put( "game", "darkconcordance2" );
+    put( "version", SPACEOPERA_VERSION );
+    put( "when", std::to_string( (long long)time( nullptr ) ) );
+    put( "hero", heroKey( m_heroKind ) );
+    put( "herolevel", std::to_string( m_progress.m_heroLevel ) );
+    put( "cycle", std::to_string( m_progress.m_cycle ) );
+    put( "difficulty", Difficulties[std::clamp( (int)m_difficulty, 0, 3 )] );
+    put( "onelife", has( "hardcore" ) ? "yes" : "no" );
+    int ending = std::clamp( atoi( m_ending.c_str() ), 1, 4 );
+    put( "ending", std::to_string( ending ) + " " + Endings[ending] );
+    put( "partone", has( "var.c" ) ? "c" : ( has( "var.b" ) ? "b" : "a" ) );
+    std::string lotse = "withdrew";
+    for ( const char *c : { "citizen", "stored", "zaehler", "submitted" } )
+        if ( has( std::string( "lotse." ) + c ) ) lotse = c;
+    put( "lotse", lotse );
+    put( "plaques", std::to_string( plaques() ) );
+    // The great choices (as the epilogue's cards show them): archiv, archive, saat, jens, copy, tiedemann, gift.
+    for ( const Choice &c : Choices )
+        for ( const char *way : c.m_ways )
+            if ( has( way ) )
+            {
+                std::string w = way;
+                size_t      dot = w.find( '.' );
+                put( w.substr( 0, dot ), w.substr( dot + 1 ) );
+                break;
+            }
+    std::string met;
+    for ( const char *who : { "siel", "zaehler", "merle" } )
+        if ( has( std::string( who ) + ".met" ) ) met += std::string( met.empty() ? "" : " " ) + who;
+    put( "met", met.empty() ? "-" : met );
+    std::string path = m_legacyPath.empty() ? userDir() + "legacy.txt" : m_legacyPath, part = path + ".part";
+    if ( FILE *f = fopen( part.c_str(), "w" ) )
+    {
+        bool ok = fputs( out.c_str(), f ) >= 0;
+        ok = fclose( f ) == 0 && ok;
+        std::error_code e;
+        if ( ok ) std::filesystem::rename( part, path, e );
+    }
+}
+
+void Game::fall()
+{
+    // One life, and it is spent: the hero stays where they fell, the save is closed (main.cpp), and the journal keeps
+    // a plaque for every later game's epilogue: when, who, how far, where.
+    m_fallen = true;
+    std::string place = m_level.m_name.empty() ? m_levelFile : m_level.m_name;
+    journal::meet( TextFormat( "fallen.%lld.%s.%d.%s", (long long)time( nullptr ), heroKey( m_heroKind ),
+                               m_progress.m_heroLevel, place.c_str() ) );
+    journal::count( "fallen" );
+    journal::flush();
+    playlog::line( "fallen %s hero %s level %d cause %s", m_levelFile.c_str(), heroKey( m_heroKind ),
+                   m_progress.m_heroLevel, m_hurtBy );
+}
+
+void Game::drawFallenCard( int w, int h, float s )
+{
+    // Over the black of the death: who fell where; after a while, how to go on (to the title).
+    float a = Clamp( ( m_deadTimer - 1.7f ) / 1.2f, 0.0f, 1.0f );
+    if ( a <= 0.0f ) return;
+    auto text = [&]( const std::string &t, float y, float size, Color c )
+    {
+        Vector2 m = MeasureTextEx( m_font, t.c_str(), size * s, 1.0f );
+        DrawTextEx( m_font, t.c_str(), { w * 0.5f - m.x * 0.5f, y }, size * s, 1.0f, c );
+    };
+    unsigned char ta = (unsigned char)( 255 * a );
+    text( tr( "fallen.title" ), h * 0.3f, 60, { 230, 120, 100, ta } );
+    text( TextFormat( tr( "fallen.line" ), tr( std::string( "hero." ) + heroKey( m_heroKind ) ), m_progress.m_heroLevel,
+                      tr( m_level.m_name ) ),
+          h * 0.3f + 84 * s, 26, { 240, 235, 230, ta } );
+    text( tr( "fallen.about" ), h * 0.3f + 130 * s, 20, { 190, 190, 195, ta } );
+    if ( m_deadTimer > 4.0f ) text( tr( "hud.next" ), h * 0.62f, 22, { 150, 150, 155, ta } );
+}
+
+void Game::drawFallen( int w, float y, float s, unsigned char a )
+{
+    // The fallen of other games, the newest first: hero, level, place, the day.
+    std::vector<std::string> all = journal::metWith( "fallen." );
+    std::reverse( all.begin(), all.end() );
+    int shown = 0;
+    for ( const std::string &k : all )
+    {
+        // fallen.<time>.<hero>.<level>.<place>
+        size_t t = k.find( '.', 7 ), h = k.find( '.', t + 1 ), l = k.find( '.', h + 1 );
+        if ( t == std::string::npos || h == std::string::npos || l == std::string::npos ) continue;
+        time_t when = (time_t)atoll( k.c_str() + 7 );
+        char   day[32] = "";
+        strftime( day, sizeof( day ), "%d.%m.%Y", localtime( &when ) );
+        std::string line = TextFormat( tr( "fallen.plaque" ), tr( "hero." + k.substr( t + 1, h - t - 1 ) ),
+                                       atoi( k.c_str() + h + 1 ), tr( k.substr( l + 1 ) ), day );
+        Vector2     m = MeasureTextEx( m_font, line.c_str(), 19 * s, 1.0f );
+        DrawTextEx( m_font, line.c_str(), { w * 0.5f - m.x * 0.5f, y }, 19 * s, 1.0f, { 220, 170, 150, a } );
+        y += 19 * 1.45f * s;
+        if ( ++shown >= PlaqueRows ) break;
     }
 }
 
@@ -342,6 +454,7 @@ void Game::drawEndCard( int w, int h, float s )
                 y += 30 * 1.3f * s;
             }
             if ( m_cards[m_card].first == "epi.t.wall" ) drawPlaques( w, y + 24 * s, s, a );
+            if ( m_cards[m_card].first == "epi.t.fallen" ) drawFallen( w, y + 24 * s, s, a );
             if ( m_cardT > CardMin )
                 text( tr( "talk.next" ), w * 0.5f, h * 0.9f, 20, { 150, 150, 150, (unsigned char)( 200 * fade ) } );
         }

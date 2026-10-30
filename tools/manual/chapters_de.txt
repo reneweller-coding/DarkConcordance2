@@ -30,6 +30,7 @@ Der Ordner `assets` muss neben dem Programm bleiben. Das Spiel braucht OpenGL 3.
 | Neues Spiel | Mit dem Prolog beginnen |
 | Spielstand laden | Einen der vier Speicherplätze laden |
 | Neues Spiel+ | Erscheint, wenn ein Spielstand durchgespielt ist: die Geschichte noch einmal, mit allem Erreichten |
+| Tagesherausforderung | Die Kielräume unter Sund, jeden Tag mit einem anderen Helden, einer anderen Stufe und Tiefe – für alle gleich; daneben der Bestwert des Tages |
 | Optionen | Schwierigkeit, Grafik, Ton, Sprache, Tastenbelegung, Anzeige |
 | Beenden | Das Spiel beenden |
 
@@ -48,6 +49,8 @@ Ein neues Spiel beginnt mit dem Prolog: dieselbe Nacht in Sund, nacheinander aus
 Das Spiel speichert von selbst, am Anfang jedes Ortes und an jeder Rettungskapsel, die du weckst. Es gibt vier Speicherplätze: „Neues Spiel“ fragt, wo gespeichert werden soll, „Spielstand laden“ zeigt sie mit Held, Ort und Zeit. Ein belegter Platz wird erst nach einer zweiten Bestätigung überschrieben.
 
 [shot slots] Die vier Speicherplätze.
+
+Unter den Plätzen eines neuen Spiels steht **Ein Leben (Hardcore)**. Eingeschaltet beendet der erste Tod den Lauf: Der Held bleibt liegen, der Spielstand bleibt als Erinnerung in der Liste stehen und lässt sich nicht mehr fortsetzen, und an der Gedenkwand im Epilog späterer Spiele hängt eine Plakette für ihn. Wer so durchkommt, erhält die Auszeichnung „Ein Leben“.
 
 Spielstände, Einstellungen, das Tagebuch (Kodex und Auszeichnungen), der Spind und deine Fotos liegen im Spielerordner: `%APPDATA%\DarkConcordance2` unter Windows, `~/.local/share/DarkConcordance2` unter Linux. Der Spielerordner des ersten Teils wird nur gelesen, nie verändert.
 
@@ -118,6 +121,12 @@ Jede Welt hat ihre eigenen Wesen: Wattwürmer, die unter dem Schlick unerreichba
 - **Stims**: rechtzeitig spritzen, sie heilen sofort.
 - **Menschen**: In vielen Orten sind Bürger unterwegs. Sie fliehen und ducken sich; wer in einer Menge zuschlägt, ruft die Miliz.
 - **Tod**: Der Held steht an der letzten Rettungskapsel oder am Anfang des Ortes wieder auf; was er gefunden hat, behält er.
+
+## Zu zweit
+
+Mit einem zweiten Gamepad spielt ein zweiter Spieler am selben Bildschirm mit. **Start** auf dem zweiten Pad holt einen der beiden anderen Helden dazu, noch einmal **Start** wechselt zum anderen, **Ansicht** anderthalb Sekunden gehalten lässt ihn wieder gehen. Der zweite Held kommt auf der Stufe des ersten, mit Ausrüstung seiner Art und verteilten Fähigkeiten, und wächst mit ihm.
+
+Der erste Spieler führt: Gespräche, Beute, Türen und Aufzüge sind seine, was der zweite erlegt, bringt ihm die Erfahrung. Die Kamera hält beide im Bild und zieht sich zurück, wenn sie sich trennen; wer sich zu weit entfernt, steht wieder neben dem ersten. Die Gegner gehen auf den, der ihnen näher ist. Stürzt der zweite, steht er nach ein paar Sekunden beim ersten wieder auf. Der Koop bleibt von Ort zu Ort bestehen, bis der zweite geht.
 
 ## Schwierigkeit
 
@@ -199,7 +208,7 @@ Unter dem Ring von Sund liegen die alten Wartungsebenen: Orte, die bei jedem Bes
 - **Neues Spiel+**: die Geschichte noch einmal, mit Stufe, Ausrüstung, Fähigkeiten und Schrott; jeder Ort liegt zwölf Gebiete weiter, mit härteren Gegnern und besseren Funden.
 - **Albtraum**: die härteste Schwierigkeit, wählbar, sobald ein Spiel durchgespielt ist.
 - **Den Helden mitnehmen**: siehe „Der Prolog und die Wahl“ – ein fertiger Held kann einen neuen Spielstand auf einer anderen Schwierigkeit beginnen.
-- **Kodex und Auszeichnungen**: die beiden letzten Seiten des Inventars sammeln über alle Spiele hinweg jede Kreatur, jeden Gegner und Boss, jede gelesene Notiz und 43 Auszeichnungen.
+- **Kodex und Auszeichnungen**: die beiden letzten Seiten des Inventars sammeln über alle Spiele hinweg jede Kreatur, jeden Gegner und Boss, jede gelesene Notiz und 44 Auszeichnungen.
 
 # Optionen
 
@@ -227,7 +236,9 @@ Unter dem Ring von Sund liegen die alten Wartungsebenen: Orte, die bei jedem Bes
 
 - **Spielerordner**: `%APPDATA%\DarkConcordance2` (Windows), `~/.local/share/DarkConcordance2` (Linux). Spielstände (`save.txt`, `save2.txt` …), Einstellungen, Tagebuch, Spind, Fotos.
 - **Absturz**: Stürzt das Spiel ab, schreibt es einen Bericht nach `crashes` im Spielerordner; der Titel weist beim nächsten Start darauf hin. Wer einen Fehler meldet, legt diesen Bericht bei.
-- **Spielprotokoll**: `playlog.txt` im Spielerordner hält fest, wo du warst, woran du gestorben bist und was du gefunden hast – nützlich, wenn du jemandem schildern willst, wo es zu schwer war.
+- **Spielprotokoll**: `playlog.txt` im Spielerordner hält fest, wo du warst, woran du gestorben bist und was du gefunden hast, dazu die Ladezeit jedes Ortes und seine Bildraten minutenweise – nützlich, wenn du jemandem schildern willst, wo es zu schwer war oder wo es ruckelt.
+- **Tagesherausforderung**: Die Zeiten stehen in `challenge.txt` im Spielerordner; die Wertung ist die Zeit mit einer halben Minute mehr je Tod.
+- **Für einen dritten Teil**: Am Ende eines Spiels schreibt der zweite Teil `legacy.txt` in den Spielerordner – das Ende, den Helden und die großen Entscheidungen.
 - **Leistung**: Ruckelt es, stelle die Grafik eine Stufe niedriger oder begrenze die Bildrate unter „Anzeige“.
 
 # Mitwirkende und Lizenz

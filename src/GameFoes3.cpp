@@ -278,11 +278,13 @@ void Game::updateRings( float dt )
     {
         Ring &r = m_rings[i];
         r.m_r += r.m_speed * dt;
-        float flat = Vector2Distance( { r.m_at.x, r.m_at.z }, { m_pos.x, m_pos.z } );
-        if ( !r.m_hit && fabsf( flat - r.m_r ) < 0.7f && fabsf( m_pos.y - r.m_at.y ) < 1.5f && m_ground &&
-             m_invuln <= 0.0f && !m_dead )
+        // It catches each of the two once (the partner's check with its state swapped in).
+        auto catches = [&]()
         {
-            r.m_hit = true;
+            float flat = Vector2Distance( { r.m_at.x, r.m_at.z }, { m_pos.x, m_pos.z } );
+            if ( fabsf( flat - r.m_r ) >= 0.7f || fabsf( m_pos.y - r.m_at.y ) >= 1.5f || !m_ground || m_invuln > 0.0f ||
+                 m_dead )
+                return false;
             Vector3 out = Vector3Normalize( { m_pos.x - r.m_at.x + 1e-3f, 0.0f, m_pos.z - r.m_at.z } );
             if ( r.m_kind == 0 )
             {
@@ -299,7 +301,10 @@ void Game::updateRings( float dt )
             }
             else
                 hurtHero( 10.0f, { out.x * 7.0f, 2.0f, out.z * 7.0f }, r.m_at );
-        }
+            return true;
+        };
+        if ( !r.m_hit ) r.m_hit = catches();
+        if ( !r.m_mateHit ) r.m_mateHit = asPartner( catches );
         if ( r.m_r > r.m_max )
         {
             m_rings[i] = m_rings.back();

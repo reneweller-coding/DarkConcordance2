@@ -684,7 +684,7 @@ Tests and pictures without a window (always silent):
 renders n frames first and logs the time per frame; `--quality low|middle|high` picks the graphics (pictures are drawn
 high otherwise), `--w`/`--h` the size (1600x900, on a Steam Deck 1280x800), `--ss` the scene's scale; `--pad
 keys|xbox|ps|deck` the buttons in the texts, `--colours 0|1|2` colour vision, `--cycle n` a New Game+'s cycle,
-`--savefile FILE` writes the save a capsule makes, `--loadfile FILE` goes on from a save. `--autoplay` without `--shot` lets the autopilot play in the window. `--difficulty leicht|normal|schwer` overrides the saved setting; `--menu` puts the title menu over a `--shot` picture;
+`--savefile FILE` writes the save a capsule makes, `--loadfile FILE` goes on from a save. `--autoplay` without `--shot` lets the autopilot play in the window. `--coop hedda|kasimir|malin` puts a second hero beside the first, played by the autopilot; `--daily` plays the day's challenge; `--png` takes the PNGs where a DDS stands beside them. `--difficulty leicht|normal|schwer` overrides the saved setting; `--menu` puts the title menu over a `--shot` picture;
 `--camyaw deg` turns the camera, `--camrise h` lowers it (its height over a distance of 8.1; 1.5 looks from the
 side), `--clip s` writes the warm-up's last seconds as pictures (`<shot>_NNNN.png`, 15 a second, to see motion by),
 `--move x,y` holds the left stick during the warm-up, `--parade` sends people (strolling, Ilka running, fleeing) and
@@ -1033,6 +1033,66 @@ words, compares a short line also letter by letter (compounds, contractions, spe
 takes the second check had flagged, all were names, numbers, spellings or homophones; two were spoken again anyway,
 Malin's as "They were our people." Part 2's own icon: the series' eclipse with Hallig's turquoise round the corona and
 the Hanse's fourteen ports in their colours on the arc (`tools/make_icon.py`).
+
+**The idea list** (30.10.2026, the user: build all of it but more subtitle languages).
+
+- *The play log's performance*: a `load` line per visit (milliseconds, screen, quality, scale), every minute a
+  `frames` line (frames, mean, slowest hundredth, worst; the real frame time, the first two seconds left out) and at
+  the end `framesall`; `tools/playlog_report.py` shows them in a table "Leistung" (load, mean with fps, p99, the worst
+  minute and when). For the play test on the Deck.
+- *One life* (`hardcore` in the progress' flags; the slots' list of a new game has the row): a death (not in the Gift,
+  not the partner's) calls `fall()`: the hero stays down, the card "Gefallen", the journal meets
+  `fallen.<time>.<hero>.<level>.<place>`; main.cpp marks the save `fallen` at once (quitting changes nothing), the
+  title after the card. A fallen save shows in the slots and does not load; carried into a new game+ the run stays
+  one life. Every later epilogue has the card "Die Gefallenen" (`drawFallen`, newest first). The award `one_life`.
+  `--flags hardcore` in the campaign test: the run ends at the first death (`FALLEN:`).
+- *The daily challenge* (main.cpp `today()`, the title's row): by the local date a hero, a level of 10-30, a tier of
+  the Depths of 3-8 and the seed of the layout and the items (`m_seed` = YYYYMMDD), on Normal, nothing saved;
+  `Game::challengePrep` puts an item of the day in every slot and spends the points. Its times go to `challenge.txt`
+  (date, hero, level, tier, seconds, deaths, kills); the score is the time with 30 s a death. `--daily --autoplay`
+  plays it once and ends (`DAILY:`).
+- *For part 3*: at the end of a game (not by the autopilot, unless `--savefile` gives the campaign test a place
+  beside it) `legacy.txt` in the player folder, written whole: one `key value` a line - game, version, when, hero,
+  herolevel, cycle, difficulty (easy/normal/hard/nightmare), onelife, ending (`1 accession`, `2 wall`, `3 charter`,
+  `4 protection`), partone (a/b/c), lotse (citizen/stored/zaehler/submitted/withdrew), plaques, then one line per great
+  choice by its key (`archiv spared`, `archive whole`, `saat awake`, `jens spared`, `copy used`, `tiedemann speaks`,
+  `gift 3` ...), met (siel zaehler merle or -). The keys stay; new ones may follow.
+- *Two at one screen* (`GameCoop.cpp`): the partner is the hero's own set of members (`PARTNER_FIELDS`: position,
+  health, gear and stats, skills and cooldowns, ailments, the autopilot's memory), kept in `PartnerState` and swapped
+  in (`swapPartner`) for its turn after the hero's and for each foe that goes for it (the nearer of the two, chosen
+  again every second and a half). What is not the hero's is shared: the world, scrap, stims, kills, deaths. The
+  partner comes at the leader's level, an item of its kind in every slot and its points spent (`gearPartner`, again
+  when the leader gains a level); its kills' experience goes to the leader (`m_partnerXp`), what the story does
+  meanwhile to both. It is put beside the leader beyond 13 m and after a fall; the camera holds the middle and draws
+  back as they part. Bolts, blobs and rings are checked for it too (`asPartner`). Its figure is its own (a copied one
+  shared the leader's meshes and freed them twice: found with AddressSanitizer, `/fsanitize=address` in a build of its
+  own). Pad 2: Start joins or changes the hero, View held 1.5 s leaves; it lasts from place to place.
+  `--coop <hero>`: the autopilot plays the partner (it fights what is near, else keeps to the leader), in the campaign
+  test at every place.
+- *Textures as DXT1*: `tools/make_dds.py` writes each colour and ORM map once more as a DDS with all its mips (Pillow's
+  encoder; the small levels filled out with their own pixels, so the last one is the mean colour); `loadTexture`
+  takes the DDS where there is one (`--png` the PNGs, to compare). 576 maps: 887 MB of PNG, 403 MB of DDS, an eighth
+  of the graphics memory; the surfaces of a place load in 0.23-0.47 s instead of 0.72-0.84 s; in the game 39-44 dB
+  against the PNGs and to the eye the same. A surface's tint for the factions reads the last mip from the file (a
+  compressed texture cannot be read back). The normal maps stay PNG (DXT1 bends normals, raylib has no BC5). The DDS
+  are not in git: `Deploy/build_release.ps1` makes what is missing and packs them instead of the PNGs they replace.
+- *Clean logs and builds*: `tools/fix_gltf_refs.py` took the Quaternius people's references to normal and roughness
+  maps they never came with out of their materials (16 "Failed to open" a load); GCC 12 builds without a warning
+  (the cells `nearest()` fills start at 0, MSVC's pragmas only for MSVC). Both in part 1 too.
+- *The packages tested*: `Deploy/test_package.ps1` and `Deploy/test_package.sh` unpack a package, start it muted in
+  Sund and want its picture and no missing file of its own; `build_release.ps1` runs them (`-NoTest` not).
+- *The stims' limit*: walking over a stim took it whatever the belt held (the pull alone kept to `maxStims()`), so
+  heroes carried 30 to 90 by the last act, players as the autopilot; now a stim stays on the floor while the belt is
+  full, crates give them by the same limit, and a save from before is cut to it when a place loads. Both parts.
+- *Lava and the autopilot*: a dip in Lohe's lava soon after a jump bans jumps from where it took off, as a fall does
+  (with the limit the dice fell otherwise and Kasimir jumped short over the same lava eight times; 10 deaths and a
+  stall in Lohe, now 1). Both parts.
+- *The tests* (seed 0; deaths): Normal Kasimir 5 / Hedda 2 / Malin 1 (the limit's first run: 14 with that lava, 2, 1);
+  Hedda with Malin beside her (co-op) all 25 places, 0; Malin with one life fell in the Schauerhalle (place 6); fresh on
+  Albtraum Malin 15, all places; Kasimir's finished hero carried into a new game+ on Albtraum 0 in three runs (seeds 0
+  and 1, with and without the stims' limit): a new game+ only keeps the places at the hero's level, which the end of
+  a first run already is, with all its gear - easy; left to the user's play. Part 1 after the fixes: Corvin 7,
+  Dorra 0, Ione 2 (before 13, 4, 9 and one stall), no stall; with the limit Corvin 7.
 
 ## Credits and licences
 
