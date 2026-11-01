@@ -4,7 +4,7 @@ The second part follows the user's story outline (`docs/STORY.md`, 28.10.2026): 
 acts, 22 playable places, two hubs (the free port of Sund, the coaster *Anna Brock*), four endings. It is built on
 part 1's engine and keeps everything part 1 learnt (see "What comes over from part 1"); only the content is new.
 
-The repository is a clone of part 1 (`G:\Tools\Games\SpaceOpera`, remote `teil1`): the CMake target, the namespace
+The repository is a clone of part 1 (`G:\Tools\Games\DarkConcordance`, remote `teil1`): the CMake target, the namespace
 `spaceopera` and the file names stay, so fixes travel between the two with `git cherry-pick`. Part 1's levels, texts,
 voices and films are gone from the tree (they are in the history); its engine reference is `docs/ENGINE.md` (part 1's
 README: every level key, every system) and its plan `docs/PLAN-TEIL1.md`.
