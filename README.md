@@ -1,12 +1,94 @@
-# DARK CONCORDANCE II – SCHUTZPFLICHT
+<h1 align="center"><img src="docs/logo.png" width="640" alt="DARK CONCORDANCE II – DUTY OF PROTECTION" /></h1>
 
-The second part of the dark space-opera action RPG in the manner of *Baldur's Gate: Dark Alliance*. 18 years after
-the Harvest in the Fringe the Concordance turns to the Hanse of the Free Ports: fourteen rich, proud star systems
-whose law says that no machine may be awake. An inspector who shuts awake machines down finds one that hid from her
-for years, and finds out that someone wakes such machines on purpose: every awake mind that asks for protection is
-the Concordance's reason to come.
+<p align="center">
+<a href="https://reneweller-coding.itch.io/dark-concordance-2"><b>itch.io</b></a> ·
+<a href="https://github.com/reneweller-coding/DarkConcordance2/releases/latest"><b>Download</b></a> ·
+<a href="docs/manual/DarkConcordance2-Manual.pdf">Manual</a> ·
+<a href="LICENSE">AGPL-3.0</a>
+</p>
 
-- Story outline (the user's): [docs/STORY.md](docs/STORY.md)
+The Hanse: fourteen ports, six hundred years old, a free port in the ring of Sund and a Hansetag whose council is made
+of a hundred and one citizens drawn by lot. Eighteen years after the Harvest in the Fringe, the Concordance turns to
+the Hanse, kindly, with gifts and a protection mission. And in Sund's pilot tower a machine has woken up and is hiding.
+
+DARK CONCORDANCE II – DUTY OF PROTECTION is an action role-playing game seen from three quarters above and the second
+part of [DARK CONCORDANCE](https://github.com/reneweller-coding/DarkConcordance). A prologue shows the same night from
+three sides; then you choose one of three heroes and play four acts, talk to the people in the stations between them,
+gather gear, rise in rank and in the end help decide a vote. There are four endings, and four tales you play yourself
+on the way. You need not know the first part.
+
+**Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. English and German: menus, subtitles
+and voices.
+
+![Kasimir under a red giant, where the crane rails run to the middle](docs/screenshots/en/fight.jpg)
+
+## Download
+
+**[DarkConcordance2-1.0.0-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.0.0/DarkConcordance2-1.0.0-windows-x64.zip)**
+(about 1.7 GB) for Windows 10 and 11: unpack it anywhere and start `DarkConcordance2.exe`, nothing to install. The
+**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.0.0/DarkConcordance2-1.0.0-linux-x86_64.tar.gz)**
+runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `DarkConcordance2` to Steam as a
+non-Steam game). Both carry the manual (English and German PDF), the player's readme, the credits and the licence.
+The same packages are on **[itch.io](https://reneweller-coding.itch.io/dark-concordance-2)**.
+
+Requirements: OpenGL 3.3 and a graphics card of the last ten years. On the Steam Deck the graphics start at "Low"
+with at most 40 frames a second. The program is not code-signed: Windows' SmartScreen may warn once ("More info",
+"Run anyway").
+
+## Pictures
+
+| | |
+|:---:|:---:|
+| ![Sund, the free port in the ring](docs/screenshots/en/hub.jpg) | ![Who are you?](docs/screenshots/en/choose.jpg) |
+| Sund, the free port in the ring | Three heroes to choose from |
+| ![Tiedemann](docs/screenshots/en/talk.jpg) | ![A fight in a hall](docs/screenshots/en/hud.jpg) |
+| A conversation in Sund | Hedda in a fight |
+| ![The Depths](docs/screenshots/en/depths.jpg) | ![The inventory](docs/screenshots/en/inventory.jpg) |
+| Malin in the Depths | The inventory |
+
+## The game
+
+- **Three heroes:** Hedda Brock (melee: a loading harness with hydraulic grabbers and magnet hooks), Kasimir Thal
+  (ranged: a precision rifle with guided rounds, sticky mines, jump jets) and Malin Esser (a probe that fires data
+  harpoons, jamming nets and two mended measuring drones).
+- **A prologue from three sides, four acts, four tales and four endings;** stations between the missions with people
+  to talk to, traders, a workshop and jobs.
+- **Places put together anew** on most visits, each with its own wonder and danger: a tide two kilometres high,
+  sulphur volcanoes under heat domes, aurorae, mirrors that burn a housing quarter, a town of ice blocks in a gas
+  giant's rings.
+- **After the credits:** the Depths, New Game+ and Nightmare.
+- **Two players on one screen** (a second gamepad), **one life** (hardcore) and a **daily challenge**.
+- Four save slots, a photo mode, rebindable controls; made for the gamepad and the Steam Deck. A finished first part
+  on the same computer is recognised.
+
+## Controls
+
+| | Keyboard and mouse | Gamepad |
+|---|---|---|
+| Move | WASD or the arrows | left stick |
+| Shoot, strike | left mouse button | right trigger |
+| Jump | Space | A |
+| Dodge | Ctrl | click of the left stick |
+| Special; skills 2 and 3 | F; R, G | B; shoulder buttons |
+| Stim | Q | Y |
+| Use, talk | E | X |
+| Second weapon | T | d-pad right |
+| Hold the facing (Hedda: shield, Malin: jamming net) | Shift | left trigger |
+| Map, inventory, character, photo mode | M, I, C, P | |
+| Pause | Esc | Start |
+
+Everything can be rebound under "Options > Controls". The [manual](docs/manual/DarkConcordance2-Manual.pdf) explains
+the screen, the heroes, the gear and the stations without giving the story away.
+
+## Credits and licence
+
+[docs/CREDITS.txt](docs/CREDITS.txt) lists what DARK CONCORDANCE II is made from and the tools the pictures, films,
+music and voices were made with. DARK CONCORDANCE II is free software under the GNU Affero General Public License 3.0
+([LICENSE](LICENSE)): use it, change it, pass it on, with the source of what you change.
+
+# Development
+
+- Story outline: [docs/STORY.md](docs/STORY.md)
 - Production plan, places, mechanics, state: [docs/PLAN.md](docs/PLAN.md)
 - The engine (part 1's README: every level key, every system): [docs/ENGINE.md](docs/ENGINE.md)
 
@@ -17,7 +99,7 @@ Hansetag and four endings; German and English, voiced, with films and music; bal
 against part 1 (`docs/ENGINE.md`, "Balance"); part 1's inventory, second weapon and Steam Deck work taken over. Two at
 one screen (a second pad), one life (hardcore), a daily challenge in the Depths, `legacy.txt` for a part 3, the play
 log's frame rates and the colour maps as DXT1 (`docs/ENGINE.md`, "The idea list").
-The repository is a clone of part 1 (`G:\Tools\Games\SpaceOpera`, remote `teil1`); target, namespace and file names
+The repository is a clone of part 1 ([DarkConcordance](https://github.com/reneweller-coding/DarkConcordance)); target, namespace and file names
 are part 1's, so engine fixes cherry-pick between the two.
 
 ## Build and run
