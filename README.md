@@ -24,9 +24,9 @@ and voices.
 
 ## Download
 
-**[DarkConcordance2-1.0.0-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.0.0/DarkConcordance2-1.0.0-windows-x64.zip)**
+**[DarkConcordance2-1.1.0-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.1.0/DarkConcordance2-1.1.0-windows-x64.zip)**
 (about 1.7 GB) for Windows 10 and 11: unpack it anywhere and start `DarkConcordance2.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.0.0/DarkConcordance2-1.0.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.1.0/DarkConcordance2-1.1.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `DarkConcordance2` to Steam as a
 non-Steam game). Both carry the manual (English and German PDF), the player's readme, the credits and the licence.
 The same packages are on **[itch.io](https://reneweller-coding.itch.io/dark-concordance-2)**.
@@ -92,7 +92,13 @@ music and voices were made with. DARK CONCORDANCE II is free software under the 
 - Production plan, places, mechanics, state: [docs/PLAN.md](docs/PLAN.md)
 - The engine (part 1's README: every level key, every system): [docs/ENGINE.md](docs/ENGINE.md)
 
-## State: 1.0.0 (30.10.2026)
+## State: 1.1.0 (2.11.2026)
+
+1.1.0: the outdoor places as in part 1's 1.1.0 - gardens in a style per place, edges of rock and thicket, walls of
+3.2 m everywhere, the camera rising instead of cutting a hole round the hero, wild layouts for the open places and
+the Depths (`docs/ENGINE.md`, "Outdoor places as in Dark Alliance").
+
+1.0.0 (30.10.2026):
 
 The whole story plays through (see `docs/PLAN.md`): prologue, Sund, Acts I-IV, the Anna Brock, four tales, the
 Hansetag and four endings; German and English, voiced, with films and music; balanced on Leicht, Normal and Schwer
