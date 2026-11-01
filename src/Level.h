@@ -12,6 +12,7 @@
 #include <raylib.h>
 
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <set>
 #include <string>
@@ -138,6 +139,34 @@ struct Decal
     bool    m_cut;         ///< on a wall: dissolves with it
 };
 
+/** @brief How a level's gardens look (LevelGarden.cpp; the level's `garden` line). */
+enum class GardenE : uint8_t
+{
+    NONE,         ///< none: the park keeps its plain walls
+    BRED,         ///< the Concordance's bred plants behind low clipped hedges, forest beyond (the Gift; part 1's ring)
+    HANSE,        ///< a park of the Hanse: the same hedges, garden and forest, all green, nothing bred (Sund)
+    COPPER,       ///< Brandt's own forest: thickets and trees in copper and violet, trunks of the park's bark
+    GREENHOUSE,   ///< rows of tomatoes on their beds, red with fruit, instead of hedges (Tamar's greenhouses)
+    TERRACES,     ///< planters of the park's walls stepping up to the hull, earth and plants on each (the Mill)
+    DECKS         ///< gardens grown over the hulls: plants along the decks' edges, hanging over them (the founders)
+};
+
+/** @brief What grows in a garden (LevelGarden.cpp, Level::plant). */
+enum class PlantE
+{
+    PARASOL,   ///< a slender trunk under a wide flat crown, seed pods glowing beneath it (bred: glowing)
+    LANTERN,   ///< a dome of leaves, strands hanging from it with lights at their ends (bred: lit)
+    SPIRAL,    ///< a topiary: a coil of leaves wound up round a stalk
+    ORBS,      ///< a topiary: balls of leaves stacked on a trunk
+    TUBES,     ///< a cluster of open tubes, coral-coloured, some lit inside
+    FRONDS,    ///< long curved blades from the ground
+    BUSH,      ///< a few clumps of leaves
+    BED,       ///< a low patch of coloured blooms
+    CANOPY,    ///< a forest tree: a big dark crown on a trunk
+    FIR,       ///< a fir: tiers of drooping branches round a trunk, narrower upwards
+    COUNT
+};
+
 /** @brief Surfaces the level geometry uses. */
 struct LevelSurfaces
 {
@@ -155,6 +184,13 @@ struct LevelSurfaces
     int m_cloth;                 ///< fabric (bundles, bags)
     int m_themeWall[64] = {};    ///< per theme (ThemeE): its walls' own surface + 1 (0: the common ones)
     int m_themeFloor[64] = {};   ///< ... its floors' own surface + 1
+    int m_foliage = -1;          ///< the gardens' leaves, tinted by each plant (-1: no gardens)
+    int m_bark = -1;             ///< their trunks
+    int m_gravel = -1;           ///< their coral tubes (the sand's grain, tinted)
+    int m_cards = -1;            ///< cut-out clusters of leaves round the crowns
+    int m_blades = -1;           ///< cut-out tufts of grass on the lawn
+    int m_boulder = -1;          ///< the pale stone of their rocky edges
+    int m_needles = -1;          ///< cut-out fir branches (none: no firs)
     std::map<int, std::vector<int>> m_variants;           ///< a wall's or floor's variants, laid as a patchwork
     const std::vector<DecalDef>    *m_decals = nullptr;   ///< the decals there are (nullptr: none)
 };
@@ -392,6 +428,16 @@ public:
      * @return true if something was hit before `to`
      */
     bool raycast( Vector3 from, Vector3 to, Vector3 &hit, Vector3 &normal ) const;
+    /** @return whether the cell is raw rock (outside, in a shaft): its corners all cut or filled, half a cell deep */
+    bool natural( int r, int c ) const;
+    /**
+     * @brief Whether something seen stands between two points (for the camera): walls, rocks and bushes from the floor
+     *        up, crowns and lintels between their heights, as the build left them per cell.
+     * @param[in] from  start (the hero)
+     * @param[in] to    end (the camera)
+     * @return true if the sight line passes through any of it
+     */
+    bool sightBlocked( Vector3 from, Vector3 to ) const;
 
     /**
      * @brief Whether a cell can be walked on by something that climbs up to `climb`.
@@ -447,7 +493,7 @@ public:
     Vector3                 m_fogColor = { 0.002f, 0.002f, 0.003f };                ///< the fog's own glow
     Vector3                 m_ambUp = { 0.01f, 0.01f, 0.01f };                      ///< ambient from above
     Vector3                 m_ambDown = { 0.01f, 0.01f, 0.01f };                    ///< ambient from below
-    float                   m_wallHeight = 4.5f;                                    ///< wall height
+    float                   m_wallHeight = 3.2f;                                    ///< wall height
     std::vector<Marker>     m_markers;                                              ///< spawns, lights, pickups
     std::vector<Line>       m_lines;                                                ///< spoken lines
     std::vector<Hint>       m_hints;                                                ///< hints
@@ -561,6 +607,11 @@ public:
      * @return its words ("" when not set)
      */
     std::string word( const std::string &key ) const;
+    /**
+     * @return how the level's gardens look: its `garden` line (bred, hanse, copper, greenhouse, terraces, decks, none),
+     *         else bred where a park keeps its hedges (no `walltex park`), as in part 1
+     */
+    GardenE gardenStyle() const;
     std::vector<TalkNode> m_talk;   ///< the conversations' steps
 
     /**
@@ -593,6 +644,121 @@ private:
         MeshBuilder          &m_drape;   ///< cloth that dissolves with the walls (what hangs on them)
         std::vector<GlowBox> &m_glows;
     };
+
+    /** @brief The builders a garden adds to (LevelGarden.cpp). */
+    struct GardenKit
+    {
+        MeshBuilder &m_foliage, &m_bark, &m_gravel, &m_stone;
+        MeshBuilder &m_canopy;   ///< the forest's crowns deep in it: leaves that throw no shadow
+        MeshBuilder &m_cards;    ///< cut-out leaf clusters round the crowns and bushes (no shadow)
+        MeshBuilder &m_blades;   ///< cut-out tufts of grass (no shadow)
+        MeshBuilder &m_needles;  ///< cut-out fir branches (no shadow)
+        /** the park's hedge (wall) or lawn (floor) builder for a cell, as the patchwork lays its variants */
+        std::function<MeshBuilder &( int r, int c, bool wall )> m_park;
+        std::vector<GlowBox>                                  &m_glows;
+    };
+
+    /**
+     * @brief Plans the gardens (LevelGarden.cpp): which wall cells of a park become its edge (by the paths) and what lies
+     *        behind them (garden, then forest), from each wall cell's distance to the open cells.
+     * @param[in] on  the level has gardens (its park keeps the hedges' surface)
+     */
+    void planGarden( bool on );
+    /** @return the cell's garden depth: 0 none, 1 its edge by the paths, 2 and more what lies behind it */
+    int garden( int r, int c ) const;
+    /**
+     * @brief A garden wall cell (LevelGarden.cpp): its edge by the paths (rocks, or a thicket of bushes and trees),
+     *        a strip of garden behind it, or forest.
+     * @param[in]     r    the row
+     * @param[in]     c    the column
+     * @param[in,out] kit  the builders
+     */
+    void gardenCell( int r, int c, GardenKit &kit );
+    /**
+     * @brief A park floor cell's ground (LevelGarden.cpp): the lawn's top in large patches of lusher and drier grass
+     *        (one colour function for all cells: no seams), tufts of grass on it.
+     * @param[in]     r    the row
+     * @param[in]     c    the column
+     * @param[in]     h    its height
+     * @param[in,out] kit  the builders
+     */
+    void groundTop( int r, int c, float h, GardenKit &kit );
+    /**
+     * @brief The gardens' paths along the route as decals of trodden earth fading into the grass, and patches of earth
+     *        here and there (LevelGarden.cpp; after the dressing, which lays the decals anew).
+     * @param[in] s  the surfaces (the decals there are)
+     */
+    void gardenPaths( const LevelSurfaces &s );
+    /**
+     * @brief Now and then low plants at the foot of a garden's edge, on the floor in front of it (LevelGarden.cpp).
+     * @param[in]     r    the floor cell's row
+     * @param[in]     c    its column
+     * @param[in]     d    the direction of the hedge from it (0 north, 1 east, 2 south, 3 west)
+     * @param[in,out] kit  the builders
+     */
+    void hedgeFoot( int r, int c, int d, GardenKit &kit );
+    /**
+     * @brief The forest beyond the level's edge where a garden reaches it (LevelGarden.cpp).
+     * @param[in,out] kit  the builders
+     */
+    void gardenEdges( GardenKit &kit );
+    /**
+     * @brief A plant (LevelGarden.cpp).
+     * @param[in]     kind  what grows
+     * @param[in]     at    its foot
+     * @param[in]     size  its scale
+     * @param[in]     h     a hash: its shape and colours
+     * @param[in,out] kit   the builders
+     * @param[in]     full  all of it (false: a forest tree deep in the forest, only its crown)
+     */
+    void plant( PlantE kind, Vector3 at, float size, unsigned h, GardenKit &kit, bool full = true );
+    /**
+     * @param[in] h  a hash
+     * @return one of the trees the garden's style plants on a path's side (LevelGarden.cpp)
+     */
+    PlantE gardenTree( unsigned h ) const;
+    /**
+     * @brief The lawn's top on a garden cell or beyond the edge, in patches (LevelGarden.cpp).
+     * @param[in]     r      the row
+     * @param[in]     c      the column
+     * @param[in,out] kit    the builders
+     * @param[in]     shade  darker under trees (1: in the open)
+     */
+    void lawn( int r, int c, GardenKit &kit, float shade = 1.0f );
+    /**
+     * @brief A greenhouse's wall cell by a path (LevelGarden.cpp): two rows of tomatoes on their beds along it.
+     * @param[in]     r    the row
+     * @param[in]     c    the column
+     * @param[in,out] kit  the builders
+     */
+    void cropEdge( int r, int c, GardenKit &kit );
+    /**
+     * @brief A garden wall cell in the Mill (LevelGarden.cpp): a planter of the park's walls, the higher the farther
+     *        from the path, earth on top and plants in it, leaves hanging down its fronts.
+     * @param[in]     r    the row
+     * @param[in]     c    the column
+     * @param[in,out] kit  the builders
+     */
+    void terrace( int r, int c, GardenKit &kit );
+    /**
+     * @brief A row of tomato plants on a low bed from a to b (LevelGarden.cpp): stakes, leaves, red and green fruit.
+     * @param[in]     a      one end, on the floor
+     * @param[in]     b      the other
+     * @param[in]     width  the bed's width
+     * @param[in]     h      a hash: their shapes
+     * @param[in,out] kit    the builders
+     * @param[in]     full   stakes and fruit (false: far off, only the bed and the leaves)
+     */
+    void cropRow( Vector3 a, Vector3 b, float width, unsigned h, GardenKit &kit, bool full = true );
+    /**
+     * @brief Leaves hanging over an edge (LevelGarden.cpp): clumps over the rim, ivy flat on the face below, strands.
+     * @param[in]     rim   the middle of the edge, at its height
+     * @param[in]     n     out of the face (level)
+     * @param[in]     drop  how far down the face they reach at most
+     * @param[in]     h     a hash: their shapes
+     * @param[in,out] kit   the builders
+     */
+    void creeper( Vector3 rim, Vector3 n, float drop, unsigned h, GardenKit &kit );
 
     /**
      * @brief Dresses the level after its walls and floors (LevelDress.cpp): decals on floors and walls, clutter by the
@@ -696,6 +862,17 @@ private:
     std::vector<unsigned char> m_fill;      ///< per floor cell: its inner corners filled (bits as m_cut)
     std::vector<signed char>   m_niche;     ///< per wall cell: the side its niche opens to (-1: none)
     std::vector<unsigned char> m_gallery;   ///< per floor cell: the walls a gallery runs along (bit d)
+    std::vector<unsigned char> m_garden;    ///< per wall cell: its garden depth (0 none, 1 the edge, 2.. behind)
+    std::vector<unsigned char> m_path;      ///< per floor cell: a garden's path runs over it
+    std::vector<std::vector<int>> m_propsByCell;   ///< during the lawn's build: the props near each cell
+    std::vector<Vector3>       m_sight;     ///< per cell what is seen there: x up to where it stands from the floor,
+                                            ///< y to z a crown or lintel above (y > z: none); for the camera
+    /** @brief Something standing from the floor up to `top` over a footprint (the cells it mostly covers). */
+    void stand( Vector3 centre, Vector3 radii, float top );
+    /** @brief Something hanging between `low` and `high` over a footprint (a crown, a lintel). */
+    void hang( Vector3 centre, Vector3 radii, float low, float high );
+    GardenKit                 *m_gardenKit = nullptr;   ///< during build: the garden's builders (null: no gardens)
+    GardenE                    m_gardenStyle = GardenE::NONE;   ///< during build: how they look
 
     /** @brief A cell raised by a "raise" line. */
     struct Raise

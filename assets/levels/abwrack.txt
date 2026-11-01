@@ -20,7 +20,7 @@ sky      skyabwrack
 fog      0.0015 0.006 0.4 0.8
 fogcolor 0.002 0.002 0.003
 ambient  0.05 0.055 0.065 0.025 0.03 0.035
-walls    4.5
+walls    3.2
 dark     1
 faction  salvage
 bossvariant 4

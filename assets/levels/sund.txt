@@ -19,7 +19,7 @@ gravity   9.0
 fog       0.0008 0.003 0.4 0.75
 fogcolor  0.006 0.0055 0.005
 ambient   0.16 0.155 0.15 0.08 0.08 0.085
-walls     4.2
+walls     3.2
 peaceful  1
 skycolor  0.55 0.66 0.85
 view      ring
@@ -32,6 +32,7 @@ walltex   street kontor
 floortex  street harbourstone
 bunting   1
 ringstyle city
+garden    hanse
 menutitle tram.title
 back      done.lotsenturm
 autotalk  tiedemann

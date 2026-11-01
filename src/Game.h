@@ -1008,6 +1008,11 @@ private:
         m_salvagerFigure;         ///< Okafor's walker, the boarding leader's cutting exoskeleton
     LouseModel m_saw, m_bomber;   ///< the saw bots, the bombers
     Mesh       m_droneBody = {}, m_droneRotor = {}, m_droneEye = {}, m_blade = {}, m_sac = {}, m_ring = {};
+    Mesh       m_blobMesh = {};       ///< a soft dark spot on the ground under a figure (a unit quad)
+    int        m_blobSurface = -1;    ///< its surface: a radial shade that darkens what is under it
+    /** @brief Soft dark spots under the figures posed this frame (the skinned ones and the foes), as Dark Alliance
+     *         lays them: they stand on the ground, not over it. */
+    void poseBlobs( std::vector<Drawable> &out );
     float      m_hitScale = 1.0f;   ///< what the foe acting now does more (champions)
     float      m_areaHit = 1.0f;    ///< what enemies do more in a deeper area
     // The Depths' anomalies (GameAnomaly.cpp): what they make of the fight and the finds.
@@ -1502,6 +1507,7 @@ private:
     Mesh                  m_ringMesh = {}, m_cutMesh = {}, m_spinMesh = {}, m_lavaMesh = {};
     Mesh                  m_archMesh = {}, m_archBand = {};
     Texture2D             m_ringTex = {};
+    Vector3               m_ringSky = { -1.0f, 0.0f, 0.0f };   ///< the sky's mean colour (linear) for the ring's haze
     float                 m_vistaT = 0.0f, m_vistaMax = 0.0f;   ///< the look up at the sky when one arrives
     float                 m_fuel = 0.0f, m_fuelMax = 0.0f;      ///< the jets' bursts
     float                 m_cutTimer = 0.0f;                    ///< until the next line glows
@@ -1968,6 +1974,8 @@ private:
     Vector3  m_camTarget = { 0, 0, 0 };
     float    m_shake = 0.0f;
     float    m_camPull = 1.0f;   ///< extra distance in the arena
+    float    m_camLift = 0.0f;   ///< the camera's pitch raised over the usual (radians) where something is in the way
+    float    m_cutFade = 0.0f;   ///< how far the cut-away round the hero is open (only where rising did not help)
 
     // Autopilot.
     std::vector<int>  m_path;

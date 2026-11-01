@@ -336,23 +336,27 @@ uniform float variation;
 uniform float cutaway;     // 1: dissolves between the camera and the hero
 uniform vec3 cutCentre;    // the hero (chest)
 uniform float cutRadius;   // radius of the hole at the hero
+uniform float fill;        // figures: the fill light's strength (0: none, the level's own geometry)
 out vec4 finalColor;
 
 // Walls between the camera and the hero dissolve in a cone around the line of sight (ordered dither).
-void cutAway()
+void cutAway( bool nearToo )
 {
     vec3 toHero = cutCentre - viewPos;
     float dist = length( toHero );
     vec3 dir = toHero / dist;
     vec3 rel = fragPos - viewPos;
     float t = dot( rel, dir );
-    if( t <= 0.0 || t >= dist - 0.6 || fragPos.y < cutCentre.y - 0.9 ) return;
+    const float Bayer[16] = float[]( 0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0 );
+    ivec2 q = ivec2( gl_FragCoord.xy ) & 3;
+    float dither = ( Bayer[q.y * 4 + q.x] + 0.5 ) / 16.0;
+    // Leaves right at the camera (a crown it has come into) go too: they would fill the picture.
+    if( nearToo && smoothstep( 0.8, 2.0, length( rel ) ) < dither ) discard;
+    if( cutRadius < 0.01 || t <= 0.0 || t >= dist - 0.6 || fragPos.y < cutCentre.y - 0.9 ) return;
     float r = cutRadius * t / dist;
     float d = length( rel - dir * t );
     float keep = smoothstep( r * 0.65, r, d );
-    const float Bayer[16] = float[]( 0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0 );
-    ivec2 q = ivec2( gl_FragCoord.xy ) & 3;
-    if( keep < ( Bayer[q.y * 4 + q.x] + 0.5 ) / 16.0 ) discard;
+    if( keep < dither ) discard;
 }
 
 void triplanar( vec3 p, vec3 n, out vec3 albedo, out vec3 orm, out vec3 nrm )
@@ -383,7 +387,7 @@ void triplanar( vec3 p, vec3 n, out vec3 albedo, out vec3 orm, out vec3 nrm )
 
 void main()
 {
-    if( cutaway > 0.5 ) cutAway();
+    if( cutaway > 0.5 ) cutAway( cutaway > 1.5 );
     vec3 n0 = normalize( objNormal );
     vec3 albedo;
     vec3 orm;
@@ -496,6 +500,13 @@ void main()
     float ndl = max( dot( Ng, -sunDir ), 0.0 );
     if( dot( N, -sunDir ) > 0.0 )
         col += brdf( N, V, -sunDir, albedo, rough, metal ) * sunColor * sunShadowAt( fragPos, Ng, ndl, shadowTaps );
+    // A figure's fill light from the side away from the sun, half as steep (as Dark Alliance's engine gives its
+    // models; no shadow): the side turned from the sun does not sink into black.
+    if( fill > 0.0 )
+    {
+        vec3 Lf = normalize( vec3( sunDir.x, -sunDir.y * 0.5, sunDir.z ) );
+        col += brdf( N, V, Lf, albedo, rough, metal ) * ( sunColor + ambUp * 2.0 ) * fill;
+    }
     vec3 L;
     vec3 sc = spotLight( fragPos, L );
     if( sc.r + sc.g + sc.b > 0.0 ) col += brdf( N, V, L, albedo, rough, metal ) * sc * spotShadowAt( fragPos, Ng, shadowTaps );
@@ -723,14 +734,18 @@ uniform sampler2D texture0;
 uniform float spin;
 uniform float glow;
 uniform float ringMode;
+uniform vec3 ringSky;
 out vec4 finalColor;
 void main()
 {
     if( ringMode > 0.5 )
     {
-        // The ring seen from its inside: land in daylight, hazier with distance; overhead, on the far side, the
-        // shadow's night, the towns glittering (the map's alpha marks them).
-        vec4 m = textureLod( texture0, fragTexCoord, 0.0 );
+        // The ring seen from its inside: land in daylight, fading into the sky's colour with the air the sight line
+        // goes through (a layer a sixteenth of the radius deep on both sides; a chord meets the ring at the same
+        // angle at both ends): long and hazy near the horizon, where the land rises out of the haze, short and clear
+        // towards the arch overhead. There, on the far side, the shadow's night, the towns glittering (the map's
+        // alpha marks them).
+        vec4 m = texture( texture0, fragTexCoord );
         vec3 land = toLinear( m.rgb );
         float up = clamp( ( fragPos.y - viewPos.y ) / ( 2.0 * ringMode ), 0.0, 1.0 );
         float night = smoothstep( 0.62, 0.92, up );
@@ -739,8 +754,10 @@ void main()
         vec3 towns = vec3( 1.0, 0.72, 0.38 ) * m.a * spark * 1.6;
         vec3 c = mix( land * sunColor * 0.13, towns + land * 0.002, night );
         float d = length( viewPos - fragPos );
-        float haze = ( 1.0 - exp( -d / ( 0.9 * ringMode ) ) ) * ( 1.0 - night * 0.7 );
-        c = mix( c, vec3( 0.36, 0.5, 0.74 ) * sunColor * 0.06, haze * 0.8 );
+        float rise = max( ( fragPos.y - viewPos.y ) / max( d, 1.0 ), 0.02 );
+        float air = min( d, 0.12 * ringMode / rise );
+        float haze = ( 1.0 - exp( -air / ( 0.25 * ringMode ) ) ) * ( 1.0 - night * 0.75 );
+        c = mix( c, ringSky * 0.85, haze * 0.9 );
         finalColor = vec4( c, 1.0 );
         return;
     }

@@ -456,6 +456,9 @@ void Gfx::beginScene( const Camera3D &cam, const Lighting &lights, float time, T
     {
         SetShaderValue( shader, locs.m_cutCentre, &m_cutCentre, SHADER_UNIFORM_VEC3 );
         SetShaderValue( shader, locs.m_cutRadius, &m_cutRadius, SHADER_UNIFORM_FLOAT );
+        // The fill light only for the figures (the skinned ones).
+        float fill = shader.id == m_litSkin.id ? m_fill : 0.0f;
+        SetShaderValue( shader, GetShaderLocation( shader, "fill" ), &fill, SHADER_UNIFORM_FLOAT );
     }
 
     Matrix view = MatrixLookAt( cam.position, cam.target, cam.up );
@@ -490,7 +493,7 @@ void Gfx::draw( const std::vector<Drawable> &list, const std::vector<Surface> &s
         SetShaderValue( shader, l.m_emissive, &em, SHADER_UNIFORM_VEC4 );
         SetShaderValue( shader, l.m_mask, &s.m_mask, SHADER_UNIFORM_VEC2 );
         SetShaderValue( shader, l.m_variation, &s.m_variation, SHADER_UNIFORM_FLOAT );
-        float cut = d.m_cutaway ? 1.0f : 0.0f;
+        float cut = d.m_cutaway ? ( d.m_nearCut ? 2.0f : 1.0f ) : 0.0f;
         SetShaderValue( shader, l.m_cutaway, &cut, SHADER_UNIFORM_FLOAT );
         SetShaderValue( shader, l.m_tint, &d.m_tint, SHADER_UNIFORM_VEC4 );
         SetShaderValue( shader, l.m_cloth, &d.m_cloth, SHADER_UNIFORM_VEC4 );
@@ -526,12 +529,14 @@ void Gfx::planet( const Mesh &mesh, const Matrix &transform, Texture2D map, floa
     DrawMesh( mesh, m_planetMat, transform );
 }
 
-void Gfx::ring( const Mesh &mesh, Texture2D map, float radius )
+void Gfx::ring( const Mesh &mesh, Texture2D map, float radius, Vector3 sky )
 {
-    static int loc = -2;
+    static int loc = -2, skyLoc = -2;
     if ( loc == -2 ) loc = GetShaderLocation( m_planet, "ringMode" );
+    if ( skyLoc == -2 ) skyLoc = GetShaderLocation( m_planet, "ringSky" );
     m_planetMat.maps[MATERIAL_MAP_ALBEDO].texture = map;
     if ( loc >= 0 ) SetShaderValue( m_planet, loc, &radius, SHADER_UNIFORM_FLOAT );
+    if ( skyLoc >= 0 ) SetShaderValue( m_planet, skyLoc, &sky, SHADER_UNIFORM_VEC3 );
     DrawMesh( mesh, m_planetMat, MatrixIdentity() );
     float off = 0.0f;
     if ( loc >= 0 ) SetShaderValue( m_planet, loc, &off, SHADER_UNIFORM_FLOAT );

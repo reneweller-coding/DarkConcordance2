@@ -8,6 +8,7 @@
 
 floortex  clinic pearlfloor
 floortex  park giftgarden
+garden   bred
 sky      skygift
 foevariant holder 0.5
 name     l10.name
@@ -21,7 +22,7 @@ vista    10
 fog      0.0008 0.003 0.4 0.75
 fogcolor 0.005 0.006 0.008
 ambient  0.17 0.17 0.18 0.08 0.08 0.09
-walls    3.8
+walls    3.2
 sundir   0.3 -1.0 0.2
 suncolor 2.2 2.1 1.95
 faction  collegium
@@ -42,6 +43,7 @@ genrooms      16
 genside       5
 gensize       10 16 9 14
 gentheme      park street clinic park
+genwild       park
 genoutdoor    park
 genstarttheme service
 genarenatheme park

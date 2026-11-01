@@ -81,6 +81,7 @@ const int CC[4] = { -1, 1, 1, -1 };
 
 constexpr float CutSize = 0.75f;      ///< an outer corner cut off this far along both its edges
 constexpr float FillSize = 0.55f;     ///< an inner corner filled this far
+constexpr float Natural = 0.98f;      ///< ... both in raw rock: a step of the grid becomes a slope of 45 degrees
 constexpr float NicheDepth = 0.35f;   ///< how far a niche stands back
 
 /** @brief How a theme dresses its cells. */
@@ -735,7 +736,7 @@ bool Level::loadText( const std::string &text )
                   key == "ventlook" || key == "lava" || key == "duel" || key == "squad" || key == "shadow" ||
                   key == "teller" || key == "grade" || key == "rain" || key == "census" || key == "bossname" ||
                   key == "film" || key == "endfilm" || key == "pressuremax" || key == "gentle" || key == "riot" ||
-                  key == "bunting" || key == "ringstyle" )
+                  key == "bunting" || key == "ringstyle" || key == "garden" )
         {
             std::string rest;
             std::getline( kv, rest );
@@ -1035,6 +1036,14 @@ void Level::openDoor( int r, int c )
     m_cells[(size_t)r * m_cols + c].m_open = true;
 }
 
+bool Level::natural( int r, int c ) const
+{
+    if ( cell( r, c ).m_kind != CellE::ROCK || Looks[(int)theme( r, c )].m_walls != 0 ) return false;
+    ThemeE t = theme( r, c );
+    return t == ThemeE::DUSK || t == ThemeE::SNOW || t == ThemeE::ICE || t == ThemeE::MOON || t == ThemeE::SHAFT ||
+           t == ThemeE::MUDFLAT || t == ThemeE::CRYSTALWOOD || t == ThemeE::SULPHUR || t == ThemeE::AURORA;
+}
+
 bool Level::outdoor( int r, int c ) const
 {
     return m_outdoorThemes.count( (int)theme( r, c ) ) > 0;
@@ -1180,6 +1189,47 @@ bool Level::collide( Vector3 &pos, float radius, float step ) const
     return touched;
 }
 
+bool Level::sightBlocked( Vector3 from, Vector3 to ) const
+{
+    if ( m_sight.empty() ) return false;
+    Vector3 d = Vector3Subtract( to, from );
+    int     steps = std::max( 1, (int)( Vector3Length( d ) / 0.2f ) );
+    for ( int i = 1; i < steps; ++i )
+    {
+        Vector3 p = Vector3Add( from, Vector3Scale( d, (float)i / steps ) );
+        int     r, c;
+        cellOf( p, r, c );
+        if ( r < 0 || c < 0 || r >= m_rows || c >= m_cols ) continue;
+        Vector3 s = m_sight[(size_t)r * m_cols + c];
+        if ( p.y < s.x || ( p.y > s.y && p.y < s.z ) ) return true;
+    }
+    return false;
+}
+
+void Level::stand( Vector3 centre, Vector3 radii, float top )
+{
+    int r0, c0, r1, c1;
+    cellOf( { centre.x - radii.x * 0.7f, 0.0f, centre.z - radii.z * 0.7f }, r0, c0 );
+    cellOf( { centre.x + radii.x * 0.7f, 0.0f, centre.z + radii.z * 0.7f }, r1, c1 );
+    for ( int r = std::max( 0, r0 ); r <= std::min( m_rows - 1, r1 ); ++r )
+        for ( int c = std::max( 0, c0 ); c <= std::min( m_cols - 1, c1 ); ++c )
+            m_sight[(size_t)r * m_cols + c].x = std::max( m_sight[(size_t)r * m_cols + c].x, top );
+}
+
+void Level::hang( Vector3 centre, Vector3 radii, float low, float high )
+{
+    int r0, c0, r1, c1;
+    cellOf( { centre.x - radii.x * 0.7f, 0.0f, centre.z - radii.z * 0.7f }, r0, c0 );
+    cellOf( { centre.x + radii.x * 0.7f, 0.0f, centre.z + radii.z * 0.7f }, r1, c1 );
+    for ( int r = std::max( 0, r0 ); r <= std::min( m_rows - 1, r1 ); ++r )
+        for ( int c = std::max( 0, c0 ); c <= std::min( m_cols - 1, c1 ); ++c )
+        {
+            Vector3 &s = m_sight[(size_t)r * m_cols + c];
+            s.y = std::min( s.y, low );
+            s.z = std::max( s.z, high );
+        }
+}
+
 bool Level::raycast( Vector3 from, Vector3 to, Vector3 &hit, Vector3 &normal ) const
 {
     Vector3 d = Vector3Subtract( to, from );
@@ -1233,6 +1283,9 @@ void Level::planShapes()
     auto kind = [&]( int r, int c ) { return cell( r, c ).m_kind; };
     auto at = [&]( int r, int c ) { return (size_t)r * m_cols + c; };
     // Rock and bulkheads take shapes; stacked containers and house fronts stay square.
+    // Raw rock (outside, in a shaft): every corner cut or filled, half a cell deep, so that the steps of the grid
+    // run together into slopes.
+    auto raw = [&]( int r, int c ) { return natural( r, c ); };
     auto shaped = [&]( int r, int c )
     {
         int walls = Looks[(int)theme( r, c )].m_walls;
@@ -1245,19 +1298,24 @@ void Level::planShapes()
                 // An outer corner of a wall (floor on both sides of it and beyond it): most are cut off. An inner
                 // corner of a room (walls on both sides and beyond): more than half are filled.
                 CellE side1 = kind( r + CR[k], c ), side2 = kind( r, c + CC[k] ), beyond = kind( r + CR[k], c + CC[k] );
-                if ( kind( r, c ) == CellE::ROCK && shaped( r, c ) && side1 == CellE::FLOOR && side2 == CellE::FLOOR &&
-                     beyond == CellE::FLOOR && hash01( r, c, 300 + k ) < 0.75f )
+                // (A window in the floor, a moon's crust over its glow, counts as floor.)
+                auto flat = []( CellE e ) { return e == CellE::FLOOR || e == CellE::GLASS; };
+                // (A garden's hedges round off their own ends and corners.)
+                if ( kind( r, c ) == CellE::ROCK && shaped( r, c ) && !garden( r, c ) && flat( side1 ) && flat( side2 ) &&
+                     flat( beyond ) &&
+                     ( raw( r, c ) || hash01( r, c, 300 + k ) < 0.75f ) )
                     m_cut[at( r, c )] |= (unsigned char)( 1 << k );
-                if ( kind( r, c ) == CellE::FLOOR && shaped( r, c ) && side1 == CellE::ROCK && side2 == CellE::ROCK &&
+                if ( flat( kind( r, c ) ) && shaped( r, c ) && side1 == CellE::ROCK && side2 == CellE::ROCK &&
                      beyond == CellE::ROCK && shaped( r + CR[k], c ) && shaped( r, c + CC[k] ) &&
-                     hash01( r, c, 310 + k ) < 0.6f )
+                     !garden( r + CR[k], c ) && !garden( r, c + CC[k] ) && !garden( r + CR[k], c + CC[k] ) &&
+                     ( raw( r + CR[k], c + CC[k] ) || hash01( r, c, 310 + k ) < 0.6f ) )
                     m_fill[at( r, c )] |= (unsigned char)( 1 << k );
             }
     // Niches: now and then a cell of a straight wall stands back (never two side by side, never by a cut corner).
     for ( int r = 1; r + 1 < m_rows; ++r )
         for ( int c = 1; c + 1 < m_cols; ++c )
         {
-            if ( kind( r, c ) != CellE::ROCK || !shaped( r, c ) || m_cut[at( r, c )] ) continue;
+            if ( kind( r, c ) != CellE::ROCK || !shaped( r, c ) || m_cut[at( r, c )] || garden( r, c ) ) continue;
             int side = -1, opens = 0;
             for ( int d = 0; d < 4; ++d )
                 if ( kind( r + DR[d], c + DC[d] ) != CellE::ROCK ) ++opens, side = d;
@@ -1325,7 +1383,6 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
     std::vector<Glow> glows;
     DressKit          kit{ metal, rust, crate, box, cloth, hazard, grate, rock, hull, drape, glows };
     m_faces.clear();
-    planShapes();
     // A wall's or a floor's variants as a patchwork: floors in ragged patches of a few cells, walls in short runs; the
     // plain one is laid most.
     auto variant = [&]( int surface, int r, int c, bool wall ) -> int
@@ -1338,6 +1395,33 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
         int      n = (int)v->second.size(), pick = (int)( h % (unsigned)( n + 2 ) );
         return pick < n ? v->second[pick] : surface;
     };
+    // The gardens (LevelGarden.cpp) in the level's style, where the garden's surfaces are there; the edges and what
+    // lies behind them where the park has its walls and its lawn (the founders' decks have neither).
+    MeshBuilder foliage, bark, gravel, canopy, cards, blades, boulders, needles;
+    int         parkWall = s.m_themeWall[(int)ThemeE::PARK] - 1, parkFloor = s.m_themeFloor[(int)ThemeE::PARK] - 1;
+    GardenKit   gardens{ foliage,
+                       bark,
+                       gravel,
+                       boulders,
+                       canopy,
+                       cards,
+                       blades,
+                       needles,
+                       [&]( int r, int c, bool wall ) -> MeshBuilder &
+                       {
+                           int base = wall ? parkWall : parkFloor;
+                           if ( base < 0 ) return wall ? *allRock : *allGround;
+                           return themed[variant( base, r, c, wall ) * 2 + ( wall ? 1 : 0 )];
+                       },
+                       glows };
+    m_gardenStyle = gardenStyle();
+    bool withGardens = m_gardenStyle != GardenE::NONE && s.m_foliage >= 0 && s.m_bark >= 0 && s.m_gravel >= 0 &&
+                       s.m_cards >= 0 && s.m_blades >= 0 && s.m_boulder >= 0;
+    m_gardenKit = withGardens ? &gardens : nullptr;
+    std::vector<std::pair<int, int>> meadows;   // the gardens' lawn cells: their tops last, when all stands
+    m_sight.assign( (size_t)m_rows * m_cols, { 0.0f, 1e9f, -1e9f } );
+    planGarden( withGardens && m_gardenStyle != GardenE::DECKS && parkWall >= 0 && parkFloor >= 0 );
+    planShapes();
 
     auto isVoid = [&]( int r, int c ) { return cell( r, c ).m_kind == CellE::VOID; };
     auto open = [&]( int r, int c ) { return cell( r, c ).m_kind != CellE::ROCK; };
@@ -1378,32 +1462,37 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
         Vector3  along = { alongX ? 1.0f : 0.0f, 0.0f, alongX ? 0.0f : 1.0f };
         auto     flat = [&]( float u, float v ) { return Vector3{ alongX ? u : 0.012f, v, alongX ? 0.012f : u }; };
         Vector3  out = Vector3Add( face, Vector3Scale( n, 0.04f ) );
-        if ( h % 5 != 0 )
+        // Under a low wall the house has one storey: its window beside the door, not above it.
+        float   hi = m_wallHeight - base;
+        bool    window = h % 5 != 0, low = hi < 3.9f;
+        Vector3 door = low && window ? Vector3Subtract( out, Vector3Scale( along, 0.45f ) ) : out;
+        if ( window )
         {
             const Vector4 lit[4] = { { 1.5f, 0.95f, 0.4f, 0.0f },
                                      { 1.2f, 0.9f, 0.55f, 0.0f },
                                      { 0.4f, 0.7f, 1.1f, 0.0f },
                                      { 0.03f, 0.03f, 0.035f, 0.0f } };
-            float         y = base + 3.0f;
+            float   y = base + ( low ? 1.55f : 3.0f ), w = low ? 0.26f : 0.5f, t = low ? 0.32f : 0.38f;
+            Vector3 at = low ? Vector3Add( out, Vector3Scale( along, 0.52f ) ) : out;
             metal.m_color = { 70, 66, 62, 255 };
-            metal.box( place( { out.x, y, out.z }, { 0.0f, yaw, 0.0f } ), { 0.6f, 0.48f, 0.05f } );
+            metal.box( place( { at.x, y, at.z }, { 0.0f, yaw, 0.0f } ), { w + 0.1f, t + 0.1f, 0.05f } );
             metal.m_color = WHITE;
-            Vector3 pane = Vector3Add( out, Vector3Scale( n, 0.04f ) );
-            glows.push_back( { { pane.x, y, pane.z }, flat( 0.5f, 0.38f ), lit[( h >> 4 ) % 4], true } );
+            Vector3 pane = Vector3Add( at, Vector3Scale( n, 0.04f ) );
+            glows.push_back( { { pane.x, y, pane.z }, flat( w, t ), lit[( h >> 4 ) % 4], true } );
             Vector3 bar = Vector3Add( pane, Vector3Scale( n, 0.02f ) );
-            metal.box( place( { bar.x, y, bar.z }, { 0.0f, yaw, 0.0f } ), { 0.5f, 0.02f, 0.015f } );
-            metal.box( place( { bar.x, y, bar.z }, { 0.0f, yaw, 0.0f } ), { 0.02f, 0.38f, 0.015f } );
+            metal.box( place( { bar.x, y, bar.z }, { 0.0f, yaw, 0.0f } ), { w, 0.02f, 0.015f } );
+            metal.box( place( { bar.x, y, bar.z }, { 0.0f, yaw, 0.0f } ), { 0.02f, t, 0.015f } );
         }
         int kind = ( h >> 8 ) % 4;
         if ( kind >= 2 && cell( r, c ).m_kind == CellE::FLOOR ) m_faces.push_back( { r, c, d, 0.06f, base } );
         if ( kind == 0 )
         {
             crate.m_color = { 60, 48, 40, 255 };
-            crate.box( place( { out.x, base + 1.05f, out.z }, { 0.0f, yaw, 0.0f } ), { 0.5f, 1.05f, 0.05f } );
+            crate.box( place( { door.x, base + 1.05f, door.z }, { 0.0f, yaw, 0.0f } ), { 0.45f, 1.05f, 0.05f } );
             crate.m_color = WHITE;
-            Vector3 step = Vector3Add( out, Vector3Scale( n, 0.18f ) );
-            metal.box( place( { step.x, base + 0.05f, step.z }, { 0.0f, yaw, 0.0f } ), { 0.6f, 0.05f, 0.2f } );
-            Vector3 lamp = Vector3Add( out, Vector3Scale( n, 0.12f ) );
+            Vector3 step = Vector3Add( door, Vector3Scale( n, 0.18f ) );
+            metal.box( place( { step.x, base + 0.05f, step.z }, { 0.0f, yaw, 0.0f } ), { 0.55f, 0.05f, 0.2f } );
+            Vector3 lamp = Vector3Add( door, Vector3Scale( n, 0.12f ) );
             metal.box( place( { lamp.x, base + 2.35f, lamp.z }, { 0.0f, yaw, 0.0f } ), { 0.12f, 0.06f, 0.1f } );
             glows.push_back(
                 { { lamp.x, base + 2.28f, lamp.z }, { 0.08f, 0.012f, 0.08f }, { 7.0f, 4.2f, 1.6f, 0.0f }, true } );
@@ -1416,12 +1505,13 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
         else if ( kind == 1 )
         {
             rust.m_color = { 150, 140, 130, 255 };
-            rust.box( place( { out.x, base + 1.1f, out.z }, { 0.0f, yaw, 0.0f } ), { 0.85f, 1.1f, 0.04f } );
+            float wide = low && window ? 0.42f : 0.85f;   // beside a window a narrower shutter
+            rust.box( place( { door.x, base + 1.1f, door.z }, { 0.0f, yaw, 0.0f } ), { wide, 1.1f, 0.04f } );
             for ( int i = 0; i < 8; ++i )
             {
-                Vector3 rib = Vector3Add( out, Vector3Scale( n, 0.04f ) );
+                Vector3 rib = Vector3Add( door, Vector3Scale( n, 0.04f ) );
                 rust.box( place( { rib.x, base + 0.2f + i * 0.26f, rib.z }, { 0.0f, yaw, 0.0f } ),
-                          { 0.85f, 0.02f, 0.02f } );
+                          { wide, 0.02f, 0.02f } );
             }
             rust.m_color = WHITE;
         }
@@ -1435,7 +1525,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             {
                 drape.m_color = stripes[paint][i % 2];
                 Vector3 a = Vector3Add( Vector3Add( out, Vector3Scale( along, -0.75f + i * 0.3f ) ),
-                                        { 0.0f, base + 2.7f, 0.0f } );
+                                        { 0.0f, base + fminf( 2.7f, hi - 0.4f ), 0.0f } );
                 Vector3 e = Vector3Add( Vector3Add( a, Vector3Scale( n, 0.9f ) ), { 0.0f, -0.45f, 0.0f } );
                 Vector3 z = Vector3Normalize( Vector3Subtract( e, a ) );
                 drape.box( frame( along, Vector3CrossProduct( z, along ), z, Vector3Lerp( a, e, 0.5f ) ),
@@ -1445,10 +1535,11 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
         }
         if ( ( h >> 18 ) % 6 == 0 )
             metal.box(
-                place( Vector3Add( { out.x, base + 3.95f, out.z }, Vector3Scale( n, 0.25f ) ), { 0.0f, yaw, 0.0f } ),
+                place( Vector3Add( { out.x, base + fminf( 3.95f, hi - 0.3f ), out.z }, Vector3Scale( n, 0.25f ) ),
+                       { 0.0f, yaw, 0.0f } ),
                 { 0.35f, 0.22f, 0.25f } );
         Vector3 cable = Vector3Add( out, Vector3Scale( n, 0.06f ) );
-        cable.y = base + 4.15f;
+        cable.y = base + fminf( 4.15f, hi - 0.15f );
         rod( rust, Vector3Subtract( cable, Vector3Scale( along, CellSize * 0.5f ) ),
              Vector3Add( cable, Vector3Scale( along, CellSize * 0.5f ) ), 0.025f );
     };
@@ -1519,7 +1610,13 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             int          floorS = variant( ownFloor ? ownFloor - 1 : s.m_floor, r, c, false );
             int          groundS = variant( ownFloor ? ownFloor - 1 : s.m_rock, r, c, false );
             int          plateS = variant( ownFloor ? ownFloor - 1 : s.m_hull, r, c, false );
-            MeshBuilder &rock = ownWall || rockS != s.m_rock ? themed[rockS * 2 + 1] : *allRock;
+            // A wall standing in a garden (a service room's, a house among the trees): of the gardens' pale stone,
+            // not of hedge or cave rock.
+            bool inGarden = false;
+            bool walled = k.m_kind == CellE::ROCK || k.m_kind == CellE::DOOR;
+            for ( int dr = -1; dr <= 1 && withGardens && walled && !garden( r, c ); ++dr )
+                for ( int dc = -1; dc <= 1; ++dc ) inGarden = inGarden || garden( r + dr, c + dc );
+            MeshBuilder &rock = inGarden ? boulders : ownWall || rockS != s.m_rock ? themed[rockS * 2 + 1] : *allRock;
             MeshBuilder &hull = ownWall || hullS != s.m_hull ? themed[hullS * 2 + 1] : *allHull;
             MeshBuilder &floor = ownFloor || floorS != s.m_floor ? themed[floorS * 2] : *allFloor;
             MeshBuilder &ground = ownFloor || groundS != s.m_rock ? themed[groundS * 2] : *allGround;
@@ -1527,12 +1624,19 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             // Its own surfaces carry their colour: the tints are for the common ones.
             Look look = Looks[(int)theme( r, c )];
             if ( ownWall ) look.m_rock = look.m_lining = WHITE, look.m_liningChance *= 0.3f;
+            if ( inGarden ) look.m_rock = { 215, 212, 205, 255 }, look.m_walls = 0;
             if ( ownFloor ) look.m_floor = WHITE;
             float   x0 = c * CellSize;
             float   z0 = r * CellSize;
             Vector3 mid = { x0 + CellSize * 0.5f, 0.0f, z0 + CellSize * 0.5f };
+            if ( k.m_kind == CellE::ROCK && garden( r, c ) )
+            {
+                gardenCell( r, c, gardens );   // a hedge, the garden behind it or forest (a thicket, crops, a planter)
+                continue;
+            }
             if ( k.m_kind == CellE::ROCK )
             {
+                m_sight[(size_t)r * m_cols + c].x = m_wallHeight;   // a wall, or rock up to its lid
                 bool border = false;
                 for ( int d = 0; d < 4; ++d ) border = border || open( r + DR[d], c + DC[d] );
                 // Its outline from above: outer corners cut off, or the side of its niche moved in.
@@ -1549,8 +1653,9 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     for ( int q = 0; q < 4; ++q )
                         if ( cut & ( 1 << q ) )
                         {
-                            outline.push_back( Vector2MoveTowards( corner[q], corner[( q + 3 ) % 4], CutSize ) );
-                            outline.push_back( Vector2MoveTowards( corner[q], corner[( q + 1 ) % 4], CutSize ) );
+                            float cs = natural( r, c ) ? Natural : CutSize;
+                            outline.push_back( Vector2MoveTowards( corner[q], corner[( q + 3 ) % 4], cs ) );
+                            outline.push_back( Vector2MoveTowards( corner[q], corner[( q + 1 ) % 4], cs ) );
                         }
                         else
                             outline.push_back( corner[q] );
@@ -1611,7 +1716,19 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     shape( hull, m_wallHeight, m_wallHeight + 0.02f );
                     hull.m_color = WHITE;
                 }
-                if ( !border ) continue;
+                if ( !border )
+                {
+                    // Inside the rock only its top shows; by a garden, which lies low, its side too.
+                    bool byGarden = inGarden;
+                    if ( byGarden && look.m_walls != 3 )
+                    {
+                        MeshBuilder &wall = look.m_walls >= 1 ? hull : rock;
+                        wall.m_color = look.m_walls == 0 ? look.m_rock : Color{ 92, 96, 104, 255 };
+                        shape( wall, -0.5f, m_wallHeight );
+                        wall.m_color = WHITE;
+                    }
+                    continue;
+                }
                 // A cut corner keeps its top plain; a niche's crown stands back with it.
                 Vector3 back = niche >= 0 ? Vector3{ DC[niche] * NicheDepth, 0.0f, DR[niche] * NicheDepth }
                                           : Vector3{ 0.0f, 0.0f, 0.0f };
@@ -1665,8 +1782,9 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     MeshBuilder &fb = natural ? ground : ( plated ? plate : floor );
                     float        h = cell( r + CR[q], c + CC[q] ).m_height;
                     Vector2      corner = { mid.x + CC[q] * CellSize * 0.5f, mid.z + CR[q] * CellSize * 0.5f };
-                    Vector2      a = { corner.x - CC[q] * ( CutSize + 0.02f ), corner.y };
-                    Vector2      b = { corner.x, corner.y - CR[q] * ( CutSize + 0.02f ) };
+                    float        cs = this->natural( r, c ) ? Natural : CutSize;
+                    Vector2      a = { corner.x - CC[q] * ( cs + 0.02f ), corner.y };
+                    Vector2      b = { corner.x, corner.y - CR[q] * ( cs + 0.02f ) };
                     fb.m_color = Looks[(int)th].m_floor;
                     fb.prism( MatrixIdentity(),
                               { { { corner.x, -0.5f, corner.y }, { a.x, -0.5f, a.y }, { b.x, -0.5f, b.y } },
@@ -1724,6 +1842,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 wall.box( place( { mid.x, ( DoorHeight + m_wallHeight ) * 0.5f, mid.z } ),
                           { alongX ? CellSize * 0.5f : 0.3f, ( m_wallHeight - DoorHeight ) * 0.5f,
                             alongX ? 0.3f : CellSize * 0.5f } );
+                hang( mid, { 1.0f, 0.0f, 1.0f }, DoorHeight, m_wallHeight );   // the lintel, for the camera
                 wall.m_color = WHITE;
                 for ( float side : { -1.0f, 1.0f } )
                 {
@@ -1759,8 +1878,39 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 }
                 continue;
             }
+            auto fillCorners = [&]()
+            {
+                // A room's inner corners filled with a slanted block of its walls (seen from above the rooms lose their
+                // square corners).
+                unsigned char fill = k.m_kind == CellE::FLOOR || k.m_kind == CellE::GLASS ? m_fill[(size_t)r * m_cols + c] : 0;
+                for ( int q = 0; q < 4 && fill; ++q )
+                {
+                    if ( !( fill & ( 1 << q ) ) ) continue;
+                    MeshBuilder &wall = look.m_walls >= 2 ? hull : rock;
+                    Vector2      corner = { mid.x + CC[q] * CellSize * 0.5f, mid.z + CR[q] * CellSize * 0.5f };
+                    float   fs = natural( r + CR[q], c + CC[q] ) ? Natural : FillSize;
+                    Vector2 a = { corner.x - CC[q] * fs, corner.y }, b = { corner.x, corner.y - CR[q] * fs };
+                    float   bottom = nearVoid( r, c ) && !m_space ? -PitDepth : -0.5f;
+                    auto    wedge = [&]( float y0, float y1 )
+                    {
+                        wall.prism( MatrixIdentity(),
+                                    { { { corner.x, y0, corner.y }, { a.x, y0, a.y }, { b.x, y0, b.y } },
+                                      { { corner.x, y1, corner.y }, { a.x, y1, a.y }, { b.x, y1, b.y } } } );
+                    };
+                    wall.m_color = look.m_rock;
+                    wedge( bottom, m_wallHeight );
+                    wall.m_color = look.m_walls == 2              ? Color{ 92, 96, 104, 255 }
+                                   : theme( r, c ) < ThemeE::PARK ? Color{ 70, 66, 64, 255 }
+                                                                  : Color{ (unsigned char)( look.m_rock.r * 0.3f ),
+                                                                           (unsigned char)( look.m_rock.g * 0.3f ),
+                                                                           (unsigned char)( look.m_rock.b * 0.3f ), 255 };
+                    wedge( m_wallHeight, m_wallHeight + 0.02f );
+                    wall.m_color = WHITE;
+                }
+            };
             if ( k.m_kind == CellE::GLASS )
             {
+                fillCorners();
                 // A window in the floor: only its frame here (the game lays the panes over open space). Ice has no
                 // frame: only its broken edge, thick and pale, where open water begins.
                 m_glass.push_back( { r, c } );
@@ -1807,11 +1957,13 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 }
                 else if ( t == ThemeE::HALL || t == ThemeE::PARK || t == ThemeE::ARENA )
                 {
-                    rock.m_color = { 150, 140, 128, 255 };
-                    rock.box( place( { mid.x, 0.42f, mid.z } ), { 0.95f, 0.06f, 0.32f } );
-                    rock.box( place( { mid.x, 0.2f, mid.z } ), { 0.8f, 0.2f, 0.2f } );
-                    rock.box( place( { mid.x, 0.85f, mid.z + 0.3f } ), { 0.95f, 0.4f, 0.05f } );
-                    rock.m_color = look.m_rock;
+                    // A stone bench (in a garden of its pale stone: of the walls' it would be of hedge).
+                    MeshBuilder &stone = m_gardenKit && t == ThemeE::PARK ? m_gardenKit->m_stone : rock;
+                    stone.m_color = { 150, 140, 128, 255 };
+                    stone.box( place( { mid.x, 0.42f, mid.z } ), { 0.95f, 0.06f, 0.32f } );
+                    stone.box( place( { mid.x, 0.2f, mid.z } ), { 0.8f, 0.2f, 0.2f } );
+                    stone.box( place( { mid.x, 0.85f, mid.z + 0.3f } ), { 0.95f, 0.4f, 0.05f } );
+                    stone.m_color = &stone == &rock ? look.m_rock : WHITE;
                 }
                 else if ( t == ThemeE::CRYO || t == ThemeE::SERVER )
                 {
@@ -1970,10 +2122,22 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                               th == ThemeE::CONTAINER || th == ThemeE::FURNACE || th == ThemeE::PRISON ||
                               th == ThemeE::SLUICE || th == ThemeE::HULLGARDEN;
                 MeshBuilder &fb = natural ? ground : ( plated ? plate : floor );
-                fb.m_color = look.m_floor;
-                fb.box( place( { mid.x, ( h - 0.5f ) * 0.5f, mid.z } ),
-                        { CellSize * 0.5f, ( h + 0.5f ) * 0.5f, CellSize * 0.5f } );
-                fb.m_color = WHITE;
+                // A garden's lawn: only its top, in patches, with grass on it (where no step shows its side).
+                bool meadow = m_gardenKit && th == ThemeE::PARK && h == 0.0f;
+                for ( int d = 0; d < 4 && meadow; ++d )
+                {
+                    const Cell &n = cell( r + DR[d], c + DC[d] );
+                    meadow = n.m_kind == CellE::ROCK || ( n.m_kind != CellE::VOID && n.m_height == 0.0f );
+                }
+                if ( meadow )
+                    meadows.push_back( { r, c } );
+                else
+                {
+                    fb.m_color = look.m_floor;
+                    fb.box( place( { mid.x, ( h - 0.5f ) * 0.5f, mid.z } ),
+                            { CellSize * 0.5f, ( h + 0.5f ) * 0.5f, CellSize * 0.5f } );
+                    fb.m_color = WHITE;
+                }
                 if ( !natural && hashCell( r, c, 3 ) % 9 == 0 )
                     grate.box( place( { mid.x, h + 0.01f, mid.z } ), { 0.7f, 0.012f, 0.7f } );
                 if ( theme( r, c ) == ThemeE::HULL ) hullPlate( r, c, mid );
@@ -1989,32 +2153,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 rock.box( place( { mid.x, ( -PitDepth - 0.5f ) * 0.5f, mid.z } ),
                           { CellSize * 0.5f, ( PitDepth - 0.5f ) * 0.5f, CellSize * 0.5f } );
 
-            // A room's inner corners filled with a slanted block of its walls (seen from above the rooms lose their
-            // square corners).
-            unsigned char fill = k.m_kind == CellE::FLOOR ? m_fill[(size_t)r * m_cols + c] : 0;
-            for ( int q = 0; q < 4 && fill; ++q )
-            {
-                if ( !( fill & ( 1 << q ) ) ) continue;
-                MeshBuilder &wall = look.m_walls >= 2 ? hull : rock;
-                Vector2      corner = { mid.x + CC[q] * CellSize * 0.5f, mid.z + CR[q] * CellSize * 0.5f };
-                Vector2 a = { corner.x - CC[q] * FillSize, corner.y }, b = { corner.x, corner.y - CR[q] * FillSize };
-                float   bottom = nearVoid( r, c ) && !m_space ? -PitDepth : -0.5f;
-                auto    wedge = [&]( float y0, float y1 )
-                {
-                    wall.prism( MatrixIdentity(),
-                                { { { corner.x, y0, corner.y }, { a.x, y0, a.y }, { b.x, y0, b.y } },
-                                  { { corner.x, y1, corner.y }, { a.x, y1, a.y }, { b.x, y1, b.y } } } );
-                };
-                wall.m_color = look.m_rock;
-                wedge( bottom, m_wallHeight );
-                wall.m_color = look.m_walls == 2              ? Color{ 92, 96, 104, 255 }
-                               : theme( r, c ) < ThemeE::PARK ? Color{ 70, 66, 64, 255 }
-                                                              : Color{ (unsigned char)( look.m_rock.r * 0.3f ),
-                                                                       (unsigned char)( look.m_rock.g * 0.3f ),
-                                                                       (unsigned char)( look.m_rock.b * 0.3f ), 255 };
-                wedge( m_wallHeight, m_wallHeight + 0.02f );
-                wall.m_color = WHITE;
-            }
+            fillCorners();
 
             float base = k.m_kind == CellE::FLOOR ? k.m_height : 0.0f;
             for ( int d = 0; d < 4; ++d )
@@ -2039,6 +2178,23 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     int    e = ( d + 2 ) % 4;
                     if ( m_cut[wallAt] & ( ( 1 << e ) | ( 1 << ( ( e + 1 ) % 4 ) ) ) ) continue;
                     if ( m_niche[wallAt] == e ) face = Vector3Subtract( face, Vector3Scale( n, NicheDepth ) );
+                }
+                if ( garden( nr, nc ) )
+                {
+                    // A hedge: no panels, ribs, pipes, posters or planters; low plants at its foot.
+                    if ( k.m_kind == CellE::FLOOR && k.m_height == 0.0f ) hedgeFoot( r, c, d, *m_gardenKit );
+                    continue;
+                }
+                if ( m_gardenKit && k.m_kind == CellE::FLOOR && k.m_height == 0.0f && theme( r, c ) == ThemeE::PARK &&
+                     cell( nr, nc ).m_kind == CellE::ROCK )
+                {
+                    // A wall by a garden (a house's, the street's beyond): ivy down from its top now and then, low
+                    // plants at its foot.
+                    unsigned h = hashCell( r, c * 4 + d, 551 );
+                    Vector3  away = { (float)-DC[d], 0.0f, (float)-DR[d] };
+                    Vector3  rim = { mid.x + DC[d] * CellSize * 0.5f, m_wallHeight, mid.z + DR[d] * CellSize * 0.5f };
+                    if ( h % 5 < 3 ) creeper( rim, away, m_wallHeight * ( 0.4f + 0.12f * ( h % 4 ) ), h, *m_gardenKit );
+                    hedgeFoot( r, c, d, *m_gardenKit );
                 }
                 float yaw = DC[d] != 0 ? PI * 0.5f : 0.0f;   // a box's x along the face
                 float y0 = k.m_kind == CellE::VOID ? -PitDepth + 2.0f : base;
@@ -2101,8 +2257,10 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 rust.m_color = look.m_pipe;
                 for ( int i = 0; i < look.m_pipes; ++i )
                 {
+                    // Two rows under the wall's top, one lower (as high as they were under 4.5 m walls).
+                    float   top = m_wallHeight - base;
                     float   y = k.m_kind == CellE::VOID ? -2.0f - i * 0.45f
-                                                        : base + 3.35f + i * 0.38f - ( i == 2 ? 1.35f : 0.0f );
+                                : base + ( i == 2 ? fminf( 2.76f, top - 1.6f ) : top - 1.15f + i * 0.38f );
                     float   rad = i == 1 ? 0.07f : 0.11f;
                     Vector3 p = Vector3Add( start, Vector3Scale( n, 0.28f + rad ) );
                     rust.cylinder( MatrixMultiply( axis, MatrixTranslate( p.x, y, p.z ) ), rad, CellSize, 10 );
@@ -2464,8 +2622,14 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 break;
             case ThemeE::PARK:
             {
-                // A tree: a trunk, a crown of leaves; now and then a bench instead.
-                if ( hash01( r, c, 35 ) < 0.7f )
+                // A tree: a trunk, a crown of leaves; now and then a bench instead. In a garden one of its own trees.
+                if ( hash01( r, c, 35 ) < 0.7f && m_gardenKit )
+                {
+                    unsigned h = hashCell( r, c, 36 );
+                    plant( gardenTree( h ), at, 0.7f + 0.15f * hash01( r, c, 37 ), h, *m_gardenKit );
+                    m_props.push_back( { at, 0.35f } );
+                }
+                else if ( hash01( r, c, 35 ) < 0.7f )
                 {
                     rust.m_color = { 110, 80, 60, 255 };
                     rust.cylinder( place( { at.x, 0.0f, at.z } ), 0.16f, 2.2f, 10 );
@@ -2654,7 +2818,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             if ( wall >= 0 )
             {
                 n = { (float)-DC[wall], 0.0f, (float)-DR[wall] };
-                at = { p.x + DC[wall] * ( CellSize * 0.5f - 0.18f ), p.y + ( red ? 3.0f : 2.6f ),
+                at = { p.x + DC[wall] * ( CellSize * 0.5f - 0.18f ),
+                       p.y + fminf( red ? 3.0f : 2.6f, m_wallHeight - p.y - 0.35f ),
                        p.z + DR[wall] * ( CellSize * 0.5f - 0.18f ) };
             }
             else
@@ -2759,8 +2924,10 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
     // The harvest board: a slate on the north wall of its cells, framed, two lamps above it.
     if ( m_boardRow >= 0 )
     {
-        float w = m_boardWidth * CellSize - 0.6f, h = fminf( w * 0.5f, 3.2f );
-        float x = ( m_boardCol + m_boardWidth * 0.5f ) * CellSize, z = m_boardRow * CellSize + 0.36f, y = 3.0f;
+        // Under the wall's top with its lamps, its foot a metre over the floor.
+        float w = m_boardWidth * CellSize - 0.6f, h = fminf( fminf( w * 0.5f, 3.2f ), m_wallHeight - 1.75f );
+        float x = ( m_boardCol + m_boardWidth * 0.5f ) * CellSize, z = m_boardRow * CellSize + 0.36f,
+              y = fminf( 3.0f, m_wallHeight - 0.75f - h * 0.5f );
         metal.box( place( { x, y, z - 0.05f } ), { w * 0.5f + 0.1f, h * 0.5f + 0.1f, 0.04f } );
         m_boardCorner[0] = { x - w * 0.5f, y + h * 0.5f, z };
         m_boardCorner[1] = { x + w * 0.5f, y + h * 0.5f, z };
@@ -2776,7 +2943,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
         }
     }
 
-    // Signs: on the wall north of their cell (the camera sees those faces), else on two posts facing the camera.
+    // Signs: on the wall north of their cell (the camera sees those faces), else on two posts facing the camera (and
+    // by a garden's low edge, which has no wall to hang them on).
     for ( const auto &req : m_signRequests )
     {
         int     r = req.second.first, c = req.second.second;
@@ -2785,10 +2953,10 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
         Sign    sign;
         sign.m_texture = req.first;
         float z, y;
-        if ( !open( r - 1, c ) )
+        if ( !open( r - 1, c ) && !garden( r - 1, c ) )
         {
             z = r * CellSize + 0.34f;   // in front of the ribs
-            y = mid.y + 2.75f;
+            y = mid.y + fminf( 2.75f, m_wallHeight - mid.y - h * 0.5f - 0.35f );
             metal.box( place( { mid.x, y, z - 0.04f } ), { w * 0.5f + 0.06f, h * 0.5f + 0.06f, 0.03f } );
             for ( float side : { -1.0f, 1.0f } )
                 metal.box( place( { mid.x + side * ( w * 0.5f - 0.2f ), y, z - 0.2f } ), { 0.04f, 0.04f, 0.16f } );
@@ -2911,11 +3079,32 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     { at( 0.0f, gh - 0.075f, 0.6f ), strip, { colour.x, colour.y, colour.z, 0.0f }, true } );
                 if ( ( r + c ) % 2 == 0 ) m_lights.push_back( { at( 0.0f, gh - 0.3f, 0.7f ), colour, 4.5f, 0.0f } );
             }
+    if ( withGardens ) gardenEdges( gardens );
     dress( s, kit );
-    // In tiles of eight cells: the frustum then leaves out what lies elsewhere, in the picture and in both shadow maps.
-    auto add = [&]( MeshBuilder &b, int surface, bool cutaway, Vector4 glow = { -1.0f, 0.0f, 0.0f, 0.0f } )
+    if ( withGardens ) gardenPaths( s );
+    if ( withGardens )
     {
-        for ( Mesh mesh : b.build( 8.0f * CellSize ) )
+        // The lawn last: it darkens at the foot of everything that stands on it, and its tufts keep off it.
+        m_propsByCell.assign( (size_t)m_rows * m_cols, {} );
+        for ( size_t i = 0; i < m_props.size(); ++i )
+        {
+            int r0, c0, r1, c1;
+            float reach = m_props[i].m_radius + 1.0f;
+            cellOf( { m_props[i].m_pos.x - reach, 0.0f, m_props[i].m_pos.z - reach }, r0, c0 );
+            cellOf( { m_props[i].m_pos.x + reach, 0.0f, m_props[i].m_pos.z + reach }, r1, c1 );
+            for ( int r = std::max( 0, r0 ); r <= std::min( m_rows - 1, r1 ); ++r )
+                for ( int c = std::max( 0, c0 ); c <= std::min( m_cols - 1, c1 ); ++c )
+                    m_propsByCell[(size_t)r * m_cols + c].push_back( (int)i );
+        }
+        for ( auto [r, c] : meadows ) groundTop( r, c, 0.0f, gardens );
+        m_propsByCell.clear();
+    }
+    m_gardenKit = nullptr;
+    // In tiles of eight cells: the frustum then leaves out what lies elsewhere, in the picture and in both shadow maps.
+    auto add = [&]( MeshBuilder &b, int surface, bool cutaway, Vector4 glow = { -1.0f, 0.0f, 0.0f, 0.0f },
+                    float tile = 8.0f * CellSize )
+    {
+        for ( Mesh mesh : b.build( tile ) )
         {
             Drawable d;
             d.m_mesh = mesh;
@@ -2942,6 +3131,25 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
     add( hull, s.m_hull, true );
     add( cloth, s.m_cloth, false );
     add( drape, s.m_cloth, true );
+    if ( withGardens )
+    {
+        size_t first = out.size();
+        // (In tiles twice as wide: fewer of them to draw, each lighter than a tile of walls.)
+        add( foliage, s.m_foliage, true, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        add( bark, s.m_bark, true, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        add( boulders, s.m_boulder, true, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        for ( size_t i = first; i < out.size(); ++i ) out[i].m_nearCut = true;
+        add( gravel, s.m_gravel, false, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        size_t deep = out.size();
+        add( canopy, s.m_foliage, true, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        add( cards, s.m_cards, true, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        if ( s.m_needles >= 0 ) add( needles, s.m_needles, true, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        for ( size_t i = deep; i < out.size(); ++i )
+            out[i].m_nearCut = true, out[i].m_sunShadow = out[i].m_spotShadow = false;
+        size_t grass = out.size();
+        add( blades, s.m_blades, false, { -1.0f, 0.0f, 0.0f, 0.0f }, 16.0f * CellSize );
+        for ( size_t i = grass; i < out.size(); ++i ) out[i].m_sunShadow = out[i].m_spotShadow = false;
+    }
     // Glowing boxes of one colour go into one mesh.
     while ( !glows.empty() )
     {

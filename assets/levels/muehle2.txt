@@ -9,6 +9,7 @@
 walltex  furnace millplate
 walltex  park gardenhull
 floortex  park soilbed
+garden   terraces
 foevariant firebrand 0.3
 name     l17c.name
 act      act.3
@@ -18,7 +19,7 @@ sky      skymill
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.007 0.005 0.003
 ambient  0.12 0.1 0.08 0.06 0.05 0.04
-walls    5.0
+walls    3.2
 faction  security
 bossvariant 7
 bossname l17c.boss

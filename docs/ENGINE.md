@@ -1094,6 +1094,35 @@ the Hanse's fourteen ports in their colours on the arc (`tools/make_icon.py`).
   a first run already is, with all its gear - easy; left to the user's play. Part 1 after the fixes: Corvin 7,
   Dorra 0, Ione 2 (before 13, 4, 9 and one stall), no stall; with the limit Corvin 7.
 
+## Outdoor places as in Dark Alliance (1-2.11.2026, from part 1)
+
+Part 1's work of 1.11.2026 (its `DEVELOPMENT.md`, "The ring's gardens", "Wild layouts", "Walls of 3.2 m") came over
+whole, merged with the garden port that had begun here; the user asked for the outdoor places to look like Baldur's
+Gate: Dark Alliance's, with trees and rocks for their edges, and for the camera to keep clear as that engine's does.
+
+- *Gardens in a style per place* (`garden` in a level, `src/LevelGarden.cpp`): `bred` (the Gift: the Concordance's
+  plants, glowing pods and lanterns), `hanse` (Sund's green park, blooms, copper beeches, nothing bred), `copper`
+  (Brandt: leaves of copper, plum and violet under the orange star, mostly thicket, few rocks), `greenhouse` (Malin's
+  tale on Tamar: rows of tomatoes on their beds instead of an edge), `terraces` (the Mill: planters of the park's walls
+  stepping up to the hull), `decks` (the founders' fleet: plants grown over the decks' edges, hanging down the hulls).
+  Each has its leaves, its other colours, its forest, its trees (firs among them) and its undergrowth; the edges of
+  rock and thicket, the leaf cards, the tufts of grass, the lawn's patches, the paths of trodden earth (not where a
+  style has none: the Mill, the decks), the contact shadows and the forest past the edge are part 1's.
+- *Wild layouts* (`genwild` in a recipe): Brandt's and the Gift's parks, Hallig's mudflats (both), Saatstelle's ice,
+  Skerra's aurora fields and snow, Tamar's glass wood and dust, Malin's dusk, the Depths' shafts. Not Kehr and Lohe:
+  their places float in open space, and a ragged edge there was a staircase of plates over the void. Raw rock (dust,
+  snow, ice, the moon, the shafts, the mudflat, glass wood, sulphur, aurora) has all its corners cut or filled half a
+  cell deep, so the grid's steps run together into slopes; the wild shapes have their own dice, so a place is the
+  same as before apart from them. Checked on six seeds each (`--dumpgen`): every way point and marker reachable.
+- *Ivy* hangs now and then from the walls by or behind a garden (Sund's park against the street, the Gift's houses),
+  low plants at their foot; the wild rooms have no raised lawns (their edges were the grid's steps).
+- *Walls of 3.2 m* in all 33 places (were 3.6-7.0), what hangs on them kept under their top; the camera rises where
+  something stands between it and the hero (as part 1), the figures have a fill light and a shadow spot, warm lamps
+  breathe.
+- *The rings' haze* takes the sky picture's mean colour where a place has one (Sund's night, the Gift's own sky), so the
+  land fades into the sky that is shown, not into a fixed blue. Both parts.
+- Cost, 1920x1080 on the RTX 5090: Brandt low 3.1-3.5 ms, high 7.7-8.0 ms; the Gift 2.8-3.0 ms.
+
 ## Credits and licences
 
 `docs/CREDITS.txt` lists what DARK CONCORDANCE is made from: raylib (zlib licence) with GLFW, miniaudio, cgltf and

@@ -17,7 +17,7 @@ gravity  9.0
 fog      0.0015 0.006 0.5 0.9
 fogcolor 0.004 0.004 0.005
 ambient  0.1 0.1 0.11 0.05 0.05 0.055
-walls    5.0
+walls    3.2
 faction  citizen
 bossvariant 11
 bossname l19.boss

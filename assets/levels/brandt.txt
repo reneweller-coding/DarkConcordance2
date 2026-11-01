@@ -18,7 +18,7 @@ skycolor 0.85 0.5 0.28
 fog      0.0012 0.005 0.4 0.8
 fogcolor 0.008 0.005 0.004
 ambient  0.14 0.1 0.09 0.07 0.05 0.06
-walls    4.2
+walls    3.2
 sundir   -0.4 -0.7 0.5
 suncolor 2.4 1.7 1.2
 faction  collegium
@@ -31,6 +31,7 @@ gate     bossdead
 ambience street
 music    brandt
 floortex park copperwood
+garden   copper
 walltex  street kontor
 floortex street harbourstone
 bossmusic boss_mob
@@ -39,6 +40,7 @@ genrooms      17
 genside       5
 gensize       10 16 9 14
 gentheme      kontor park hall kontor
+genwild       park
 genoutdoor    park
 genstarttheme street
 genarenatheme hall

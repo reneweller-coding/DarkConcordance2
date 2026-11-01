@@ -71,6 +71,7 @@ struct Drawable
     bool          m_sunShadow = true;             ///< casts a sun shadow
     bool          m_spotShadow = true;            ///< casts a lamp shadow
     bool          m_cutaway = false;              ///< dissolves where it stands between the camera and the hero
+    bool          m_nearCut = false;              ///< with m_cutaway: right at the camera too (leaves it comes into)
     const Matrix *m_bones = nullptr;              ///< a skinned figure's bone matrices (they must live until drawn)
     int           m_boneCount = 0;                ///< how many
     Vector4       m_tint = { 1, 1, 1, 0 };   ///< clothed surfaces: the clothes' colour, the height the skin shows above
@@ -166,8 +167,9 @@ public:
      * @param[in] mesh    the band
      * @param[in] map     its land (alpha: towns)
      * @param[in] radius  the ring's radius (m)
+     * @param[in] sky     the sky's colour (linear): the land fades into it with distance
      */
-    void ring( const Mesh &mesh, Texture2D map, float radius );
+    void ring( const Mesh &mesh, Texture2D map, float radius, Vector3 sky );
 
     /**
      * @brief Draws a ball of water (after the opaque scene; it does not write depth).
@@ -201,6 +203,7 @@ public:
     float   m_bloom = 0.08f;                          ///< how much bloom is mixed in
     int     m_colourVision = 0;                       ///< 1 red-green, 2 blue-yellow (the colours moved apart)
     bool    m_sunShadows = true;                      ///< render the sun's shadow map (off where there is no sun)
+    float   m_fill = 0.3f;                            ///< the figures' fill light (a share of the sun's); 0: none
     Vector3 m_cutCentre = { 0.0f, -1000.0f, 0.0f };   ///< the hero, whom walls in front of dissolve around
     float   m_cutRadius = 2.2f;                       ///< radius of that hole at the hero's distance (m)
     int     m_width = 0;                              ///< picture width

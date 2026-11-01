@@ -17,7 +17,7 @@ gravity  8.5
 fog      0.003 0.012 0.7 1.4
 fogcolor 0.0035 0.0035 0.0045
 ambient  0.09 0.085 0.08 0.05 0.05 0.06
-walls    5.0
+walls    3.2
 sky      skysund
 view     harbour
 planet   yellowstar 2.6

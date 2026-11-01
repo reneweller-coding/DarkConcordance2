@@ -45,9 +45,11 @@ using namespace play;
 namespace
 {
 
-constexpr float RingRadius = 2400.0f;   ///< the ring as the game draws it (m; the story's is 1,000 km)
-constexpr float RingWidth = 900.0f;     ///< its land from rim to rim
-constexpr float RingRim = 300.0f;       ///< the rim walls' height
+// (Drawn at 2,400 m, the land was 200 m up a kilometre ahead and wider than the view: a ceiling, no rise out of the
+// horizon. Now it runs on ahead, climbs and narrows into a thin arch.)
+constexpr float RingRadius = 6000.0f;   ///< the ring as the game draws it (m; the story's is 1,000 km)
+constexpr float RingWidth = 900.0f;     ///< its land from rim to rim (the widest level fits on it)
+constexpr float RingRim = 140.0f;       ///< the rim walls' height (higher, they closed the sky at the sides)
 constexpr float CutWarn = 2.4f;         ///< seconds a line glows before it fires
 constexpr float CutBeam = 0.45f;        ///< seconds the beam stays
 constexpr float SpinReach = 7.0f;       ///< a centrifuge's pull outward
@@ -151,10 +153,12 @@ void Game::buildRing()
     SetTextureWrap( m_ringTex, TEXTURE_WRAP_REPEAT );
 
     // The band round its axis (east to west through the level's middle), its bottom just under the level, and the
-    // rim walls at both edges.
+    // rim walls at both edges. It rises towards the north and the south, so it hangs as much lower as it rises over
+    // half the level: a long level stands on it, not in it (the Sterbegaerten's 400 m stood up to 8 m deep in its
+    // land, which filled the picture).
     const int                   N = 720, M = 4;
     float                       cx = m_level.cols() * CellSize * 0.5f, cz = m_level.rows() * CellSize * 0.5f;
-    float                       cy = RingRadius - 0.8f;
+    float                       cy = sqrtf( RingRadius * RingRadius - cz * cz ) - 0.8f;
     std::vector<float>          pos, nor, uv;
     std::vector<unsigned short> idx;
     auto                        vertex = [&]( Vector3 p, Vector3 n, float tu, float tv )
@@ -906,7 +910,31 @@ void Game::poseAct34( std::vector<Drawable> &out )
 
 void Game::drawAct34( Gfx &gfx )
 {
-    if ( m_ringMesh.vertexCount > 0 ) gfx.ring( m_ringMesh, m_ringTex, RingRadius );
+    if ( m_ringMesh.vertexCount > 0 )
+    {
+        // The sky's colour as the sky shader shows it (linear, 0.8 of it), for the haze on the land: a picture's mean
+        // colour where the level has one (a free port's night, a habitat's own sky), else its colour.
+        if ( m_ringSky.x < 0.0f )
+        {
+            Vector3 sky = m_level.m_skyColor.x >= 0.0f ? m_level.m_skyColor : Vector3{ 0.42f, 0.58f, 0.85f };
+            sky = { powf( sky.x, 2.2f ), powf( sky.y, 2.2f ), powf( sky.z, 2.2f ) };
+            if ( m_skyTex.id > 0 )
+            {
+                Image img = LoadImageFromTexture( m_skyTex );
+                ImageFormat( &img, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 );
+                ImageResize( &img, 32, 16 );
+                Color  *px = (Color *)img.data;
+                Vector3 sum = { 0.0f, 0.0f, 0.0f };
+                for ( int i = 0; i < 32 * 16; ++i )
+                    sum = Vector3Add( sum, { powf( px[i].r / 255.0f, 2.2f ), powf( px[i].g / 255.0f, 2.2f ),
+                                             powf( px[i].b / 255.0f, 2.2f ) } );
+                sky = Vector3Scale( sum, 1.0f / ( 32 * 16 ) );
+                UnloadImage( img );
+            }
+            m_ringSky = Vector3Scale( sky, 0.8f );
+        }
+        gfx.ring( m_ringMesh, m_ringTex, RingRadius, m_ringSky );
+    }
 }
 
 void Game::drawAct34Hud( int w, int h, float s )

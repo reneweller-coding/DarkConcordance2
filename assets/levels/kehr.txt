@@ -20,7 +20,7 @@ view     planet
 fog      0.001 0.004 0.4 0.7
 fogcolor 0.004 0.005 0.007
 ambient  0.09 0.1 0.12 0.045 0.05 0.06
-walls    4.5
+walls    3.2
 sundir   -0.2 -0.8 0.5
 suncolor 2.3 2.2 2.0
 faction  security

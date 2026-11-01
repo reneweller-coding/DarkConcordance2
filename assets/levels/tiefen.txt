@@ -10,7 +10,7 @@ gravity  7.5
 fog      0.006 0.024 0.6 1.1
 fogcolor 0.002 0.0025 0.003
 ambient  0.04 0.042 0.048 0.022 0.024 0.028
-walls    4.5
+walls    3.2
 area     0
 anomalies 3
 next     sund.txt
@@ -26,6 +26,7 @@ genrooms      9
 genside       3
 gensize       10 16 8 13
 gentheme      service exchanger shaft coldstore works cargo gangway
+genwild       shaft
 genarenatheme shaft
 genarena      guardian
 genguard      %$WT

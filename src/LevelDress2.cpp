@@ -72,6 +72,14 @@ void Level::counter2( ThemeE t, int r, int c, Vector3 mid, DressKit &kit )
         kit.m_metal.box( place( { mid.x, 0.4f, mid.z } ), { 0.9f, 0.4f, 0.55f } );
         kit.m_rock.m_color = { 70, 52, 40, 255 };
         kit.m_rock.box( place( { mid.x, 0.81f, mid.z } ), { 0.85f, 0.02f, 0.5f } );
+        if ( m_gardenKit )
+        {
+            // (With the gardens' leaves: clumps of them, and blooms.)
+            for ( int i = 0; i < 4; ++i )
+                plant( i % 2 ? PlantE::BED : PlantE::BUSH, { mid.x - 0.6f + i * 0.4f, 0.8f, mid.z }, 0.42f, h + i,
+                       *m_gardenKit );
+            break;
+        }
         for ( int i = 0; i < 5; ++i )
         {
             kit.m_cloth.m_color = i % 2 ? Color{ 80, 136, 60, 255 } : Color{ 120, 156, 70, 255 };
@@ -322,9 +330,14 @@ void Level::wallProp2( ThemeE t, int r, int c, Vector3 at, Vector3 n, float turn
                                { { 0.0f, 0.0f }, { 0.35f, 0.0f }, { 0.42f, 0.55f }, { 0.0f, 0.55f } }, 14 );
             kit.m_rust.m_color = { 104, 76, 56, 255 };
             kit.m_rust.cylinder( place( { at.x, 0.5f, at.z } ), 0.07f, 1.4f, 8 );
-            kit.m_cloth.m_color = h % 4 ? Color{ 74, 132, 64, 255 } : Color{ 196, 120, 140, 255 };   // in bloom
-            kit.m_cloth.roundedBox( place( { at.x, 2.15f, at.z }, { 0.0f, turn, 0.0f } ), { 0.65f, 0.5f, 0.6f }, 0.4f,
-                                    3 );
+            if ( m_gardenKit )
+                plant( PlantE::BUSH, { at.x, 1.55f, at.z }, 0.95f, h, *m_gardenKit );   // a crown of the gardens' leaves
+            else
+            {
+                kit.m_cloth.m_color = h % 4 ? Color{ 74, 132, 64, 255 } : Color{ 196, 120, 140, 255 };   // in bloom
+                kit.m_cloth.roundedBox( place( { at.x, 2.15f, at.z }, { 0.0f, turn, 0.0f } ), { 0.65f, 0.5f, 0.6f },
+                                        0.4f, 3 );
+            }
             m_props.push_back( { at, 0.45f } );
         }
         else
@@ -552,8 +565,13 @@ void Level::showPiece2( ThemeE t, unsigned h, Vector3 at, DressKit &kit )
         }
         kit.m_rust.m_color = { 104, 76, 56, 255 };
         kit.m_rust.cylinder( M( 0, 0, 0 ), 0.1f, 1.1f, 8 );
-        kit.m_cloth.m_color = { 84, 140, 70, 255 };
-        kit.m_cloth.roundedBox( M( 0, 1.1f, 0 ), { 0.7f, 0.35f, 0.7f }, 0.3f, 3 );
+        if ( m_gardenKit )
+            plant( PlantE::BUSH, P( 0.0f, 0.85f, 0.0f ), 0.8f, h, *m_gardenKit );
+        else
+        {
+            kit.m_cloth.m_color = { 84, 140, 70, 255 };
+            kit.m_cloth.roundedBox( M( 0, 1.1f, 0 ), { 0.7f, 0.35f, 0.7f }, 0.3f, 3 );
+        }
         glow( 0.0f, 1.58f, 0.0f, { 0.12f, 0.03f, 0.12f }, { 7.0f, 4.6f, 2.0f, 0.0f } );
         light( 0.0f, 1.4f, 0.0f, { 8.0f, 5.2f, 2.2f }, 6.0f );
         m_props.push_back( { at, 1.7f } );

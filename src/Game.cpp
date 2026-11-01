@@ -69,7 +69,7 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         { "station", nullptr, "scorched" },
         { "snow", nullptr, "snowfield" },
         { "alien", "obsidian", "obsidian" },
-        { "park", "hedge", "grass" },
+        { "park", "hedge", "lawn" },
         { "clinic", "tiles", "tiles" },
         { "arena", "sandstone", "sand" },
         { "yard", "yellowplate", nullptr },
@@ -120,6 +120,27 @@ void Game::themeSurfaces( LevelSurfaces &ls )
     for ( const Own &o : own ) set( o.m_theme, o.m_wall, o.m_floor );
     for ( const auto &wt : m_level.m_wallTex ) set( wt.first, wt.second.c_str(), nullptr );
     for ( const auto &ft : m_level.m_floorTex ) set( ft.first, nullptr, ft.second.c_str() );
+    // A level with gardens (LevelGarden.cpp, its `garden` line, else a park with its hedges): leaves to tint, bark
+    // (finer than a wall's texture; Brandt's trees in its violet bark), gravel.
+    GardenE garden = m_level.gardenStyle();
+    if ( garden != GardenE::NONE )
+    {
+        bool copper = garden == GardenE::COPPER;
+        ls.m_foliage = surface( "foliage" );
+        ls.m_bark = surface( copper ? "violetbark" : "bark" );
+        ls.m_gravel = surface( "dust" );
+        ls.m_boulder = surface( "boulder" );
+        if ( ls.m_bark >= 0 ) m_surfaces[ls.m_bark].m_uvScale = copper ? 0.8f : 1.1f;
+        // Cut-outs (their picture's alpha): leaf clusters and tufts of grass on cards.
+        for ( int *cut : { &ls.m_cards, &ls.m_blades, &ls.m_needles } )
+        {
+            *cut = surface( cut == &ls.m_cards ? "leafcard" : cut == &ls.m_blades ? "blades" : "needles" );
+            if ( *cut < 0 ) continue;
+            m_surfaces[*cut].m_uvScale = 1.0f;
+            m_surfaces[*cut].m_params = { 1.0f, 0.0f, 0.0f, 6.0f };
+            m_surfaces[*cut].m_variation = 0.3f;
+        }
+    }
     // Each wall's and floor's variants (tools/make_dress.py): the plain one's look with other maps.
     auto variants = [&]( int base, const std::string &name )
     {
@@ -237,7 +258,9 @@ void Game::loadDecalDefs()
             in >> d.m_color.y >> d.m_color.z;
             d.m_wall = where == "wall";
             while ( in >> group ) d.m_themes |= groups[group];
-            if ( d.m_themes && FileExists( ( m_assets + "/textures/decals/" + d.m_name + ".png" ).c_str() ) )
+            // (The gardens' paths belong to no place: the level lays them along its way, LevelGarden.cpp.)
+            bool earth = d.m_name.rfind( "path_", 0 ) == 0;
+            if ( ( d.m_themes || earth ) && FileExists( ( m_assets + "/textures/decals/" + d.m_name + ".png" ).c_str() ) )
                 m_decalDefs.push_back( d );
         }
     }
@@ -996,6 +1019,70 @@ float Game::runSpeed() const
            ( m_haste > 0.0f ? 1.35f : 1.0f ) * Clamp( 1.0f + stat( StatE::SPEED ) / 100.0f, 0.7f, 1.5f ) *
            ( m_inWater ? 0.55f : 1.0f ) * ( m_chill > 0.0f ? 0.6f : 1.0f ) * ( m_netted > 0.0f ? 0.3f : 1.0f ) *
            ( m_gripped > 0.0f ? 0.35f : 1.0f );
+}
+
+void Game::poseBlobs( std::vector<Drawable> &out )
+{
+    if ( !m_gfx ) return;
+    if ( m_blobSurface < 0 )
+    {
+        // A dark shade, densest in the middle and gone at the rim (it multiplies the ground under it, as the stains do).
+        const int S = 64;
+        Image     img = GenImageColor( S, S, BLANK );
+        Color    *px = (Color *)img.data;
+        for ( int y = 0; y < S; ++y )
+            for ( int x = 0; x < S; ++x )
+            {
+                float r = Vector2Length( { ( x + 0.5f ) / S * 2.0f - 1.0f, ( y + 0.5f ) / S * 2.0f - 1.0f } );
+                float a = Clamp( ( 1.0f - r ) / 0.6f, 0.0f, 1.0f );
+                px[y * S + x] = { 0, 0, 0, (unsigned char)( a * a * ( 3.0f - 2.0f * a ) * 255.0f ) };
+            }
+        Texture2D tex = LoadTextureFromImage( img );
+        UnloadImage( img );
+        SetTextureFilter( tex, TEXTURE_FILTER_BILINEAR );
+        Image     o = GenImageColor( 4, 4, { 255, 230, 0, 255 } );
+        Texture2D orm = LoadTextureFromImage( o );
+        UnloadImage( o );
+        Surface surf = m_gfx->surface( tex, orm, m_surfaces[S_METAL].m_material.maps[MATERIAL_MAP_NORMAL].texture,
+                                       Texture2D{} );
+        surf.m_uvScale = 1.0f;
+        surf.m_params = { 1.0f, 0.0f, 0.0f, 4.0f };
+        surf.m_variation = 0.0f;
+        surf.m_tint = WHITE;
+        m_surfaces.push_back( surf );
+        m_blobSurface = (int)m_surfaces.size() - 1;
+        MeshBuilder quad;
+        quad.card( { -1.0f, 0.0f, -1.0f }, { 1.0f, 0.0f, -1.0f }, { 1.0f, 0.0f, 1.0f }, { -1.0f, 0.0f, 1.0f },
+                   { 0.0f, 1.0f, 0.0f } );
+        m_blobMesh = quad.build().front();
+    }
+    // Where the figures stand: each skinned body once (its parts share its place), the foes drawn whole.
+    std::vector<Vector3> at;
+    std::vector<float>   size;
+    auto                 add = [&]( Vector3 p, float r )
+    {
+        for ( const Vector3 &q : at )
+            if ( Vector2Distance( { p.x, p.z }, { q.x, q.z } ) < 0.35f ) return;
+        at.push_back( p );
+        size.push_back( r );
+    };
+    for ( const Drawable &d : out )
+        if ( d.m_bones && d.m_visible ) add( { d.m_transform.m12, d.m_transform.m13, d.m_transform.m14 }, 0.8f );
+    for ( const Foe &f : m_foes )
+        if ( f.m_alive && !f.m_hidden && f.m_kind != FoeE::DRONE ) add( f.m_pos, Clamp( foeRadius( f ) * 1.7f, 0.7f, 2.6f ) );
+    for ( size_t i = 0; i < at.size(); ++i )
+    {
+        // On the ground beneath, smaller and fainter the higher the figure is above it (a leap, a flight).
+        float ground = groundAt( at[i] ), above = at[i].y - ground;
+        if ( above > 3.0f || above < -1.0f ) continue;
+        float    r = size[i] * ( 1.0f - 0.15f * fmaxf( 0.0f, above ) );
+        Drawable d;
+        d.m_mesh = m_blobMesh;
+        d.m_surface = m_blobSurface;
+        d.m_transform = MatrixMultiply( MatrixScale( r, 1.0f, r ), MatrixTranslate( at[i].x, ground + 0.03f, at[i].z ) );
+        d.m_sunShadow = d.m_spotShadow = false;
+        out.push_back( d );
+    }
 }
 
 float Game::foeRadius( const Foe &f ) const
@@ -3796,9 +3883,38 @@ void Game::update( float dt, const GameInput &inRaw )
     float   jolt = m_shake * m_shakeScale;
     Vector3 shake = { ( rnd() - 0.5f ) * jolt * 0.5f, ( rnd() - 0.5f ) * jolt * 0.3f, ( rnd() - 0.5f ) * jolt * 0.5f };
     m_cam.target = Vector3Add( m_camTarget, shake );
-    m_cam.position =
-        Vector3Add( m_cam.target, Vector3Scale( { 8.1f * sinf( m_camYaw ), m_camRise, 8.1f * cosf( m_camYaw ) },
-                                                m_zoom * m_camPull ) );
+    // Kept clear of what stands in the way, as Dark Alliance's engine does: where the line from the hero to the camera
+    // passes through a wall, a rock or a crown, the camera rises towards looking straight down -- quickly up, slowly
+    // back -- and keeps its distance. Only where even that does not help (under a crown) the cut-away round the hero
+    // opens, softly; elsewhere nothing of the world is cut.
+    float horizontal = 8.1f * m_zoom * m_camPull, vertical = m_camRise * m_zoom * m_camPull;
+    float dist = sqrtf( horizontal * horizontal + vertical * vertical ), usual = atan2f( vertical, horizontal );
+    auto  eye = [&]( Vector3 at, float pitch )
+    {
+        return Vector3Add( at, { sinf( m_camYaw ) * dist * cosf( pitch ), dist * sinf( pitch ),
+                                 cosf( m_camYaw ) * dist * cosf( pitch ) } );
+    };
+    auto blocked = [&]( float pitch )
+    {
+        Vector3 cam = eye( m_camTarget, pitch );
+        bool    hidden = m_level.sightBlocked( Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ), cam );
+        if ( m_partner && !m_dead ) hidden = hidden || m_level.sightBlocked( Vector3Add( partnerPos(), { 0.0f, 1.2f, 0.0f } ), cam );
+        return hidden;
+    };
+    const float Steepest = 74.0f * DEG2RAD;
+    float       lift = Steepest - usual, cut = 1.0f;
+    for ( int k = 0; k <= 4; ++k )
+    {
+        float pitch = usual + ( Steepest - usual ) * k / 4.0f;
+        if ( !blocked( pitch ) )
+        {
+            lift = pitch - usual, cut = 0.0f;
+            break;
+        }
+    }
+    m_camLift += ( lift - m_camLift ) * fminf( 1.0f, dt * ( lift > m_camLift ? 5.0f : 1.2f ) );
+    m_cutFade += ( cut - m_cutFade ) * fminf( 1.0f, dt * ( cut > m_cutFade ? 6.0f : 3.0f ) );
+    m_cam.position = eye( m_cam.target, usual + m_camLift );
     // A dodge tilts the picture towards where it pushes.
     Vector3 look = Vector3Normalize( Vector3Subtract( m_cam.target, m_cam.position ) );
     Vector3 side = Vector3Normalize( Vector3CrossProduct( look, { 0.0f, 1.0f, 0.0f } ) );
@@ -3875,7 +3991,17 @@ Lighting Game::lighting() const
         const LevelLight &l = m_level.m_lights[i];
         float             f = 1.0f;
         if ( l.m_flicker > 0.0f && hash1( (int)( m_time * 11.0f ) + (int)i * 31 ) > 0.72f ) f = 0.12f;
-        all.push_back( { l.m_pos, l.m_radius, Vector3Scale( l.m_color, f ), 1.0f } );
+        // Warm lights (lamps with a flame's colour, fires) breathe a little, each in its own time, as Dark Alliance's
+        // torches do; the cold ones (screens, strips) stay steady.
+        float reach = l.m_radius;
+        if ( l.m_color.x > l.m_color.z * 1.8f )
+        {
+            float t = m_time * 2.3f + i * 1.7f;
+            float b = 0.5f * sinf( t ) + 0.3f * sinf( t * 2.7f + 1.3f ) + 0.2f * sinf( t * 6.1f + 0.4f );
+            f *= 1.0f + 0.07f * b;
+            reach *= 1.0f + 0.04f * b;
+        }
+        all.push_back( { l.m_pos, reach, Vector3Scale( l.m_color, f ), 1.0f } );
     }
     for ( const Capsule &c : m_capsules )
         all.push_back( { Vector3Add( c.m_pos, { 0.0f, 1.6f, 0.0f } ), c.m_active ? 6.0f : 3.0f,
@@ -4202,6 +4328,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     poseTug( m_dynamic );
     poseVault( m_dynamic );
     poseBreakables( m_dynamic );
+    poseBlobs( m_dynamic );
     for ( const Foe &f : m_foes )
     {
         if ( !f.m_alive || human( f ) || f.m_kind == FoeE::DRONE || f.m_kind == FoeE::SHELL ||
@@ -4332,7 +4459,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     Lighting L = lighting();
     gfx.m_sunShadows = m_skyTex.id > 0 || m_ringMesh.vertexCount > 0;
     gfx.m_cutCentre = Vector3Add( m_photo ? m_photoTarget : m_pos, { 0.0f, m_photo ? 0.2f : 1.2f, 0.0f } );
-    gfx.m_cutRadius = 2.6f;
+    gfx.m_cutRadius = m_photo ? 2.6f : 2.6f * m_cutFade;
     gfx.m_exposure = 1.7f * m_brightness * m_viewLight;
     gradeFor( gfx );
     gfx.shadows( L, m_pos, { &m_static, &m_dynamic } );

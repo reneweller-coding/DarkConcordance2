@@ -19,7 +19,7 @@ gravity  7.0
 fog      0.003 0.012 0.6 1.0
 fogcolor 0.0025 0.003 0.0042
 ambient  0.075 0.08 0.095 0.04 0.045 0.055
-walls    5.0
+walls    3.2
 meter    warmth 160 0
 faction  security
 bossvariant 13

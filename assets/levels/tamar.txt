@@ -18,7 +18,7 @@ skycolor 0.62 0.48 0.4
 fog      0.0012 0.005 0.4 0.8
 fogcolor 0.007 0.005 0.004
 ambient  0.13 0.11 0.1 0.06 0.06 0.07
-walls    6.0
+walls    3.2
 sundir   -0.5 -0.75 0.4
 suncolor 2.6 1.9 1.4
 meter    climate 110 0
@@ -38,6 +38,7 @@ genrooms      17
 genside       5
 gensize       11 17 10 15
 gentheme      crystalwood dusk crystalwood works
+genwild       crystalwood dusk
 genoutdoor    crystalwood dusk
 genstarttheme works
 genarenatheme crystalwood
