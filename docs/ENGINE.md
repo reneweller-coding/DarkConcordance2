@@ -1255,6 +1255,37 @@ lies outside the rooms). `--off <bits>` (tests: the lights' masks, the cones, th
 ruled the cones out for the white ball. The autopilot's report (`RUN:`) is the same to the character before and after in
 the Lotsenturm, Hallig, the Depths, Sund, Brise and Kasimir's tale.
 
+**Every place's floors, audited** (13.11.2026, the user: every place floors per kind of room; part 1 had found its
+places with a floor of their own laying it everywhere). `work/gfxE/audit_floors.py` reads `Game::themeSurfaces`' tables
+from the source and lists for each place and theme what its halls, corridors, side rooms and bands lay. Left with one
+floor everywhere were the founders' fleet (its gangways' `ropeplank`, its hulls' `gardenhull`, its garden beds'
+`soilbed`), Brise's decks (`airdeck`), the mirror field (`mirrorfoil`) and the night shift's quarters in the Mill
+(`netgrid`); they have rows of their own in `byFloor` now:
+
+| A place's floor | Hall | Corridor | Side room | Band | Motif |
+|---|---|---|---|---|---|
+| `ropeplank` (the founders' gangways) | own | own | `founderdeck` | `founderbrass` | `founders` |
+| `gardenhull` (the founders' hulls) | own | `ropeplank` | `founderdeck` | `founderbrass` | `founders` |
+| `soilbed` (the founders' garden beds) | own | `ropeplank` | `gardenhull` | `founderbrass` | `founders` |
+| `airdeck` (Brise) | own | `harvestgrate` | `harvestplate` | `tarplank` | `harvest` |
+| `mirrorfoil` (the mirror field) | own | `catwalk` | `heavyplate` | `hansekerb` | none |
+| `netgrid` (the Mill's night shift) | own | `composite` | `carpet` | `darkstone` | none |
+
+Painted for them (FLUX.2 locally, `work/gfxE/paint_e.py`): the founders' quarters' teak deck with copper strips and
+brass rivets (`founderdeck`), the harvest company's yellow-green perforated gangway plates (`harvestgrate`), each with
+two variants; the founders' tree in a ship's hull as a copper and brass inlay (`motif_founders_1`) and the company's
+painted hook (`motif_harvest_1`); Brise's rafts a trodden way and reed litter by their bladders (`raftweave_trodden`,
+`_scree`, the ground shaped as part 1's dust). A garden's lawn (`park`) gets no kinds (the gardens lay their own: the
+Mill's park lays `soilbed` too). What is left with one floor is by design: the natural grounds out in the open, which
+have their trodden ways and scree instead (Hallig's mud, Tamar's and Malin's crystal crust, Lohe's sulphur, Skerra's
+black glass, Kehr's ice and snow, the comet, Brise's rafts), and the gardens' lawns. Three pictures painted again: the
+raft's trodden way had come as one dark stripe (it tiled as stripes), the founders' emblem as a rowing boat (now a
+starship with a tree, three nozzles at its stern), the company's hook as a letter (now a grapnel like an anchor in its
+striped ring). Seen in the tour (`work/gfxE/audit_floors.png`): the founders' quarters' teak with copper strips and
+children's handprints, rope walks across the garden beds, Brise's raft weave with its trodden patches and litter, its
+decks' hook in the halls, the mirror field's halls, the night shift's grid with panels in its corridors; the autopilot's
+report (`RUN:`) the same to the character in Brise, the founders' fleet, the mirror field and the Mill.
+
 ## Credits and licences
 
 `docs/CREDITS.txt` lists what DARK CONCORDANCE is made from: raylib (zlib licence) with GLFW, miniaudio, cgltf and

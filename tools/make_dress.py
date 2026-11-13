@@ -206,6 +206,8 @@ VARIANTS = {
                   "with a few darker replaced setts and a little moss in the joints"],
     "kontortile": ["with a cracked tile and a darker stained area",
                    "with two slightly paler replaced tiles, the tiles as large as in the plain floor"],
+    "founderdeck": ["with a round brass deck hatch with a ring handle", "with a few replaced lighter planks and moss"],
+    "harvestgrate": ["with a bolted hatch and a coil of rope", "with patched plates and hook scratches"],
 }
 
 # ------------------------------------------------------------------------------------------------------------ decals
@@ -552,6 +554,12 @@ DECAL_LIST = [
            "spiral around a pale round moonstone in the middle" ),
     motif( "motif_company_1", "none", 4.2, "a large round inlay in a polished grey-green stone floor: an invented "
            "emblem of a stylised copper leaf inside a plain copper ring", rough=0.25 ),
+    motif( "motif_founders_1", "none", 4.4, "a large round inlay in an old wooden deck: a tree growing inside the "
+           "outline of a stylised round-bellied starship with three engine nozzles at its stern, seen from above, in "
+           "green-patinated copper and brass lines on dark wood, no boat, no water", rough=0.45 ),
+    motif( "motif_harvest_1", "black", 4.6, "a large worn painted deck marking of a harvest company: a yellow-green "
+           "ring with short hazard stripes round its rim around a painted grappling hook with three curved prongs seen "
+           "from above, faded and scuffed paint, no letters", cut=0.34 ),
 ]
 
 

@@ -231,10 +231,24 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         { "minerplate", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal", "plated" },
         { "lavacrust", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal", "plated" },
         { "scrapplate", nullptr, "heavyplate", "catwalk", nullptr, "metal", "plated" },
+        // The audit of every place (13.11.2026): the places that laid one floor everywhere. The founders' fleet: rope
+        // walks between its garden beds and on its hulls, its quarters' teak decks with copper strips, brass along the
+        // walls, the tree in the ship in its halls.
+        { "ropeplank", nullptr, nullptr, "founderdeck", "founderbrass", "metal", "founders" },
+        { "gardenhull", nullptr, "ropeplank", "founderdeck", "founderbrass", "metal", "founders" },
+        { "soilbed", nullptr, "ropeplank", "gardenhull", "founderbrass", "metal", "founders" },
+        // Brise's decks: the harvest company's yellow-green gratings in the corridors, its plates in the side rooms,
+        // tarred planks along the walls, its hook painted in the halls.
+        { "airdeck", nullptr, "harvestgrate", "harvestplate", "tarplank", "metal", "harvest" },
+        // The mirror field's foil: grating walks over it, heavy plates in the side rooms, the Hanse's bronze band.
+        { "mirrorfoil", nullptr, "catwalk", "heavyplate", "hansekerb", "metal", "-" },
+        // The Mill's night shift's quarters (the net's glowing grid in their halls): panels and carpet.
+        { "netgrid", nullptr, "composite", "carpet", "darkstone", "metal", "-" },
     };
     for ( int t = 0; t < (int)ThemeE::COUNT; ++t )
     {
-        if ( !used[t] ) continue;
+        // (Not a garden's lawn: the gardens lay their own, LevelGarden.cpp.)
+        if ( !used[t] || t == (int)ThemeE::PARK ) continue;
         // The floor this place lays: the level's choice, else its theme's own.
         std::string floor;
         for ( const Own &o : own )
@@ -415,7 +429,8 @@ void Game::themeSurfaces( LevelSurfaces &ls )
                                                                      { "blackglass", "blackglass" },
                                                                      { "cometcrust", "cometcrust" },
                                                                      { "ringice", "ringice" },
-                                                                     { "ringsnow", "ringice" } };
+                                                                     { "ringsnow", "ringice" },
+                                                                     { "raftweave", "raftweave" } };
     for ( const auto &[name, prefix] : grounds )
     {
         auto known = m_ownSurfaces.find( name );
@@ -596,7 +611,8 @@ void Game::buildDecals()
                 // (Part 2: the Hanse's painted marks lie on dark plates as the works' do; its setts, its guilds' wood,
                 // Hallig's stones and the company's inlay on lighter floors.)
                 bool light = false;
-                for ( const char *kind : { "street", "clean", "cold", "port", "guild", "tidal", "company" } )
+                for ( const char *kind :
+                      { "street", "clean", "cold", "port", "guild", "tidal", "company", "founders" } )
                     light = light || dd.m_name.rfind( std::string( "motif_" ) + kind, 0 ) == 0;
                 // (The plated places' marks to their dark plates, some 0.035: the landing pad's wide pale disc still
                 // read as a disc on the founders' bridge at 0.055.)

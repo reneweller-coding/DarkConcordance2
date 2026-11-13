@@ -699,6 +699,29 @@ TEXTURES = {
                       "clear blue ice and white ice blocks of many sizes with frozen grey gravel, scattered evenly and "
                       "randomly over packed snow, " + FLAT,
                       0.0, 0.3, 3.5),
+    # The audit of every place's floors (13.11.2026): the founders' fleet's and Brise's decks get floors per kind of room
+    # of their own, Brise's rafts a trodden way and litter by their bladders.
+    "founderdeck": ("tile", "1:1",
+                    "Seamless tileable texture, top-down orthographic view of the deck of an ancient generation ship's "
+                    "living quarters: worn dark teak planks with inlaid strips of green-patinated copper and rows of "
+                    "small brass rivets, a few faded children's painted handprints, " + FLAT,
+                    0.3, 0.6, 2.5),
+    "harvestgrate": ("tile", "1:1",
+                     "Seamless tileable texture, top-down orthographic view of an airship gangway deck of perforated "
+                     "steel plates painted dull oilskin yellow-green, the paint worn to bare metal along the walking "
+                     "line, brass rivets, rope scuffs, " + FLAT,
+                     0.75, 0.55, 3.0),
+    "raftweave_trodden": ("tile", "1:1",
+                          "Seamless tileable texture, flat top-down orthographic view straight down onto a trampled "
+                          "path over the deck of a living floating raft: the woven mat of pale reeds pressed flat and "
+                          "a little darker all over, many faint overlapping foot marks pointing every way, broken "
+                          "fibres, small damp patches, evenly spread all over, no stripe, no band, " + FLAT,
+                          0.0, 0.8, 2.5),
+    "raftweave_scree": ("tile", "1:1",
+                        "Seamless tileable texture, flat top-down orthographic view straight down onto loose litter on "
+                        "a woven reed raft deck: torn reed stalks, frayed rope ends, small coils of fibre and dry "
+                        "leaves scattered evenly and randomly over the pale woven mat, " + FLAT,
+                        0.0, 0.85, 3.5),
 }
 
 # Pictures made from another's instead of painted (part 1 greyed its snow's scree into the lunar one); none here yet.
