@@ -964,10 +964,11 @@ void Game::hunt( const std::string &kinds )
             made = true;
         }
         // Part 2's men in frames by name (dyke, jens, oltmanns, enforcer, fenja).
-        static const std::pair<const char *, int> frames[] = {
-            { "dyke", v2::Dyke }, { "jens", v2::Jens }, { "oltmanns", v2::Oltmanns }, { "enforcer", v2::Enforcer },
-            { "fenja", v2::Fenja }
-        };
+        static const std::pair<const char *, int> frames[] = { { "dyke", v2::Dyke },
+                                                               { "jens", v2::Jens },
+                                                               { "oltmanns", v2::Oltmanns },
+                                                               { "enforcer", v2::Enforcer },
+                                                               { "fenja", v2::Fenja } };
         for ( const auto &[n, v] : frames )
             if ( !made && name == n )
             {
@@ -2424,7 +2425,7 @@ void Game::sporeCloud( Vector3 at, float radius )
                                  1.4f,
                                  0.14f + rnd() * 0.1f,
                                  { 150, 200, 100, 26 },
-                                 1 } );
+                                 5 } );
     }
 }
 

@@ -539,7 +539,185 @@ TEXTURES = {
                  "horizontal turbulent cloud bands in ochre, rust, cream and deep teal, swirling vortex storms, highly "
                  "detailed, no sphere, no stars, no space background, no text",
                  0.0, 0.0, 0.0),
+    # The floors per room kind (Game::themeSurfaces: a corridor, a hall and a side room each their own floor), the
+    # bands along the halls' walls, and the ground out in the open at the rock's foot and along the ways. Painted
+    # locally (FLUX.2, --local).
+    "treadplate": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of a worn steel diamond tread plate floor in a "
+                   "ship's corridor: a dense regular pattern of small raised diamond ridges, scuffed bare metal along "
+                   "the walking line, dark grime in the pattern, a few oil smears, " + FLAT,
+                   0.9, 0.5, 3.5),
+    "concretebay": ("tile", "1:1",
+                    "Seamless tileable texture, flat top-down orthographic view straight down onto the poured "
+                    "concrete floor of a large industrial hall: smooth grey sealed concrete in large square slabs "
+                    "with straight saw-cut joints, worn painted yellow lines along some of the joints, faint tyre "
+                    "marks, oil stains, " + FLAT,
+                    0.0, 0.7, 2.0),
+    "rubbermat": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of black ribbed rubber floor matting in a "
+                  "workshop: long straight parallel raised ribs, dusty and scuffed, a seam between two mats, " + FLAT,
+                  0.0, 0.85, 3.0),
+    "heavyplate": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of heavy riveted steel deck plates of a "
+                   "foundry: large dark grey plates with rows of round rivet heads along their seams, soot, blue and "
+                   "brown heat discolouration, scraped walking paths, " + FLAT,
+                   0.85, 0.55, 3.0),
+    "catwalk": ("tile", "1:1",
+                "Seamless tileable texture, top-down orthographic view of a steel grating catwalk floor: a regular "
+                "rectangular mesh of flat steel bars with dark depth between them, grey paint worn to bare metal, "
+                "grime, " + FLAT,
+                0.8, 0.55, 4.5),
+    "terrazzo": ("tile", "1:1",
+                 "Seamless tileable texture, top-down orthographic view of an old terrazzo floor in a small shop: "
+                 "polished speckled stone chips in cream, rust and grey set in pale cement, a few hairline cracks, "
+                 "scuffs, " + FLAT,
+                 0.0, 0.35, 1.2),
+    "woodboards": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of worn wooden floorboards in an old bar: "
+                   "long narrow dark brown planks all running in one direction, scuffed varnish, dark gaps between "
+                   "the boards, nail heads, old drink stains, " + FLAT,
+                   0.0, 0.55, 2.5),
+    "composite": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of a clean spaceship corridor floor of light "
+                  "grey composite panels: large rectangular panels with thin dark seams, a subtle anti-slip texture, "
+                  "small recessed fixing points, light scuffs, " + FLAT,
+                  0.2, 0.45, 1.5),
+    "carpet": ("tile", "1:1",
+               "Seamless tileable texture, top-down orthographic view of office carpet tiles in muted blue-grey and "
+               "slate, square tiles laid with their pile in alternating directions, a few worn and stained spots, "
+               + FLAT,
+               0.0, 0.95, 1.5),
+    "frostplate": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of a cold-store floor: pale grey insulated "
+                   "steel floor panels with rounded seams, white frost and thin ice in the seams and corners, scuffed "
+                   "tracks, " + FLAT,
+                   0.5, 0.5, 2.5),
+    "kerbsteel": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of thick dark brushed steel plating with "
+                  "rows of countersunk bolts, worn smooth by boots, light scratches, " + FLAT,
+                  0.9, 0.45, 2.0),
+    "kerbstone": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of dark grey granite with a rough flamed "
+                  "surface and fine black and white speckles, " + FLAT,
+                  0.0, 0.7, 2.0),
+    "darkstone": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of polished black stone with fine "
+                  "gold-coloured flecks and faint grey veins, " + FLAT,
+                  0.0, 0.2, 1.0),
+    # Part 2's own (13.11.2026, the graphics round's phase E): the Hanse's decks and streets get floors of their own
+    # per kind of room, and its worlds' grounds out in the open a trodden way and scree at the rock's foot. The
+    # generic floors above come from part 1 (works, plated, bar, clean, cold); painted locally (FLUX.2, --local).
+    "hansestud": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of the corridor deck of a merchant space "
+                  "harbour: dark blue-grey steel plates with a raised round-button anti-slip pattern, small brass drain "
+                  "holes along the plate seams, the paint worn to bare steel where people walk, " + FLAT,
+                  0.85, 0.5, 3.0),
+    "hanselino": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of the floor of a merchant ship's cabin: warm "
+                  "ochre linoleum in large square tiles with thin brass divider strips between them, scuffed, a few "
+                  "faded spots, " + FLAT,
+                  0.1, 0.55, 1.2),
+    "hansekerb": ("tile", "1:1",
+                  "Seamless tileable texture, top-down orthographic view of thick bronze-coloured steel deck plating "
+                  "with rows of round brass rivet heads, polished smooth by boots, light scratches, green verdigris in "
+                  "the seams, " + FLAT,
+                  0.9, 0.4, 2.0),
+    "portsetts": ("tile", "1:1",
+                  "Seamless tileable texture, flat top-down orthographic view straight down onto the market square of a "
+                  "free port inside a space habitat: grey and rust-red granite setts laid in overlapping fan-shaped "
+                  "arcs, worn smooth by many feet, dark grime in the joints, " + FLAT,
+                  0.0, 0.75, 3.0),
+    "kontortile": ("tile", "1:1",
+                   "Seamless tileable texture, top-down orthographic view of a merchant house's floor of glazed ceramic "
+                   "tiles: a checkerboard of large terracotta and cream tiles with small turquoise square insets at "
+                   "their corners, worn glaze, faint scuffs, " + FLAT,
+                   0.0, 0.4, 1.5),
+    "mudflat_trodden": ("tile", "1:1",
+                        "Seamless tileable texture, flat top-down orthographic view straight down onto a trampled path "
+                        "over wet tidal mud: dark grey-brown mud pressed flat and glistening, many overlapping boot "
+                        "prints pointing every way with a little water in them, a few crushed white shells, evenly "
+                        "spread all over, " + FLAT,
+                        0.0, 0.4, 2.5),
+    "mudflat_scree": ("tile", "1:1",
+                      "Seamless tileable texture, flat top-down orthographic view straight down onto broken dark basalt "
+                      "blocks and rubble of many sizes, black mussel shells and coarse gravel scattered evenly and "
+                      "randomly over wet dark mud, " + FLAT,
+                      0.0, 0.5, 3.5),
+    "crystalfield_trodden": ("tile", "1:1",
+                             "Seamless tileable texture, flat top-down orthographic view straight down onto a trampled "
+                             "path over pale mineral crust: the crust crushed to fine pale powder and pressed flat by "
+                             "many overlapping boot prints pointing every way, tiny broken violet and amber crystal "
+                             "grains, evenly spread all over, " + FLAT,
+                             0.0, 0.55, 2.5),
+    "crystalfield_scree": ("tile", "1:1",
+                           "Seamless tileable texture, flat top-down orthographic view straight down onto sharp shards "
+                           "of translucent glass and broken crystal in violet, amber and cyan of many sizes scattered "
+                           "evenly and randomly over pale mineral crust, " + FLAT,
+                           0.0, 0.35, 3.5),
+    "sulphur_trodden": ("tile", "1:1",
+                        "Seamless tileable texture, flat top-down orthographic view straight down onto a trampled path "
+                        "over the crust of a sulphur moon: yellow and orange sulphur crust crushed to pale yellow "
+                        "powder and pressed flat by many overlapping boot prints pointing every way, evenly spread all "
+                        "over, " + FLAT,
+                        0.0, 0.85, 2.5),
+    "sulphur_scree": ("tile", "1:1",
+                      "Seamless tileable texture, flat top-down orthographic view straight down onto angular chunks of "
+                      "yellow, orange and reddish-brown sulphur rock and grey volcanic gravel of many sizes scattered "
+                      "evenly and randomly over cracked yellow sulphur crust, " + FLAT,
+                      0.0, 0.85, 4.0),
+    "blackglass_trodden": ("tile", "1:1",
+                           "Seamless tileable texture, flat top-down orthographic view straight down onto a trodden "
+                           "path over a plain of black volcanic glass: the smooth black obsidian scratched and dulled, "
+                           "fine grey grit and trampled snow in many overlapping boot prints pointing every way, evenly "
+                           "spread all over, " + FLAT,
+                           0.0, 0.4, 2.0),
+    "blackglass_scree": ("tile", "1:1",
+                         "Seamless tileable texture, flat top-down orthographic view straight down onto sharp black "
+                         "obsidian shards and broken volcanic glass of many sizes with faint green glints, scattered "
+                         "evenly and randomly over dark gravel with a little snow, " + FLAT,
+                         0.0, 0.2, 3.5),
+    "cometcrust_trodden": ("tile", "1:1",
+                           "Seamless tileable texture, flat top-down orthographic view straight down onto a trampled "
+                           "path over the crust of a comet: black dusty ice pressed flat, scuffed and trampled, a few "
+                           "faint overlapping boot prints scattered irregularly and pointing every way, pale frost "
+                           "showing in the scuffs, " 
+                           + FLAT,
+                           0.0, 0.75, 2.5),
+    "cometcrust_scree": ("tile", "1:1",
+                         "Seamless tileable texture, flat top-down orthographic view straight down onto chunks of dirty "
+                         "grey and black comet ice and dark porous rock of many sizes with white frost on them, "
+                         "scattered evenly and randomly over black dust, " + FLAT,
+                         0.0, 0.7, 4.0),
+    "ringice_trodden": ("tile", "1:1",
+                        "Seamless tileable texture, flat top-down orthographic view straight down onto a trodden town "
+                        "path on ice: packed snow and grey slush pressed by many overlapping boot prints pointing every "
+                        "way, dark grit strewn for grip, patches of clear blue ice showing through, evenly spread all "
+                        "over, " + FLAT,
+                        0.0, 0.5, 2.5),
+    "ringice_scree": ("tile", "1:1",
+                      "Seamless tileable texture, flat top-down orthographic view straight down onto broken chunks of "
+                      "clear blue ice and white ice blocks of many sizes with frozen grey gravel, scattered evenly and "
+                      "randomly over packed snow, " + FLAT,
+                      0.0, 0.3, 3.5),
 }
+
+# Pictures made from another's instead of painted (part 1 greyed its snow's scree into the lunar one); none here yet.
+DERIVED = {}
+
+
+def derive_raw( name ):
+    """A DERIVED picture from its source's (assets/raw): the ground's white brought down to the regolith's grey, the
+    rocks kept dark, a trace of warmth. Returns whether it was made."""
+    src = os.path.join( RAW, DERIVED[name] + ".jpg" )
+    if not os.path.exists( src ):
+        return False
+    img = np.asarray( Image.open( src ).convert( "RGB" ), dtype=np.float64 ) / 255.0
+    lum = img @ np.array( [0.2126, 0.7152, 0.0722] )
+    grey = 0.06 + lum * 0.56
+    out = np.stack( [grey * 1.03, grey * 1.0, grey * 0.97], axis=-1 )
+    Image.fromarray( ( np.clip( out, 0, 1 ) * 255 + 0.5 ).astype( np.uint8 ) ).save(
+        os.path.join( RAW, name + ".jpg" ), quality=95 )
+    return True
 
 
 def token():
@@ -579,17 +757,19 @@ FLUX_SIZES = { "1:1": ( 1024, 1024 ), "3:4": ( 896, 1152 ), "4:3": ( 1152, 896 )
 
 
 def paint_local( jobs, tag ):
-    """Paints [(raw path, aspect, prompt), ...] locally in one batch (the model loads once); returns how many exist."""
+    """Paints [(raw path, aspect, prompt[, seed]), ...] locally in one batch (the model loads once); returns how many
+    exist."""
     import json
     import subprocess
     jobs = [j for j in jobs if not os.path.exists( j[0] )]
     if not jobs:
         return 0
     tasks = []
-    for path, aspect, prompt in jobs:
+    for job in jobs:
+        path, aspect, prompt = job[:3]
         w, h = FLUX_SIZES.get( aspect, ( 1024, 1024 ) )
-        tasks.append( { "prompt": prompt, "out": path.replace( "\\", "/" ), "width": w, "height": h, "seed": 1,
-                        "steps": 24 } )
+        tasks.append( { "prompt": prompt, "out": path.replace( "\\", "/" ), "width": w, "height": h,
+                        "seed": job[3] if len( job ) > 3 else 1, "steps": 24 } )
     work = os.path.join( ROOT, "work", "flux" )
     os.makedirs( work, exist_ok=True )
     spec = os.path.join( work, tag + ".json" )
@@ -601,7 +781,7 @@ def paint_local( jobs, tag ):
     subprocess.run( ["wsl.exe", "-d", "Ubuntu-22.04", "--", "bash", "-lc",
                      "cd /tmp && nice -n 10 %s %s %s" % ( WSL_PYTHON, linux( os.path.join( ROOT, "tools", "flux_wsl.py" ) ),
                                                           linux( spec ) )], check=False )
-    return sum( 1 for path, _, _ in jobs if os.path.exists( path ) )
+    return sum( 1 for job in jobs if os.path.exists( job[0] ) )
 
 
 def generate( name, aspect, prompt ):
@@ -717,14 +897,22 @@ def main():
                 os.remove( raw )
         jobs = [( os.path.join( RAW, name + ".jpg" ), aspect, prompt )
                 for name, ( kind, aspect, prompt, *_ ) in TEXTURES.items()
-                if ( not args.only or name in args.only ) and not os.path.exists( os.path.join( RAW, name + ".jpg" ) )]
+                if ( not args.only or name in args.only ) and name not in DERIVED
+                and not os.path.exists( os.path.join( RAW, name + ".jpg" ) )]
         paint_local( jobs, "textures" )
     for name, (kind, aspect, prompt, metallic, roughness, strength) in TEXTURES.items():
         if (args.only and name not in args.only) or args.lang is not None:
             continue
         raw = os.path.join( RAW, name + ".jpg" )
-        if not os.path.exists( raw ) or ( name in args.force and not args.local ):   # --local painted them above
-            generate( name, aspect, prompt )
+        if name in DERIVED and ( not os.path.exists( raw ) or name in args.force ):
+            derive_raw( name )
+        if args.local and not os.path.exists( raw ):
+            print( f"{name}: not painted" )   # a local run never goes on to the cloud
+            continue
+        if name not in DERIVED and ( not os.path.exists( raw ) or ( name in args.force and not args.local ) ):
+            generate( name, aspect, prompt )   # (--local painted them above)
+        if not os.path.exists( raw ):
+            continue
         if kind == "tile":
             tile_maps( name, raw, metallic, roughness, strength )
         else:

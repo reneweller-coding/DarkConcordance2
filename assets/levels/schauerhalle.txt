@@ -17,7 +17,8 @@ intro    l3.intro
 gravity  9.0
 fog      0.0015 0.006 0.5 0.9
 fogcolor 0.006 0.005 0.004
-ambient  0.11 0.1 0.09 0.06 0.055 0.05
+ambient  0.072 0.065 0.058 0.039 0.036 0.033
+lampgain 1.4 0.8
 walls    3.2
 faction  security
 crowd    40
@@ -32,6 +33,7 @@ music    schauerhalle
 bunting  1
 walltex  street kontor
 floortex street harbourstone
+hallfloor street portsetts
 bossmusic boss_mob
 
 genrooms      10

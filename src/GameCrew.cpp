@@ -239,7 +239,7 @@ void Game::strike( int swing )
                                      0.5f,
                                      0.25f,
                                      { 190, 170, 150, 18 },
-                                     1 } );
+                                     5 } );
         }
         sparks( floor, { 0.0f, 1.0f, 0.0f }, 16, { 255, 180, 90, 255 }, 3.5f );
         m_flashes.push_back(
@@ -577,7 +577,7 @@ void Game::burst( const Foe &f )
               life,
               0.35f + rnd() * 0.3f,
               { 70, 72, 78, 170 },
-              1 } );
+              6 } );
     }
     m_flashes.push_back( { chest, { 12.0f, 18.0f, 30.0f }, 6.0f, 0.3f, 0.3f } );
     m_audio.play( SfxE::POP, chest, m_camTarget, 0.9f );
@@ -629,7 +629,8 @@ void Game::poseCrew( std::vector<Drawable> &out )
         {
             if ( b.m_damage > 0.0f ) continue;
             float  spin = b.m_life * 6.0f;
-            Matrix turn = MatrixMultiply( MatrixScale( 0.62f, 0.62f, 0.62f ), MatrixRotateXYZ( { spin, spin * 0.7f, 0.3f } ) );
+            Matrix turn =
+                MatrixMultiply( MatrixScale( 0.62f, 0.62f, 0.62f ), MatrixRotateXYZ( { spin, spin * 0.7f, 0.3f } ) );
             Drawable d;
             d.m_transform = MatrixMultiply( MatrixMultiply( MatrixTranslate( 0.0f, -0.45f, 0.0f ), turn ),
                                             MatrixTranslate( b.m_pos.x, b.m_pos.y, b.m_pos.z ) );

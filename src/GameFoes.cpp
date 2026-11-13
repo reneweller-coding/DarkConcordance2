@@ -397,7 +397,7 @@ void Game::updateTaxator( Foe &f, float dt, Vector3 dir, float dist, Vector3 pat
     if ( f.m_variant == 7 ) speed *= 0.85f;                       // the crane walker is not
     if ( f.m_variant == v2::Dyke ) speed *= 0.8f;                 // nor the Dyke Breaker
     if ( f.m_variant == v2::Jens || f.m_variant == v2::Fenja ) speed *= 1.15f;
-    f.m_aim = fmaxf( 0.0f, f.m_aim - dt );                        // until he may charge again
+    f.m_aim = fmaxf( 0.0f, f.m_aim - dt );   // until he may charge again
     if ( f.m_variant >= 9 ) bossExtra2( f, dt, dist );
     f.m_spit -= dt;
     switch ( f.m_state )
@@ -418,7 +418,7 @@ void Game::updateTaxator( Foe &f, float dt, Vector3 dir, float dist, Vector3 pat
                                          0.7f,
                                          0.35f,
                                          { 200, 175, 140, 26 },
-                                         1 } );
+                                         5 } );
             }
             sparks( floor, { 0.0f, 1.0f, 0.0f }, 30, { 255, 180, 90, 255 }, 5.0f );
             m_audio.play( SfxE::SLAM, floor, m_camTarget, 1.0f );
@@ -591,7 +591,7 @@ void Game::updateHydraulic( Foe &f, float dt, Vector3 dir, float dist, Vector3 p
                                          0.7f,
                                          0.3f,
                                          { 170, 210, 230, 40 },
-                                         1 } );
+                                         5 } );
             }
             m_audio.play( SfxE::SLAM, f.m_pos, m_camTarget, 1.0f );
             m_shake = fmaxf( m_shake, 0.5f );

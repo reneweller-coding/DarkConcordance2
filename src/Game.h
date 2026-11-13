@@ -77,16 +77,16 @@ enum class DifficultyE : int
 enum class HeroE : int
 {
     KASIMIR,   ///< ranged: the Gauss rifle
-    HEDDA,    ///< melee: ram hammer, shield, blast bolts
+    HEDDA,     ///< melee: ram hammer, shield, blast bolts
     MALIN,     ///< drones: a cutting swarm, a screen, the takeover of machines
     LOTSE,     ///< the ship's survey drone (only in his log)
-    COUNT     ///< number of heroes
+    COUNT      ///< number of heroes
 };
 
 /** @brief What carries over from level to level, and into the save. */
 struct Progress
 {
-    HeroE                 m_hero = HeroE::KASIMIR;    ///< who is played
+    HeroE                 m_hero = HeroE::KASIMIR;   ///< who is played
     std::string           m_level;                   ///< the level to play (next)
     int                   m_scrap = 0;               ///< scrap
     int                   m_stims = 1;               ///< stims
@@ -433,7 +433,7 @@ public:
     float       m_camYaw = 0.0f;       ///< camera turned about the hero (radians, 0 = looking north)
     float       m_camRise = 11.5f;     ///< tests: the camera's height over its distance of 8.1 (lower: flatter)
     DifficultyE m_difficulty = DifficultyE::NORMAL;   ///< how hard
-    HeroE       m_heroKind = HeroE::KASIMIR;           ///< who is played (set before load)
+    HeroE       m_heroKind = HeroE::KASIMIR;          ///< who is played (set before load)
     Progress    m_progress;                           ///< what the level starts with (set before load)
     unsigned    m_genSeed = 0;                        ///< a generated level's seed (0: from the progress and the level)
     unsigned    m_levelSeed = 0;                      ///< the seed the level was built with (tests: --seed repeats it)
@@ -554,7 +554,9 @@ private:
         Vector3 m_pos, m_vel;
         float   m_life, m_max, m_size;
         Color   m_color;
-        int     m_kind;   ///< 0 spark, 1 steam (lit), 2 flash, 3 ember
+        int     m_kind;   ///< 0 spark, 1 steam (lit), 2 flash, 3 ember, 4 a streak of the wind, 5 dust or gas lying low
+                          ///< (lit, flat over the ground: upright, the floor cut it straight), 6 dark smoke (lit at
+                          ///< its own brightness: as steam, six times as bright, a power cell's smoke was a white ball)
     };
     struct Debris
     {
@@ -721,6 +723,7 @@ private:
     void freeUnusedTextures();
     Gfx                       *m_gfx = nullptr;   ///< the renderer (surfaces made after loading)
     std::map<std::string, int> m_ownSurfaces;     ///< the places' own surfaces by texture
+    std::map<int, int>         m_splatOf;         ///< a surface -> the same with its variants blended in (outdoors)
     std::vector<DecalDef>      m_decalDefs;       ///< the decals there are
     void loadFont();
     void spawnFoe( FoeE kind, Vector3 pos, bool awake );
@@ -922,8 +925,8 @@ private:
     {
         Vector3 m_at;
         float   m_r, m_speed, m_max;
-        int     m_kind;   ///< 0 shutdown, 1 water, 2 frost
-        bool    m_hit;    ///< it caught the hero already
+        int     m_kind;              ///< 0 shutdown, 1 water, 2 frost
+        bool    m_hit;               ///< it caught the hero already
         bool    m_mateHit = false;   ///< ... the co-op's partner
     };
     std::vector<Ring>    m_rings;
@@ -931,7 +934,7 @@ private:
     float                m_netFree = 0.0f;    ///< seconds before another net can catch the hero
     float                m_shutdown = 0.0f;   ///< seconds the hero's skills stay dark
     float                m_gripped = 0.0f;    ///< a holding drone has the hero (refreshed while it holds)
-    LouseModel           m_hound;   ///< the clearance squads' hounds
+    LouseModel           m_hound;             ///< the clearance squads' hounds
     Mesh                 m_turretBase = {}, m_turretHead = {}, m_guardBalloon = {}, m_guardPallet = {};
     std::vector<Vector3> m_boreHoles;          ///< holes in the ice where the pump drones wait
     int                  m_cells = 0;          ///< power cells carried (the ark's consoles take them)
@@ -1008,13 +1011,13 @@ private:
         m_salvagerFigure;         ///< Okafor's walker, the boarding leader's cutting exoskeleton
     LouseModel m_saw, m_bomber;   ///< the saw bots, the bombers
     Mesh       m_droneBody = {}, m_droneRotor = {}, m_droneEye = {}, m_blade = {}, m_sac = {}, m_ring = {};
-    Mesh       m_blobMesh = {};       ///< a soft dark spot on the ground under a figure (a unit quad)
-    int        m_blobSurface = -1;    ///< its surface: a radial shade that darkens what is under it
+    Mesh       m_blobMesh = {};      ///< a soft dark spot on the ground under a figure (a unit quad)
+    int        m_blobSurface = -1;   ///< its surface: a radial shade that darkens what is under it
     /** @brief Soft dark spots under the figures posed this frame (the skinned ones and the foes), as Dark Alliance
      *         lays them: they stand on the ground, not over it. */
     void poseBlobs( std::vector<Drawable> &out );
-    float      m_hitScale = 1.0f;   ///< what the foe acting now does more (champions)
-    float      m_areaHit = 1.0f;    ///< what enemies do more in a deeper area
+    float m_hitScale = 1.0f;   ///< what the foe acting now does more (champions)
+    float m_areaHit = 1.0f;    ///< what enemies do more in a deeper area
     // The Depths' anomalies (GameAnomaly.cpp): what they make of the fight and the finds.
     bool    m_photo = false;                        ///< the photo mode is on
     Vector3 m_photoTarget = { 0.0f, 0.0f, 0.0f };   ///< what its camera looks at
@@ -1231,6 +1234,18 @@ private:
     bool               m_inWater = false;   ///< the hero's chest is under water
     int waterAt( Vector3 p ) const;
     void drawWater( Gfx &gfx );
+    Mesh m_pondMesh = {};      ///< the gardens' ponds' water (Level::m_ponds), one mesh in the world
+    Mesh m_shallowMesh = {};   ///< the gardens' shallow water over the lawn (Level::m_shallows), one mesh
+    /** @brief Builds the ponds' and the shallows' water: a disc each, texture coordinates -1 .. 1 to the shore. */
+    void buildPonds();
+    /**
+     * @brief The air out in the open (GameWorld.cpp): motes round the camera by the place's kind (pollen in the gardens,
+     *        dust in the dusk, snow on ice and snow, mist low over the ground), none in a vacuum or indoors; a few
+     *        hundred unlit billboards at most, fewer on low and frugal. Each mote's place is a fixed point carried by
+     *        the wind and wrapped into a box round the camera's target (no state, the same for the same moment).
+     * @param[in] gfx  the renderer (its quality)
+     */
+    void drawAir( Gfx &gfx );
     void updateShocker( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
     void updateHydraulic( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
     Figure               m_hydraFigure;
@@ -1338,15 +1353,15 @@ private:
     bool                             m_secondUsed = false;               ///< the second life is spent (this level)
     bool                             m_inPower = false;         ///< a power is running (no powers from its own hits)
     Vector3                          m_compPos = { 0, 0, 0 };   ///< the companion drone
-    Mesh          m_lootMesh[(int)SlotE::COUNT + 4] = {};   ///< per slot, then the weapons of Kasimir, Hedda, Malin, LOTSE
-    Mesh          m_beamMesh = {};
-    float         m_cool[4] = {};        ///< the active skills' cooldowns, by button
-    float         m_overcharge = 0.0f;   ///< Kasimir's overcharge still running
-    float         m_dash = 0.0f;         ///< a roll or a charge still running
-    float         m_dashLen = 0.3f;      ///< how long it runs in all
-    float         m_dodgeCool = 0.0f;    ///< until the next dodge roll
-    float         m_knockT = 0.0f;       ///< thrown back by a heavy blow (1 .. 0)
-    Vector3       m_dashDir = { 0, 0, 1 };
+    Mesh    m_lootMesh[(int)SlotE::COUNT + 4] = {};   ///< per slot, then the weapons of Kasimir, Hedda, Malin, LOTSE
+    Mesh    m_beamMesh = {};
+    float   m_cool[4] = {};        ///< the active skills' cooldowns, by button
+    float   m_overcharge = 0.0f;   ///< Kasimir's overcharge still running
+    float   m_dash = 0.0f;         ///< a roll or a charge still running
+    float   m_dashLen = 0.3f;      ///< how long it runs in all
+    float   m_dodgeCool = 0.0f;    ///< until the next dodge roll
+    float   m_knockT = 0.0f;       ///< thrown back by a heavy blow (1 .. 0)
+    Vector3 m_dashDir = { 0, 0, 1 };
     std::set<int> m_dashHit;        ///< who the charge has struck already
     int           m_dashKind = 0;   ///< 0 a roll, 1 a charge
     float         m_dashDamage = 0.0f;
@@ -1507,7 +1522,7 @@ private:
     Mesh                  m_ringMesh = {}, m_cutMesh = {}, m_spinMesh = {}, m_lavaMesh = {};
     Mesh                  m_archMesh = {}, m_archBand = {};
     Texture2D             m_ringTex = {};
-    Vector3               m_ringSky = { -1.0f, 0.0f, 0.0f };   ///< the sky's mean colour (linear) for the ring's haze
+    Vector3               m_ringSky = { -1.0f, 0.0f, 0.0f };    ///< the sky's mean colour (linear) for the ring's haze
     float                 m_vistaT = 0.0f, m_vistaMax = 0.0f;   ///< the look up at the sky when one arrives
     float                 m_fuel = 0.0f, m_fuelMax = 0.0f;      ///< the jets' bursts
     float                 m_cutTimer = 0.0f;                    ///< until the next line glows
@@ -1814,27 +1829,27 @@ private:
      */
     void roughness( Vector3 at, float radius );
     void summonSquad();
-    float             m_starRadius = 0.0f;
-    int               m_ilka = -1;      ///< Ilka among the people (in her nook)
-    int               m_ilkaRun = -1;   ///< Ilka at the start, who runs back to her container
-    size_t            m_ilkaStep = 0;   ///< the point of her way she runs to
-    bool              m_ilkaGone = false;
-    Vector3           m_scanner = { 0, 0, 0 };
-    int               m_scene = 0;   ///< the last scene: 0 none, 1 Ilka, 2 the shot, 3 dark, 4 the clinic
-    float             m_sceneTimer = 0.0f, m_sceneDown = 0.0f, m_patrolMark = 0.0f;
-    Vector3           m_shooter = { 0, 0, 0 };
+    float   m_starRadius = 0.0f;
+    int     m_ilka = -1;      ///< Ilka among the people (in her nook)
+    int     m_ilkaRun = -1;   ///< Ilka at the start, who runs back to her container
+    size_t  m_ilkaStep = 0;   ///< the point of her way she runs to
+    bool    m_ilkaGone = false;
+    Vector3 m_scanner = { 0, 0, 0 };
+    int     m_scene = 0;   ///< the last scene: 0 none, 1 Ilka, 2 the shot, 3 dark, 4 the clinic
+    float   m_sceneTimer = 0.0f, m_sceneDown = 0.0f, m_patrolMark = 0.0f;
+    Vector3 m_shooter = { 0, 0, 0 };
 
     // The hub.
     struct NpcState
     {
-        int     m_def;              ///< its line in the level
-        Vector3 m_pos;              ///< where it stands
-        float   m_yaw;              ///< where it looks
-        int     m_look;             ///< which figure (-1: the terminal, -2: a maintenance spider, LOTSE)
-        Person  m_figure;           ///< drawn as a skinned figure when its m_body >= 0
-        LouseLegs m_legs;           ///< the spider's feet
-        bool    m_hidden = false;   ///< not there yet (see Level::m_npcAfter)
-        bool    m_seated = false;   ///< on a stool at a table (does not turn to the hero)
+        int       m_def;              ///< its line in the level
+        Vector3   m_pos;              ///< where it stands
+        float     m_yaw;              ///< where it looks
+        int       m_look;             ///< which figure (-1: the terminal, -2: a maintenance spider, LOTSE)
+        Person    m_figure;           ///< drawn as a skinned figure when its m_body >= 0
+        LouseLegs m_legs;             ///< the spider's feet
+        bool      m_hidden = false;   ///< not there yet (see Level::m_npcAfter)
+        bool      m_seated = false;   ///< on a stool at a table (does not turn to the hero)
     };
     std::vector<NpcState> m_npcs;
     LouseModel            m_spiderBot;   ///< LOTSE's maintenance spider (yellow enamel, magnetic feet)
@@ -1852,13 +1867,13 @@ private:
     void updateTale( float dt );
     void gradeFor( Gfx &gfx ) const;
     void drawTaleHud( int w, int h, float s );
-    std::set<size_t>           m_counted;                    ///< people LOTSE has counted
-    bool                       m_tale = false;               ///< this level is a companion's tale
+    std::set<size_t>           m_counted;                     ///< people LOTSE has counted
+    bool                       m_tale = false;                ///< this level is a companion's tale
     HeroE                      m_realHero = HeroE::KASIMIR;   ///< who is really played (outside the tale)
-    Progress                   m_realProgress;               ///< what they carry, waiting
-    int                        m_taleXp = 0;                 ///< experience gained in the tale
-    float                      m_rainT = 0.0f;               ///< rain drops owed
-    std::map<std::string, int> m_companionSeat;              ///< a companion's stool (m_level.m_seats)
+    Progress                   m_realProgress;                ///< what they carry, waiting
+    int                        m_taleXp = 0;                  ///< experience gained in the tale
+    float                      m_rainT = 0.0f;                ///< rain drops owed
+    std::map<std::string, int> m_companionSeat;               ///< a companion's stool (m_level.m_seats)
     Mesh                       m_lotseBody = {}, m_lotseEye = {}, m_lotseBlades = {};
     const TalkNode            *m_talk = nullptr;   ///< the conversation's step on screen
     int                        m_talkNpc = -1, m_choice = 0;
@@ -1991,15 +2006,15 @@ private:
     float             m_swapCool = 0.0f;    ///< seconds before the autopilot looks for another weapon again
     Vector3           m_stuckAt = { 0, 0, 0 };   ///< where the autopilot last had to free itself
     int               m_stuckCount = 0;          ///< how often in a row at that place
-    std::map<int, float> m_stuckCells;              ///< cells stuck at three times: no way through until then
-    int               m_jumpFrom = -1;           ///< the cell the autopilot last jumped from
-    float             m_jumpTime = -100.0f;      ///< and when
-    std::set<int>     m_noJump;                  ///< cells it jumped from and fell: no jumps from there
-    double            m_stallMark = 0.0;         ///< what progress looked like then
-    int               m_stalls = 0;              ///< how often the hero was put on
-    int               m_meleeFoe = -1;           ///< the foe Hedda's autopilot goes for
-    float             m_meleeHp = 0.0f;          ///< its health when she last hurt it
-    float             m_meleeSince = 0.0f;       ///< since when no blow of hers has landed on it
+    std::map<int, float> m_stuckCells;           ///< cells stuck at three times: no way through until then
+    int                  m_jumpFrom = -1;        ///< the cell the autopilot last jumped from
+    float                m_jumpTime = -100.0f;   ///< and when
+    std::set<int>        m_noJump;               ///< cells it jumped from and fell: no jumps from there
+    double               m_stallMark = 0.0;      ///< what progress looked like then
+    int                  m_stalls = 0;           ///< how often the hero was put on
+    int                  m_meleeFoe = -1;        ///< the foe Hedda's autopilot goes for
+    float                m_meleeHp = 0.0f;       ///< its health when she last hurt it
+    float                m_meleeSince = 0.0f;    ///< since when no blow of hers has landed on it
     std::map<int, float> m_meleeSkip;            ///< foes she cannot get at, left to the bolts until then
     unsigned             m_seed = 4242;
 };

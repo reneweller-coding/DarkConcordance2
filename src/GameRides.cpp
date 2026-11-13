@@ -31,12 +31,12 @@ using namespace play;
 namespace
 {
 
-constexpr float RideHalf = 1.4f;      ///< half a raft's or sled's deck
-constexpr float CraneTop = 8.5f;      ///< the gantry's beam
-constexpr float LoadHang = 4.6f;      ///< the container's bottom while it hangs
-constexpr float LoadHalf = 0.65f;     ///< half the container's height
-constexpr float CraneReach = 1.9f;    ///< what the dropped container hits
-constexpr int   CraneNames = 8;       ///< crane.name.1 .. 8
+constexpr float RideHalf = 1.4f;     ///< half a raft's or sled's deck
+constexpr float CraneTop = 8.5f;     ///< the gantry's beam
+constexpr float LoadHang = 4.6f;     ///< the container's bottom while it hangs
+constexpr float LoadHalf = 0.65f;    ///< half the container's height
+constexpr float CraneReach = 1.9f;   ///< what the dropped container hits
+constexpr int   CraneNames = 8;      ///< crane.name.1 .. 8
 
 /** @brief A sphere for the lathe (radius r about y = 0). */
 std::vector<Vector2> ball( float r )
@@ -82,7 +82,10 @@ void Game::loadRides()
     int  rows = m_level.rows(), cols = m_level.cols();
     auto isVoid = [&]( int r, int c ) { return m_level.cell( r, c ).m_kind == CellE::VOID; };
     auto land = [&]( int r, int c )
-    { return m_level.walkable( r, c ) && m_level.cell( r, c ).m_kind == CellE::FLOOR && !m_blocked.count( r * cols + c ); };
+    {
+        return m_level.walkable( r, c ) && m_level.cell( r, c ).m_kind == CellE::FLOOR &&
+               !m_blocked.count( r * cols + c );
+    };
 
     // Gaps between two landings straight across the void, open on both sides for a deck 2.8 m wide.
     struct Gap
@@ -147,11 +150,12 @@ void Game::loadRides()
     for ( const Gap &g : gaps )
     {
         if ( (int)m_rides.size() >= want || g.gain < 12 ) break;
-        Vector3 a = m_level.centre( g.r, g.c ), b = m_level.centre( g.r + g.dr * ( g.n + 1 ), g.c + g.dc * ( g.n + 1 ) );
+        Vector3 a = m_level.centre( g.r, g.c ),
+                b = m_level.centre( g.r + g.dr * ( g.n + 1 ), g.c + g.dc * ( g.n + 1 ) );
         bool    near = false;
         for ( const Ride &o : m_rides )
-            near = near || flat( a, o.m_landA ) < 20.0f || flat( a, o.m_landB ) < 20.0f || flat( b, o.m_landA ) < 20.0f ||
-                   flat( b, o.m_landB ) < 20.0f;
+            near = near || flat( a, o.m_landA ) < 20.0f || flat( a, o.m_landB ) < 20.0f ||
+                   flat( b, o.m_landA ) < 20.0f || flat( b, o.m_landB ) < 20.0f;
         if ( near ) continue;
         Vector3 dir = { (float)g.dc, 0.0f, (float)g.dr };
         Ride    ride;
@@ -181,10 +185,12 @@ void Game::loadRides()
         {
             // A miners' sled: a low ceramic hull, runners, a rail round it and the heat shield glowing under it.
             deck.box( place( { 0.0f, -0.22f, 0.0f } ), { RideHalf - 0.05f, 0.22f, RideHalf - 0.05f } );
-            for ( float x : { -0.9f, 0.9f } ) deck.box( place( { x, -0.5f, 0.0f } ), { 0.14f, 0.08f, RideHalf + 0.15f } );
+            for ( float x : { -0.9f, 0.9f } )
+                deck.box( place( { x, -0.5f, 0.0f } ), { 0.14f, 0.08f, RideHalf + 0.15f } );
             for ( float x : { -1.0f, 1.0f } )
                 for ( float z : { -1.0f, 1.0f } )
-                    deck.cylinder( place( { x * ( RideHalf - 0.15f ), 0.0f, z * ( RideHalf - 0.15f ) } ), 0.04f, 1.0f, 6 );
+                    deck.cylinder( place( { x * ( RideHalf - 0.15f ), 0.0f, z * ( RideHalf - 0.15f ) } ), 0.04f, 1.0f,
+                                   6 );
             for ( float x : { -1.0f, 1.0f } )
                 deck.box( place( { x * ( RideHalf - 0.15f ), 1.0f, 0.0f } ), { 0.04f, 0.04f, RideHalf - 0.15f } );
             deck.box( place( { 0.0f, 0.55f, RideHalf - 0.3f } ), { 0.3f, 0.55f, 0.12f } );   // the lever's post
@@ -195,14 +201,18 @@ void Game::loadRides()
         {
             // A Treibender: a leathery skin stretched over its gas bladders, threads hanging into the haze.
             deck.lathe( place( { 0.0f, 0.0f, 0.0f } ),
-                        { { 0.0f, -0.3f }, { 1.2f, -0.3f }, { 1.55f, -0.15f }, { 1.62f, -0.05f }, { 1.45f, 0.0f },
+                        { { 0.0f, -0.3f },
+                          { 1.2f, -0.3f },
+                          { 1.55f, -0.15f },
+                          { 1.62f, -0.05f },
+                          { 1.45f, 0.0f },
                           { 0.0f, 0.0f } },
                         20 );
             // The bladders bulge out round the rim (seen from above they glow round its edge).
-            const Vector4 bladders[] = { { 1.25f, -0.45f, 0.9f, 0.62f },  { -1.2f, -0.5f, 1.0f, 0.55f },
-                                         { 1.1f, -0.5f, -1.15f, 0.58f },  { -1.25f, -0.4f, -0.95f, 0.66f },
-                                         { 0.0f, -0.55f, 1.55f, 0.5f },   { 0.0f, -0.5f, -1.6f, 0.52f },
-                                         { 1.6f, -0.55f, 0.0f, 0.5f },    { -1.6f, -0.5f, 0.05f, 0.48f },
+            const Vector4 bladders[] = { { 1.25f, -0.45f, 0.9f, 0.62f }, { -1.2f, -0.5f, 1.0f, 0.55f },
+                                         { 1.1f, -0.5f, -1.15f, 0.58f }, { -1.25f, -0.4f, -0.95f, 0.66f },
+                                         { 0.0f, -0.55f, 1.55f, 0.5f },  { 0.0f, -0.5f, -1.6f, 0.52f },
+                                         { 1.6f, -0.55f, 0.0f, 0.5f },   { -1.6f, -0.5f, 0.05f, 0.48f },
                                          { 0.0f, -1.3f, 0.0f, 0.9f } };
             for ( const Vector4 &b : bladders )
             {
@@ -256,11 +266,12 @@ void Game::updateRides( float dt )
     {
         Vector3 was = r.m_pos;
         // Aboard: on its deck and not on the landing beside it.
-        bool aboard = !m_dead && m_ground && fabsf( m_pos.x - was.x ) < r.m_half.x &&
-                      fabsf( m_pos.z - was.z ) < r.m_half.z && fabsf( m_pos.y - was.y ) < 0.5f &&
-                      m_level.floorAt( m_pos.x, m_pos.z ) < -100.0f;
+        bool        aboard = !m_dead && m_ground && fabsf( m_pos.x - was.x ) < r.m_half.x &&
+                             fabsf( m_pos.z - was.z ) < r.m_half.z && fabsf( m_pos.y - was.y ) < 0.5f &&
+                             m_level.floorAt( m_pos.x, m_pos.z ) < -100.0f;
         const char *near = r.m_sled ? "slednear" : "raftnear";
-        if ( !m_fired.count( near ) && fminf( flat( m_pos, r.m_landA ), flat( m_pos, r.m_landB ) ) < 10.0f ) fire( near );
+        if ( !m_fired.count( near ) && fminf( flat( m_pos, r.m_landA ), flat( m_pos, r.m_landB ) ) < 10.0f )
+            fire( near );
         if ( r.m_dir == 0 )
         {
             r.m_wait += dt;
@@ -286,13 +297,14 @@ void Game::updateRides( float dt )
             r.m_t = Clamp( r.m_t + r.m_dir * ( r.m_sled ? 4.0f : 2.0f ) * dt / len, 0.0f, 1.0f );
             if ( r.m_t <= 0.0f || r.m_t >= 1.0f ) r.m_dir = 0, r.m_wait = 0.0f;
             if ( r.m_sled && rnd() < dt * 30.0f )
-                m_particles.push_back( { Vector3Add( r.m_pos, { ( rnd() - 0.5f ) * 2.6f, -0.5f, ( rnd() - 0.5f ) * 2.6f } ),
-                                         { ( rnd() - 0.5f ) * 1.5f, 1.5f + rnd() * 2.0f, ( rnd() - 0.5f ) * 1.5f },
-                                         0.8f,
-                                         0.8f,
-                                         0.04f,
-                                         { 255, 140, 40, 255 },
-                                         3 } );
+                m_particles.push_back(
+                    { Vector3Add( r.m_pos, { ( rnd() - 0.5f ) * 2.6f, -0.5f, ( rnd() - 0.5f ) * 2.6f } ),
+                      { ( rnd() - 0.5f ) * 1.5f, 1.5f + rnd() * 2.0f, ( rnd() - 0.5f ) * 1.5f },
+                      0.8f,
+                      0.8f,
+                      0.04f,
+                      { 255, 140, 40, 255 },
+                      3 } );
         }
         float s = r.m_t * r.m_t * ( 3.0f - 2.0f * r.m_t );   // softly off and softly in
         r.m_pos = Vector3Lerp( r.m_a, r.m_b, s );
@@ -309,8 +321,8 @@ void Game::updateRides( float dt )
     bool lotse = m_heroKind == HeroE::LOTSE;
     for ( Crane &k : m_cranes )
     {
-        bool inYard = !m_dead && m_pos.x > k.m_min.x - 1.0f && m_pos.x < k.m_max.x + 1.0f && m_pos.z > k.m_min.z - 1.0f &&
-                      m_pos.z < k.m_max.z + 1.0f;
+        bool inYard = !m_dead && m_pos.x > k.m_min.x - 1.0f && m_pos.x < k.m_max.x + 1.0f &&
+                      m_pos.z > k.m_min.z - 1.0f && m_pos.z < k.m_max.z + 1.0f;
         if ( inYard && !k.m_met )
         {
             // The first look up: a hijacked crane, for Hedda an old acquaintance, for LOTSE a machine of its own port.
@@ -335,10 +347,12 @@ void Game::updateRides( float dt )
                 for ( const Foe &f : m_foes )
                 {
                     if ( !f.m_alive || f.m_hidden || !f.m_awake ) continue;
-                    if ( f.m_pos.x < k.m_min.x || f.m_pos.x > k.m_max.x || f.m_pos.z < k.m_min.z || f.m_pos.z > k.m_max.z )
+                    if ( f.m_pos.x < k.m_min.x || f.m_pos.x > k.m_max.x || f.m_pos.z < k.m_min.z ||
+                         f.m_pos.z > k.m_max.z )
                         continue;
                     float d = flat( f.m_pos, m_pos );
-                    if ( d < best && flat( f.m_pos, m_pos ) > CraneReach + 0.6f ) best = d, has = true, target = f.m_pos;
+                    if ( d < best && flat( f.m_pos, m_pos ) > CraneReach + 0.6f )
+                        best = d, has = true, target = f.m_pos;
                 }
             }
         }
@@ -349,7 +363,7 @@ void Game::updateRides( float dt )
         {
             // Running on its rails (the gantry) and across (the trolley) until the load hangs over its target.
             Vector3 aim = has ? target : Vector3Scale( Vector3Add( k.m_min, k.m_max ), 0.5f );
-            float   vx = k.m_alongX ? 2.2f : 2.8f, vz = k.m_alongX ? 2.8f : 2.2f;   // the gantry slower than the trolley
+            float vx = k.m_alongX ? 2.2f : 2.8f, vz = k.m_alongX ? 2.8f : 2.2f;   // the gantry slower than the trolley
             k.m_hook.x += Clamp( aim.x - k.m_hook.x, -vx * dt, vx * dt );
             k.m_hook.z += Clamp( aim.z - k.m_hook.z, -vz * dt, vz * dt );
             k.m_hook.x = Clamp( k.m_hook.x, k.m_min.x + 1.0f, k.m_max.x - 1.0f );
@@ -407,12 +421,13 @@ void Game::craneDrop( const Crane &k )
                                  1.2f,
                                  0.5f,
                                  { 150, 135, 115, 160 },
-                                 1 } );
+                                 5 } );
     }
     if ( !cranesOurs() && flat( at, m_pos ) < CraneReach && m_pos.y < at.y + 2.6f )
     {
         Vector3 push = { m_pos.x - at.x, 0.0f, m_pos.z - at.z };
-        push = Vector3Length( push ) > 0.1f ? Vector3Scale( Vector3Normalize( push ), 6.0f ) : Vector3{ 6.0f, 0.0f, 0.0f };
+        push =
+            Vector3Length( push ) > 0.1f ? Vector3Scale( Vector3Normalize( push ), 6.0f ) : Vector3{ 6.0f, 0.0f, 0.0f };
         m_hurtBy = "crane";
         hurtHero( hpMax() * 0.3f, push, Vector3Add( at, { 0.0f, 5.0f, 0.0f } ) );
     }
@@ -432,11 +447,10 @@ void Game::poseRides( std::vector<Drawable> &out )
 {
     for ( const Ride &r : m_rides )
     {
-        Matrix turn = MatrixMultiply(
-            r.m_alongX ? MatrixRotateY( PI * 0.5f ) : MatrixIdentity(),
-            r.m_sled ? MatrixIdentity()
-                     : MatrixRotateXYZ( { 0.04f * sinf( m_time * 0.9f + r.m_phase ), 0.0f,
-                                          0.04f * cosf( m_time * 0.7f + r.m_phase ) } ) );
+        Matrix   turn = MatrixMultiply( r.m_alongX ? MatrixRotateY( PI * 0.5f ) : MatrixIdentity(),
+                                        r.m_sled ? MatrixIdentity()
+                                                 : MatrixRotateXYZ( { 0.04f * sinf( m_time * 0.9f + r.m_phase ), 0.0f,
+                                                                      0.04f * cosf( m_time * 0.7f + r.m_phase ) } ) );
         Drawable d;
         d.m_mesh = m_rideMesh;
         d.m_surface = r.m_sled ? S_DARK : S_DRIFTER;
@@ -458,10 +472,12 @@ void Game::poseRides( std::vector<Drawable> &out )
             Drawable d;
             d.m_mesh = m_cutMesh;
             d.m_surface = surface;
-            d.m_transform = MatrixMultiply( MatrixScale( size.x, size.y, size.z ), MatrixTranslate( at.x, at.y, at.z ) );
+            d.m_transform =
+                MatrixMultiply( MatrixScale( size.x, size.y, size.z ), MatrixTranslate( at.x, at.y, at.z ) );
             out.push_back( d );
         };
-        float lo = k.m_alongX ? k.m_min.z - 0.4f : k.m_min.x - 0.4f, hi = k.m_alongX ? k.m_max.z + 0.4f : k.m_max.x + 0.4f;
+        float lo = k.m_alongX ? k.m_min.z - 0.4f : k.m_min.x - 0.4f,
+              hi = k.m_alongX ? k.m_max.z + 0.4f : k.m_max.x + 0.4f;
         float span = hi - lo, mid = ( lo + hi ) * 0.5f, top = k.m_floor + CraneTop;
         float g = k.m_alongX ? k.m_hook.x : k.m_hook.z;
         auto  at = [&]( float along, float y, float across )

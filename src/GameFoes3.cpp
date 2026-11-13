@@ -452,7 +452,7 @@ bool Game::updateFoes3( Foe &f, float dt, Vector3 dir, float dist, Vector3 path,
                                              0.6f,
                                              0.3f,
                                              { 200, 180, 150, 30 },
-                                             1 } );
+                                             5 } );
                 }
                 m_audio.play( SfxE::SLAM, f.m_pos, m_camTarget, 0.9f );
                 m_shake = fmaxf( m_shake, 0.25f );

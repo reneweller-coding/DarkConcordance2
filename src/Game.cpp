@@ -120,6 +120,167 @@ void Game::themeSurfaces( LevelSurfaces &ls )
     for ( const Own &o : own ) set( o.m_theme, o.m_wall, o.m_floor );
     for ( const auto &wt : m_level.m_wallTex ) set( wt.first, wt.second.c_str(), nullptr );
     for ( const auto &ft : m_level.m_floorTex ) set( ft.first, nullptr, ft.second.c_str() );
+    // Part 2's palest own floors darker (the look at every place, 13.11.2026: Brise's bleached decks, 0.42 linear, and
+    // the Prüfstelle's white clinic tiles, 0.80, read washed out in the sun and under the lamps; the raft's reeds less).
+    static const std::pair<const char *, unsigned char> pale[] = { { "airdeck", 80 },
+                                                                   { "tiles", 100 },
+                                                                   { "raftweave", 200 } };
+    for ( const auto &pl : pale )
+    {
+        auto known = m_ownSurfaces.find( pl.first );
+        if ( known != m_ownSurfaces.end() ) m_surfaces[known->second].m_tint = { pl.second, pl.second, pl.second, 255 };
+    }
+    // The floors per kind of room (Level::planRooms): a hall's, a corridor's and a side room's (nullptr: the place's
+    // own, or the common one), the band along a hall's walls and the plates in its doorways and where floors change.
+    // Part 1's table by the kind of place (works, plated, streets, clean, cold); part 2's by its floors below.
+    struct Kinds
+    {
+        const char *m_theme, *m_hall, *m_corridor, *m_side, *m_border, *m_sill;
+    };
+    static const Kinds kinds[] = {
+        { "service", "concretebay", "treadplate", "rubbermat", "kerbsteel", "metal" },
+        { "exchanger", "concretebay", "treadplate", "catwalk", "kerbsteel", "metal" },
+        { "shaft", "concretebay", "treadplate", "catwalk", "kerbsteel", "metal" },
+        { "works", "concretebay", "treadplate", "rubbermat", "kerbsteel", "metal" },
+        { "cargo", "concretebay", "treadplate", "rubbermat", "kerbsteel", "metal" },
+        { "gangway", nullptr, "treadplate", "rubbermat", "kerbsteel", "metal" },
+        { "hold", "concretebay", "treadplate", "rubbermat", "kerbsteel", "metal" },
+        { "bridge", nullptr, "composite", "carpet", "darkstone", "metal" },
+        { "street", "pavers", nullptr, "terrazzo", "kerbstone", "kerbstone" },
+        { "bar", "woodboards", "woodboards", "terrazzo", nullptr, "metal" },
+        { "vault", nullptr, "composite", "carpet", "darkstone", "metal" },
+        { "pods", nullptr, "composite", "carpet", "darkstone", "metal" },
+        { "clinic", nullptr, "composite", "carpet", "darkstone", "metal" },
+        { "server", nullptr, "composite", "carpet", "darkstone", "metal" },
+        { "hall", nullptr, "composite", "carpet", "darkstone", "metal" },
+        { "coldstore", "frostplate", "treadplate", "catwalk", "kerbsteel", "metal" },
+        { "cryo", nullptr, "composite", "frostplate", "kerbsteel", "metal" },
+        { "furnace", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal" },
+        { "station", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal" },
+        { "prison", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal" },
+        { "deck", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal" },
+        { "yard", "concretebay", "heavyplate", "catwalk", "kerbsteel", "metal" },
+        { "container", nullptr, "heavyplate", "catwalk", nullptr, "metal" },
+        { "hull", "hulldeck", "heavyplate", "catwalk", nullptr, "metal" },   // (its white plates grimed, phase F4)
+        { "alien", nullptr, "alienslab", "alienslab", nullptr, nullptr },
+    };
+    // Their patterns' scale (texture repeats per metre; the places' own floors 0.3): a tread plate's diamonds, a
+    // grating's bars, boards and carpet tiles finer.
+    static const std::pair<const char *, float> scales[] = {
+        { "treadplate", 0.45f },   { "catwalk", 0.5f },    { "rubbermat", 0.4f },  { "woodboards", 0.4f },
+        { "carpet", 0.4f },        { "kerbsteel", 0.5f },  { "metal", 0.6f },      { "composite", 0.35f },
+        { "foundryplate", 0.25f }, { "hansestud", 0.45f }, { "hanselino", 0.35f }, { "hansekerb", 0.5f }
+    };
+    // ... and the pale ones darker (their pictures' white concrete, terrazzo and panels shone like snow under the lamps;
+    // the tint multiplies the linear colour: a hall's floor some two to three times as light as the dark plates it
+    // replaces, the concrete's mean 0.26 down to 0.06: at 0.10 it still lit the Mill's and the Cooling Guts' halls up
+    // like snow). Phase F2: the plates are metal (their light is mostly the mirrored kind, their diffuse a fifth of
+    // their colour), the concrete, the pavers and the terrazzo are not: at 0.06 the concrete still took three times
+    // the plates' light and stayed pale grey in the Cooling Guts, at Seren and on the Wanderer; now 0.033. Phase F3: the
+    // concrete grimed (tools/make_grime.py: oil, burns, worn lanes, bold bay lines; its mean 0.15), at 46 a mean of
+    // 0.027 with its yellow lines twice as light; the Mill's sooted plating as the common floor's plates. Part 2: the
+    // Hanse's cabin linoleum (0.23) and the kontor's glazed tiles (0.44) to 0.09 and 0.15, a little lighter than part
+    // 1's, as part 2's places are; its setts as they are (0.16, the herringbone brick 0.24).
+    static const std::pair<const char *, unsigned char> shades[] = { { "concretebay", 46 },   { "treadplate", 140 },
+                                                                     { "foundryplate", 200 }, { "pavers", 90 },
+                                                                     { "terrazzo", 64 },      { "composite", 105 },
+                                                                     { "carpet", 180 },       { "frostplate", 80 },
+                                                                     { "hanselino", 100 },    { "kontortile", 90 } };
+    auto                                                own2 = [&]( const char *name ) -> int
+    {
+        int f = name ? surface( name ) : -1;
+        for ( const auto &sc : scales )
+            if ( f >= 0 && name && std::string( sc.first ) == name ) m_surfaces[f].m_uvScale = sc.second;
+        for ( const auto &sh : shades )
+            if ( f >= 0 && name && std::string( sh.first ) == name )
+                m_surfaces[f].m_tint = { sh.second, sh.second, sh.second, 255 };
+        // Part 2: the Hanse's squares warm and darker (their pale grey setts turned Sund's warm brick into a washed-out
+        // grey; a mean of 0.16 to some 0.09, the grey setts brownish, the red ones deeper).
+        if ( f >= 0 && name && std::string( name ) == "portsetts" ) m_surfaces[f].m_tint = { 190, 140, 120, 255 };
+        return f + 1;
+    };
+    // Part 2: by the floor a place lays (the level's `floortex` or its theme's own), the Hanse's and its worlds' floors
+    // per kind of room and the motif in their halls' middles (Level::motifs; "" its kind of place's, LevelFloors.cpp).
+    struct ByFloor
+    {
+        const char *m_floor, *m_hall, *m_corridor, *m_side, *m_border, *m_sill, *m_motif;
+    };
+    static const ByFloor byFloor[] = {
+        // The Hanse's decks (the Lotsenturm, the clamp, its ships and harbours): the blue-grey plates in the halls,
+        // studded plates in the corridors, ochre linoleum in the cabins, a band of bronze plates with brass rivets.
+        { "hansefloor", nullptr, "hansestud", "hanselino", "hansekerb", "metal", "hanse" },
+        // Its streets and merchant houses: the warm herringbone brick on the squares and in the alleys (setts laid in
+        // fans made Sund's square a busy grey: a place may choose them, `hallfloor street portsetts`, the dockers' hall
+        // and the Schütting do), glazed tiles in the shops and offices, granite along the walls and in the doorways.
+        { "harbourstone", nullptr, nullptr, "kontortile", "kerbstone", "kerbstone", "port" },
+        // The dockers' hall and the Schütting: oak planks in the halls, brick between them, tiles in the offices.
+        { "dockplank", nullptr, "harbourstone", "kontortile", "kerbstone", "kerbstone", "guild" },
+        // The Hansetag's hall of marble: the Hanse's star in its middle.
+        { "marble", nullptr, "composite", "carpet", "darkstone", "metal", "port" },
+        // Hallig: the stilt sheds' wet sand with plank walks, the sluices' tarred planks, dyke stone along the walls.
+        { "wetsand", nullptr, "tarplank", "tarplank", "dykestone", "metal", "tidal" },
+        { "tarplank", nullptr, nullptr, nullptr, "dykestone", "metal", "tidal" },
+        // Brandt's company, the Prüfstelle, the Gift's clinic: their polished floors in the halls, the clean ones'.
+        { "companyfloor", nullptr, "composite", "carpet", "darkstone", "metal", "company" },
+        { "inspectionfloor", nullptr, "composite", "carpet", "darkstone", "metal", "clean" },
+        { "pearlfloor", nullptr, "composite", "carpet", "darkstone", "metal", "clean" },
+        // The archive's frosted gratings; the works' and the mines' plates (the Depths, Tamar, Lohe, the breakers).
+        { "archivefloor", nullptr, "frostplate", "catwalk", "kerbsteel", "metal", "cold" },
+        { "keelrust", nullptr, "treadplate", "rubbermat", "kerbsteel", "metal", "works" },
+        { "minedeck", nullptr, "treadplate", "rubbermat", "kerbsteel", "metal", "works" },
+        { "minerplate", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal", "plated" },
+        { "lavacrust", nullptr, "heavyplate", "catwalk", "kerbsteel", "metal", "plated" },
+        { "scrapplate", nullptr, "heavyplate", "catwalk", nullptr, "metal", "plated" },
+    };
+    for ( int t = 0; t < (int)ThemeE::COUNT; ++t )
+    {
+        if ( !used[t] ) continue;
+        // The floor this place lays: the level's choice, else its theme's own.
+        std::string floor;
+        for ( const Own &o : own )
+            if ( o.m_floor && themeNamed( o.m_theme ) == (ThemeE)t ) floor = o.m_floor;
+        bool chosen = false;
+        for ( const auto &ft : m_level.m_floorTex )
+            if ( themeNamed( ft.first ) == (ThemeE)t ) floor = ft.second, chosen = true;
+        const ByFloor *mine = nullptr;
+        for ( const ByFloor &b : byFloor )
+            if ( floor == b.m_floor ) mine = &b;
+        if ( mine )
+        {
+            const char *names[3] = { mine->m_hall, mine->m_corridor, mine->m_side };
+            // (The Hanse's holds and hulls keep rubber matting in their side rooms: the cabins' linoleum lay in the
+            // Speicherstadt's cargo bays.)
+            if ( floor == "hansefloor" && ( t == (int)ThemeE::CARGO || t == (int)ThemeE::HULL ) )
+                names[2] = "rubbermat";
+            for ( int i = 0; i < 3; ++i ) ls.m_kindFloor[t][i] = own2( names[i] );
+            ls.m_border[t] = own2( mine->m_border );
+            ls.m_sill[t] = own2( mine->m_sill );
+            ls.m_motif[t] = mine->m_motif;
+            continue;
+        }
+        // Else part 1's by the kind of place; not where a level chose the floor itself (a world's own ground).
+        for ( const Kinds &k : kinds )
+            if ( !chosen && themeNamed( k.m_theme ) == (ThemeE)t )
+            {
+                const char *names[3] = { k.m_hall, k.m_corridor, k.m_side };
+                for ( int i = 0; i < 3; ++i ) ls.m_kindFloor[t][i] = own2( names[i] );
+                ls.m_bays[t] = names[0] && std::string( names[0] ) == "concretebay";   // its halls' lines by the room
+                ls.m_border[t] = own2( k.m_border );
+                ls.m_sill[t] = own2( k.m_sill );
+            }
+    }
+    // (Part 2: a bridge without a floor of its own lays the dark common plates in its halls: no motif there; the clean
+    // places' pale stone inlay and the plated places' landing mark both read as a pale disc on the founders' bridge.)
+    if ( used[(int)ThemeE::BRIDGE] && !ls.m_themeFloor[(int)ThemeE::BRIDGE] && ls.m_motif[(int)ThemeE::BRIDGE].empty() )
+        ls.m_motif[(int)ThemeE::BRIDGE] = "-";   // none: even the plated marks' wide disc read pale on them
+    // A place's own halls (`hallfloor <theme> <texture>`, part 1's phase F3: the Mill's works keep a rusty, sooted
+    // plating).
+    for ( const auto &ht : m_level.m_hallTex )
+    {
+        int t = (int)themeNamed( ht.first );
+        if ( t >= 0 && t < (int)ThemeE::COUNT && used[t] )
+            ls.m_kindFloor[t][0] = own2( ht.second.c_str() ), ls.m_bays[t] = ht.second == "concretebay";
+    }
     // A level with gardens (LevelGarden.cpp, its `garden` line, else a park with its hedges): leaves to tint, bark
     // (finer than a wall's texture; Brandt's trees in its violet bark), gravel.
     GardenE garden = m_level.gardenStyle();
@@ -131,6 +292,8 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         ls.m_gravel = surface( "dust" );
         ls.m_boulder = surface( "boulder" );
         if ( ls.m_bark >= 0 ) m_surfaces[ls.m_bark].m_uvScale = copper ? 0.8f : 1.1f;
+        // The stones' grain finer and deeper (at 0.3 a boulder showed a third of the picture's layers: smooth blobs).
+        if ( ls.m_boulder >= 0 ) m_surfaces[ls.m_boulder].m_uvScale = 0.75f, m_surfaces[ls.m_boulder].m_params.z = 1.9f;
         // Cut-outs (their picture's alpha): leaf clusters and tufts of grass on cards.
         for ( int *cut : { &ls.m_cards, &ls.m_blades, &ls.m_needles } )
         {
@@ -139,6 +302,49 @@ void Game::themeSurfaces( LevelSurfaces &ls )
             m_surfaces[*cut].m_uvScale = 1.0f;
             m_surfaces[*cut].m_params = { 1.0f, 0.0f, 0.0f, 6.0f };
             m_surfaces[*cut].m_variation = 0.3f;
+            // In the wind: the grass's tops, the leaf cards, the fir branches (Gfx.h, Surface::m_sway).
+            m_surfaces[*cut].m_sway = cut == &ls.m_cards ? 2.0f : cut == &ls.m_blades ? 1.0f : 3.0f;
+        }
+        // The crowns' and bushes' dark cores lit as softly as their leaves (they stay still: they cast the shadows),
+        // their maps' bumps flatter: a crown reads as leaves round a shaded inside, not as a noisy lump.
+        if ( ls.m_foliage >= 0 ) m_surfaces[ls.m_foliage].m_sway = 4.0f, m_surfaces[ls.m_foliage].m_params.z = 0.6f;
+    }
+    // Dry tufts of grass on the dust out in the open, where there is air (Level.cpp lays them); not where a level lays
+    // another ground there (part 2: Tamar's and Malin's crystal crust).
+    else if ( used[(int)ThemeE::DUSK] && !m_level.m_vacuum && m_level.m_outdoorThemes.count( (int)ThemeE::DUSK ) &&
+              std::none_of( m_level.m_floorTex.begin(), m_level.m_floorTex.end(),
+                            []( const auto &ft ) { return ft.first == "dusk"; } ) )
+    {
+        ls.m_dryTufts = true;
+        ls.m_blades = surface( "blades" );
+        if ( ls.m_blades >= 0 )
+        {
+            m_surfaces[ls.m_blades].m_uvScale = 1.0f;
+            m_surfaces[ls.m_blades].m_params = { 1.0f, 0.0f, 0.0f, 6.0f };
+            m_surfaces[ls.m_blades].m_variation = 0.3f;
+            m_surfaces[ls.m_blades].m_sway = 1.0f;
+            // Dry: the blades' picture without its green, lighter (the tufts' own colour makes it straw: paler than the
+            // dust, as dry grass is; darker, the tufts read as stains from above), made once.
+            static Texture2D straw = {};
+            if ( straw.id == 0 )
+            {
+                Image img = LoadImage( ( dir + "blades_albedo.png" ).c_str() );
+                if ( img.data )
+                {
+                    ImageFormat( &img, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 );
+                    Color *px = (Color *)img.data;
+                    for ( int i = 0; i < img.width * img.height; ++i )
+                    {
+                        float l = std::min( ( 0.3f * px[i].r + 0.59f * px[i].g + 0.11f * px[i].b ) * 1.8f, 255.0f );
+                        px[i].r = px[i].g = px[i].b = (unsigned char)l;
+                    }
+                    straw = LoadTextureFromImage( img );
+                    GenTextureMipmaps( &straw );
+                    SetTextureFilter( straw, TEXTURE_FILTER_TRILINEAR );
+                    UnloadImage( img );
+                }
+            }
+            if ( straw.id ) m_surfaces[ls.m_blades].m_material.maps[MATERIAL_MAP_ALBEDO].texture = straw;
         }
     }
     // Each wall's and floor's variants (tools/make_dress.py): the plain one's look with other maps.
@@ -162,6 +368,72 @@ void Game::themeSurfaces( LevelSurfaces &ls )
     variants( S_HULL, "wall" );
     std::map<std::string, int> owned = m_ownSurfaces;
     for ( const auto &o : owned ) variants( o.second, o.first );
+    // Out in the open the ground and the rock are laid as one surface with two of its variants blended in by the
+    // shader (Gfx's splat): no patches with hard edges, no tiles repeating.
+    m_splatOf.clear();
+    for ( const auto &[base, list] : ls.m_variants )
+    {
+        if ( list.size() < 2 ) continue;
+        Surface surf = m_surfaces[base];
+        for ( int k = 0; k < 2; ++k )
+        {
+            const Material &v = m_surfaces[list[k]].m_material;
+            surf.m_layers[k * 3 + 0] = v.maps[MATERIAL_MAP_ALBEDO].texture;
+            surf.m_layers[k * 3 + 1] = v.maps[MATERIAL_MAP_METALNESS].texture;
+            surf.m_layers[k * 3 + 2] = v.maps[MATERIAL_MAP_NORMAL].texture;
+        }
+        m_surfaces.push_back( surf );
+        ls.m_splat[base] = m_splatOf[base] = (int)m_surfaces.size() - 1;
+    }
+    // Elsewhere a wall's or a floor's variants lie as a patchwork, but in the same draw as the plain one (Gfx's
+    // patchwork: each triangle names its material; Level::patchPick): one draw a tile instead of three.
+    for ( const auto &[base, list] : ls.m_variants )
+    {
+        if ( list.size() != 2 ) continue;
+        Surface surf = m_surfaces[base];
+        for ( int k = 0; k < 2; ++k )
+        {
+            const Material &v = m_surfaces[list[k]].m_material;
+            surf.m_layers[k * 3 + 0] = v.maps[MATERIAL_MAP_ALBEDO].texture;
+            surf.m_layers[k * 3 + 1] = v.maps[MATERIAL_MAP_METALNESS].texture;
+            surf.m_layers[k * 3 + 2] = v.maps[MATERIAL_MAP_NORMAL].texture;
+        }
+        surf.m_layerMode = 2.0f;
+        m_surfaces.push_back( surf );
+        ls.m_patch[base] = (int)m_surfaces.size() - 1;
+    }
+    // Out in the open the ground by the level's shape: trodden along the ways, scree at the rock's foot
+    // (<ground>_trodden, <ground>_scree; Gfx's third way, Level::groundShape), a few patches of each. Part 2's worlds:
+    // Hallig's mud, Tamar's crystal crust, Lohe's sulphur, Skerra's black glass, the comet's crust and Kehr's ice and
+    // snow (both with the ice's: trodden snow, broken ice).
+    static const std::pair<const char *, const char *> grounds[] = { { "dust", "dust" },
+                                                                     { "regolith", "regolith" },
+                                                                     { "snowfield", "snowfield" },
+                                                                     { "mudflat", "mudflat" },
+                                                                     { "crystalfield", "crystalfield" },
+                                                                     { "sulphur", "sulphur" },
+                                                                     { "blackglass", "blackglass" },
+                                                                     { "cometcrust", "cometcrust" },
+                                                                     { "ringice", "ringice" },
+                                                                     { "ringsnow", "ringice" } };
+    for ( const auto &[name, prefix] : grounds )
+    {
+        auto known = m_ownSurfaces.find( name );
+        if ( known == m_ownSurfaces.end() || !m_gfx ) continue;
+        std::string trodden = dir + prefix + "_trodden", scree = dir + prefix + "_scree";
+        if ( !textureExists( trodden + "_albedo.png" ) || !textureExists( scree + "_albedo.png" ) ) continue;
+        Surface     surf = m_surfaces[known->second];
+        std::string maps[2] = { trodden, scree };
+        for ( int k = 0; k < 2; ++k )
+        {
+            surf.m_layers[k * 3 + 0] = sharedTexture( maps[k] + "_albedo.png" );
+            surf.m_layers[k * 3 + 1] = sharedTexture( maps[k] + "_orm.png" );
+            surf.m_layers[k * 3 + 2] = sharedTexture( maps[k] + "_normal.png" );
+        }
+        surf.m_layerMode = 3.0f;
+        m_surfaces.push_back( surf );
+        ls.m_shaped[known->second] = (int)m_surfaces.size() - 1;
+    }
 }
 
 namespace
@@ -258,9 +530,12 @@ void Game::loadDecalDefs()
             in >> d.m_color.y >> d.m_color.z;
             d.m_wall = where == "wall";
             while ( in >> group ) d.m_themes |= groups[group];
-            // (The gardens' paths belong to no place: the level lays them along its way, LevelGarden.cpp.)
-            bool earth = d.m_name.rfind( "path_", 0 ) == 0;
-            if ( ( d.m_themes || earth ) && FileExists( ( m_assets + "/textures/decals/" + d.m_name + ".png" ).c_str() ) )
+            // (The gardens' paths belong to no place: the level lays them along its way, LevelGarden.cpp; nor do the
+            // halls' motifs and bay lines, LevelFloors.cpp.)
+            bool earth = d.m_name.rfind( "path_", 0 ) == 0 || d.m_name.rfind( "motif_", 0 ) == 0 ||
+                         d.m_name.rfind( "bay_", 0 ) == 0;
+            if ( ( d.m_themes || earth ) &&
+                 FileExists( ( m_assets + "/textures/decals/" + d.m_name + ".png" ).c_str() ) )
                 m_decalDefs.push_back( d );
         }
     }
@@ -271,8 +546,13 @@ void Game::buildDecals()
     // A surface per kind laid (its roughness in a tiny ORM map, the glowing ones lit by their own picture), the quads
     // of one kind in one mesh; blended or multiplied (the stains), no shadows.
     std::map<int, MeshBuilder> byKind;   // kind * 2, + 1 on a wall (dissolves with it)
+    // Each a grid of three by three, the occlusion baked into its corners as into the floor's under it (a decal over a
+    // wall's darkened foot would shine); a stain darkens what is under it as it is and needs none.
     for ( const Decal &d : m_level.m_decals )
-        byKind[d.m_def * 2 + ( d.m_cut ? 1 : 0 )].quad( d.m_corner[0], d.m_corner[1], d.m_corner[2], d.m_corner[3] );
+        byKind[d.m_def * 2 + ( d.m_cut ? 1 : 0 )].patch( d.m_corner[0], d.m_corner[1], d.m_corner[2], d.m_corner[3],
+                                                         m_decalDefs[d.m_def].m_multiply ? 1 : 3 );
+    for ( auto &kb : byKind )
+        if ( !m_decalDefs[kb.first / 2].m_multiply ) m_level.shadeOcclusion( kb.second );
     std::map<int, int> surfaceOf;
     for ( auto &kb : byKind )
     {
@@ -299,6 +579,36 @@ void Game::buildDecals()
             surf.m_emissive = dd.m_glow > 0.0f ? Vector4{ dd.m_glow, dd.m_glow, dd.m_glow, 2.0f } : Vector4{};
             surf.m_variation = 0.15f;
             surf.m_tint = WHITE;
+            // A hall's motif is laid into the floor, not painted white over it (its pale disc read as a pool of light
+            // in the Mill, at Seren, on Brannt): about as light as the place's floor (linear: the works' concrete and
+            // the plates 0.033-0.05, the streets' pavers and the clean places' stone lighter).
+            if ( dd.m_name.rfind( "bay_", 0 ) == 0 )
+            {
+                // The bay lines' yellow some three times as light as the grimed concrete (0.027), not glowing.
+                float lum = 0.2126f * dd.m_color.x + 0.7152f * dd.m_color.y + 0.0722f * dd.m_color.z;
+                float k = Clamp( 0.08f / std::max( powf( lum, 2.2f ), 0.01f ), 0.08f, 1.0f );
+                surf.m_tint = { (unsigned char)( 255.0f * k ), (unsigned char)( 255.0f * k ),
+                                (unsigned char)( 255.0f * k ), 255 };
+            }
+            if ( dd.m_name.rfind( "motif_", 0 ) == 0 )
+            {
+                float lum = 0.2126f * dd.m_color.x + 0.7152f * dd.m_color.y + 0.0722f * dd.m_color.z;
+                // (Part 2: the Hanse's painted marks lie on dark plates as the works' do; its setts, its guilds' wood,
+                // Hallig's stones and the company's inlay on lighter floors.)
+                bool light = false;
+                for ( const char *kind : { "street", "clean", "cold", "port", "guild", "tidal", "company" } )
+                    light = light || dd.m_name.rfind( std::string( "motif_" ) + kind, 0 ) == 0;
+                // (The plated places' marks to their dark plates, some 0.035: the landing pad's wide pale disc still
+                // read as a disc on the founders' bridge at 0.055.)
+                bool  plated = dd.m_name.rfind( "motif_plated", 0 ) == 0;
+                float k = Clamp( ( light    ? 0.13f
+                                   : plated ? 0.035f
+                                            : 0.055f ) /
+                                     std::max( powf( lum, 2.2f ), 0.01f ),
+                                 plated ? 0.04f : 0.08f, 1.0f );
+                surf.m_tint = { (unsigned char)( 255.0f * k ), (unsigned char)( 255.0f * k ),
+                                (unsigned char)( 255.0f * k ), 255 };
+            }
             m_surfaces.push_back( surf );
             known = surfaceOf.emplace( def, (int)m_surfaces.size() - 1 ).first;
         }
@@ -442,10 +752,30 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     themeSurfaces( ls );
     loadDecalDefs();
     ls.m_decals = &m_decalDefs;
+    gfx.newPlace();   // (the last place's meshes are gone; theirs and the new ones' memory can be the same)
     m_level.build( ls, m_static );
     buildDecals();
     freeUnusedTextures();
     lap( "build" );
+    // The interiors (LevelInterior.cpp): each fixed light kept in its room by its mask, the wet and the polished floors,
+    // the surroundings what reflects mirrors (made of the lamps' colours; none where the place lies out in the open).
+    {
+        LightMasks masks = m_level.lightMasks();
+        int        count = 0;
+        for ( const Vector4 &p : masks.m_place ) count += p.w > 0.5f ? 1 : 0;
+        gfx.lightMasks( masks );
+        gfx.wetMap( m_level.wetMap(), m_level.cols(), m_level.rows(), CellSize );
+        std::vector<Vector3> lamps;
+        if ( m_level.m_outdoorThemes.empty() )
+            for ( const LevelLight &l : m_level.m_lights ) lamps.push_back( l.m_color );
+        gfx.environment( m_level.m_ambUp, m_level.m_ambDown, m_level.m_fogColor, lamps, seed );
+        TraceLog( LOG_WARNING,
+                  "INTERIOR: %d of %d fixed lights masked (%d of them from in front of their wall; none: %d need none, "
+                  "%d deep in a wall; atlas %dx%d), %d cones",
+                  count, (int)m_level.m_lights.size(), masks.m_moved, masks.m_open, masks.m_inRock, masks.m_width,
+                  masks.m_height, (int)m_level.m_cones.size() );
+    }
+    lap( "interior" );
 
     // Signs: each picture its own surface, lit a little from within so it reads in the dark.
     for ( const Sign &sign : m_level.m_signs )
@@ -938,6 +1268,8 @@ std::vector<std::string> Game::takeStings()
 
 void Game::shutdown()
 {
+    // The figures' feet asked this game for the floor (render sets it): the next place's first updates must not.
+    Figure::ground( nullptr );
     m_audio.shutdown();
     if ( m_ownFont ) UnloadFont( m_font );
     if ( m_heroShot.id ) UnloadRenderTexture( m_heroShot );
@@ -1043,8 +1375,8 @@ void Game::poseBlobs( std::vector<Drawable> &out )
         Image     o = GenImageColor( 4, 4, { 255, 230, 0, 255 } );
         Texture2D orm = LoadTextureFromImage( o );
         UnloadImage( o );
-        Surface surf = m_gfx->surface( tex, orm, m_surfaces[S_METAL].m_material.maps[MATERIAL_MAP_NORMAL].texture,
-                                       Texture2D{} );
+        Surface surf =
+            m_gfx->surface( tex, orm, m_surfaces[S_METAL].m_material.maps[MATERIAL_MAP_NORMAL].texture, Texture2D{} );
         surf.m_uvScale = 1.0f;
         surf.m_params = { 1.0f, 0.0f, 0.0f, 4.0f };
         surf.m_variation = 0.0f;
@@ -1069,7 +1401,8 @@ void Game::poseBlobs( std::vector<Drawable> &out )
     for ( const Drawable &d : out )
         if ( d.m_bones && d.m_visible ) add( { d.m_transform.m12, d.m_transform.m13, d.m_transform.m14 }, 0.8f );
     for ( const Foe &f : m_foes )
-        if ( f.m_alive && !f.m_hidden && f.m_kind != FoeE::DRONE ) add( f.m_pos, Clamp( foeRadius( f ) * 1.7f, 0.7f, 2.6f ) );
+        if ( f.m_alive && !f.m_hidden && f.m_kind != FoeE::DRONE )
+            add( f.m_pos, Clamp( foeRadius( f ) * 1.7f, 0.7f, 2.6f ) );
     for ( size_t i = 0; i < at.size(); ++i )
     {
         // On the ground beneath, smaller and fainter the higher the figure is above it (a leap, a flight).
@@ -1079,7 +1412,8 @@ void Game::poseBlobs( std::vector<Drawable> &out )
         Drawable d;
         d.m_mesh = m_blobMesh;
         d.m_surface = m_blobSurface;
-        d.m_transform = MatrixMultiply( MatrixScale( r, 1.0f, r ), MatrixTranslate( at[i].x, ground + 0.03f, at[i].z ) );
+        d.m_transform =
+            MatrixMultiply( MatrixScale( r, 1.0f, r ), MatrixTranslate( at[i].x, ground + 0.03f, at[i].z ) );
         d.m_sunShadow = d.m_spotShadow = false;
         out.push_back( d );
     }
@@ -1464,7 +1798,7 @@ void Game::hurtFoe( Foe &f, float amount, Vector3 dir, DamageE kind )
     if ( !f.m_alive ) return;
     amount *= damageScale( f, kind, dir );
     Vector3 face = { sinf( f.m_yaw ), 0.0f, cosf( f.m_yaw ) };
-    bool guided = m_heroKind == HeroE::KASIMIR && m_overcharge > 0.0f;   // guided rounds curve round a shield
+    bool    guided = m_heroKind == HeroE::KASIMIR && m_overcharge > 0.0f;   // guided rounds curve round a shield
     if ( f.m_kind == FoeE::BATON && f.m_variant == v2::Cloak ) f.m_stage = 1, f.m_crouch = fmaxf( f.m_crouch, 4.0f );
     bool front = -( face.x * dir.x + face.z * dir.z ) > 0.4f;
     if ( f.m_kind == FoeE::SHIELD && f.m_variant == v2::Mirror && f.m_stun <= 0.0f && !guided && front &&
@@ -1942,7 +2276,7 @@ void Game::updateHero( float dt, const GameInput &in )
                                      0.5f,
                                      0.2f,
                                      { 180, 165, 150, 30 },
-                                     1 } );
+                                     5 } );
     }
     // Health that comes back by itself (gear, Nanoheilung).
     if ( stat( StatE::REGEN ) > 0.0f ) m_hp = fminf( hpMax(), m_hp + stat( StatE::REGEN ) * dt );
@@ -2831,13 +3165,13 @@ void Game::updateEffects( float dt )
                 p.m_vel = { p.m_vel.x * 0.5f, -p.m_vel.y * 0.35f, p.m_vel.z * 0.5f };
             }
         }
-        else if ( p.m_kind == 1 )
+        else if ( p.m_kind == 1 || p.m_kind == 5 || p.m_kind == 6 )
         {
             p.m_pos = Vector3Add( p.m_pos, Vector3Scale( p.m_vel, dt ) );
             p.m_vel = Vector3Scale( p.m_vel, 1.0f - dt * 0.6f );
             p.m_size += dt * 0.5f;
         }
-        else if ( p.m_kind == 3 )
+        else if ( p.m_kind == 3 || p.m_kind == 4 )
             p.m_pos = Vector3Add( p.m_pos, Vector3Scale( p.m_vel, dt ) );
         if ( p.m_life <= 0.0f )
         {
@@ -3224,8 +3558,8 @@ void Game::plan()
             float h = m_level.centre( cr, cc ).y;
             for ( int d = 0; d < 4; ++d )
             {
-                int nr = cr + DR[d], nc = cc + DC[d];
-                int n = -1;
+                int  nr = cr + DR[d], nc = cc + DC[d];
+                int  n = -1;
                 auto stuck = m_stuckCells.find( nr * cols + nc );
                 if ( passable( nr, nc ) && !m_blocked.count( nr * cols + nc ) &&
                      ( stuck == m_stuckCells.end() || stuck->second < m_time ) &&
@@ -3273,8 +3607,11 @@ void Game::unstall( float dt )
     int b = boss();
     TraceLog( LOG_WARNING, "STALL: %s waypoint=%d/%d at=%.1f,%.1f seed=%u boss=%s(%.0f@%.0f,%.0f) gate=%s",
               m_levelFile.c_str(), (int)m_waypoint, (int)m_level.m_route.size(), m_pos.x, m_pos.z, m_levelSeed,
-              b < 0 ? "none" : m_foes[b].m_awake ? "awake" : "asleep", b < 0 ? 0.0f : m_foes[b].m_hp,
-              b < 0 ? 0.0f : m_foes[b].m_pos.x, b < 0 ? 0.0f : m_foes[b].m_pos.z, liftOpen() ? "open" : "shut" );
+              b < 0               ? "none"
+              : m_foes[b].m_awake ? "awake"
+                                  : "asleep",
+              b < 0 ? 0.0f : m_foes[b].m_hp, b < 0 ? 0.0f : m_foes[b].m_pos.x, b < 0 ? 0.0f : m_foes[b].m_pos.z,
+              liftOpen() ? "open" : "shut" );
     Vector3 to = m_pos;
     if ( m_waypoint < m_level.m_route.size() )
         to = m_level.centre( m_level.m_route[m_waypoint].first, m_level.m_route[m_waypoint].second ), ++m_waypoint;
@@ -3898,7 +4235,8 @@ void Game::update( float dt, const GameInput &inRaw )
     {
         Vector3 cam = eye( m_camTarget, pitch );
         bool    hidden = m_level.sightBlocked( Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ), cam );
-        if ( m_partner && !m_dead ) hidden = hidden || m_level.sightBlocked( Vector3Add( partnerPos(), { 0.0f, 1.2f, 0.0f } ), cam );
+        if ( m_partner && !m_dead )
+            hidden = hidden || m_level.sightBlocked( Vector3Add( partnerPos(), { 0.0f, 1.2f, 0.0f } ), cam );
         return hidden;
     };
     const float Steepest = 74.0f * DEG2RAD;
@@ -3959,10 +4297,32 @@ Lighting Game::lighting() const
         float storm =
             m_flareState == 1 ? m_flareT / 8.0f : ( m_flareState == 2 ? 2.5f + 0.8f * sinf( m_time * 23.0f ) : 0.0f );
         L.m_sunColor = Vector3Scale( L.m_sunColor, 1.0f + storm );
+        // By day in a place out in the open the sun outshines the helmet lamp: three tenths of it (phase F4: its pool,
+        // some two and a half times the sun's light three metres out, lit the Werft's shade as bright as its sunlit
+        // yard, and the yard read flat).
+        if ( !m_level.m_dark && !m_level.m_outdoorThemes.empty() && Vector3Length( m_level.m_sunColor ) > 1.0f )
+            L.m_spotColor = Vector3Scale( L.m_spotColor, 0.3f );
+        // Where the place lies out in the open under a sky with air, the shadows of clouds drift over it with the wind
+        // (a vacuum has none).
+        if ( !m_level.m_vacuum && !m_level.m_outdoorThemes.empty() )
+        {
+            Vector3 wind = Vector3Length( m_level.m_windDir ) > 0.1f ? m_level.m_windDir : Vector3{ 0.8f, 0.0f, 0.6f };
+            L.m_clouds = { 0.42f, 1.0f / 30.0f, wind.x * 2.2f, wind.z * 2.2f };
+        }
+    }
+    // The plants sway in the same wind (a level's own blows harder, its gusts bend them further); a vacuum has none.
+    if ( !m_level.m_vacuum && !m_level.m_outdoorThemes.empty() )
+    {
+        bool    own = Vector3Length( m_level.m_windDir ) > 0.1f;
+        Vector3 wind = own ? Vector3Normalize( m_level.m_windDir ) : Vector3{ 0.8f, 0.0f, 0.6f };
+        L.m_wind = { wind.x, wind.z, own ? fmaxf( m_level.m_windStrength, 2.2f ) : 2.2f, Clamp( m_gust, 0.0f, 1.0f ) };
     }
 
     std::vector<PointLight> all;
-    all.push_back( { Vector3Add( m_pos, { 0.4f, 3.2f, 1.2f } ), 11.0f, { 13.0f, 11.5f, 10.0f }, 0.0f } );
+    // (Half as strong in a place lit in pools, `lampgain`: round the hero it lit Velm's bar evenly, phase F3.)
+    const float fill = m_level.m_lampReach < 1.0f ? 0.5f : 1.0f;
+    all.push_back(
+        { Vector3Add( m_pos, { 0.4f, 3.2f, 1.2f } ), 11.0f, Vector3Scale( { 13.0f, 11.5f, 10.0f }, fill ), 0.0f } );
     if ( m_partner )
         all.push_back( { Vector3Add( partnerPos(), { 0.4f, 3.2f, 1.2f } ), 9.0f, { 10.0f, 9.0f, 8.0f }, 0.0f } );
     // The ship's warning lights while it dodges; the scanner by Ilka, still warm.
@@ -4001,7 +4361,7 @@ Lighting Game::lighting() const
             f *= 1.0f + 0.07f * b;
             reach *= 1.0f + 0.04f * b;
         }
-        all.push_back( { l.m_pos, reach, Vector3Scale( l.m_color, f ), 1.0f } );
+        all.push_back( { l.m_pos, reach, Vector3Scale( l.m_color, f ), 1.0f, (int)i } );   // its mask: its index
     }
     for ( const Capsule &c : m_capsules )
         all.push_back( { Vector3Add( c.m_pos, { 0.0f, 1.6f, 0.0f } ), c.m_active ? 6.0f : 3.0f,
@@ -4115,6 +4475,33 @@ void Game::drawParticles( Gfx &gfx )
             c.a = (unsigned char)( c.a * sinf( PI * p.m_life / p.m_max ) );
             billboard( p.m_pos, p.m_size, c );
         }
+        else if ( p.m_kind == 5 )
+        {
+            // Dust kicked up and gas at the feet lie flat over the ground (part 2 after part 3's sleep gas: upright the
+            // floor cut each puff in a straight line); a little fainter, their whole disc seen from above.
+            Color c = p.m_color;
+            c.a = (unsigned char)( c.a * 0.6f * sinf( PI * p.m_life / p.m_max ) );
+            float   s = p.m_size;
+            Vector3 q = p.m_pos;
+            quad( { q.x - s, q.y, q.z - s }, { q.x - s, q.y, q.z + s }, { q.x + s, q.y, q.z + s },
+                  { q.x + s, q.y, q.z - s }, c );
+        }
+    rlEnd();
+    rlSetTexture( 0 );
+    gfx.endParticles();
+
+    // Lit at their own brightness: dark smoke (a beaten boarder's power cell; part 2's look at every place found it as a
+    // glowing white ball in Kasimir's tale, its grey six times as bright and the tale's grade taking its colour).
+    gfx.beginParticles( 1.0f, true );
+    rlSetTexture( m_dot.id );
+    rlBegin( RL_QUADS );
+    for ( const Particle &p : m_particles )
+        if ( p.m_kind == 6 )
+        {
+            Color c = p.m_color;
+            c.a = (unsigned char)( c.a * sinf( PI * p.m_life / p.m_max ) );
+            billboard( p.m_pos, p.m_size, c );
+        }
     rlEnd();
     rlSetTexture( 0 );
     gfx.endParticles();
@@ -4142,6 +4529,11 @@ void Game::drawParticles( Gfx &gfx )
             c.a = (unsigned char)( 200 * f );
             billboard( p.m_pos, p.m_size, c );
         }
+        else if ( p.m_kind == 4 )
+        {
+            c.a = (unsigned char)( c.a * sinf( PI * f ) );   // in and out again
+            streak( p.m_pos, Vector3Subtract( p.m_pos, Vector3Scale( p.m_vel, 0.06f ) ), p.m_size, c );
+        }
     }
     for ( const Tracer &t : m_tracers )
     {
@@ -4163,7 +4555,7 @@ void Game::drawParticles( Gfx &gfx )
         if ( b.m_stuck )
         {
             // A sticky mine: a red light that blinks faster once it is armed.
-            float blink = b.m_life < MineWait - 0.3f ? 6.0f : 2.0f;
+            float         blink = b.m_life < MineWait - 0.3f ? 6.0f : 2.0f;
             unsigned char a = sinf( b.m_life * blink * PI ) > 0.0f ? 255 : 70;
             billboard( Vector3Add( b.m_pos, { 0.0f, 0.08f, 0.0f } ), 0.09f, { 255, 60, 40, a } );
             billboard( Vector3Add( b.m_pos, { 0.0f, 0.08f, 0.0f } ), 0.3f, { 255, 40, 20, (unsigned char)( a / 3 ) } );
@@ -4464,14 +4856,23 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     gradeFor( gfx );
     gfx.shadows( L, m_pos, { &m_static, &m_dynamic } );
     gfx.beginScene( m_cam, L, m_time, m_skyTex.id > 0 ? m_skyTex : ( m_skyColorTex.id > 0 ? m_skyColorTex : m_dot ) );
-    drawView( gfx );
-    drawAct34( gfx );
+    gfx.prepass( { &m_static, &m_dynamic }, m_surfaces );
     gfx.draw( m_static, m_surfaces );
     gfx.draw( m_dynamic, m_surfaces );
+    // The lamps' cones in the haze, as thick as the place's fog shows them (thinner where the air is thin), drawn by
+    // the fog pass right after the fog; never quite gone (phase F2: in thin fog one hardly saw where the light came from).
+    gfx.cones( m_level.m_cones, Clamp( m_level.m_fog.x * 40.0f + m_level.m_fog.y * 10.0f, 0.24f, 0.6f ) *
+                                    ( m_level.m_vacuum ? 0.6f : 1.0f ) );
+    gfx.fog();
+    // The star, the ships' plumes and the ring glow by themselves: after the fog (it never lay over them), behind the
+    // scene by its depth.
+    drawView( gfx );
+    drawAct34( gfx );
     drawSea( gfx );
     if ( m_glassMesh.vertexCount > 0 && !m_crust )
         gfx.glass( m_glassMesh, MatrixIdentity(), m_level.m_ice ? 1.0f : 0.0f );
     drawWater( gfx );
+    drawAir( gfx );
     drawParticles( gfx );
     gfx.endScene();
     gfx.post( out );

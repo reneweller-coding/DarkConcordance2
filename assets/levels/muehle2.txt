@@ -5,8 +5,10 @@
 #
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
+#   hallfloor furnace foundryplate   die Hallen der Schmelze aus rostigen, verrußten Platten wie in Teil 1s Mühle
 
 walltex  furnace millplate
+hallfloor furnace foundryplate
 walltex  park gardenhull
 floortex  park soilbed
 garden   terraces

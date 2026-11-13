@@ -1123,6 +1123,138 @@ Gate: Dark Alliance's, with trees and rocks for their edges, and for the camera 
   land fades into the sky that is shown, not into a fixed blue. Both parts.
 - Cost, 1920x1080 on the RTX 5090: Brandt low 3.1-3.5 ms, high 7.7-8.0 ms; the Gift 2.8-3.0 ms.
 
+## The graphics round (13.11.2026, from part 1)
+
+Part 1's graphics round (its `DEVELOPMENT.md`, "The renderer, lighter" to "Halls with their world's grime, walls with
+tops": phases A-F3) came over as one diff of part 1's tree (`git apply -3`; its F3 fixes by hand), then adapted to
+part 2's worlds. The user wants the games to look better than Baldur's Gate: Dark Alliance and run lighter on the
+Steam Deck; this part's places should look like themselves, not like part 1's.
+
+- *The renderer, lighter* (`src/Gfx.cpp`, `Shaders.h`): each lit draw gets only the lights whose reach touches it, a
+  depth pre-pass, the volumetric fog as its own half-size pass from the depth buffer, the sun's shadow map of what
+  does not move kept, FXAA, the scene drawn smaller on low and frugal while the GPU is the bottleneck; the lit draws
+  straight to GL (`Gfx::leanDraw`). `Gfx::newPlace` (from `Game::load`, `Scene::load`) forgets the meshes' bounds and the
+  kept shadow map at each change of place (a new place's meshes took the freed ones' bounds), and `Game::shutdown`
+  clears the figures' ground callback (it called into the freed game at the next place): both were latent here too.
+- *Outside, shaped* (`src/LevelRelief.cpp`): baked occlusion in the level meshes' vertex colours, rock out in the open
+  sloped and lumpy with stones at its foot, the ground and the rock blended from their variants by a slow noise, cloud
+  shadows. Part 2's natural rock slopes too (`wild`: the mudflats' dyke stone, Tamar's glass cliffs, Lohe's sulphur
+  rock; not Brise's rafts, whose walls are their bladders, nor Skerra's aurora fields, whose walls are its instrument
+  huts: their plating on a slope read as tiles on a rock; Skerra's snow slopes as part 1's does).
+- *Living outdoors*: plants sway in the wind, leaf cards lit as the crowns they stand for, ponds and shallow water to
+  wade through in the gardens (`garden hanse`, `bred`, `copper`; none behind the greenhouse's beds and the Mill's
+  terraces, no shallows in the greenhouse), air out in the open (`Game::drawAir`): pollen in the gardens and over the
+  founders' hull gardens, dust in the streets and the kontor quarters, Lohe's sulphur dust yellow, Tamar's glints pale
+  violet, snow on ice, snow and Skerra's aurora fields, haze over Brise's rafts and decks and Hallig's mudflats; the mist
+  lies flat over the ground (F3).
+- *Rooms lit by their own lamps* (`src/LevelInterior.cpp`): light masks per lamp (walls block point lights), a small
+  cube map for metal, wet and polished floors (part 2: the sluices 0.8, the kontor quarters 0.6, the founders' decks
+  0.3), sunken ducts, gutters (in the kontor streets too) and sumps, lamps one sees with a cone in the haze;
+  `lampgain <gain> <reach>` for places lit in pools, the hero's fill light at half strength there.
+- *Floors that follow the rooms* (`src/LevelFloors.cpp`, `Game::themeSurfaces`): each open cell is a hall, a side room
+  or a corridor; each kind its own floor, a band along a hall's walls, thresholds, a motif in each hall's middle; out in
+  the open a trodden way along the route and scree at the rock's foot. Part 2 keeps part 1's table by the kind of place
+  where a level lays the theme's own floor (works, plated, bar, clean, cold: part 1's painted floors, copied), and adds
+  a table by the floor a place lays (its `floortex` or its theme's own), which part 1's rule had left one floor
+  everywhere: see "Floors per room in part 2" below. `hallfloor <theme> <texture>` (F3) gives a place's halls a floor of
+  their own.
+
+**Floors per room in part 2** (`Game::themeSurfaces`'s `byFloor`; hall, corridor, side room, band, motif):
+
+| A place's floor | Where | Hall | Corridor | Side room | Band | Motif |
+|---|---|---|---|---|---|---|
+| `hansefloor` | the Lotsenturm, the clamp, the Anna Brock, Hallig's service, the Speicherstadt's holds | own | `hansestud` | `hanselino` | `hansekerb` | `hanse` |
+| `harbourstone` | the Hanse's streets and kontor quarters (Sund, Brandt, the Gift, the dockers' hall, the Schütting) | own (`portsetts` by `hallfloor`) | own | `kontortile` | `kerbstone` | `port` |
+| `dockplank` | the dockers' hall, the Schütting | own | `harbourstone` | `kontortile` | `kerbstone` | `guild` |
+| `marble` | the Hansetag | own | `composite` | `carpet` | `darkstone` | `port` |
+| `wetsand`, `tarplank` | Hallig's works and sluices | own | `tarplank` | `tarplank` | `dykestone` | `tidal` |
+| `companyfloor` | Brandt's company | own | `composite` | `carpet` | `darkstone` | `company` |
+| `inspectionfloor`, `pearlfloor` | the Prüfstelle, the Gift's clinic | own | `composite` | `carpet` | `darkstone` | `clean` |
+| `archivefloor` | the archive | own | `frostplate` | `catwalk` | `kerbsteel` | `cold` |
+| `keelrust`, `minedeck` | the Depths, Tamar's station | own | `treadplate` | `rubbermat` | `kerbsteel` | `works` |
+| `minerplate`, `lavacrust`, `scrapplate` | Lohe, the breakers' yard | own | `heavyplate` | `catwalk` | `kerbsteel` | `plated` |
+
+Painted for it locally with FLUX.2 (`work/gfxE/paint_e.py`, 32 pictures in one batch; `derive_e.py` made the maps,
+the variants and the DDS): the Hanse's studded corridor plates, ochre cabin linoleum with brass strips, a band of
+bronze plates with brass rivets, setts laid in fans for the squares, glazed terracotta and cream tiles with turquoise
+insets (each with two variants); seven motifs (`motif_hanse_1/2`: painted harbour marks, a ring of the fourteen
+ports' colours and a docking ring; `motif_port_1/2`: a fourteen-pointed star of setts and rings of granite round a
+brass star; `motif_guild_1`, an invented guild's crossed hooks and scales in marquetry; `motif_tidal_1`, a spiral of
+basalt and shells; `motif_company_1`, a copper leaf); the grounds' trodden ways and scree out in the open
+(`<ground>_trodden`, `_scree`) for Hallig's mud, Tamar's crystal crust, Lohe's sulphur, Skerra's black glass, the
+comet's crust and Kehr's ice (its snow takes the ice's). Dry tufts of straw only on dust a level lays itself (not on
+Tamar's and Malin's crystal crust). Part 1's alien slabs, pavers and the dust's, regolith's and snowfield's trodden ways
+and scree are not here: no place of part 2 lays them. Tints like part 1's: the cabin linoleum 100 (0.09 linear), the
+kontor's tiles 90 (0.15), the setts warmed and darker ({190, 140, 120}). The setts laid in fans had turned Sund's warm
+square of herringbone brick into a busy, washed-out grey (the mistake part 1 made with its concrete): the Hanse's squares
+keep their brick, and only the dockers' hall and the Schütting lay the setts in their street's halls (`hallfloor street
+portsetts`, where they look well round the fountains); the Hanse's painted marks lie on dark plates (the motif's tint for dark floors), its setts, the
+guilds' wood, Hallig's stones and the company's inlay on lighter ones. A motif lies only where its whole square is the
+middle's place, and none in a bar (in the Anna Brock a mosaic of setts lay across the bar's boards and the deck). Part 1's
+F3 came over too: the grimed concrete (`tools/make_grime.py`), the gardens' boulders as rock, the mist lying flat, the
+gusts' streaks, the ceiling's light on the walls' tops, the hero's fill light halved under `lampgain`, and `hallfloor`:
+the Mill's furnace halls take part 1's sooted, slag-spattered `foundryplate` (`muehle2`, as part 1's Mill). The dockers'
+hall and the Schütting
+were lit evenly (ambient 0.11, no sun): now 0.072 with `lampgain 1.4 0.8`, pools under their lamps.
+
+Checked (13.11.2026): the autopilot's report (`RUN:`) is the same to the character before and after in the Lotsenturm,
+Hallig, Sund and the dockers' hall (seed 1, 20 s); `--campaign --warm 1` loaded all 25 places of the story without a
+crash (`FLOORS:` 1-16 halls a place, up to 14 motifs); MSVC and GCC 12 (WSL, `~/build/dc2gfx`) build without a warning.
+Measured on the RTX 5090 at the Deck's 1280x800 (300 frames; before: part 2's build of 1.11.2026, its own bench, frugal
+in a run of its own): the Lotsenturm low 3.35 → 1.83 ms a frame (walking 1.60), frugal 3.52 → 1.71 (walking 1.73);
+Hallig low 3.92 → 1.90 (walking 2.22), frugal 4.26 → 1.81 (walking 2.03). The pictures: `work/gfxE` (`before`, `after`,
+`vergleich.png`, `texturen.png` the new textures; `--tour` with spots picked from the generated maps, `dump.sh` and
+`spots.py`). Seen in them: the Lotsenturm's corridor as it was, Hallig's service hall with its gratings sunk over pipes,
+Sund's square in its herringbone brick again (the setts' first picture made it grey), the dockers' hall in warm setts
+round its fountain with the Hanse's star and in pools of light, the guild's marquetry in its oak hall, the company's
+copper leaf, the ring of the fourteen ports in the Lotsenturm's hall, the Anna Brock's bar without a mosaic, Hallig's
+mudflats (mud, shells, dyke stone, glowing pools), Tamar's crystal crust between sloped glass cliffs, Lohe's sulphur with
+its scree, Kehr's ice, the comet's crust between ice cliffs, Skerra's black glass with prints in the snow (its huts
+upright again: a first picture had their plating on sloped rock), the Mill's furnace halls in the foundry plating. Not
+seen: the Hanse's corridors and cabins up close, Hallig's motif, the gardens' water here (Sund's park spots showed the
+ring's vista, the camera risen over the trees). The tour's places with `@x,z` take the place's film or title card when
+warmed only briefly (Hallig's film: put there with the autopilot on).
+
+Part 1's F4 (its `DEVELOPMENT.md`, "Bay lines by the room, a yard in the sun") came over the same day: the concrete
+without its old grid of yellow lines (`tools/make_grime.py`, the same pictures as part 1's), and each concrete hall's
+own lines (`Level::bayLines`: a walkway down its long axis, bays along the long walls where it is 14 m wide; the decal
+`bay_line`) wherever part 1's table gives a theme `concretebay` (here the works, shafts, exchangers, holds and yards
+without a floor of their own: the Lotsenturm's shafts, the Depths, the hubs' workshops, the Speicherstadt's yards), or a
+level's `hallfloor` does; the wall lamps on longer arms where a place runs pipes along its walls; the helmet lamp at
+three tenths by day out in the open (a place with its own `suncolor`, not `dark`). Part 1's `hulldeck` for the hull's
+halls is not here: every hull of part 2 lays a floor of its own (the clamp's harbour deck, the mirror foil, the
+founders' garden hull). Part 1's `grade` for the Werft is its own.
+
+**The look at every place** (13.11.2026, the user: every place against Dark Alliance). Two tours of the places no
+picture had shown (spots from the generated maps, `work/gfxE/spots2.py`: each place's largest room, a spot out in the
+open, the Hanse's corridors and side rooms; `work/gfxE/look_all.png`, 42 pictures). Fixed, purely to the eye:
+- *Dust and gas at the feet* (part 3 found its sleep gas so): the puffs kicked up at the ground (the dash, the bolt's
+  and the stomps' rings, the rope dropper's landing, a crate's burst, the sled's and raft's landing, the frost ring,
+  the puffball's spores) were upright steam (kind 1: lit, six times as bright, growing) that the floor cut in a straight
+  line; they are a kind of their own now (5), drawn flat over the ground and a little fainter, with the same dice. The
+  steam that rises (vents, geysers, the tide's spray) stays upright. A beaten boarder's power cell smoke (ten puffs
+  growing to some two metres, dark grey) was lit six times as bright as steam and, under Kasimir's tale's pale grade,
+  stood as a glowing white ball over the fight: it is dark smoke now (kind 6), lit at its own brightness.
+- Brise's bleached decks (`airdeck`, 0.42 linear) and the Prüfstelle's white tiles (0.80) darker (tints 80 and 100),
+  the rafts' reeds a little (200); the picture's exposure follows, so the contrast comes from the light: Brise's ambient
+  at 0.6 of what it was and `grade 1.15 1.15 0 0.15 1.03 1 0.95` (more colour and contrast, a vignette, warmer), the
+  Prüfstelle's at 0.65 with `lampgain 1.4 0.8` and `grade 1.05 1.12 0 0.15 1 1 1`.
+- The Hanse's holds and hulls keep rubber matting in their side rooms (the cabins' ochre linoleum had filled the
+  Speicherstadt's cargo bays).
+- A bridge without a floor of its own (the founders' fleet, Kasimir's warship) lays the dark common plates in its
+  halls and no motif: the clean places' pale stone inlay and, tried next, the plated places' landing mark (its wide
+  disc, toned down to 0.035) both read as a pale disc there; composite panels in those halls instead turned them a
+  washed-out grey.
+Seen and kept: the archive's frosted gratings with the snowflake inlay, Abwrack's and the clamp's dark holds, the
+dockers' hall's and the Schütting's oak and setts in pools of light, Sund in the emergency in its red light, the
+prologues' red and dark ships, the tales' places, the Speicherstadt's crane yard, the mirror field's plates, the
+Hansetag's star in the dark marble. Not seen: the gardens' water here (the hero put on the Gift's and Sund's logged
+shallows, `WATER: shallow at`, the picture shows the ring's vista instead of the ground: not found why), Hallig's motif,
+the Hansetag's hall from the autopilot (the tour ends on the epilogue), the Prüfstelle's server corridor (black: the spot
+lies outside the rooms). `--off <bits>` (tests: the lights' masks, the cones, the cube and wet maps off for a whole run)
+ruled the cones out for the white ball. The autopilot's report (`RUN:`) is the same to the character before and after in
+the Lotsenturm, Hallig, the Depths, Sund, Brise and Kasimir's tale.
+
 ## Credits and licences
 
 `docs/CREDITS.txt` lists what DARK CONCORDANCE is made from: raylib (zlib licence) with GLFW, miniaudio, cgltf and
