@@ -3,6 +3,8 @@
 <p align="center">
 <a href="https://reneweller-coding.itch.io/dark-concordance-2"><b>itch.io</b></a> ·
 <a href="https://github.com/reneweller-coding/DarkConcordance2/releases/latest"><b>Download</b></a> ·
+<a href="https://youtu.be/N2bAAdB9sFk"><b>Trailer</b></a> ·
+<a href="https://youtu.be/WLrN7WBsjk8">Gameplay video</a> ·
 <a href="docs/manual/DarkConcordance2-Manual.pdf">Manual</a> ·
 <a href="LICENSE">AGPL-3.0</a>
 </p>
@@ -34,6 +36,13 @@ The same packages are on **[itch.io](https://reneweller-coding.itch.io/dark-conc
 Requirements: OpenGL 3.3 and a graphics card of the last ten years. On the Steam Deck the graphics start at "Low"
 with at most 40 frames a second. The program is not code-signed: Windows' SmartScreen may warn once ("More info",
 "Run anyway").
+
+## Videos
+
+| | |
+|:---:|:---:|
+| [![Trailer](https://img.youtube.com/vi/N2bAAdB9sFk/maxresdefault.jpg)](https://youtu.be/N2bAAdB9sFk) | [![Gameplay video](https://img.youtube.com/vi/WLrN7WBsjk8/maxresdefault.jpg)](https://youtu.be/WLrN7WBsjk8) |
+| The trailer (one minute) | Gameplay (several minutes, the game's autopilot at the controls) |
 
 ## Pictures
 
