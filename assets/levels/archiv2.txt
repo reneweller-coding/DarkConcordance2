@@ -23,6 +23,7 @@ meter    warmth 170 0
 faction  collegium
 bossvariant 6
 bossname l20.boss
+bossmachine 1
 area     23
 npcafter lotse bossdead
 charges  6 240 720

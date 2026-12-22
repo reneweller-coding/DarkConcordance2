@@ -154,6 +154,7 @@ Gfx::DrawLocs Gfx::drawLocs( Shader s )
     l.m_cutRadius = GetShaderLocation( s, "cutRadius" );
     l.m_splat = GetShaderLocation( s, "splat" );
     l.m_sway = GetShaderLocation( s, "sway" );
+    l.m_lean = GetShaderLocation( s, "lean" );
     // The blended materials' maps on their own units (set once; drawOne binds the textures).
     const char *layers[6] = {
         "layer1Albedo", "layer1Orm", "layer1Normal", "layer2Albedo", "layer2Orm", "layer2Normal"
@@ -1045,9 +1046,11 @@ void Gfx::beginScene( const Camera3D &cam, const Lighting &lights, float time, T
     SetShaderValueMatrix( m_sky, GetShaderLocation( m_sky, "invViewProj" ), inv );
     float nebula = 0.8f;
     SetShaderValue( m_sky, GetShaderLocation( m_sky, "nebula" ), &nebula, SHADER_UNIFORM_FLOAT );
+    SetShaderValue( m_sky, GetShaderLocation( m_sky, "cloudSea" ), &m_cloudSea, SHADER_UNIFORM_VEC4 );
+    SetShaderValue( m_sky, GetShaderLocation( m_sky, "cloudHaze" ), &m_cloudHaze, SHADER_UNIFORM_VEC3 );
     rlDisableDepthMask();
     rlDisableDepthTest();
-    fullscreen( m_sky, sky, m_viewW, m_viewH );
+    if ( !( m_off & OFF_VIEW ) ) fullscreen( m_sky, sky, m_viewW, m_viewH );
     rlEnableDepthTest();
     rlEnableDepthMask();
 
@@ -1250,6 +1253,7 @@ void Gfx::leanDraw( const Drawable &d, const Surface &s, bool skin, bool multipl
         rlSetUniform( l.m_mask, &s.m_mask, RL_SHADER_UNIFORM_VEC2, 1 );
         rlSetUniform( l.m_variation, &s.m_variation, RL_SHADER_UNIFORM_FLOAT, 1 );
         rlSetUniform( l.m_sway, &s.m_sway, RL_SHADER_UNIFORM_FLOAT, 1 );
+        rlSetUniform( l.m_lean, &s.m_lean, RL_SHADER_UNIFORM_VEC4, 1 );
         float tint[4] = { s.m_tint.r / 255.0f, s.m_tint.g / 255.0f, s.m_tint.b / 255.0f, s.m_tint.a / 255.0f };
         if ( sh.locs[SHADER_LOC_COLOR_DIFFUSE] >= 0 )
             rlSetUniform( sh.locs[SHADER_LOC_COLOR_DIFFUSE], tint, RL_SHADER_UNIFORM_VEC4, 1 );
@@ -1325,6 +1329,7 @@ void Gfx::drawOne( const Drawable &d, const Surface &s, const Bounds &b, bool ea
     rlSetUniform( l.m_mask, &s.m_mask, RL_SHADER_UNIFORM_VEC2, 1 );
     rlSetUniform( l.m_variation, &s.m_variation, RL_SHADER_UNIFORM_FLOAT, 1 );
     rlSetUniform( l.m_sway, &s.m_sway, RL_SHADER_UNIFORM_FLOAT, 1 );
+    rlSetUniform( l.m_lean, &s.m_lean, RL_SHADER_UNIFORM_VEC4, 1 );
     // What the pre-pass drew has its holes from there (its depth is EQUAL only where the pre-pass kept it).
     float cut = d.m_cutaway && !early ? ( d.m_nearCut ? 2.0f : 1.0f ) : 0.0f;
     rlSetUniform( l.m_cutaway, &cut, RL_SHADER_UNIFORM_FLOAT, 1 );
@@ -1548,14 +1553,14 @@ void Gfx::pond( const Mesh &mesh, const std::vector<Vector4> &ripples, Vector3 s
     EndBlendMode();
 }
 
-void Gfx::beginParticles( float boost, bool lit )
+void Gfx::beginParticles( float boost, bool lit, bool smoke )
 {
     rlDrawRenderBatchActive();
     BeginShaderMode( m_particle );
-    int litFlag = lit ? 1 : 0;
+    int litFlag = smoke ? 2 : lit ? 1 : 0;
     SetShaderValue( m_particle, GetShaderLocation( m_particle, "boost" ), &boost, SHADER_UNIFORM_FLOAT );
     SetShaderValue( m_particle, GetShaderLocation( m_particle, "lit" ), &litFlag, SHADER_UNIFORM_INT );
-    BeginBlendMode( BLEND_ADDITIVE );
+    BeginBlendMode( smoke ? BLEND_ALPHA_PREMULTIPLY : BLEND_ADDITIVE );
     rlDisableDepthMask();
 }
 

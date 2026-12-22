@@ -678,6 +678,45 @@ bool Level::loadText( const std::string &text )
             kv >> m_fogColor.x >> m_fogColor.y >> m_fogColor.z;
         else if ( key == "ambient" )
             kv >> m_ambUp.x >> m_ambUp.y >> m_ambUp.z >> m_ambDown.x >> m_ambDown.y >> m_ambDown.z;
+        else if ( key == "sets" )
+        {
+            // "sets 1" (roles of any family) or "sets ship".
+            kv >> m_setFamily;
+            m_sets = m_setFamily != "0";
+            if ( m_setFamily == "0" || m_setFamily == "1" ) m_setFamily.clear();
+        }
+        else if ( key == "section" )
+        {
+            int         n = 0;
+            std::string what;
+            kv >> n;
+            Section &sec = m_sections[n];
+            kv >> sec.m_name;
+            while ( kv >> what )
+                if ( what == "gravity" )
+                    kv >> sec.m_gravity;
+                else if ( what == "lamp" )
+                    kv >> sec.m_lamp >> sec.m_gain;
+        }
+        else if ( key == "roomrole" )
+        {
+            RoleRect at;
+            kv >> at.m_r0 >> at.m_c0 >> at.m_r1 >> at.m_c1 >> at.m_section >> at.m_role;
+            m_roles.push_back( at );
+        }
+        else if ( key == "bulkhead" )
+        {
+            Bulkhead b;
+            kv >> b.m_row >> b.m_col >> b.m_dir >> b.m_from >> b.m_to;
+            m_bulkheads.push_back( b );
+        }
+        else if ( key == "bare" )
+        {
+            std::string name;
+            while ( kv >> name ) m_bare |= 1ull << (int)themeOf( name );
+        }
+        else if ( key == "camera" )
+            kv >> m_near;   // the camera's distance here, times the player's own (0.85: closer)
         else if ( key == "lampgain" )
         {
             kv >> m_lampGain;
@@ -740,8 +779,8 @@ bool Level::loadText( const std::string &text )
                   key == "charges" || key == "mirrors" || key == "zaps" || key == "crowd" || key == "pressureafter" ||
                   key == "ventlook" || key == "lava" || key == "duel" || key == "squad" || key == "shadow" ||
                   key == "teller" || key == "grade" || key == "rain" || key == "census" || key == "bossname" ||
-                  key == "film" || key == "endfilm" || key == "pressuremax" || key == "gentle" || key == "riot" ||
-                  key == "bunting" || key == "ringstyle" || key == "garden" )
+                  key == "bossmachine" || key == "film" || key == "endfilm" || key == "pressuremax" ||
+                  key == "gentle" || key == "riot" || key == "bunting" || key == "ringstyle" || key == "garden" )
         {
             std::string rest;
             std::getline( kv, rest );
@@ -1386,7 +1425,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                        *const allPlate = &plate;
     using Glow = GlowBox;
     std::vector<Glow> glows;
-    DressKit          kit{ metal, rust, crate, box, cloth, hazard, grate, rock, hull, drape, glows };
+    MeshBuilder       enamel;
+    DressKit          kit{ metal, rust, crate, box, cloth, hazard, grate, rock, hull, enamel, drape, glows };
     m_faces.clear();
     // A wall's or a floor's variants as a patchwork: floors in ragged patches of a few cells, walls in short runs; the
     // plain one is laid most.
@@ -1846,7 +1886,24 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 // Every wall cell gets a lid (seen from above) of what the wall is made of: rock, the containers' roofs,
                 // a ship's plating, a house's flat roof with its clutter; the ones by an open cell a full block.
                 Vector3 lid = { CellSize * 0.5f, 0.01f, CellSize * 0.5f };
-                if ( look.m_walls == 0 )
+                if ( m_sets )
+                {
+                    // Where the rooms count, the walls' tops do not: near black, a pale coping along the rim, so the
+                    // eye falls into the rooms (Dark Alliance's walls end in the dark).
+                    MeshBuilder &top = look.m_walls == 0 ? rock : hull;
+                    top.m_color = border ? Color{ 20, 21, 23, 255 } : Color{ 9, 9, 10, 255 };
+                    shape( top, m_wallHeight, m_wallHeight + 0.02f );
+                    top.m_color = WHITE;
+                    for ( int d = 0; d < 4 && !cut && niche < 0; ++d )
+                    {
+                        if ( !open( r + DR[d], c + DC[d] ) ) continue;
+                        metal.m_color = { 104, 106, 104, 255 };
+                        metal.box( place( { mid.x + DC[d] * 0.88f, m_wallHeight + 0.05f, mid.z + DR[d] * 0.88f } ),
+                                   { DC[d] ? 0.12f : CellSize * 0.5f, 0.05f, DR[d] ? 0.12f : CellSize * 0.5f } );
+                        metal.m_color = WHITE;
+                    }
+                }
+                else if ( look.m_walls == 0 )
                 {
                     rock.m_color = { (unsigned char)( look.m_rock.r * 0.3f ), (unsigned char)( look.m_rock.g * 0.3f ),
                                      (unsigned char)( look.m_rock.b * 0.3f ), 255 };
@@ -1902,7 +1959,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 // A cut corner keeps its top plain; a niche's crown stands back with it.
                 Vector3 back = niche >= 0 ? Vector3{ DC[niche] * NicheDepth, 0.0f, DR[niche] * NicheDepth }
                                           : Vector3{ 0.0f, 0.0f, 0.0f };
-                if ( !cut ) crownKit( r, c, look.m_walls, Vector3Subtract( mid, back ), kit );
+                if ( !cut && !m_sets ) crownKit( r, c, look.m_walls, Vector3Subtract( mid, back ), kit );
                 if ( look.m_walls == 1 )
                 {
                     // A hold: containers stacked two high, each its own paint, steel rails where they meet.
@@ -2097,16 +2154,47 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 m_glass.push_back( { r, c } );
                 if ( m_ice )
                 {
-                    floor.m_color = { 205, 228, 240, 255 };
+                    const int own = s.m_themeWall[(int)ThemeE::ICE];
                     for ( int d = 0; d < 4; ++d )
                         if ( isVoid( r + DR[d], c + DC[d] ) )
                         {
                             Vector3 e = { mid.x + DC[d] * ( CellSize * 0.5f - 0.1f ), 0.0f,
                                           mid.z + DR[d] * ( CellSize * 0.5f - 0.1f ) };
+                            floor.m_color = { 205, 228, 240, 255 };
                             floor.box( place( { e.x, -0.35f, e.z } ),
                                        { DC[d] ? 0.1f : CellSize * 0.5f, 0.33f, DR[d] ? 0.1f : CellSize * 0.5f } );
+                            floor.m_color = WHITE;
+                            if ( !own || m_keys.count( "crust" ) ) continue;
+                            // A floe's broken rim: blocks it has pushed up, half in the water, no two alike.
+                            MeshBuilder &ice = themed[pick( own - 1, r, c, true ) * 2 + 1];
+                            for ( int i = 0; i < 2; ++i )
+                            {
+                                const int     q = r * 8 + d * 2 + i;
+                                const float   along = ( i - 0.5f ) * 1.0f + ( hash01( q, c, 951 ) - 0.5f ) * 0.5f,
+                                              beyond = 0.1f + 0.4f * hash01( q, c, 952 ),
+                                              big = 0.5f + 0.45f * hash01( q, c, 953 );
+                                const Vector3 at = { e.x + DR[d] * along + DC[d] * beyond,
+                                                     -0.2f + 0.18f * hash01( q, c, 954 ),
+                                                     e.z + DC[d] * along + DR[d] * beyond };
+                                ice.m_color = { 214, 234, 246, 255 };
+                                // (Plates that broke off, tipped: five to seven corners, their edges sharp.)
+                                std::vector<Vector3> under, over;
+                                const int            corners = 5 + hashCell( q, c, 958 ) % 3;
+                                const float          thick = 0.09f + 0.12f * hash01( q, c, 959 );
+                                for ( int k = 0; k < corners; ++k )
+                                {
+                                    const float a = -( k + 0.6f * hash01( q * 8 + k, c, 960 ) ) * 2.0f * PI / corners,
+                                                w = big * ( 0.72f + 0.4f * hash01( q * 8 + k, c, 961 ) );
+                                    under.push_back( { cosf( a ) * w * 1.06f, -thick, sinf( a ) * w * 0.9f } );
+                                    over.push_back( { cosf( a ) * w, thick, sinf( a ) * w * 0.84f } );
+                                }
+                                ice.prism(
+                                    place( at, { 0.9f * ( hash01( q, c, 955 ) - 0.5f ), 6.28f * hash01( q, c, 956 ),
+                                                 0.9f * ( hash01( q, c, 957 ) - 0.5f ) } ),
+                                    { under, over } );
+                                ice.m_color = WHITE;
+                            }
                         }
-                    floor.m_color = WHITE;
                     for ( int d = 0; d < 4; ++d )
                         if ( sloped( r + DR[d], c + DC[d] ) ) slopeFoot( r, c, d );   // (a moon's crust by its rock)
                     continue;
@@ -2181,8 +2269,9 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 }
                 continue;
             }
-            if ( k.m_kind == CellE::COUNTER && ( theme( r, c ) == ThemeE::PODS || theme( r, c ) == ThemeE::HOLD ||
-                                                 theme( r, c ) == ThemeE::STATION ) )
+            if ( k.m_kind == CellE::COUNTER &&
+                 ( theme( r, c ) == ThemeE::PODS || theme( r, c ) == ThemeE::HOLD || theme( r, c ) == ThemeE::STATION ||
+                   ( m_sets && theme( r, c ) == ThemeE::BRIDGE ) ) )
             {
                 // Waist high, one shoots over it: in an ark a sleeper's pod (white, a window of blue light, frost
                 // on it), in a transport a crate of cores (blue slits), in the station a console.
@@ -2391,7 +2480,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                                     { DC[d] ? across : CellSize * 0.5f, 0.009f, DR[d] ? across : CellSize * 0.5f } );
                     }
                 }
-                if ( !natural && hashCell( r, c, 3 ) % 9 == 0 && m_pit[(size_t)r * m_cols + c] == PIT_NONE )
+                if ( !natural && !m_sets && hashCell( r, c, 3 ) % 9 == 0 && m_pit[(size_t)r * m_cols + c] == PIT_NONE )
                     grate.box( place( { mid.x, h + 0.01f, mid.z } ), { 0.7f, 0.012f, 0.7f } );
                 // Dry tufts on the dust out in the open (with air): in patches, more by the rock's foot; the second
                 // half only on middle and high.
@@ -2543,7 +2632,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 Vector3 start = Vector3Subtract( face, Vector3Scale( along, CellSize * 0.5f ) );
                 Matrix  axis = DR[d] != 0 ? MatrixRotateZ( -PI * 0.5f ) : MatrixRotateX( PI * 0.5f );
                 rust.m_color = look.m_pipe;
-                for ( int i = 0; i < look.m_pipes; ++i )
+                for ( int i = 0; i < ( m_bare >> (int)theme( r, c ) & 1u ? 0 : look.m_pipes ); ++i )
                 {
                     // Two rows under the wall's top, one lower (as high as they were under 4.5 m walls).
                     float   top = m_wallHeight - base;
@@ -2607,9 +2696,9 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 }
             }
 
-            // Props by the walls, as the theme has them.
+            // Props by the walls, as the theme has them. (Not in a room built to a plan: its role says what stands there.)
             if ( k.m_kind != CellE::FLOOR || k.m_height != 0.0f || k.m_trigger || nearVoid( r, c ) ||
-                 nearMarker( r, c ) )
+                 nearMarker( r, c ) || ( m_sets && !m_roles.empty() && roomKind( r, c ) != ROOM_CORRIDOR ) )
                 continue;
             int wall = -1, walk = 0;
             for ( int d = 0; d < 4; ++d )
@@ -2617,7 +2706,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 if ( !open( r + DR[d], c + DC[d] ) && wall < 0 ) wall = d;
                 if ( walkable( r + DR[d], c + DC[d] ) ) ++walk;
             }
-            if ( wall < 0 || walk < 3 || hash01( r, c, 31 ) >= look.m_propChance ) continue;
+            if ( wall < 0 || walk < 3 || hash01( r, c, 31 ) >= look.m_propChance * ( m_sets ? 0.25f : 1.0f ) ) continue;
             Vector3 n = { (float)-DC[wall], 0.0f, (float)-DR[wall] };
             Vector3 at = Vector3Subtract( mid, Vector3Scale( n, 0.35f ) );
             float   turn = hash01( r, c, 33 ) * 0.6f - 0.3f;
@@ -3155,12 +3244,25 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             ThemeE  t = theme( m.m_row, m.m_col );
             Vector3 colour = red ? Vector3{ 30.0f, 3.4f, 1.4f } : Vector3{ 34.0f, 21.0f, 8.5f };
             if ( !red && ( t == ThemeE::EXCHANGER || t == ThemeE::COLDSTORE ) ) colour = { 18.0f, 26.0f, 36.0f };
+            // A place with a palette: its key light, its accent where a red lamp hung, as bright as those.
+            if ( m_hasPalette )
+            {
+                auto        sec = m_sections.find( sectionAt( m.m_row, m.m_col ) );
+                const bool  own = sec != m_sections.end() && !sec->second.m_lamp.empty();
+                std::string key = own ? sec->second.m_lamp : "key";
+                float       gain = own ? sec->second.m_gain : 1.0f;
+                // (A room's own light before its section's, and no red lamps among it.)
+                const bool ofRoom = roomLamp( m.m_row, m.m_col, key, gain );
+                colour = red && !ofRoom ? Vector3Scale( lampColour( "accent" ), own ? 5.0f : 9.0f )
+                                        : Vector3Scale( lampColour( key ), ( red ? 14.0f : 23.0f ) * gain );
+                glow = { colour.x * 0.26f, colour.y * 0.26f, colour.z * 0.26f, 0.0f };
+            }
             unsigned h = hashCell( m.m_row, m.m_col, 5 );
             // On a wall a lamp of the place's own kind with its cone of light in the haze (a steady one: a failing
             // lamp's cone would stay lit while it goes dark); on a pole or out in the open the old housing. Where the
             // place runs pipes along its walls, out in front of them (phase F4: at 2.35 m it hung between their rows,
             // which reach half a metre out, and from above one saw the pipes, not the lamp).
-            float reach = Looks[(int)t].m_pipes > 0 ? 0.36f : 0.0f;
+            float reach = Looks[(int)t].m_pipes > 0 && !( m_bare >> (int)t & 1u ) ? 0.36f : 0.0f;
             if ( wall < 0 || sloped( m.m_row + DR[wall], m.m_col + DC[wall] ) ||
                  !lamp( at, n, t, glow, colour, h % 4 != 0, kit, reach ) )
             {
@@ -3478,8 +3580,28 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             out.push_back( d );
         }
     };
+    if ( m_sets && m_space && !m_outdoorThemes.empty() )
+    {
+        // A planned station by a star: over its rooms lies a roof nobody sees, but the star does not shine through it.
+        MeshBuilder roof;
+        for ( int r = 0; r < m_rows; ++r )
+            for ( int c = 0; c < m_cols; ++c )
+                if ( !outdoor( r, c ) && cell( r, c ).m_kind != CellE::VOID && cell( r, c ).m_kind != CellE::GRATE )
+                    roof.box( MatrixTranslate( ( c + 0.5f ) * CellSize, m_wallHeight + 0.1f, ( r + 0.5f ) * CellSize ),
+                              { CellSize * 0.5f, 0.05f, CellSize * 0.5f } );
+        for ( Mesh mesh : roof.build( 8.0f * CellSize ) )
+        {
+            Drawable d;
+            d.m_mesh = mesh;
+            d.m_surface = s.m_metal;
+            d.m_transform = MatrixIdentity();
+            d.m_visible = d.m_spotShadow = false;
+            out.push_back( d );
+        }
+    }
     add( rock, s.m_rock, true );
     add( floor, s.m_floor, false );
+
     add( ground, s.m_rock, false );
     add( plate, s.m_hull, false );
     for ( auto &tb : themed ) add( tb.second, tb.first / 2, tb.first % 2 == 1 );
@@ -3493,6 +3615,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
     add( box, s.m_box, true );
     add( hull, s.m_hull, true );
     add( cloth, s.m_cloth, false );
+    add( enamel, s.m_enamel, true );
     add( drape, s.m_cloth, true );
     // The channels under the floors' gratings cast no shadow (below the floor, nothing that shows lies in it but
     // their own insides; the gratings over them do).
@@ -3557,6 +3680,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             l.m_color = Vector3Scale( l.m_color, m_lampGain );
             l.m_radius *= m_lampReach;
         }
+    ceilingLamps();
 }
 
 }   // namespace spaceopera

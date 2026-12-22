@@ -185,6 +185,7 @@ struct LevelSurfaces
     int m_box;                   ///< corrugated container steel
     int m_hull;                  ///< the ship's bulkheads
     int m_cloth;                 ///< fabric (bundles, bags)
+    int m_enamel;                ///< smooth paint and plastic (consoles, tables)
     int m_themeWall[64] = {};    ///< per theme (ThemeE): its walls' own surface + 1 (0: the common ones)
     int m_themeFloor[64] = {};   ///< ... its floors' own surface + 1
     int m_foliage = -1;          ///< the gardens' leaves, tinted by each plant (-1: no gardens)
@@ -478,6 +479,20 @@ public:
      * @return true for floors, gratings and heat exchanger tops
      */
     bool walkable( int r, int c ) const;
+    /**
+     * @brief Reads sets and roles (assets/sets/<family>.txt) into the ones there are.
+     * @param[in] text    the file
+     * @param[in] family  its name: a place with "sets <family>" takes its roles from there (the sets are everyone's)
+     */
+    static void loadSets( const std::string &text, const std::string &family );
+    /** @brief Forgets all sets and roles. */
+    static void clearSets();
+    /**
+     * @brief A lamp's colour at a luminance of 1: "key" and "accent" of the place's palette, else cold, fire, green, red.
+     * @param[in] name  which
+     * @return the colour (linear)
+     */
+    Vector3 lampColour( const std::string &name ) const;
 
     /**
      * @brief Turns a cell into a shaft (before build(); the exit lift's well).
@@ -542,10 +557,11 @@ public:
     std::string                                              m_next;                ///< the level after this one
     std::string                                              m_gate = "bossdead";   ///< the event that opens the door
     std::string                                              m_ambience = "tunnels";   ///< the background sound
-    std::string                      m_music;              ///< the place's piece (assets/music/music.txt); "" none
-    std::string                      m_bossMusic;          ///< the piece of its boss fight ("" the common one, boss)
-    std::vector<std::pair<int, int>> m_route;              ///< the autopilot's waypoints (cells), in order
-    std::vector<std::pair<int, int>> m_glass;              ///< the window cells (after build: the game lays the panes)
+    std::string                      m_music;       ///< the place's piece (assets/music/music.txt); "" none
+    std::string                      m_bossMusic;   ///< the piece of its boss fight ("" the common one, boss)
+    std::vector<std::pair<int, int>> m_route;       ///< the autopilot's waypoints (cells), in order
+    std::vector<std::pair<int, int>> m_glass;       ///< the window cells (after build: the game lays the panes)
+    std::set<int>                    m_firm;        ///< ice a set stands on: it does not break (row * 1000 + col)
     bool                             m_peaceful = false;   ///< a hub: no fighting, the trigger and A talk
     std::string                      m_view;               ///< what the floor windows show: star, drums
     std::string                      m_back;               ///< with this flag the level starts with "back", not "start"
@@ -607,15 +623,75 @@ public:
     bool        m_ice = false;                 ///< the glass is ice over an ocean: it breaks; falling in is cold
     std::string m_below;                       ///< what open space shows below: "" the stars, "ocean", "clouds"
     bool        m_dark = false;                ///< darkness: enemies see near only, the hero carries a lamp
-    float       m_lampGain = 1.0f;             ///< the place's own lamps this much stronger (pools of light, phase F2)
-    float       m_lampReach = 1.0f;            ///< ... and their reach times this
-    std::string m_planetTex = "reddwarf";      ///< the body in the sky ("star")
-    float       m_planetGlow = 2.2f;           ///< its own light
-    std::string m_faction;                     ///< whose men: "" the Skimmers, "concession", "clearance", "security"
-    float       m_pressure = 0.0f;             ///< seconds between the guard's reinforcements (0 none)
-    std::string m_machine = "tug";             ///< the machine at the berth: tug, rig, bell, lance
-    std::string m_menuTitle = "lift.title";    ///< the exit's menu: a lift, a ship's navigation
-    int         m_consoleCost = 0;             ///< sleepers a power console costs when no cell is fitted
+    /** @brief A section of a place built to a plan ("section <n> <name> [gravity g] [lamp colour gain]"). */
+    struct Section
+    {
+        std::string m_name;             ///< its name's text key
+        float       m_gravity = 0.0f;   ///< m/s^2 there (0: the place's)
+        std::string m_lamp;             ///< its wall lamps' colour (lampColour; "": the place's)
+        float       m_gain = 1.0f;      ///< ... this much stronger
+    };
+    /** @brief What a stretch of the place is for ("roomrole"): a room's role, "-" a corridor. */
+    struct RoleRect
+    {
+        int         m_r0, m_c0, m_r1, m_c1;   ///< rows and columns (inclusive)
+        int         m_section;                ///< the section it lies in
+        std::string m_role;                   ///< its role (LevelSets.cpp)
+    };
+    /** @brief The door between two sections: a frame in their colours, their numbers. */
+    struct Bulkhead
+    {
+        int m_row, m_col;   ///< the door's cell
+        int m_dir;          ///< through it: 0 north, 1 east, 2 south, 3 west
+        int m_from, m_to;   ///< the sections before and behind it
+    };
+    std::map<int, Section>       m_sections;         ///< by number (none: a place without)
+    std::vector<RoleRect>        m_roles;            ///< its rooms and corridors by what they are for (a plan's)
+    std::vector<Bulkhead>        m_bulkheads;        ///< the doors between its sections
+    unsigned long long           m_bare = 0;         ///< themes whose walls run no pipes here ("bare gangway clinic")
+    std::string                  m_setFamily;        ///< whose roles furnish it ("sets ship"; "": any)
+    bool                         m_signed = false;   ///< signs before its doors say what lies behind them
+    const std::vector<DecalDef> *m_displayDefs = nullptr;   ///< the decals there are, while the sets are placed
+    /**
+     * @param[in] r,c  a cell
+     * @return the section it lies in (0: none)
+     */
+    int sectionAt( int r, int c ) const;
+    /**
+     * @param[in] r,c  a cell
+     * @return the planned room it lies in, with its role (nullptr: none, a corridor)
+     */
+    const RoleRect *roomAt( int r, int c ) const;
+    /** @brief How much farther off the camera stands in the room at a cell (1: as everywhere). */
+    float roomCamera( int r, int c ) const;
+    /**
+     * @brief The wall lamps of the room at a cell, where its role has its own.
+     * @param[in] r,c      a cell
+     * @param[out] colour  their colour (lampColour)
+     * @param[out] gain    how much stronger
+     * @return whether it has
+     */
+    bool roomLamp( int r, int c, std::string &colour, float &gain ) const;
+    /**
+     * @brief Lamps under the ceiling of a planned room where its floor lies too dark to see what one walks into: what
+     *        the lamps it has give each cell is reckoned as the shader does (Shaders.h, atten), the darkest stretch gets
+     *        one more in the room's own colour, until half of the floor has Seen. The last thing the lamps are given.
+     */
+    void ceilingLamps();
+    bool m_sets = false;   ///< its rooms are furnished by sets ("sets 1"; LevelSets.cpp)
+    /// The place's colours (assets/palettes.txt; linear): ground, second, accent, key light, shadow; none: as built.
+    bool        m_hasPalette = false;
+    Vector3     m_palette[5] = {};
+    float       m_near = 1.0f;                ///< the camera's distance times this ("camera 0.85": closer)
+    float       m_lampGain = 1.0f;            ///< the place's own lamps this much stronger (pools of light, phase F2)
+    float       m_lampReach = 1.0f;           ///< ... and their reach times this
+    std::string m_planetTex = "reddwarf";     ///< the body in the sky ("star")
+    float       m_planetGlow = 2.2f;          ///< its own light
+    std::string m_faction;                    ///< whose men: "" the Skimmers, "concession", "clearance", "security"
+    float       m_pressure = 0.0f;            ///< seconds between the guard's reinforcements (0 none)
+    std::string m_machine = "tug";            ///< the machine at the berth: tug, rig, bell, lance
+    std::string m_menuTitle = "lift.title";   ///< the exit's menu: a lift, a ship's navigation
+    int         m_consoleCost = 0;            ///< sleepers a power console costs when no cell is fitted
     std::string m_whiteout;          ///< after the boss: this event, then the screen goes white and the act is over
     int         m_bossVariant = 0;   ///< the exoskeleton's man: 0 the Taxator, 2 Okafor, 3 the boarding leader
     bool        m_plasma = false;    ///< a river of star matter arcs through the sky
@@ -727,7 +803,8 @@ private:
     struct DressKit
     {
         MeshBuilder          &m_metal, &m_rust, &m_crate, &m_box, &m_cloth, &m_hazard, &m_grate, &m_rock, &m_hull;
-        MeshBuilder          &m_drape;   ///< cloth that dissolves with the walls (what hangs on them)
+        MeshBuilder          &m_enamel;   ///< smooth paint and plastic
+        MeshBuilder          &m_drape;    ///< cloth that dissolves with the walls (what hangs on them)
         std::vector<GlowBox> &m_glows;
     };
 
@@ -919,6 +996,49 @@ private:
      * @param[in,out] kit    the builders
      */
     void clutter( int group, unsigned h, Vector3 at, float yaw, DressKit &kit );
+    /**
+     * @brief Furnishes the rooms by what they are for (LevelSets.cpp; with "sets 1"): a role each, its sets against
+     *        their walls, in their corners and middles, where no way is closed.
+     * @param[in] s        the surfaces and decals there are
+     * @param[in,out] kit  the builders the pieces add to
+     */
+    void placeSets( const LevelSurfaces &s, DressKit &kit );
+    /**
+     * @brief The frame round the door between two sections: a beam in the colour of the one behind it, its number beside
+     *        the door and on the floor.
+     * @param[in] b        which door
+     * @param[in,out] kit  the builders it adds to
+     */
+    void bulkhead( const Bulkhead &b, DressKit &kit );
+    /**
+     * @brief Builds one piece of a set.
+     * @param[in] name     which (LevelSets.cpp)
+     * @param[in] v        its variant
+     * @param[in] h        a number of its own (small differences)
+     * @param[in] at       where, on the floor
+     * @param[in] yaw      which way its front faces
+     * @param[in,out] kit  the builders it adds to
+     */
+    void piece( const std::string &name, unsigned v, unsigned h, Vector3 at, float yaw, DressKit &kit );
+    /**
+     * @brief Lays one decal on the floor.
+     * @param[in] defs  the decals there are
+     * @param[in] name  which
+     * @param[in] at    its middle
+     * @param[in] size  its width (m)
+     * @param[in] yaw   its turn (radians)
+     */
+    void floorDecal( const std::vector<DecalDef> &defs, const std::string &name, Vector3 at, float size, float yaw );
+    /**
+     * @brief A picture that shines, on a piece's screen (tools/make_screens.py).
+     * @param[in] name    which (assets/textures/decals/display_<name>.png)
+     * @param[in] corner  top left, top right, bottom right, bottom left
+     */
+    void display( const std::string &name, const Vector3 ( &corner )[4] );
+    /** @brief The larger things of planned rooms, by which one knows what each is for (LevelPieces.h). */
+    class PieceFrame;
+    /** @brief Before every corridor of a planned place the sign of the room at its other end, on the floor. */
+    void roomSigns( const std::vector<DecalDef> &defs );
     /**
      * @brief A show piece in the middle of a room (LevelDress.cpp).
      * @param[in]     group  the place's kind (DressE)

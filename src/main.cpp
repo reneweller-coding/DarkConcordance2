@@ -61,6 +61,8 @@ struct Options
     int                      m_quality = -1;           ///< 0 low, 1 middle, 2 high, 3 frugal (negative: the setting's)
     std::string              m_shot;                   ///< render this picture and exit
     std::string              m_level = "p_turm.txt";   ///< the level (the prologue starts the game)
+    bool                     m_levelAsked = false;     ///< --level was given
+    bool                     m_ready = false;          ///< the hero in gear and skills of their level
     bool                     m_hasAt = false;          ///< --at was given
     float                    m_x = 0.0f;               ///< where to put the hero (east)
     float                    m_z = 0.0f;               ///< (south)
@@ -197,7 +199,7 @@ Options parse( int argc, char **argv )
         else if ( a == "--scoretest" && i + 1 < argc )
             o.m_scoreTest = argv[++i];
         else if ( a == "--level" )
-            o.m_level = next();
+            o.m_level = next(), o.m_levelAsked = true;
         else if ( a == "--warm" )
             o.m_warm = (float)atof( next().c_str() );
         else if ( a == "--exposure" )
@@ -219,6 +221,8 @@ Options parse( int argc, char **argv )
             Level::s_plainInterior = true;   // the bench's breakdown: no sunken floors, no lamps of their own
         else if ( a == "--budget" )
             o.m_budget = (float)atof( next().c_str() );
+        else if ( a == "--ready" )
+            o.m_ready = true;
         else if ( a == "--difficulty" )
             o.m_difficulty = next();
         else if ( a == "--menu" )
@@ -259,6 +263,8 @@ Options parse( int argc, char **argv )
             o.m_map = true;
         else if ( a == "--choose" )
             o.m_choose = true;
+        else if ( a == "--gaittest" )
+            Game::s_gaitTest = true;
         else if ( a == "--lineup" )
             o.m_lineup = true;
         else if ( a == "--parade" )
@@ -1647,6 +1653,15 @@ int runGame( const Options &o, Gfx &gfx )
     if ( o.m_creatures >= 0 ) game->creatureLineup( o.m_creatures );
     if ( o.m_figures >= 0 ) game->figureLineup( o.m_figures );
     if ( o.m_zoom > 0.0f ) game->m_zoom = o.m_zoom;
+    // A hero of a level put straight into a place to be played: with gear and skills to match, not a beginner's coat
+    // and the points unspent (the tests ask for it with --ready).
+    if ( o.m_ready || ( o.m_levelAsked && !o.m_hero.empty() && o.m_heroLevel > 1 && o.m_shot.empty() && !o.m_autoplay &&
+                        o.m_loadFile.empty() ) )
+    {
+        game->challengePrep( o.m_seed ? o.m_seed : 22u );
+        progress = game->progress();
+        progress.m_level = level;
+    }
     if ( o.m_loot > 0 || o.m_xp > 0 ) game->testGifts( o.m_loot, o.m_xp );
     if ( !o.m_gear.empty() ) game->testGear( o.m_gear );
     if ( o.m_awake ) game->wakeAll();
@@ -1828,25 +1843,49 @@ int runGame( const Options &o, Gfx &gfx )
         // Tests: more places in the same window (--tour "a.txt;b.txt@x,z"), each loaded anew with the progress the
         // first had and warmed up as long; one with @x,z has the hero put there (no autopilot). Each picture is
         // <shot>_<place>.png (_at.png when put), each run's report a RUN line with its place, each benched by --bench.
-        for ( size_t at = 0; at < o.m_tour.size(); )
+        // "a.txt@x,z:t,p,z%5": seen as --photo t,p,z does, of seed 5; its name then ends in the entry's number.
+        std::string loaded;   ///< the layout that stands
+        for ( size_t at = 0, entries = 0; at < o.m_tour.size(); )
         {
             size_t end = o.m_tour.find( ';', at );
             if ( end == std::string::npos ) end = o.m_tour.size();
             std::string entry = o.m_tour.substr( at, end - at ), place = entry;
             at = end + 1;
+            // ("#mask" at its end: what to leave out of its picture, Gfx::OffE's bits; its name gets "_off<mask>".)
+            int    off = 0;
+            size_t hash = entry.find( '#' );
+            if ( hash != std::string::npos )
+                off = atoi( entry.c_str() + hash + 1 ), entry = place = entry.substr( 0, hash );
+            unsigned seed = o.m_seed;
+            size_t   percent = entry.find( '%' ), colon = entry.find( ':' );
+            if ( percent != std::string::npos ) seed = (unsigned)strtoul( entry.c_str() + percent + 1, nullptr, 10 );
+            std::string view = colon != std::string::npos ? entry.substr( colon + 1, percent - colon - 1 ) : "";
+            std::string number = view.empty() && percent == std::string::npos ? "" : TextFormat( "_%d", (int)entries );
+            entry = place = entry.substr( 0, std::min( percent, colon ) );
+            ++entries;
             float  x = 0.0f, z = 0.0f;
             size_t mark = entry.find( '@' );
             bool   put = mark != std::string::npos && sscanf( entry.c_str() + mark + 1, "%f,%f", &x, &z ) == 2;
             if ( mark != std::string::npos ) place = entry.substr( 0, mark );
-            game->shutdown();
-            game = std::make_unique<Game>();
-            game->m_heroKind = hero;
-            Progress fresh = progress;
-            fresh.m_level = place;
-            game->m_progress = fresh;
-            game->m_genSeed = o.m_seed;
-            game->setDifficulty( settings.m_difficulty );
-            if ( !game->load( gfx, assetsDir(), place, sound ) )
+            // (One picture after another of the same layout: loaded once, the hero put to the next spot.)
+            std::string layout = put && !view.empty() ? place + "%" + std::to_string( seed ) : "";
+            bool        again = !layout.empty() && layout == loaded;
+            loaded = layout;
+            if ( again )
+                game->endPhoto();
+            else
+            {
+                game->shutdown();
+                game = std::make_unique<Game>();
+                game->m_heroKind = hero;
+                Progress fresh = progress;
+                fresh.m_level = place;
+                game->m_progress = fresh;
+                game->m_genSeed = seed;
+                game->setDifficulty( settings.m_difficulty );
+            }
+            TraceLog( LOG_WARNING, "TOUR: %d %s seed %u", (int)entries - 1, place.c_str(), seed );
+            if ( !again && !game->load( gfx, assetsDir(), place, sound ) )
             {
                 TraceLog( LOG_ERROR, "TOUR: %s not found", place.c_str() );
                 break;
@@ -1872,8 +1911,20 @@ int runGame( const Options &o, Gfx &gfx )
                 TraceLog( LOG_WARNING, "TOUR: bench %s", place.c_str() );
                 bench( gfx, o.m_bench, o, draw );
             }
+            if ( !view.empty() )
+            {
+                Game::PhotoInput pin;
+                sscanf( view.c_str(), "%f,%f,%f", &pin.m_turn, &pin.m_tilt, &pin.m_zoom );
+                game->startPhoto();
+                game->photo( 0.0f, pin );
+            }
             std::string base = o.m_shot.substr( 0, o.m_shot.rfind( '.' ) );
-            savePicture( gfx, base + "_" + place.substr( 0, place.rfind( '.' ) ) + ( put ? "_at.png" : ".png" ), draw );
+            gfx.m_off = off;
+            savePicture( gfx,
+                         base + "_" + place.substr( 0, place.rfind( '.' ) ) + ( put ? "_at" : "" ) +
+                             ( off ? "_off" + std::to_string( off ) : "" ) + number + ".png",
+                         draw );
+            gfx.m_off = 0;
         }
         game->shutdown();
         score.shutdown();
@@ -1898,7 +1949,8 @@ int runGame( const Options &o, Gfx &gfx )
         SLOTS,
         SCREEN,
         CARRY
-    } mode = o.m_autoplay ? PLAY : TITLE;
+    } mode = o.m_autoplay || ( o.m_levelAsked && !o.m_hero.empty() ) ? PLAY : TITLE;
+    // (A place and a hero asked for: straight into it. The title's "Continue" would load the player's own save.)
     std::vector<int> finished;   ///< for a new game: the slots whose run with this hero is through (CARRY)
     auto             menuOf = [&]() { return mode == SCREEN ? 3 : mode == OPTIONS ? 2 : ( mode == TITLE ? 0 : 1 ); };
     // The window as the settings have it (not for pictures, nor on a Deck): borderless over the screen or a window

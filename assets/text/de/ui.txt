@@ -286,3 +286,4 @@ speaker.editor = Getarnte Drohnen
 hud.net      = Im Netz
 hud.shutdown = Abgeschaltet
 hud.grip     = Gepackt
+ui.section       = Sektion

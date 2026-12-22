@@ -1286,6 +1286,60 @@ children's handprints, rope walks across the garden beds, Brise's raft weave wit
 decks' hook in the halls, the mirror field's halls, the night shift's grid with panels in its corridors; the autopilot's
 report (`RUN:`) the same to the character in Brise, the founders' fleet, the mirror field and the Mill.
 
+## The look work of part 1 (22.12.2026, from part 1)
+
+Part 1's look work (its `DEVELOPMENT.md`, "The market's look" to "Blood, bodies and cries") came over as a three-way
+merge of part 1's tree. No place of part 2 is rebuilt yet: no recipe of part 2 has a `genroom`, `sets` or `camera` line,
+[assets/palettes.txt](../assets/palettes.txt) holds part 2's colours commented out, so the places look as before.
+What is there to rebuild them with:
+
+- **Places built to a plan** (`LevelGen.cpp`, `LevelSets.cpp`): `gensection <n> <name key> [gravity g] [lamp colour
+  gain]` opens a section (bulkhead door, number, own gravity and lamps); `genroom <role> <theme> <class> [?chance]
+  [@trigger] [=_] [=+] [=~] [=^]` is a room on the way, in the order of the lines (classes k cabin, s, m, l, g gangway,
+  a alley, b, c bridge, t, h, q, o, r, y, v; after it `+` behind a door with champion and lockers, `:` plain);
+  `genmix 0.5 0.15` instead of `gensize`; `genshape` cuts corners off open platforms. Without these lines the generator
+  draws as before, seed for seed.
+- **Sets**: `sets <family>` takes the roles from `assets/sets/<family>.txt`. A `set` is pieces, decals and lamps that
+  belong together; a `role` says what a room is for, its first `use` is its landmark (`or <set>` where it finds no
+  place), `fill` the walls left, `centre` the middle of a bare floor, `light` and `camera` its lamps and view. Every set
+  is checked to leave the room passable. Pieces are built with `Level::PieceFrame` (`src/LevelPieces.h`), part 1's in
+  `src/Level<Place>.cpp`. Screens (`display_*`) are drawn by `tools/make_screens.py`; `room.<role>` (in `ui.txt`) names
+  a room on coming in and on the map. Of part 1's data only the shared `assets/sets/centre.txt` and the plain screens
+  (dial, nav, med, cams, cargo, b1-b5) came over: its set files, room names, door signs and other screens belong to
+  its places, and a rebuilt place of part 2 brings its own (part 1's set files are the examples).
+- **Palette**: a place's line in `assets/palettes.txt` (ground, second, accent, key, shadow): the albedo leans to them
+  (`Surface::m_lean`), wall lamps burn in key and accent, ambient and fog take the shadow's hue.
+- **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
+  matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
+  gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.
+- **Gait** (`Figure`): the clips only go ahead, so for sidesteps and slants the hips turn half the way, the chest stays
+  on the target and each foot swings along the line one goes on (`FigurePose::m_lead`); past a right angle the cycle
+  runs backwards. `--gaittest` with `--shot` logs how far a planted foot slides.
+- **Worn metal** (`Shaders.h`, `triplanarMaps`): armour and cloth have their maps over the body in its rest pose, edges
+  worn to the metal, scuffs, dust from the boots up; the heroes' plates as dark as in their portraits.
+- **Tools**: `--tour "a.txt@x,z:t,p,z%5"` (a place seen as `--photo` does, seed 5), `--tour "a.txt#mask"` (without
+  the bits of `Gfx::OffE`), `--level FILE --hero ...` straight into a place, `--ready` (gear and skills of
+  `--herolevel`), `tools/look_sheet.py`.
+
+## Blood, bodies and cries
+
+Machines spark and fly apart; people bleed (`src/GameBlood.cpp`). A hit that costs a human enemy something throws dark
+drops on the way the blow went (particles 7 and 8, in a pass of their own laid over the scene by their alpha; part 2's
+dark smoke, 6, stays additive), and where they land they leave stains. Killed, they fall (`fallDown`, `updateBody`),
+lie in a spreading pool for 40 s and sink away.
+
+Who is what in part 2: people (bleed, cry, fall) are the baton men with the cloaked and the roped, the gunners with the
+netters, pulsers, harpooners and firebrands, the shields with the mirror, the heavies, and the bosses in frames (the
+Looter King, the squad leaders, the Dyke Breaker, Jens Brock, Oltmanns, the militia's walker, Fenja, Ysolde). All of
+those bosses are spoken with after the fight: they cry out in pain and leave no pool (`pilotLives`). The shells bleed
+half as much and are silent. Machines: drones (the holding ones too), saws and hounds, bombers, welders, the heavies'
+machine variants, and the bosses a level marks with `bossmachine 1` (`Game::machineBoss`): the gantry crane, Long
+Grete, the flagship, *No Cause For Concern*'s drone body; they blow apart. Creatures die in their own ways.
+
+The cries are `assets/sound/cry_<a..d>_<pain|death>_<n>.ogg`, `sfx_flesh.ogg` and `sfx_body.ogg`
+(`tools/make_cries_gen.py`, `tools/make_cries.py`); without the files synthesised hits and falls, and nobody cries.
+`--hunt baton!,heavy!` strikes the named down at once.
+
 ## Credits and licences
 
 `docs/CREDITS.txt` lists what DARK CONCORDANCE is made from: raylib (zlib licence) with GLFW, miniaudio, cgltf and

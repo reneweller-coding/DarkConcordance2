@@ -25,6 +25,7 @@ walls    3.2
 faction  security
 bossvariant 7
 bossname l17c.boss
+bossmachine 1
 area     19
 npcafter lind bossdead
 whiteout act3done

@@ -198,7 +198,10 @@ void Game::bodyFigures()
         b.m_model = &m_dressed[own].m_model;
         b.m_surfaces = m_dressed[own].m_surfaces;
         b.m_dressed = b.m_ownSize = true;
-        b.m_cloth = { 1.0f, 1.0f, 1.0f };
+        // As dark as in their portraits: worn steel, dented ochre, grey-blue (at 1 the floors made them shine white).
+        b.m_cloth = m_heroKind == HeroE::KASIMIR ? Vector3{ 0.36f, 0.4f, 0.44f }
+                    : m_heroKind == HeroE::HEDDA ? Vector3{ 0.6f, 0.52f, 0.44f }
+                                                 : Vector3{ 0.48f, 0.54f, 0.6f };
         m_hero.body( b );
     }
     // Men in suits; the frames twice a man's height move as men do, but nobody is seen inside their plates.
@@ -361,9 +364,17 @@ int Game::dressed( const std::string &name )
         float             mode = role == "cut" ? 6.0f : role == "cloth" || role == "armour" ? 7.0f : 1.0f;
         GenTextureMipmaps( &albedo );
         SetTextureFilter( albedo, TEXTURE_FILTER_TRILINEAR );
-        Surface s = m_gfx->surface( albedo, m_flatOrm, m_flatNrm, Texture2D{} );
+        // Plates and cloth are made of something: the armour's, the fabric's maps over the body in the rest pose
+        // (Shaders.h, triplanarMaps); skin, eyes and hair stay smooth.
+        const std::string made = role == "armour" ? "armor" : ( role == "cloth" ? "fabric" : "" );
+        std::string       dirT = m_assets + "/textures/";
+        Surface s = made.empty() ? m_gfx->surface( albedo, m_flatOrm, m_flatNrm, Texture2D{} )
+                                 : m_gfx->surface( albedo, sharedTexture( dirT + made + "_orm.png" ),
+                                                   sharedTexture( dirT + made + "_normal.png" ), Texture2D{} );
         s.m_uvScale = 1.0f;
         s.m_params = { 1.0f, 0.0f, 0.0f, mode };
+        if ( role == "armour" ) s.m_params = { 0.85f, 0.6f, 1.3f, mode };
+        if ( role == "cloth" ) s.m_params = { 1.0f, 0.0f, 0.9f, mode };
         s.m_variation = 0.0f;
         m_surfaces.push_back( s );
         d.m_surfaces.push_back( (int)m_surfaces.size() - 1 );
@@ -421,7 +432,7 @@ Vector3 Game::surfaceColour( int surface )
 {
     auto known = m_surfaceColour.find( surface );
     if ( known != m_surfaceColour.end() ) return known->second;
-    Vector3 c = { 1.0f, 1.0f, 1.0f };
+    Vector3          c = { 1.0f, 1.0f, 1.0f };
     const Texture2D &albedo = surface >= 0 && surface < (int)m_surfaces.size()
                                   ? m_surfaces[surface].m_material.maps[MATERIAL_MAP_ALBEDO].texture
                                   : Texture2D{};

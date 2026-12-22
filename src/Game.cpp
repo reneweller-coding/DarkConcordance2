@@ -118,6 +118,9 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         if ( f >= 0 ) ls.m_themeFloor[t] = f + 1;
     };
     for ( const Own &o : own ) set( o.m_theme, o.m_wall, o.m_floor );
+    // (In a world without a sun the only light is one's own lamp, straight down on the snow: it burned out to white.)
+    if ( m_level.m_dark && m_ownSurfaces.count( "snowfield" ) )
+        m_surfaces[m_ownSurfaces["snowfield"]].m_tint = { 105, 110, 120, 255 };
     for ( const auto &wt : m_level.m_wallTex ) set( wt.first, wt.second.c_str(), nullptr );
     for ( const auto &ft : m_level.m_floorTex ) set( ft.first, nullptr, ft.second.c_str() );
     // Part 2's palest own floors darker (the look at every place, 13.11.2026: Brise's bleached decks, 0.42 linear, and
@@ -130,6 +133,9 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         auto known = m_ownSurfaces.find( pl.first );
         if ( known != m_ownSurfaces.end() ) m_surfaces[known->second].m_tint = { pl.second, pl.second, pl.second, 255 };
     }
+    // A planned station's panelled decks: grey polymer, not white (they outshone what stands on them).
+    if ( m_level.m_sets && m_ownSurfaces.count( "composite" ) )
+        m_surfaces[m_ownSurfaces["composite"]].m_tint = { 96, 98, 102, 255 };
     // The floors per kind of room (Level::planRooms): a hall's, a corridor's and a side room's (nullptr: the place's
     // own, or the common one), the band along a hall's walls and the plates in its doorways and where floors change.
     // Part 1's table by the kind of place (works, plated, streets, clean, cold); part 2's by its floors below.
@@ -266,6 +272,8 @@ void Game::themeSurfaces( LevelSurfaces &ls )
             // Speicherstadt's cargo bays.)
             if ( floor == "hansefloor" && ( t == (int)ThemeE::CARGO || t == (int)ThemeE::HULL ) )
                 names[2] = "rubbermat";
+            // (Small furnished rooms, LevelSets.cpp: no gratings in them, the halls' floor instead.)
+            if ( m_level.m_sets && names[2] && std::string( names[2] ) == "catwalk" ) names[2] = names[0];
             for ( int i = 0; i < 3; ++i ) ls.m_kindFloor[t][i] = own2( names[i] );
             ls.m_border[t] = own2( mine->m_border );
             ls.m_sill[t] = own2( mine->m_sill );
@@ -277,6 +285,7 @@ void Game::themeSurfaces( LevelSurfaces &ls )
             if ( !chosen && themeNamed( k.m_theme ) == (ThemeE)t )
             {
                 const char *names[3] = { k.m_hall, k.m_corridor, k.m_side };
+                if ( m_level.m_sets && names[2] && std::string( names[2] ) == "catwalk" ) names[2] = names[0];
                 for ( int i = 0; i < 3; ++i ) ls.m_kindFloor[t][i] = own2( names[i] );
                 ls.m_bays[t] = names[0] && std::string( names[0] ) == "concretebay";   // its halls' lines by the room
                 ls.m_border[t] = own2( k.m_border );
@@ -502,6 +511,74 @@ void Game::freeUnusedTextures()
             ++it;
 }
 
+void Game::loadLook( const std::string &assets, const std::string &level )
+{
+    // The rooms' sets, every family's (the roles name the themes they are for).
+    Level::clearSets();
+    FilePathList             files = LoadDirectoryFilesEx( ( assets + "/sets" ).c_str(), ".txt", false );
+    std::vector<std::string> names( files.paths, files.paths + files.count );
+    UnloadDirectoryFiles( files );
+    std::sort( names.begin(), names.end() );
+    for ( const std::string &name : names )
+        if ( char *text = LoadFileText( name.c_str() ) )
+        {
+            Level::loadSets( text, GetFileNameWithoutExt( name.c_str() ) );
+            UnloadFileText( text );
+        }
+    // The place's colours: <level> <ground> <second> <accent> <key light> <shadow>, as RRGGBB.
+    std::string path = assets + "/palettes.txt", own = GetFileNameWithoutExt( level.c_str() );
+    char       *text = FileExists( path.c_str() ) ? LoadFileText( path.c_str() ) : nullptr;
+    if ( !text ) return;
+    std::istringstream all( text );
+    UnloadFileText( text );
+    std::string line, name, hex;
+    while ( std::getline( all, line ) )
+    {
+        std::istringstream in( line );
+        if ( !( in >> name ) || name != own ) continue;
+        int n = 0;
+        while ( n < 5 && in >> hex )
+        {
+            unsigned v = (unsigned)strtoul( hex.c_str(), nullptr, 16 );
+            auto     lin = []( unsigned b ) { return powf( ( b & 255u ) / 255.0f, 2.2f ); };
+            m_level.m_palette[n++] = { lin( v >> 16 ), lin( v >> 8 ), lin( v ) };
+        }
+        m_level.m_hasPalette = n == 5;
+    }
+    if ( !m_level.m_hasPalette ) return;
+    // The ambient light and the haze keep their strength and take the palette's hues: from above the ground's, a
+    // little of the key light in it; from below and in the haze the shadow's.
+    auto luma = []( Vector3 c ) { return 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z; };
+    auto to = [&]( Vector3 was, Vector3 hue, float share )
+    { return Vector3Lerp( was, Vector3Scale( hue, luma( was ) / fmaxf( luma( hue ), 1e-4f ) ), share ); };
+    const Vector3 *p = m_level.m_palette;
+    m_level.m_ambUp = to( m_level.m_ambUp, Vector3Lerp( p[0], p[3], 0.15f ), 0.8f );
+    m_level.m_ambDown = to( m_level.m_ambDown, p[4], 0.8f );
+    m_level.m_fogColor = to( m_level.m_fogColor, p[4], 0.8f );
+}
+
+void Game::leanSurfaces()
+{
+    if ( !m_level.m_hasPalette ) return;
+    auto lean = [&]( int s, int colour, float share, float light = 1.0f )
+    {
+        if ( s < 0 || s >= (int)m_surfaces.size() ) return;
+        Vector3 c = m_level.m_palette[colour];
+        float   y = fmaxf( 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z, 1e-4f ) / light;
+        m_surfaces[s].m_lean = { c.x / y, c.y / y, c.z / y, share };
+    };
+    // Floors and walls to the ground's colour, wood, rust and painted things to the second; what is cloth or a sign
+    // keeps most of its own. The figures' surfaces (armour, cloth, skin) stay as they are.
+    for ( int s : { S_ROCK, S_FLOOR, S_GRATE, S_METAL, S_HULL } ) lean( s, 0, 0.62f );
+    lean( S_CRATE, 1, 0.85f );
+    lean( S_RUST, 1, 0.85f, 0.55f );   // (the pipes along every wall: not the brightest thing in the room)
+    lean( S_BOX, 0, 0.6f );
+    for ( int s = S_COUNT; s < (int)m_surfaces.size(); ++s ) lean( s, 0, 0.62f );   // the places' own walls and floors
+    static const char *const second[] = { "woodboards", "carpet", "plaster", "rubbermat" };
+    for ( const char *name : second )
+        if ( m_ownSurfaces.count( name ) ) lean( m_ownSurfaces[name], 1, 0.5f );
+}
+
 void Game::loadDecalDefs()
 {
     // group <name> <themes...> / decal <name> <floor|wall> <width> <height> <y> <roughness> <glow> <r g b> <groups...>
@@ -546,9 +623,10 @@ void Game::loadDecalDefs()
             d.m_wall = where == "wall";
             while ( in >> group ) d.m_themes |= groups[group];
             // (The gardens' paths belong to no place: the level lays them along its way, LevelGarden.cpp; nor do the
-            // halls' motifs and bay lines, LevelFloors.cpp.)
+            // halls' motifs and bay lines, LevelFloors.cpp; nor screens and door signs, LevelSets.cpp.)
             bool earth = d.m_name.rfind( "path_", 0 ) == 0 || d.m_name.rfind( "motif_", 0 ) == 0 ||
-                         d.m_name.rfind( "bay_", 0 ) == 0;
+                         d.m_name.rfind( "bay_", 0 ) == 0 || d.m_name.rfind( "display_", 0 ) == 0 ||
+                         d.m_name.rfind( "sign_", 0 ) == 0;
             if ( ( d.m_themes || earth ) &&
                  FileExists( ( m_assets + "/textures/decals/" + d.m_name + ".png" ).c_str() ) )
                 m_decalDefs.push_back( d );
@@ -711,6 +789,26 @@ void Game::loadSurfaces( Gfx &gfx, const std::string &assets )
     tile( S_DYKE, "armor", 1.6f, { 1.0f, 1.0f, 1.5f, 0.0f }, 0.15f, { 36, 92, 96, 255 } );
     tile( S_INSPECTOR, "armor", 1.6f, { 1.0f, 1.0f, 1.5f, 0.0f }, 0.15f, { 132, 124, 104, 255 } );
     tile( S_ARCHIVE, "armor", 1.6f, { 0.7f, 1.0f, 1.5f, 0.0f }, 0.15f, { 150, 186, 214, 255 } );
+    // Smooth paint has no picture: plain white (each thing its colour), half rough, no metal.
+    auto plain = [&]( const char *key, Color c )
+    {
+        auto known = SharedTextures.find( key );
+        if ( known == SharedTextures.end() )
+        {
+            Image i = GenImageColor( 4, 4, c );
+            known = SharedTextures.emplace( key, SharedTexture{ LoadTextureFromImage( i ), LoadRound } ).first;
+            UnloadImage( i );
+        }
+        known->second.m_round = LoadRound;
+        return known->second.m_tex;
+    };
+    Surface enamel = gfx.surface( plain( "#white", WHITE ), plain( "#orm9", { 255, 115, 0, 255 } ),
+                                  sharedTexture( dir + "wall_normal.png" ), Texture2D{} );
+    enamel.m_uvScale = 0.35f;
+    enamel.m_params = { 1.0f, 1.0f, 0.25f, 0.0f };
+    enamel.m_variation = 0.25f;
+    enamel.m_tint = { 225, 228, 230, 255 };
+    m_surfaces[S_ENAMEL] = enamel;
 }
 
 bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, bool sound )
@@ -743,6 +841,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     m_level.m_anomalyMin = level == "tiefen.txt" ? 1 + ( std::clamp( m_progress.m_depthTier, 1, 10 ) - 1 ) / 3 : 0;
     m_levelSeed = seed;
     if ( !m_level.load( assets + "/levels/" + level, seed ) ) return false;
+    loadLook( assets, level );
     lap( "map" );
     loadTale();
     // "area 0": as deep as the hero is strong (the depths).
@@ -763,9 +862,10 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     // The lift's cell is part of its well.
     for ( const Marker &m : m_level.m_markers )
         if ( m.m_kind == 'X' ) m_level.setVoid( m.m_row, m.m_col );
-    LevelSurfaces ls = { S_ROCK, S_FLOOR, S_GRATE, S_METAL, S_HAZARD, S_RUST,
-                         S_FOIL, S_GLOW,  S_CRATE, S_BOX,   S_HULL,   S_CLOTH2 };
+    LevelSurfaces ls = { S_ROCK, S_FLOOR, S_GRATE, S_METAL, S_HAZARD, S_RUST,  S_FOIL,
+                         S_GLOW, S_CRATE, S_BOX,   S_HULL,  S_CLOTH2, S_ENAMEL };
     themeSurfaces( ls );
+    leanSurfaces();
     loadDecalDefs();
     ls.m_decals = &m_decalDefs;
     gfx.newPlace();   // (the last place's meshes are gone; theirs and the new ones' memory can be the same)
@@ -1119,6 +1219,14 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     renderBoard();
     m_audio.init( sound, m_level.m_ambience, assets );
     putHero( m_pos.x, m_pos.z, 0.0f );
+    if ( s_gaitTest )
+        for ( float speed : { 1.4f, 3.0f, 5.0f } )
+        {
+            std::string line;
+            for ( int i = 0; i < 8; ++i ) line += TextFormat( " %4.1f", m_hero.slide( i * PI / 4.0f, speed ) );
+            TraceLog( LOG_WARNING, "GAIT: %.1f m/s, cm a step ahead, slant, side, slant back, back ...:%s", speed,
+                      line.c_str() );
+        }
     lap( "rest" );
     m_loadMs = (float)( ( GetTime() - start ) * 1000.0 );
     TraceLog( LOG_WARNING, "LOAD: %s in %.0f ms:%s", level.c_str(), m_loadMs, laps.c_str() );
@@ -1404,6 +1512,7 @@ void Game::poseBlobs( std::vector<Drawable> &out )
                    { 0.0f, 1.0f, 0.0f } );
         m_blobMesh = quad.build().front();
     }
+    m_iceShades.clear();
     // Where the figures stand: each skinned body once (its parts share its place), the foes drawn whole.
     std::vector<Vector3> at;
     std::vector<float>   size;
@@ -1424,7 +1533,15 @@ void Game::poseBlobs( std::vector<Drawable> &out )
         // On the ground beneath, smaller and fainter the higher the figure is above it (a leap, a flight).
         float ground = groundAt( at[i] ), above = at[i].y - ground;
         if ( above > 3.0f || above < -1.0f ) continue;
-        float    r = size[i] * ( 1.0f - 0.15f * fmaxf( 0.0f, above ) );
+        float r = size[i] * ( 1.0f - 0.15f * fmaxf( 0.0f, above ) );
+        // (Clear ice is drawn after the scene: a stain under it would only cut a hole into it.)
+        int row = 0, col = 0;
+        m_level.cellOf( at[i], row, col );
+        if ( m_level.m_ice && m_level.cell( row, col ).m_kind == CellE::GLASS )
+        {
+            m_iceShades.push_back( { at[i].x, ground + 0.03f, at[i].z, r } );
+            continue;
+        }
         Drawable d;
         d.m_mesh = m_blobMesh;
         d.m_surface = m_blobSurface;
@@ -1499,8 +1616,9 @@ void Game::putHero( float x, float z, float yaw )
     m_hero.animate( 0.0f, m_pos, { 0, 0 }, m_yaw, false, 0.0f, m_time );
     m_camTarget = Vector3Add( m_pos, { 0.0f, 1.0f, 0.0f } );
     m_cam.target = m_camTarget;
-    m_cam.position = Vector3Add(
-        m_camTarget, Vector3Scale( { 8.1f * sinf( m_camYaw ), m_camRise, 8.1f * cosf( m_camYaw ) }, m_zoom ) );
+    m_cam.position =
+        Vector3Add( m_camTarget, Vector3Scale( { 8.1f * sinf( m_camYaw ), m_camRise, 8.1f * cosf( m_camYaw ) },
+                                               m_zoom * m_level.m_near ) );
     m_cam.up = { 0.0f, 1.0f, 0.0f };
     m_cam.fovy = 38.0f;
     m_cam.projection = CAMERA_PERSPECTIVE;
@@ -1740,6 +1858,8 @@ void Game::killFoe( Foe &f, bool drops )
                   0.04f,
                   { 255, 220, 140, 255 },
                   3 } );
+        bleed( Vector3Add( f.m_pos, { 0.0f, foeTall( f ) * 0.66f, 0.0f } ), f.m_woundDir, 26, 1.6f );
+        cry( f, true );
         fire( "lamm.again" );
         return;
     }
@@ -1775,12 +1895,10 @@ void Game::killFoe( Foe &f, bool drops )
     }
     float   r = rnd();
     Vector3 v = { ( rnd() - 0.5f ) * 2.0f, 2.5f, ( rnd() - 0.5f ) * 2.0f };
-    if ( human( f ) )
+    if ( human( f ) && !machineBoss( f ) )
     {
-        // A boarder's suit bursts: its power cell shorts, the plates fly apart; now and then a stim rolls out.
-        f.m_swingT = -1.0f;
-        f.m_aim = 0.0f;
-        burst( f );
+        // A person dies: a scream, blood, the body falls and stays a while; now and then a stim rolls out.
+        fallDown( f );
         if ( drops && r < 0.3f ) m_pickups.push_back( { 1, 1, Vector3Add( f.m_pos, { 0, 0.6f, 0 } ), v } );
         return;
     }
@@ -1790,12 +1908,13 @@ void Game::killFoe( Foe &f, bool drops )
         Vector3 core = Vector3Add( f.m_pos, { 0.0f, 1.65f, 0.0f } );
         sparks( core, { 0.0f, 1.0f, 0.0f }, 24, { 170, 215, 255, 255 }, 3.0f );
         m_audio.play( SfxE::CRACKLE, core, m_camTarget, 0.7f );
+        bleed( Vector3Add( f.m_pos, { 0.0f, 1.2f, 0.0f } ), f.m_woundDir, 12, 1.0f );
         f.m_down = 0.0f;
         if ( drops && r < 0.5f )
             m_pickups.push_back( { 0, 4 + (int)( rnd() * 8 ), Vector3Add( f.m_pos, { 0, 0.5f, 0 } ), v } );
         return;
     }
-    float size = f.m_kind == FoeE::WELDER ? 1.4f : 0.8f;
+    float size = f.m_kind == FoeE::TAXATOR ? 2.0f : f.m_kind == FoeE::WELDER ? 1.4f : 0.8f;
     if ( !frozen ) explode( Vector3Add( f.m_pos, { 0, f.m_kind == FoeE::DRONE ? 0.0f : 0.4f, 0 } ), size );
     if ( !drops || f.m_kind == FoeE::BOMBER ) return;
     if ( f.m_kind == FoeE::WELDER )
@@ -1811,8 +1930,10 @@ void Game::killFoe( Foe &f, bool drops )
 
 void Game::hurtFoe( Foe &f, float amount, Vector3 dir, DamageE kind )
 {
+    m_bled = false;
     if ( !f.m_alive ) return;
     amount *= damageScale( f, kind, dir );
+    bool    held = false;   // on its shield: no blood
     Vector3 face = { sinf( f.m_yaw ), 0.0f, cosf( f.m_yaw ) };
     bool    guided = m_heroKind == HeroE::KASIMIR && m_overcharge > 0.0f;   // guided rounds curve round a shield
     if ( f.m_kind == FoeE::BATON && f.m_variant == v2::Cloak ) f.m_stage = 1, f.m_crouch = fmaxf( f.m_crouch, 4.0f );
@@ -1831,6 +1952,7 @@ void Game::hurtFoe( Foe &f, float amount, Vector3 dir, DamageE kind )
     {
         // On the shield: sparks, a clang, little gets through (the ram hammer gets more through than slugs).
         amount *= m_heroKind == HeroE::HEDDA ? 0.5f : 0.25f;
+        held = true;
         sparks( Vector3Add( f.m_pos, Vector3Add( Vector3Scale( face, 0.55f ), { 0.0f, 1.2f, 0.0f } ) ), face, 6,
                 { 160, 200, 255, 255 }, 2.5f );
         if ( rnd() < 0.3f ) m_audio.play( SfxE::BLOCK, f.m_pos, m_camTarget, 0.5f );
@@ -1850,6 +1972,7 @@ void Game::hurtFoe( Foe &f, float amount, Vector3 dir, DamageE kind )
     }
     f.m_hp -= amount;
     f.m_flash = 1.0f;
+    if ( !held ) wound( f, amount, dir );
     if ( amount > f.m_hpMax * 0.25f ) f.m_knock = 1.0f;   // a heavy blow throws a man back
     if ( !f.m_awake && !human( f ) ) m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.6f );
     f.m_awake = true;
@@ -2089,6 +2212,7 @@ void Game::shootPellet( bool first )
     }
     Vector3 at = Vector3Add( from, Vector3Scale( dir, tBest ) );
     float   damage = m_stats.m_damage * ( m_inWater ? 0.6f : 1.0f );
+    bool    flesh = false;   // it drew blood: no clang of metal
     if ( kind == 0 )
     {
         // The first one hit and those the slug goes on through; an arc jumps on from the first.
@@ -2097,7 +2221,8 @@ void Game::shootPellet( bool first )
         {
             Vector3 p = Vector3Add( from, Vector3Scale( dir, along[k].first ) );
             dealHit( m_foes[along[k].second], damage * ( k == 0 ? 1.0f : 0.8f ), dir, p );
-            sparks( p, Vector3Negate( dir ), 10, { 255, 200, 120, 255 }, 3.5f );
+            sparks( p, Vector3Negate( dir ), m_bled ? 2 : 10, { 255, 200, 120, 255 }, 3.5f );
+            flesh = flesh || m_bled;
             at = p;
         }
         std::set<int> struck = { index };
@@ -2172,7 +2297,7 @@ void Game::shootPellet( bool first )
     m_flashes.push_back( { muzzle, { 10.0f, 16.0f, 24.0f }, 5.0f, 0.06f, 0.06f } );
     m_flashes.push_back( { Vector3Add( at, Vector3Scale( dir, -0.3f ) ), { 6.0f, 9.0f, 14.0f }, 3.5f, 0.1f, 0.1f } );
     m_audio.play( SfxE::SHOT, muzzle, m_camTarget, 0.85f );
-    m_audio.play( SfxE::HIT, at, m_camTarget, 0.5f );
+    if ( !flesh ) m_audio.play( SfxE::HIT, at, m_camTarget, 0.5f );
 
     // Recoil: on the ground a nudge, in the air a shove (heavy guns kick harder).
     float kick = ( m_ground ? 0.5f : 1.3f ) * Clamp( m_stats.m_heat / 7.5f, 0.6f, 2.5f );
@@ -2617,13 +2742,7 @@ void Game::updateFoes( float dt )
         if ( f.m_hidden ) continue;
         if ( !f.m_alive )
         {
-            // A fallen boarder: down, and slid along by the ship's dodges.
-            if ( human( f ) )
-            {
-                f.m_down = fminf( 1.0f, f.m_down + dt * 2.2f );
-                f.m_pos = Vector3Add( f.m_pos, Vector3Scale( thrust(), dt * 0.15f ) );
-                m_level.collide( f.m_pos, 0.4f, 0.3f );
-            }
+            if ( human( f ) ) updateBody( f, dt );
             continue;
         }
         // Co-op: one that goes for the partner sees the partner as the hero (its state swapped in until the next).
@@ -2654,6 +2773,7 @@ void Game::updateFoes( float dt )
                 killFoe( f, true );
                 continue;
             }
+            cry( f, false );
         }
         if ( resist( f, DamageE::SHOCK ) >= 100 && f.m_kind != FoeE::TAXATOR && f.m_stun > 0.0f && f.m_stun < 1.25f )
             f.m_stun = 0.0f;   // nothing shocks it still
@@ -2917,9 +3037,13 @@ void Game::updateFoes( float dt )
             p.m_vel = { f.m_vel.x, f.m_vel.z };
             p.m_yaw = f.m_yaw;
             p.m_phase = f.m_phase;
+            p.m_lead = f.m_lead;
+            p.m_back = f.m_back;
             p.m_air = !f.m_ground;
             foeFigure( f ).step( p, dt );
             f.m_phase = p.m_phase;
+            f.m_lead = p.m_lead;
+            f.m_back = p.m_back;
         }
         float floor = groundAt( f.m_pos );
         if ( f.m_pos.y <= floor && f.m_vel.y <= 0.0f && floor > -100.0f )
@@ -2930,6 +3054,11 @@ void Game::updateFoes( float dt )
         }
         else if ( f.m_pos.y > floor + 0.1f )
             f.m_ground = false;
+        if ( man && floor < -100.0f && f.m_pos.y < -0.8f && f.m_cryAt < m_time + 50.0f )
+        {
+            cry( f, true );   // down a shaft: one long scream
+            f.m_cryAt = m_time + 99.0f;
+        }
         if ( f.m_pos.y < -12.0f &&
              ( f.m_kind == FoeE::TAXATOR || f.m_elite == 2 || ( f.m_kind == FoeE::DRONE && f.m_variant == 6 ) ) )
         {
@@ -2937,6 +3066,7 @@ void Game::updateFoes( float dt )
             f.m_pos = f.m_home;
             f.m_vel = { 0.0f, 0.0f, 0.0f };
             f.m_stun = fmaxf( f.m_stun, 1.0f );
+            f.m_cryAt = m_time + 1.0f;
         }
         else if ( f.m_pos.y < -12.0f )
         {
@@ -3189,6 +3319,25 @@ void Game::updateEffects( float dt )
         }
         else if ( p.m_kind == 3 || p.m_kind == 4 )
             p.m_pos = Vector3Add( p.m_pos, Vector3Scale( p.m_vel, dt ) );
+        else if ( p.m_kind == 7 )
+        {
+            // Blood: it falls and stains the floor (one in a wall is gone).
+            p.m_vel.y -= g * dt;
+            p.m_pos = Vector3Add( p.m_pos, Vector3Scale( p.m_vel, dt ) );
+            float floor = groundAt( p.m_pos );
+            if ( p.m_pos.y < floor )
+            {
+                Particle drop = p;
+                p.m_life = 0.0f;
+                dropLands( drop );
+            }
+        }
+        else if ( p.m_kind == 8 )
+        {
+            p.m_pos = Vector3Add( p.m_pos, Vector3Scale( p.m_vel, dt ) );
+            p.m_vel = Vector3Scale( p.m_vel, fmaxf( 0.0f, 1.0f - dt * 3.0f ) );
+            p.m_size += dt * 0.35f;
+        }
         if ( p.m_life <= 0.0f )
         {
             m_particles[i] = m_particles.back();
@@ -4080,6 +4229,7 @@ void Game::update( float dt, const GameInput &inRaw )
     m_markT = fmaxf( 0.0f, m_markT - dt );
     m_time += dt;
     m_titleTimer = fmaxf( 0.0f, m_titleTimer - dt );
+    updateSection( dt );
     // The camera turns about Kasimir; the sticks and keys move him relative to it (the autopilot thinks in the world).
     m_camYaw += in.m_cameraTurn;
     if ( in.m_cameraReset ) m_camYaw = 0.0f;
@@ -4124,7 +4274,7 @@ void Game::update( float dt, const GameInput &inRaw )
     updateEffects( dt );
     updateWorld( dt );
     updateElements( dt );
-    updatePieces( dt );
+    for ( Stain &s : m_stains ) s.m_age += dt;
     updateLoot( dt );
     updateShots( dt );
     updateCargo( dt );
@@ -4232,6 +4382,10 @@ void Game::update( float dt, const GameInput &inRaw )
     if ( Vector3Length( lag ) > keep ) m_camTarget = Vector3Add( hero, Vector3Scale( Vector3Normalize( lag ), keep ) );
     float pull = arena ? 1.45f : ( m_scene == 1 || m_scene == 2 ? 0.7f : 1.0f );
     pull *= 1.0f + fmaxf( 0.0f, apart - 5.0f ) / 12.0f;
+    // A large room that is one picture (a ship's bridge) is seen from farther off.
+    int inRow, inCol;
+    m_level.cellOf( m_pos, inRow, inCol );
+    pull *= m_level.roomCamera( inRow, inCol );
     m_camPull += ( pull - m_camPull ) * fminf( 1.0f, dt * 1.5f );
     float   jolt = m_shake * m_shakeScale;
     Vector3 shake = { ( rnd() - 0.5f ) * jolt * 0.5f, ( rnd() - 0.5f ) * jolt * 0.3f, ( rnd() - 0.5f ) * jolt * 0.5f };
@@ -4240,9 +4394,10 @@ void Game::update( float dt, const GameInput &inRaw )
     // passes through a wall, a rock or a crown, the camera rises towards looking straight down -- quickly up, slowly
     // back -- and keeps its distance. Only where even that does not help (under a crown) the cut-away round the hero
     // opens, softly; elsewhere nothing of the world is cut.
-    float horizontal = 8.1f * m_zoom * m_camPull, vertical = m_camRise * m_zoom * m_camPull;
-    float dist = sqrtf( horizontal * horizontal + vertical * vertical ), usual = atan2f( vertical, horizontal );
-    auto  eye = [&]( Vector3 at, float pitch )
+    const float zoom = m_zoom * m_level.m_near * m_camPull;
+    float       horizontal = 8.1f * zoom, vertical = m_camRise * zoom;
+    float       dist = sqrtf( horizontal * horizontal + vertical * vertical ), usual = atan2f( vertical, horizontal );
+    auto        eye = [&]( Vector3 at, float pitch )
     {
         return Vector3Add( at, { sinf( m_camYaw ) * dist * cosf( pitch ), dist * sinf( pitch ),
                                  cosf( m_camYaw ) * dist * cosf( pitch ) } );
@@ -4522,6 +4677,23 @@ void Game::drawParticles( Gfx &gfx )
     rlSetTexture( 0 );
     gfx.endParticles();
 
+    // Blood: drops and their spray (GameBlood.cpp), lit at their own strength and laid over the scene by their alpha.
+    gfx.beginParticles( 1.0f, true, true );
+    rlSetTexture( m_dot.id );
+    rlBegin( RL_QUADS );
+    for ( const Particle &p : m_particles )
+        if ( p.m_kind == 7 )
+            streak( p.m_pos, Vector3Subtract( p.m_pos, Vector3Scale( p.m_vel, 0.022f ) ), p.m_size, p.m_color );
+        else if ( p.m_kind == 8 )
+        {
+            Color c = p.m_color;
+            c.a = (unsigned char)( c.a * p.m_life / p.m_max );
+            billboard( p.m_pos, p.m_size, c );
+        }
+    rlEnd();
+    rlSetTexture( 0 );
+    gfx.endParticles();
+
     // Glowing: sparks, flashes, embers, tracers, molten blobs.
     gfx.beginParticles( 6.0f, false );
     rlSetTexture( m_dot.id );
@@ -4736,6 +4908,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     poseTug( m_dynamic );
     poseVault( m_dynamic );
     poseBreakables( m_dynamic );
+    poseBlood( m_dynamic );
     poseBlobs( m_dynamic );
     for ( const Foe &f : m_foes )
     {
@@ -4871,7 +5044,14 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     gfx.m_exposure = 1.7f * m_brightness * m_viewLight;
     gradeFor( gfx );
     gfx.shadows( L, m_pos, { &m_static, &m_dynamic } );
-    gfx.beginScene( m_cam, L, m_time, m_skyTex.id > 0 ? m_skyTex : ( m_skyColorTex.id > 0 ? m_skyColorTex : m_dot ) );
+    Texture2D  sky = m_skyTex.id > 0 ? m_skyTex : ( m_skyColorTex.id > 0 ? m_skyColorTex : m_dot );
+    const bool storm = m_level.m_below == "clouds" && m_level.m_sets && m_skyColorTex.id > 0;
+    gfx.m_cloudSea = { m_level.m_windDir.x, m_level.m_windDir.z, m_lightning * 4.0f, storm ? 1.0f : 0.0f };
+    gfx.m_cloudHaze = { powf( Clamp( m_level.m_skyColor.x, 0.0f, 1.0f ), 2.2f ) * 4.0f,
+                        powf( Clamp( m_level.m_skyColor.y, 0.0f, 1.0f ), 2.2f ) * 4.0f,
+                        powf( Clamp( m_level.m_skyColor.z, 0.0f, 1.0f ), 2.2f ) * 4.0f };
+    if ( gfx.m_off & Gfx::OFF_VIEW ) sky = Texture2D{};   // (tests: nothing behind the scene)
+    gfx.beginScene( m_cam, L, m_time, sky );
     gfx.prepass( { &m_static, &m_dynamic }, m_surfaces );
     gfx.draw( m_static, m_surfaces );
     gfx.draw( m_dynamic, m_surfaces );
@@ -4882,14 +5062,16 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     gfx.fog();
     // The star, the ships' plumes and the ring glow by themselves: after the fog (it never lay over them), behind the
     // scene by its depth.
-    drawView( gfx );
-    drawAct34( gfx );
-    drawSea( gfx );
-    if ( m_glassMesh.vertexCount > 0 && !m_crust )
+    const bool behind = !( gfx.m_off & Gfx::OFF_VIEW ), bits = !( gfx.m_off & Gfx::OFF_PARTICLES );   // (tests)
+    if ( behind ) drawView( gfx ), drawAct34( gfx ), drawSea( gfx );
+    if ( behind )
+        for ( const Mesh &m : m_seaMeshes ) gfx.glass( m, MatrixIdentity(), 2.0f );
+    if ( behind && m_glassMesh.vertexCount > 0 && !m_crust )
         gfx.glass( m_glassMesh, MatrixIdentity(), m_level.m_ice ? 1.0f : 0.0f );
     drawWater( gfx );
-    drawAir( gfx );
-    drawParticles( gfx );
+    drawIceShades( gfx );
+    drawIceStains( gfx );
+    if ( bits ) drawAir( gfx ), drawParticles( gfx );
     gfx.endScene();
     gfx.post( out );
 
@@ -5080,6 +5262,20 @@ void Game::drawHud( int w, int h )
         text( tr( m_level.m_name ), w * 0.5f, h * 0.30f + 36 * s, 64, { 240, 235, 230, (unsigned char)( 255 * a ) },
               true );
         drawAnomalies( w, h, h * 0.30f + 124 * s, (unsigned char)( 240 * a ) );
+    }
+    if ( ( m_sectionTimer > 0.0f || m_roomTimer > 0.0f ) && m_titleTimer <= 0.0f )
+    {
+        // The room one has come into, over it the section it lies in, for a moment.
+        auto        sec = m_level.m_sections.find( m_section );
+        std::string room = "room." + m_room;
+        const bool  named = !m_room.empty() && hasText( room );
+        const float left = named ? m_roomTimer : m_sectionTimer, all = named ? 3.5f : 4.0f;
+        const float a = Clamp( fminf( ( all - left ) * 3.0f, left ), 0.0f, 1.0f );
+        if ( sec != m_level.m_sections.end() )
+            text( TextFormat( "%s %d  ·  %s", tr( "ui.section" ), m_section, tr( sec->second.m_name ) ), w * 0.5f,
+                  h * 0.19f, named ? 22 : 30, { 220, 214, 204, (unsigned char)( 215 * a ) }, true );
+        if ( named )
+            text( tr( room ), w * 0.5f, h * 0.19f + 26 * s, 42, { 246, 240, 230, (unsigned char)( 245 * a ) }, true );
     }
     if ( m_line && !m_talk && !m_menu )
     {

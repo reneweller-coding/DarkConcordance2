@@ -111,6 +111,12 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
         return false;
     };
 
+    // Rooms with a purpose (LevelSets.cpp): their sets first; the scatter below only fills in, a tenth of it on the
+    // floors.
+    if ( m_sets ) placeSets( s, kit );
+    const float floorShare = m_sets ? 0.03f : FloorShare, clutterShare = m_sets ? 0.05f : ClutterShare,
+                breakShare = m_sets ? 0.1f : BreakShare;
+
     // Decals: stains, cracks, markings on the floors; posters, streaks, neon on the walls (as each place has them).
     if ( s.m_decals && !s.m_decals->empty() )
     {
@@ -118,13 +124,21 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
         std::vector<int>             floors[64], walls[64];
         for ( size_t i = 0; i < defs.size(); ++i )
             for ( int t = 0; t < (int)ThemeE::COUNT; ++t )
-                if ( ( defs[i].m_themes >> t ) & 1u ) ( defs[i].m_wall ? walls : floors )[t].push_back( (int)i );
+                if ( ( defs[i].m_themes >> t ) & 1u )
+                {
+                    // (Where the doors have their signs no arrows and emblems that say something else.)
+                    const std::string &n = defs[i].m_name;
+                    if ( m_signed && ( n.rfind( "guide_", 0 ) == 0 || n.rfind( "emblem_", 0 ) == 0 ||
+                                       n.rfind( "marking_", 0 ) == 0 ) )
+                        continue;
+                    ( defs[i].m_wall ? walls : floors )[t].push_back( (int)i );
+                }
         for ( int r = 0; r < m_rows; ++r )
             for ( int c = 0; c < m_cols; ++c )
             {
                 const Cell &k = cell( r, c );
                 int         t = (int)theme( r, c );
-                if ( k.m_kind != CellE::FLOOR || floors[t].empty() || hash01( r, c, 201 ) > FloorShare ) continue;
+                if ( k.m_kind != CellE::FLOOR || floors[t].empty() || hash01( r, c, 201 ) > floorShare ) continue;
                 // Not over a sunken channel's grating (LevelInterior.cpp).
                 auto pit = [&]( int pr, int pc )
                 {
@@ -202,8 +216,19 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
             decal.m_cut = true;
             m_decals.push_back( decal );
             if ( d.m_glow > 0.0f )
+            {
+                // (A place with a palette: its signs shine in its accent.)
+                Vector3 shine = d.m_color;
+                if ( m_hasPalette )
+                {
+                    std::string key = "accent";   // (in a room with its own light: that)
+                    float       gain = 1.0f;
+                    roomLamp( f.m_r, f.m_c, key, gain );
+                    shine = Vector3Scale( lampColour( key ), 0.3f * ( shine.x + shine.y + shine.z ) );
+                }
                 m_lights.push_back( { Vector3Add( mid, Vector3Scale( n, 0.7f ) ),
-                                      Vector3Scale( d.m_color, d.m_glow * 2.2f ), 3.5f, 0.0f } );
+                                      Vector3Scale( shine, d.m_glow * 2.2f ), 3.5f, 0.0f } );
+            }
         }
     }
     m_faces.clear();
@@ -215,7 +240,7 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
         {
             const Cell &k = cell( r, c );
             if ( k.m_kind != CellE::FLOOR || k.m_height != 0.0f || k.m_trigger || nearVoid( r, c ) || busy( r, c, 1 ) ||
-                 hash01( r, c, 221 ) > ClutterShare )
+                 hash01( r, c, 221 ) > clutterShare )
                 continue;
             int wall = -1, walk = 0;
             for ( int d = 0; d < 4; ++d )
@@ -239,7 +264,7 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
         for ( int c = 1; c + 1 < m_cols; ++c )
         {
             const Cell &k = cell( r, c );
-            if ( k.m_kind != CellE::FLOOR || k.m_trigger || hash01( r, c, 201 ) <= FloorShare || nearVoid( r, c ) )
+            if ( k.m_kind != CellE::FLOOR || k.m_trigger || hash01( r, c, 201 ) <= floorShare || nearVoid( r, c ) )
                 continue;
             int      group = dressOf( theme( r, c ) );
             unsigned h = hashCell( r, c, 241 );
@@ -271,6 +296,7 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
             {
             case INDUSTRIAL:
             case STREET:
+                if ( m_sets ) break;
                 if ( roll < 0.05f )
                 {
                     // A hatch: its plate, its rim, a handle.
@@ -349,7 +375,7 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
         {
             const Cell &k = cell( r, c );
             if ( k.m_kind != CellE::FLOOR || k.m_height != 0.0f || k.m_trigger || nearVoid( r, c ) || busy( r, c, 1 ) ||
-                 hash01( r, c, 231 ) > BreakShare )
+                 hash01( r, c, 231 ) > breakShare )
                 continue;
             int wall = -1, walk = 0;
             for ( int d = 0; d < 4; ++d )
@@ -391,7 +417,7 @@ void Level::dress( const LevelSurfaces &s, DressKit &kit )
     int floorCells = 0;
     for ( const Cell &k : m_cells )
         if ( k.m_kind == CellE::FLOOR ) ++floorCells;
-    int                              want = floorCells < 60 ? 0 : std::clamp( floorCells / 140, 1, 5 );
+    int                              want = floorCells < 60 || m_sets ? 0 : std::clamp( floorCells / 140, 1, 5 );
     std::vector<std::pair<int, int>> spots;
     for ( int r = 1; r + 1 < m_rows; ++r )
         for ( int c = 1; c + 1 < m_cols; ++c )

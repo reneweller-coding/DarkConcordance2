@@ -19,6 +19,7 @@ star     3000 -6000 -9000 3600
 faction  security
 bossvariant 7
 bossname tale.hedda.boss
+bossmachine 1
 area     0
 next     annabrock.txt
 gate     bossdead

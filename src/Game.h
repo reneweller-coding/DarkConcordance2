@@ -425,18 +425,19 @@ public:
     /** @brief Tests and pictures: puts on these ("item.rail3", "u12" a unique, "s5" a set's piece), rare kinds. */
     void testGear( const std::string &list );
 
-    bool        m_autoplay = false;    ///< the autopilot plays
-    bool        m_unstall = false;     ///< tests: the autopilot is put on where it makes no progress for four minutes
-    float       m_zoom = 1.0f;         ///< camera distance factor
-    float       m_time = 0.0f;         ///< seconds played
-    float       m_brightness = 1.0f;   ///< exposure factor (the menus' brightness)
-    float       m_camYaw = 0.0f;       ///< camera turned about the hero (radians, 0 = looking north)
-    float       m_camRise = 11.5f;     ///< tests: the camera's height over its distance of 8.1 (lower: flatter)
-    DifficultyE m_difficulty = DifficultyE::NORMAL;   ///< how hard
-    HeroE       m_heroKind = HeroE::KASIMIR;          ///< who is played (set before load)
-    Progress    m_progress;                           ///< what the level starts with (set before load)
-    unsigned    m_genSeed = 0;                        ///< a generated level's seed (0: from the progress and the level)
-    unsigned    m_levelSeed = 0;                      ///< the seed the level was built with (tests: --seed repeats it)
+    bool m_autoplay = false;   ///< the autopilot plays
+    bool m_unstall = false;    ///< tests: the autopilot is put on where it makes no progress for four minutes
+    static inline bool s_gaitTest = false;    ///< --gaittest: the feet's sliding into the log (Figure::slide)
+    float              m_zoom = 1.0f;         ///< camera distance factor
+    float              m_time = 0.0f;         ///< seconds played
+    float              m_brightness = 1.0f;   ///< exposure factor (the menus' brightness)
+    float              m_camYaw = 0.0f;       ///< camera turned about the hero (radians, 0 = looking north)
+    float              m_camRise = 11.5f;     ///< tests: the camera's height over its distance of 8.1 (lower: flatter)
+    DifficultyE        m_difficulty = DifficultyE::NORMAL;   ///< how hard
+    HeroE              m_heroKind = HeroE::KASIMIR;          ///< who is played (set before load)
+    Progress           m_progress;                           ///< what the level starts with (set before load)
+    unsigned           m_genSeed = 0;     ///< a generated level's seed (0: from the progress and the level)
+    unsigned           m_levelSeed = 0;   ///< the seed the level was built with (tests: --seed repeats it)
 
 private:
     enum class FoeE : uint8_t
@@ -496,12 +497,20 @@ private:
         LouseLegs m_legs;
         // Boarders.
         float m_phase = 0.0f;     ///< walk cycle
+        float m_lead = 0.0f;      ///< which way the legs go (FigurePose)
+        bool  m_back = false;     ///< ... backwards
         float m_swingT = -1.0f;   ///< the baton's blow (-1 none)
         float m_aim = 0.0f;       ///< the carbine's aim (its laser shows it)
         int   m_burst = 0;        ///< shots left in the burst
         float m_down = 0.0f;      ///< fallen (the body stays)
-        int   m_group = 0;        ///< 1 the bridge's, 2 coming aboard later
-        bool  m_hidden = false;   ///< not aboard yet
+        // People bleed, cry out and fall (GameBlood.cpp).
+        float   m_corpse = 0.0f;            ///< seconds its body still lies there (0: none)
+        float   m_fallTurn = 0.0f;          ///< how far it still turns as it falls
+        float   m_bleed = 0.0f;             ///< wounds not shown yet (a share of its health)
+        float   m_cryAt = 0.0f;             ///< when it may cry out again
+        Vector3 m_woundDir = { 0, 0, 0 };   ///< which way the last blow went
+        int     m_group = 0;                ///< 1 the bridge's, 2 coming aboard later
+        bool    m_hidden = false;           ///< not aboard yet
         // What hits did to it.
         float m_burn = 0.0f;       ///< damage per second while burning
         float m_burnTime = 0.0f;   ///< seconds it still burns
@@ -556,22 +565,22 @@ private:
         Color   m_color;
         int     m_kind;   ///< 0 spark, 1 steam (lit), 2 flash, 3 ember, 4 a streak of the wind, 5 dust or gas lying low
                           ///< (lit, flat over the ground: upright, the floor cut it straight), 6 dark smoke (lit at
-                          ///< its own brightness: as steam, six times as bright, a power cell's smoke was a white ball)
+        ///< its own brightness: as steam, six times as bright, a power cell's smoke was a white ball),
+        ///< 7 a drop of blood (lit, blended; it stains where it lands), 8 its fine spray
     };
     struct Debris
     {
         Vector3 m_pos, m_vel, m_rot, m_spin;
         float   m_life;
     };
-    /** @brief A plate of a beaten boarder's suit, flung off when its power cell bursts. */
-    struct Piece
+    /** @brief Blood on the floor (GameBlood.cpp). */
+    struct Stain
     {
-        Mesh    m_mesh;
-        int     m_surface;
-        Vector4 m_emissive;
-        Matrix  m_turn;   ///< how it lay when it came off
-        Vector3 m_pos, m_vel, m_axis;
-        float   m_angle, m_spin, m_life;
+        Vector3 m_pos;
+        float   m_yaw;    ///< which way a splash points
+        float   m_size;   ///< half its width (m)
+        float   m_age;    ///< seconds (a pool spreads)
+        int     m_kind;   ///< 0, 1 a pool, 2 .. 4 a splash, 5 .. 7 a few drops
     };
     struct Flash
     {
@@ -706,6 +715,14 @@ private:
 
     void loadSurfaces( Gfx &gfx, const std::string &assets );
     void themeSurfaces( LevelSurfaces &ls );
+    /**
+     * @brief Reads the rooms' sets and the place's colours (assets/sets, assets/palettes.txt) for the level just read.
+     * @param[in] assets  the assets' folder
+     * @param[in] level   the level's file
+     */
+    void loadLook( const std::string &assets, const std::string &level );
+    /** @brief Makes the level's surfaces lean to the place's palette (Surface::m_lean). */
+    void leanSurfaces();
     /** @brief Reads assets/textures/decals/decals.txt (the decals there are, the themes that lay them). */
     void loadDecalDefs();
     /** @brief The level's decals: a surface per kind laid, one mesh each (after Level::build). */
@@ -972,10 +989,58 @@ private:
     void updateBoarder( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
     void updateShots( float dt );
     void poseCrew( std::vector<Drawable> &out );
-    void burst( const Foe &f );
-    void updatePieces( float dt );
     bool autopilotMelee( GameInput &in, const Target &best, float bestDist );
     void autoSkills( GameInput &in, const Target &best, float bestDist );
+
+    // GameBlood.cpp: people bleed, cry out and fall; the stains on the floor.
+    /** @return whether there is blood in it (a person, a shell; no machine, none of the places' creatures) */
+    bool bleeds( const Foe &f ) const;
+    /** @return a boss that is a machine (the level's "bossmachine": a crane, a drone body, a flagship): no blood */
+    bool machineBoss( const Foe &f ) const;
+    /** @return a boss who is spoken with after the fight: the frame falls, its pilot lives */
+    bool pilotLives( const Foe &f ) const;
+    /**
+     * @brief A wound: blood in the way of the blow, a wet hit, now and then a cry.
+     * @param[in,out] f       who was hit
+     * @param[in]     amount  the damage
+     * @param[in]     dir     which way the blow went
+     */
+    void wound( Foe &f, float amount, Vector3 dir );
+    /**
+     * @brief Drops and a fine spray.
+     * @param[in] at     where they come from
+     * @param[in] dir    which way most of them go
+     * @param[in] drops  how many
+     * @param[in] size   how big (1: a hit)
+     */
+    void bleed( Vector3 at, Vector3 dir, int drops, float size );
+    /**
+     * @brief Its voice: in pain (at intervals) or dying.
+     * @param[in,out] f      who cries
+     * @param[in]     death  dying
+     */
+    void cry( Foe &f, bool death );
+    /** @brief Killed: it screams, bleeds and falls the way the blow went. */
+    void fallDown( Foe &f );
+    /** @brief The body: falling, lying on its pool, sinking away in the end. */
+    void updateBody( Foe &f, float dt );
+    /** @brief Lays a stain on the floor where it has room (smaller at an edge, none over a shaft). */
+    void stain( Vector3 p, float yaw, float size, int kind );
+    /** @brief A drop has reached the floor. */
+    void dropLands( const Particle &p );
+    /** @brief The stains near the camera (those on clear ice are kept for drawIceStains). */
+    void poseBlood( std::vector<Drawable> &out );
+    /** @brief The stains on clear ice, drawn after it. */
+    void drawIceStains( Gfx &gfx );
+    static constexpr int BloodKinds = 8;
+    int                  m_bloodSurface[BloodKinds] = { -1 };
+    Texture2D            m_bloodTex[BloodKinds] = {};
+    Mesh                 m_bloodMesh = {};
+    std::vector<Stain>   m_iceStains;
+    const Vector3       *m_hitAt = nullptr;     ///< where the shot being dealt struck (none: a blast, a fire)
+    bool                 m_bled = false;        ///< the last hit drew blood (no metal's clang, hardly a spark)
+    float                m_cryQuiet = 0.0f;     ///< no other cry of pain before this time
+    float                m_fleshQuiet = 0.0f;   ///< ... no other wet hit
 
     // GameFoes.cpp: the later enemies (guards, heavies, drones, saws, bombers, the Taxator), champions and guardians,
     // their bars and names.
@@ -1016,6 +1081,9 @@ private:
     /** @brief Soft dark spots under the figures posed this frame (the skinned ones and the foes), as Dark Alliance
      *         lays them: they stand on the ground, not over it. */
     void poseBlobs( std::vector<Drawable> &out );
+    std::vector<Vector4> m_iceShades;   ///< the same on clear ice: place and size (drawn after it)
+    /** @brief The figures' soft shades on clear ice (GameWorld.cpp). */
+    void drawIceShades( Gfx &gfx );
     float m_hitScale = 1.0f;   ///< what the foe acting now does more (champions)
     float m_areaHit = 1.0f;    ///< what enemies do more in a deeper area
     // The Depths' anomalies (GameAnomaly.cpp): what they make of the fight and the finds.
@@ -1201,21 +1269,31 @@ private:
     std::vector<Vector4> m_colonies;   ///< glowing colonies under the ice: where, phase
     std::vector<Vector4> m_balloons;   ///< balloons over the clouds: where, size
     Vector3              m_oceanLo = {}, m_oceanHi = {};
-    Mesh    m_seaMesh = {}, m_deepMesh = {}, m_colonyMesh = {}, m_balloonMesh = {}, m_plasmaMesh = {}, m_ventMesh = {};
-    Mesh    m_coilMesh = {}, m_coilCore = {};
-    Vector3 m_safeSpot = {};                                     ///< on the ice: where the hero last stood safe
-    float   m_gust = 0.0f, m_gustT = 0.0f, m_gustTimer = 0.0f;   ///< the wind's gust: strength now, its clock
-    int     m_gustState = 0;                                     ///< 0 calm, 1 warning, 2 blowing
-    float   m_pressureT = 0.0f, m_clock = 0.0f;         ///< the transport guard's next men; the time to the Mill
-    int     m_squads = 0;                               ///< squads sent so far ("pressuremax": how many at most)
-    float   m_buzz = 0.0f;                              ///< a hit taken: the pad's light motor, fading
-    float   m_lightning = 0.0f;                         ///< the screen's flash from the clouds
-    float   m_whiteT = 0.0f;                            ///< the act's end: seconds since it began
-    float   m_collegiumT = 0.0f;                        ///< ... seconds since the boss fell
+    Mesh                 m_deepMesh = {}, m_colonyMesh = {}, m_colonyNodes = {}, m_balloonMesh = {};
+    Mesh                 m_plasmaMesh = {}, m_ventMesh = {};
+    std::vector<Mesh>    m_seaMeshes;   ///< an ice moon's open water: where no ice lies (rebuildGlass)
+    Mesh                 m_coilMesh = {}, m_coilCore = {};
+    Vector3              m_safeSpot = {};                          ///< on the ice: where the hero last stood safe
+    float     m_gust = 0.0f, m_gustT = 0.0f, m_gustTimer = 0.0f;   ///< the wind's gust: strength now, its clock
+    int       m_gustState = 0;                                     ///< 0 calm, 1 warning, 2 blowing
+    float     m_pressureT = 0.0f, m_clock = 0.0f;       ///< the transport guard's next men; the time to the Mill
+    int       m_squads = 0;                             ///< squads sent so far ("pressuremax": how many at most)
+    float     m_buzz = 0.0f;                            ///< a hit taken: the pad's light motor, fading
+    float     m_lightning = 0.0f;                       ///< the screen's flash from the clouds
+    float     m_whiteT = 0.0f;                          ///< the act's end: seconds since it began
+    float     m_collegiumT = 0.0f;                      ///< ... seconds since the boss fell
     Texture2D m_skyColorTex = {};                       ///< a sky of one colour ("skycolor"; no picture)
     bool      m_metering = false, m_meterHot = false;   ///< the meter drains now; on the day side (heat, not frost)
     void loadWorld();
     void updateWorld( float dt );
+    /** @brief The section of a place built to a plan the hero is in: its name shown, its gravity felt. */
+    void updateSection( float dt );
+    int         m_section = 0;           ///< the section the hero is in (0: none)
+    float       m_sectionTimer = 0.0f;   ///< how long its name still shows
+    bool        m_mapNames = true;       ///< drawMap writes what the rooms are for
+    std::string m_room;                  ///< the role of the planned room the hero was in last
+    float       m_roomTimer = 0.0f;      ///< how long its name still shows
+    float       m_placeGravity = 0.0f;   ///< the place's own gravity (0: not asked yet)
     void poseWorld( std::vector<Drawable> &out );
     void drawWorldHud( int w, int h, float s );
     void drainHero( float amount );
@@ -1789,7 +1867,7 @@ private:
     std::vector<Tracer>   m_tracers;
     std::vector<Particle> m_particles;
     std::vector<Debris>   m_debris;
-    std::vector<Piece>    m_pieces;
+    std::vector<Stain>    m_stains;
     std::vector<Flash>    m_flashes;
     std::vector<Pickup>   m_pickups;
     std::vector<Capsule>  m_capsules;

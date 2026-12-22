@@ -100,6 +100,9 @@ struct Surface
     /// on lit softly, as the volume they stand for (wrapped light, the sun's shadow looked up outside the crown). Only
     /// for what is drawn after the depth pre-pass and casts no shadow (the cut-outs): the depth passes do not sway.
     float m_sway = 0.0f;
+    /// The place's palette: the colour this surface leans to (linear, at a luminance of 1) and how far (0: not at all);
+    /// its own light and dark stay, a strong colour of its own (a painted stripe) leans less.
+    Vector4 m_lean = { 1.0f, 1.0f, 1.0f, 0.0f };
 };
 
 /** @brief Something to draw: a mesh, its surface, where it is. */
@@ -312,8 +315,9 @@ public:
      * @brief Begins additive particles.
      * @param[in] boost  intensity factor (the vertex colours stop at 1)
      * @param[in] lit    true: lit by the sun and the lamp (dust)
+     * @param[in] smoke  true: lit too, and laid over the scene by its alpha (blood drops, soft shades)
      */
-    void beginParticles( float boost, bool lit );
+    void beginParticles( float boost, bool lit, bool smoke = false );
 
     /** @brief Ends the particles. */
     void endParticles();
@@ -336,13 +340,15 @@ public:
     float   m_fill = 0.3f;                            ///< the figures' fill light (a share of the sun's); 0: none
     Vector3 m_cutCentre = { 0.0f, -1000.0f, 0.0f };   ///< the hero, whom walls in front of dissolve around
     float   m_cutRadius = 2.2f;                       ///< radius of that hole at the hero's distance (m)
-    int     m_width = 0;                              ///< picture width
-    int     m_height = 0;                             ///< picture height
-    int     m_quality = 2;                            ///< 0 low, 1 middle, 2 high, 3 frugal
-    float   m_scale = 1.5f;                           ///< the scene's size against the picture's
-    float   m_scaleAsked = -1.0f;                     ///< the scale asked for (negative: the quality's)
-    float   m_gpuMs = 0.0f;                           ///< the GPU's time per frame, smoothed (ms)
-    float   m_cpuMs = 0.0f;                           ///< the processor's time per frame in the renderer, smoothed (ms)
+    Vector4 m_cloudSea = {};    ///< clouds below: their drift (x, z), a flash now, 1 if there are any (0: the stars)
+    Vector3 m_cloudHaze = {};   ///< ... the haze's colour towards the horizon (linear)
+    int     m_width = 0;        ///< picture width
+    int     m_height = 0;       ///< picture height
+    int     m_quality = 2;      ///< 0 low, 1 middle, 2 high, 3 frugal
+    float   m_scale = 1.5f;     ///< the scene's size against the picture's
+    float   m_scaleAsked = -1.0f;    ///< the scale asked for (negative: the quality's)
+    float   m_gpuMs = 0.0f;          ///< the GPU's time per frame, smoothed (ms)
+    float   m_cpuMs = 0.0f;          ///< the processor's time per frame in the renderer, smoothed (ms)
     bool    m_dynamicRes = true;     ///< low and frugal: the scene drawn smaller while the GPU misses the budget
     float   m_frameBudget = 25.0f;   ///< the GPU's time a frame may take (ms; 40 frames a second)
     float   m_dynScale = 1.0f;       ///< the share of the scene's target drawn this frame (dynamic resolution)
@@ -357,9 +363,11 @@ public:
     /** @brief What m_off switches off. */
     enum OffE
     {
-        OFF_MASKS = 1,   ///< the fixed lights' masks (they shine through the walls again)
-        OFF_CONES = 2,   ///< the lamps' cones in the haze
-        OFF_ENV = 4      ///< the level's cube map and the wet map (the old fake environment, dry floors)
+        OFF_MASKS = 1,        ///< the fixed lights' masks (they shine through the walls again)
+        OFF_CONES = 2,        ///< the lamps' cones in the haze
+        OFF_ENV = 4,          ///< the level's cube map and the wet map (the old fake environment, dry floors)
+        OFF_PARTICLES = 64,   ///< the particles and the air's motes and mist (Game)
+        OFF_VIEW = 128        ///< what lies behind the scene: the sky, the star, the sea, the windows (Game)
     };
 
     /** @brief The six planes of a frustum (a point is inside where all of them are >= 0). */
@@ -451,6 +459,7 @@ private:
     {
         int m_uv, m_params, m_emissive, m_mask, m_variation, m_cutaway, m_tint, m_cloth, m_cutCentre, m_cutRadius;
         int m_splat;   ///< the blended materials on (Surface::m_layers)
+        int m_lean;    ///< the palette's colour (Surface::m_lean)
         int m_sway;    ///< how it moves in the wind (Surface::m_sway)
     };
     /** @brief Finds them. */

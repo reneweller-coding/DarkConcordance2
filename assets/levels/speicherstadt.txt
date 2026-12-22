@@ -25,6 +25,7 @@ suncolor 2.4 2.25 2.0
 faction  collegium
 bossvariant 7
 bossname l2.boss
+bossmachine 1
 area     2
 cranes   3
 next     sund.txt

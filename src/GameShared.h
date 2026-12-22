@@ -116,6 +116,7 @@ enum SurfE
     S_DYKE,         ///< the Dyke Breaker: tar black, Hallig's turquoise
     S_INSPECTOR,    ///< Inspector Oltmanns' frame: grey and gold
     S_ARCHIVE,      ///< Fenja Roloff's archive frame: frost blue
+    S_ENAMEL,       ///< smooth paint and plastic: a ship's consoles, tables, sickbay (tinted by each)
     S_COUNT
 };
 

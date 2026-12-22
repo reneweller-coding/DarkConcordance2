@@ -93,6 +93,8 @@ struct FigurePose
     float   m_yaw = 0.0f;                   ///< heading (radians, 0 = +z)
     Vector2 m_vel = { 0.0f, 0.0f };         ///< velocity on the ground
     float   m_phase = 0.0f;                 ///< walk cycle (radians)
+    float   m_lead = 0.0f;                  ///< which way the legs go, from the heading (radians; kept by step)
+    bool    m_back = false;                 ///< they go backwards (the cycle runs back; kept by step)
     float   m_time = 0.0f;                  ///< seconds since start (idle motion)
     bool    m_air = false;                  ///< in the air (jump pose)
     float   m_down = 0.0f;                  ///< 0 standing .. 1 fallen over backwards
@@ -149,13 +151,6 @@ public:
     /** @return whether a skinned body moves the figure */
     bool skinned() const { return m_body.m_model != nullptr; }
 
-    /**
-     * @brief Adds only the plates and the weapon in a given pose (what flies apart when a suit bursts).
-     * @param[in]     p    the pose
-     * @param[in,out] out  the list to add to
-     */
-    void plates( const FigurePose &p, std::vector<Drawable> &out );
-
     /** @brief A new frame: the bone matrices handed out in the last one may be used again. */
     static void frame();
 
@@ -172,6 +167,14 @@ public:
      */
     void step( FigurePose &p, float dt ) const;
 
+    /**
+     * @brief How far a planted foot slides over the floor, for a test (--gaittest): walks two seconds on the spot's
+     *        ground and watches both feet while they stand.
+     * @param[in] way    which way it goes, from the way it faces (radians)
+     * @param[in] speed  how fast (m/s)
+     * @return centimetres a step (the mean)
+     */
+    float slide( float way, float speed );
     /**
      * @brief How far a body's legs have gone from a walk into a jog (x) and from a jog into a sprint (y) at a speed:
      *        the jog clip is the clip's own only at about 5 m/s, slower the walk shortens it.
@@ -210,6 +213,8 @@ public:
     float   m_yaw = 0.0f;                   ///< heading (radians, 0 = +z)
     Vector2 m_vel = { 0.0f, 0.0f };         ///< velocity on the ground
     float   m_phase = 0.0f;                 ///< walk cycle (radians)
+    float   m_lead = 0.0f;                  ///< which way the legs go (see FigurePose)
+    bool    m_back = false;                 ///< ... backwards
     float   m_time = 0.0f;                  ///< seconds since start
     int     m_swing = -1;                   ///< the blow under way (see FigurePose)
     float   m_swingT = 0.0f;                ///< how far through it

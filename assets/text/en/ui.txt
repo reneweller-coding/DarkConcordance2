@@ -286,3 +286,4 @@ speaker.editor = Disguised drones
 hud.net      = Netted
 hud.shutdown = Shut down
 hud.grip     = Gripped
+ui.section       = Section
