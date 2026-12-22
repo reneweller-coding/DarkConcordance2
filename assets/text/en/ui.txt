@@ -287,3 +287,24 @@ hud.net      = Netted
 hud.shutdown = Shut down
 hud.grip     = Gripped
 ui.section       = Section
+
+# Sund: the traffic tower
+sec.lt_fuss            = Foot of the Tower
+sec.lt_daten           = Data Rooms
+sec.lt_schaechte       = Cable Shafts
+sec.lt_leitung         = Traffic Control
+room.turmfuss          = Lift Shaft
+room.windenraum        = Winch Room
+room.kabelkeller       = Cable Cellar
+room.rechnertuerme     = Rack Towers
+room.kuehlraum         = Coolant Bath
+room.lotsenplatz       = LOTSE's Place
+room.kernlager         = Moved Cores
+room.spinnenschacht    = Cable Shaft
+room.spleisserei       = Splicing Bench
+room.waermetausch      = Heat Exchanger
+room.sendeantrieb      = Antenna Drive
+room.streifenraum      = Strip Board
+room.nachtwache        = Night Watch
+room.hafenbild         = Harbour Picture
+room.turmkanzel        = Tower Gallery

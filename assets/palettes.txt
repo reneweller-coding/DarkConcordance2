@@ -5,7 +5,7 @@
 # p_klammer      45505A 8C5A32 F08C2E FFC88A 10151B | Dockhalle, warme Hütte
 # p_frachter     2A2E34 5E3B34 FF3B2E B8C4D0 07090C | tote Maschine, Notrot
 # sund           8C5546 3E6F7A F5C86A FFF0D4 1E2733 | Backstein und Hafenblau
-# lotsenturm     2E4A52 A9B7B4 F5B83D DDEBF0 0A171B | Petrol, Signalgelb
+lotsenturm     2E4A52 A9B7B4 F5B83D DDEBF0 0A171B | Petrol, Signalgelb
 # speicherstadt  5A6672 2F6F73 E8702A F0F4FA 0C1118 | Containerbezirk, Grau und Türkis
 # schauerhalle   3F4B57 8C5236 F3D27A FFD9A0 11151B | Rumpfpanzer, Gewerkschaftsrot, Kerzen
 # spiegelfeld    8E98A4 2A3346 FFD24A FFFFFF 05070D | gleißende Spiegel

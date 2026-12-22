@@ -148,6 +148,13 @@ public:
      * @return false if there is no such piece
      */
     bool rogue( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Sund's traffic tower are known by (LevelPilot.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool pilot( const std::string &name, unsigned v );
 
 private:
     static constexpr Vector3 U = { 0.0f, 1.0f, 0.0f };

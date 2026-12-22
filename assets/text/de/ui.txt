@@ -287,3 +287,24 @@ hud.net      = Im Netz
 hud.shutdown = Abgeschaltet
 hud.grip     = Gepackt
 ui.section       = Sektion
+
+# Sund: the traffic tower
+sec.lt_fuss            = Fuß des Turms
+sec.lt_daten           = Datenräume
+sec.lt_schaechte       = Kabelschächte
+sec.lt_leitung         = Verkehrsleitung
+room.turmfuss          = Liftschacht
+room.windenraum        = Windenraum
+room.kabelkeller       = Kabelkeller
+room.rechnertuerme     = Rechnertürme
+room.kuehlraum         = Kühlbad
+room.lotsenplatz       = LOTSEs Platz
+room.kernlager         = Umgelagerte Kerne
+room.spinnenschacht    = Kabelschacht
+room.spleisserei       = Spleißerei
+room.waermetausch      = Wärmetauscher
+room.sendeantrieb      = Antennenantrieb
+room.streifenraum      = Streifentafel
+room.nachtwache        = Nachtwache
+room.hafenbild         = Hafenbild
+room.turmkanzel        = Turmkanzel
