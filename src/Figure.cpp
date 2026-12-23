@@ -1157,7 +1157,7 @@ void Figure::pose( const FigurePose &p, Vector4 glow, std::vector<Drawable> &out
     else
         solve( p );
     m_root = MatrixMultiply( MatrixRotateY( p.m_yaw ), MatrixTranslate( p.m_pos.x, p.m_pos.y, p.m_pos.z ) );
-    m_lit = 1.0f - 0.85f * Clamp( p.m_down * 1.5f, 0.0f, 1.0f );   // the gear's lamps die with their bearer
+    m_lit = 1.0f - 0.95f * Clamp( p.m_down * 1.5f, 0.0f, 1.0f );   // the gear's lamps die with their bearer
     emit( glow, true, out );
 }
 

@@ -1064,6 +1064,9 @@ private:
     Figure *lookFigure( const std::string &faction, const std::string &kind, int variant, const Figure &like );
     /** @brief Forgets the looks' figures and their gear (the level's end). */
     void dropLooks();
+    /** @brief The figure a boss's frame is modelled on. @param[in] name its title's key. @return it. */
+    const Figure &bossLike( const std::string &name ) const;
+
     /** @brief A page of the figures' pictures: a faction's kinds standing, walking, striking and lying. */
     void looksSheet( int sheet );
     std::map<std::string, std::unique_ptr<Figure>> m_looks;   ///< by faction, kind and variant

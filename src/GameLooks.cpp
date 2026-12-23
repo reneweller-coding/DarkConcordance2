@@ -45,7 +45,19 @@ const char *Game::lookKind( const Foe &f )
 
 Figure &Game::foeFigure( const Foe &f )
 {
-    Figure     &plain = plainFigure( f );
+    Figure &plain = plainFigure( f );
+    if ( f.m_kind == FoeE::TAXATOR )
+    {
+        // A boss in a frame has his own by his title; the part 1 bodies (3, 4, 6, 7) only where the level names him
+        // so, part 2's frames (from 9) wherever they stand.
+        static const char *const names[] = { "l6.boss", "l11.boss", "l9.boss", "l3.boss", "l5.boss" };
+        Figure                  *own = nullptr;
+        const int                v = f.m_variant;
+        if ( v == m_level.m_bossVariant && v >= 3 && v != 5 && v != 8 )
+            own = lookFigure( "boss", m_level.word( "bossname" ), 0, plain );
+        if ( !own && v >= v2::Dyke && v <= v2::Fenja ) own = lookFigure( "boss", names[v - v2::Dyke], 0, plain );
+        return own ? *own : plain;
+    }
     const char *kind = lookKind( f );
     if ( !kind ) return plain;
     // A level of no faction keeps its boarders; in the depths they are wreckers.
@@ -105,12 +117,15 @@ void Game::looksSheet( int sheet )
     if ( sheet < 0 || sheet >= (int)sheets.size() ) return;
     const FigureSheet &page = sheets[sheet];
     // A column a kind, a row a pose: standing, walking, striking (or shooting), lying; the hero in their midst.
-    const float rows[4] = { -6.2f, -3.8f, -1.4f, 2.2f };
+    const bool         giants = page.m_faction == "boss";
+    const float        people[4] = { -6.2f, -3.8f, -1.4f, 2.2f }, bosses[4] = { -13.5f, -8.0f, -2.5f, 4.0f };
+    const float *const rows = giants ? bosses : people;
     m_lined.clear();
     for ( size_t k = 0; k < page.m_kinds.size(); ++k )
     {
         const std::string &kind = page.m_kinds[k];
-        const Figure      &like = kind == "shield"         ? m_guardFigure
+        const Figure      &like = giants                   ? bossLike( kind )
+                                  : kind == "shield"       ? m_guardFigure
                                   : kind == "mirrorshield" ? m_mirrorFigure
                                   : kind == "heavy"        ? m_heavyFigure
                                   : kind == "baton"        ? m_boarderBaton
@@ -126,7 +141,7 @@ void Game::looksSheet( int sheet )
             Figure *figure = lookFigure( page.m_faction, kind, row % Variants, like );
             if ( !figure ) continue;
             const bool  gun = figure->look().m_weapon == WeaponE::RIFLE;
-            const float x = m_pos.x + ( (float)k - ( page.m_kinds.size() - 1 ) * 0.5f ) * 2.1f;
+            const float x = m_pos.x + ( (float)k - ( page.m_kinds.size() - 1 ) * 0.5f ) * ( giants ? 5.6f : 2.1f );
             FigurePose  p;
             p.m_time = 1.3f;
             p.m_pos = { x, m_pos.y, m_pos.z + rows[row] };
@@ -148,6 +163,20 @@ void Game::looksSheet( int sheet )
             m_lined.push_back( { figure, p } );
         }
     }
+}
+
+/** @brief The plain figure a boss's frame takes its size and weapon from (for the sheets). */
+const Figure &Game::bossLike( const std::string &name ) const
+{
+    if ( name == "l6.boss" ) return m_dykeFigure;
+    if ( name == "l11.boss" ) return m_jensFigure;
+    if ( name == "l9.boss" || name == "l19.boss" ) return m_oltmannsFigure;
+    if ( name == "l3.boss" ) return m_enforcerFigure;
+    if ( name == "l5.boss" ) return m_fenjaFigure;
+    if ( name == "l13.boss" ) return m_leaderFigure;
+    if ( name == "l17.boss" ) return m_salvagerFigure;
+    if ( name == "l14.boss" || name == "l20.boss" ) return m_chiefFigure;
+    return m_foremanFigure;
 }
 
 }   // namespace spaceopera

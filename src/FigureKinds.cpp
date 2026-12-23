@@ -189,13 +189,15 @@ FigureGear GearKit::build()
 
 std::vector<FigureSheet> figureSheets()
 {
-    return hanseSheets();
+    std::vector<FigureSheet> sheets = hanseSheets();
+    for ( FigureSheet &s : bossSheets() ) sheets.push_back( std::move( s ) );
+    return sheets;
 }
 
 bool figureRecipe( const FigureAsk &ask, const GearSurfaces &surfaces, FigureRecipe &out )
 {
     GearKit kit( surfaces );
-    if ( !hanseRecipe( ask, kit, out ) ) return false;
+    if ( !hanseRecipe( ask, kit, out ) && !bossRecipe( ask, kit, out ) ) return false;
     FigureGear gear = kit.build();
     gear.m_plates = out.m_gear.m_plates;
     gear.m_weapon = out.m_gear.m_weapon;

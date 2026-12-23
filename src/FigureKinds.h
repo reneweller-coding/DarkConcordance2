@@ -205,4 +205,16 @@ bool figureRecipe( const FigureAsk &ask, const GearSurfaces &surfaces, FigureRec
  */
 bool hanseRecipe( const FigureAsk &ask, GearKit &kit, FigureRecipe &out );
 
+/**
+ * @brief A boss's own frame (faction "boss", the kind its title's text key).
+ * @param[in] ask which one.
+ * @param[in,out] kit the gear is built into it.
+ * @param[in,out] out the recipe.
+ * @return false if this one has no frame here.
+ */
+bool bossRecipe( const FigureAsk &ask, GearKit &kit, FigureRecipe &out );
+
+/** @brief The sheets of the bosses' frames. @return a few bosses per sheet. */
+std::vector<FigureSheet> bossSheets();
+
 }   // namespace spaceopera
