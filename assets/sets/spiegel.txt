@@ -1,0 +1,270 @@
+# The rooms of the mirror field (spiegelfeld): the maintenance landing, the spanned field, the steering stand, the
+# drives; the focusing platform in the last hall. Format: LevelSets.cpp, loadSets. Pieces: src/LevelSpiegel.cpp.
+# Each section has fillers of its own.
+
+# What each room is known by from its door.
+set sf_lock wall 7 3
+  spread
+  piece sf_lock 0 0.0
+set sf_lock_tight free 3.8 2
+  spread
+  piece sf_lock 0 -1.1
+set sf_skiff free 9 3
+  spread
+  piece sf_skiff 0 0.0
+  decal coolant_2 -1.6 1.7 1.3
+set sf_skiff_tight free 3.8 2
+  spread
+  piece sf_skiff 0 0.0
+  decal coolant_2 -1.6 1.7 1.3
+set sf_winch free 9 3
+  spread
+  piece sf_winch 0 0.0
+  decal oil_1 0.3 1.5 1.6
+set sf_winch_tight free 3.8 2
+  spread
+  piece sf_winch 0 0.0
+  decal oil_1 0.3 1.5 1.6
+set sf_sail free 9 3
+  spread
+  piece sf_sail 0 0.5
+set sf_sail_tight free 3.8 2
+  spread
+  piece sf_sail 0 0.5
+set sf_foil wall 7 3
+  spread
+  piece sf_foil 0 0.0
+set sf_foil_tight free 2 2
+  spread
+  piece sf_foil 0 -1.4
+set sf_steering free 9 3
+  spread
+  piece sf_steering 0 0.0
+  decal cables_1 2.2 1.4 1.6
+set sf_steering_tight free 3.8 2
+  spread
+  piece sf_steering 0 0.0
+  decal cables_1 2.2 1.4 1.6
+set sf_sensor free 9 3
+  spread
+  piece sf_sensor 0 0.0
+set sf_sensor_tight free 3.8 2
+  spread
+  piece sf_sensor 0 0.0
+set sf_spot free 9 3
+  spread
+  piece sf_spot 0 0.0
+  decal scorch_1 -2.6 1.2 2.6
+  decal scorch_2 2.4 -1.2 2.2
+set sf_spot_tight free 3.8 2
+  spread
+  piece sf_spot 0 0.0
+  decal scorch_1 -2.6 1.2 2.6
+  decal scorch_2 2.4 -1.2 2.2
+set sf_gyros free 9 3
+  spread
+  piece sf_gyros 0 0.0
+set sf_gyros_tight free 3.8 2
+  spread
+  piece sf_gyros 0 0.0
+set sf_jets free 9 3
+  spread
+  piece sf_jets 0 0.0
+set sf_jets_tight free 3.8 2
+  spread
+  piece sf_jets 0 0.0
+set sf_suits wall 7 3
+  spread
+  piece sf_suits 0 0.0
+set sf_suits_tight free 3.8 2
+  spread
+  piece sf_suits 0 0.0
+set sf_panes free 7 3
+  spread
+  piece sf_panes 0 -0.9
+set sf_panes_tight free 3.8 2
+  spread
+  piece sf_panes 0 -0.9
+set sf_lens free 13 5
+  spread
+  piece sf_lens 0 -0.8
+set sf_lens_tight free 3.8 2
+  spread
+  piece sf_lens 0 -0.8
+
+# The landing: what one needs to go out.
+set sf_f_bottles wall 2.4 1
+  piece sf_bottles 0 0
+set sf_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+set sf_f_bench wall 2 1
+  piece bench 0 0.05
+# The spanned field: wires and foil.
+set sf_f_anchor wall 1.4 1
+  piece sf_anchor 0 0
+set sf_f_rolls wall 2 1.2
+  piece sf_rolls 0 0
+# The steering stand.
+set sf_f_desk wall 2.4 1.8
+  piece desk 0 0
+set sf_f_gen wall 2.4 1.4
+  piece generator 0 0.1
+# The drives.
+set sf_f_pump wall 2.8 1.6
+  piece pump 0 0.1
+set sf_f_shelf wall 2 1
+  piece shelf 0 0.1 0 3
+
+# What stands out in the middle of a room that would be bare.
+set sf_c_0 free 4 3.8
+  spread
+  piece sf_rolls -0.5 -1.3
+  piece sf_bottles 0.9 0.7
+set sf_c_1 free 4 3.8
+  spread
+  piece sf_anchor -0.6 -1.2
+  piece sf_rolls 0.7 0.5
+set sf_c_2 free 4 3.8
+  spread
+  piece sf_bottles -0.7 -1.1
+  piece sf_anchor 0.8 0.6
+
+role sf_schleuse service 24 400
+  light white 1.6
+  use sf_lock 1 at 0.5 0
+  or sf_lock_tight
+  use sf_f_lockers 2
+  use sf_f_bench 1
+  fill sf_f_lockers sf_f_bench
+  use sf_c_0 1
+  use sf_c_1 1
+  centre sf_c_2 sf_c_0
+role sf_dienst service 16 300
+  light soft 1.7
+  use sf_suits 1 at 0.5 0
+  or sf_suits_tight
+  use sf_f_bench 1
+  use sf_f_lockers 1
+  fill sf_f_bench sf_f_lockers
+  use sf_c_1 1
+  use sf_c_2 1
+  centre sf_c_0 sf_c_1
+role sf_boot hull 30 500
+  light cold 1.2
+  camera 1.1
+  use sf_skiff 1 at 0.5 0.35
+  or sf_skiff_tight
+  use sf_f_bottles 3
+  use sf_f_shelf 1
+  fill sf_f_bottles
+  use sf_c_2 1
+  use sf_c_0 1
+  centre sf_c_1 sf_c_2
+role sf_winde yard 30 500
+  light cold 1.1
+  camera 1.15
+  use sf_winch 1 at 0.5 0.35
+  or sf_winch_tight
+  use sf_f_anchor 3
+  use sf_f_rolls 1
+  fill sf_f_anchor sf_f_rolls
+  use sf_c_0 1
+  use sf_c_1 1
+  use sf_c_2 1
+  use sf_c_0 1
+  centre sf_c_2 sf_c_0
+role sf_zipfel hull 30 500
+  light cold 1.1
+  camera 1.2
+  use sf_sail 1 at 0.5 0.2
+  or sf_sail_tight
+  use sf_f_anchor 3
+  use sf_f_rolls 1
+  fill sf_f_anchor
+  use sf_c_1 1
+  use sf_c_2 1
+  centre sf_c_0 sf_c_1
+role sf_folien service 24 400
+  light white 1.7
+  use sf_foil 1 at 0.5 0
+  or sf_foil_tight
+  use sf_f_rolls 3
+  fill sf_f_rolls sf_f_shelf
+  use sf_c_2 1
+  use sf_c_0 1
+  use sf_c_2 1
+  use sf_c_0 1
+  centre sf_c_1 sf_c_2
+role sf_ersatz service 16 300
+  light white 1.5
+  use sf_panes 1 at 0.5 0.3
+  or sf_panes_tight
+  use sf_f_shelf 1
+  fill sf_f_shelf
+  use sf_c_0 1
+  use sf_c_1 1
+  centre sf_c_2 sf_c_0
+role sf_lenkung service,yard 30 500
+  light amber 1.3
+  use sf_steering 1 at 0.5 0.35
+  or sf_steering_tight
+  use sf_f_desk 2
+  use sf_f_gen 1
+  fill sf_f_desk sf_f_gen
+  use sf_c_1 1
+  use sf_c_2 1
+  centre sf_c_0 sf_c_1
+role sf_sonne yard 30 500
+  light cold 1.1
+  camera 1.15
+  use sf_sensor 1 at 0.5 0.4
+  or sf_sensor_tight
+  use sf_f_gen 2
+  use sf_f_desk 1
+  fill sf_f_gen
+  use sf_c_2 1
+  use sf_c_0 1
+  centre sf_c_1 sf_c_2
+role sf_brand hull 30 500
+  light amber 1.0
+  camera 1.15
+  use sf_spot 1 at 0.5 0.45
+  or sf_spot_tight
+  use sf_f_rolls 2
+  use sf_f_anchor 2
+  fill sf_f_rolls
+  use sf_c_0 1
+  use sf_c_1 1
+  centre sf_c_2 sf_c_0
+role sf_kreisel yard 30 500
+  light cold 1.2
+  camera 1.15
+  use sf_gyros 1 at 0.5 0.35
+  or sf_gyros_tight
+  use sf_f_pump 2
+  use sf_f_bottles 1
+  fill sf_f_pump
+  use sf_c_1 1
+  use sf_c_2 1
+  centre sf_c_0 sf_c_1
+role sf_duese hull 30 500
+  light cold 1.2
+  camera 1.15
+  use sf_jets 1 at 0.5 0.35
+  or sf_jets_tight
+  use sf_f_pump 1
+  use sf_f_bottles 3
+  fill sf_f_bottles
+  use sf_c_2 1
+  use sf_c_0 1
+  centre sf_c_1 sf_c_2
+role sf_plattform hull 60 600
+  light cold 1.2
+  camera 1.3
+  use sf_lens 1 at 0.5 0
+  or sf_lens_tight
+  use sf_f_anchor 4
+  use sf_f_gen 2
+  fill sf_f_anchor sf_f_gen
+role gang_spiegel service,hull,yard 6 80 corridor
+  fill sf_f_bottles sf_f_anchor

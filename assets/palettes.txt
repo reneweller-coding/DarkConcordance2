@@ -6,25 +6,39 @@
 # p_frachter     2A2E34 5E3B34 FF3B2E B8C4D0 07090C | tote Maschine, Notrot
 # sund           8C5546 3E6F7A F5C86A FFF0D4 1E2733 | Backstein und Hafenblau
 lotsenturm     2E4A52 A9B7B4 F5B83D DDEBF0 0A171B | Petrol, Signalgelb
-# speicherstadt  5A6672 2F6F73 E8702A F0F4FA 0C1118 | Containerbezirk, Grau und Türkis
+speicherstadt  5A6672 2F6F73 E8702A F0F4FA 0C1118 | Containerbezirk, Grau und Türkis
 schauerhalle   5C646A 3D6A4C B04048 FFDCA8 241A14 | Rumpfpanzer, Gewerkschaftsrot, Kerzen
 # spiegelfeld    8E98A4 2A3346 FFD24A FFFFFF 05070D | gleißende Spiegel
 archiv         2B3F5C 9DB4C8 F7F0DA BFD8F5 080F1B | Winterblau
+spiegelfeld    8E98A4 2A3346 FFD24A FFFFFF 05070D | gleißende Spiegel
+# archiv         2B3F5C 9DB4C8 F7F0DA BFD8F5 080F1B | Winterblau
 # annabrock      2F5A5C B08A58 F2B84A FFDCA0 0C1718 | grüner Kutter, Holz
 # hallig         6F7F78 3B5560 E9D9A8 E4EEF0 17252B | Watt und Himmel
 # tamar          8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Kristallwald unter zwei Sonnen
 # brise          7FA79A E6D8B8 D8553A FFEBC4 2F3C4A | Flöße, Segeltuch, viel Luft
 lohe           C9B02E 5A4A36 D83210 FFE87A 1C1810 | Schwefel
+hallig         6F7F78 3B5560 E9D9A8 E4EEF0 17252B | Watt und Himmel
+tamar          8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Kristallwald unter zwei Sonnen
+brise          7FA79A E6D8B8 D8553A FFEBC4 2F3C4A | Flöße, Segeltuch, viel Luft
+# lohe           C9B02E 5A4A36 D83210 FFE87A 1C1810 | Schwefel
 # geschenk       8FB87A F0EDE2 BE2F80 FFF8E4 3A5560 | das zu schöne Geschenk
 kehr           A9C4D8 54687E EA5E0C E8F4FF 14243A | Eisring
 saatstelle     C9D6D2 3E5A6E 1FA03C F4FAFF 101E2A | Labor, Keimgrün
 # hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall
+# kehr           A9C4D8 54687E EA5E0C E8F4FF 14243A | Eisring
+# saatstelle     C9D6D2 3E5A6E 1FA03C F4FAFF 101E2A | Labor, Keimgrün
+hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall
 # brandt         5E7F4E EDE3CC B23A2A FFF1D0 2C3E38 | gepflegte Provinz
 skerra         22304A 6C86A0 4DF0A0 A6F0D8 070C1A | Polarlicht
 # gruenderflotte 3F6B52 7A5A38 F0CF7A FFE6B0 161A18 | Moosgärten auf Teak
 # abwrack        555860 2E4650 F0A030 D4DEE8 0A0D11 | Schrott
 muehle2        4E4440 D9A55A FF7A2A FFD898 120E0D | Glut
 sund2          343C58 8A3B34 FF2E4E B8C6DA 0C0E16 | Sund ohne Wärme
+# skerra         22304A 6C86A0 4DF0A0 A6F0D8 070C1A | Polarlicht
+gruenderflotte 3F6B52 7A5A38 F0CF7A FFE6B0 161A18 | Moosgärten auf Teak
+abwrack        555860 2E4650 F0A030 D4DEE8 0A0D11 | Schrott
+# muehle2        4E4440 D9A55A FF7A2A FFD898 120E0D | Glut
+# sund2          343C58 8A3B34 FF2E4E B8C6DA 0C0E16 | Sund ohne Wärme
 pruefstelle    D6DADC 6E7C88 2F8FD8 FFFFFF 2A343E | Amt, Glas
 archiv2        1F2E4A 6E88A4 FF7A4A A8C4EC 060A14 | Winterblau, verkabelt
 schuetting     726460 2F6E58 E8BE5A FFD49A 201410 | altes Holz, Billardgrün

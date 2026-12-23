@@ -1048,6 +1048,32 @@ private:
     void makeElite( Foe &f, int elite );
     float foeTall( const Foe &f ) const;
     Figure &foeFigure( const Foe &f );
+    /** @return today's figure of a man by his kind (and the variant's fallback) */
+    Figure &plainFigure( const Foe &f );
+    /** @return the name of a man's kind, for his look (nullptr: none of its own) */
+    static const char *lookKind( const Foe &f );
+    // GameLooks.cpp: every kind of man of every faction a figure of its own (FigureKinds.h).
+    /**
+     * @brief The figure of a kind, built the first time it is wanted.
+     * @param[in] faction  whose
+     * @param[in] kind     which (FigureAsk::m_kind)
+     * @param[in] variant  0..2
+     * @param[in] like     today's figure of it (weapon, size, visor)
+     * @return nullptr if there is no look of its own
+     */
+    Figure *lookFigure( const std::string &faction, const std::string &kind, int variant, const Figure &like );
+    /** @brief Forgets the looks' figures and their gear (the level's end). */
+    void dropLooks();
+    /** @return whose looks the place's foot soldiers wear (its faction; in the depths else the wreckers) */
+    std::string lookPeople() const;
+    /** @brief Builds every look the place may show (at the level's load: nothing hitches later). */
+    void buildLooks();
+    /** @brief The figure a boss's frame is modelled on. @param[in] name its title's key. @return it. */
+    const Figure &bossLike( const std::string &name ) const;
+
+    /** @brief A page of the figures' pictures: a faction's kinds standing, walking, striking and lying. */
+    void looksSheet( int sheet );
+    std::map<std::string, std::unique_ptr<Figure>> m_looks;   ///< by faction, kind and variant
     void updateGuard( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
     void updateHeavy( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );
     void updateTaxator( Foe &f, float dt, Vector3 dir, float dist, Vector3 path, Vector3 &want, float &faceYaw );

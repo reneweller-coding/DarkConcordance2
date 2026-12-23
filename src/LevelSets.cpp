@@ -64,6 +64,7 @@ struct SetDef
     float                m_depth = 1.0f;   ///< out of the wall (m)
     float                m_over = 0.0f;    ///< an edge's: so far out (m) must be open space (it hangs there, too)
     std::vector<SetItem> m_items;
+    bool                 m_spread = false;   ///< its pieces reach beyond its cells: what fills keeps off their blocks
 };
 
 /** @brief A set in a role: how often at most, and where in the room (else wherever there is room). */
@@ -115,6 +116,7 @@ void Level::loadSets( const std::string &text, const std::string &family )
     //   or <set> (after a use: where that finds no place) / centre <set> ... (in turn into too wide a bare square)
     //   fill <set> <set> ... (in turn, until no wall has room)
     //   light <colour> <gain> (its wall lamps') / camera <factor> (seen from so much farther off)
+    //   spread (in a set: its pieces reach beyond its cells, so what fills keeps off the cells of their blocks)
     SetDef            *set = nullptr;
     RoleDef           *role = nullptr;
     std::istringstream all( text );
@@ -180,6 +182,8 @@ void Level::loadSets( const std::string &text, const std::string &family )
             std::string name;
             while ( in >> name ) role->m_centre.push_back( name );
         }
+        else if ( word == "spread" && set )
+            set->m_spread = true;
         else if ( set )
         {
             SetItem item;
@@ -482,8 +486,9 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
                     }
                     for ( auto [r, c] : spot.m_cells )
                         if ( cell( r, c ).m_kind == CellE::GLASS ) m_firm.insert( r * 1000 + c );
-                    Vector3 F = { sinf( spot.m_yaw ), 0.0f, cosf( spot.m_yaw ) }, R = { F.z, 0.0f, -F.x };
-                    int     sr = spot.m_cells[0].first, sc = spot.m_cells[0].second;
+                    Vector3      F = { sinf( spot.m_yaw ), 0.0f, cosf( spot.m_yaw ) }, R = { F.z, 0.0f, -F.x };
+                    int          sr = spot.m_cells[0].first, sc = spot.m_cells[0].second;
+                    const size_t blocksFrom = m_props.size();
                     for ( const SetItem &item : def.m_items )
                     {
                         Vector3 p = Vector3Add(
@@ -503,6 +508,12 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
                         }
                         else if ( s.m_decals )
                             floorDecal( *s.m_decals, item.m_name, p, item.m_size, yaw );
+                    }
+                    for ( size_t i = blocksFrom; def.m_spread && i < m_props.size(); ++i )
+                    {
+                        int r, c;
+                        cellOf( m_props[i].m_pos, r, c );
+                        if ( r >= 0 && c >= 0 && r < m_rows && c < m_cols ) at( r, c ) |= 4;
                     }
                     ++placed;
                     return true;
@@ -1999,8 +2010,11 @@ void Level::piece( const std::string &name, unsigned v, unsigned h, Vector3 at, 
              !large.outside( name, v ) && !large.yard( name, v ) && !large.refinery( name, v ) &&
              !large.iceSea( name, v ) && !large.rogue( name, v ) && !large.pilot( name, v ) &&
              !large.dockers( name, v ) && !large.hanse( name, v ) && !large.inspect( name, v ) &&
-             !large.archive( name, v ) && !large.kehr( name, v ) && !large.saat( name, v ) && !large.lohe( name, v ) &&
-             !large.mill2( name, v ) && !large.skerra( name, v ) && !large.sundTwo( name, v ) )
+             !large.archive( name, v ) && !large.kehr( name, v ) && !large.saat( name, v ) &&
+             !large.speicher( name, v ) && !large.spiegel( name, v ) && !large.gruender( name, v ) &&
+             !large.abwrack( name, v ) && !large.hallig( name, v ) && !large.tamar( name, v ) &&
+             !large.brise( name, v ) && !large.lohe( name, v ) && !large.mill2( name, v ) &&
+             !large.skerra( name, v ) && !large.sundTwo( name, v ) )
             TraceLog( LOG_WARNING, "SETS: no piece named %s", name.c_str() );
     }
     for ( MeshBuilder *b : { &kit.m_metal, &kit.m_rust, &kit.m_enamel, &kit.m_box, &kit.m_cloth, &kit.m_enamel,
