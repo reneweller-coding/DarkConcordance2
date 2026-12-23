@@ -6,7 +6,6 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  hall companyfloor
 walltex  park violetbark
 sky      skybrandt
 foevariant cloak 0.25
@@ -33,16 +32,37 @@ music    brandt
 floortex park copperwood
 garden   copper
 walltex  street kontor
-floortex street harbourstone
+floortex street wetcobble
 bossmusic boss_mob
 
-genrooms      17
-genside       5
-gensize       10 16 9 14
-gentheme      kontor park hall kontor
+walltex  hall giftwhite
+floortex hall sundlino
+walltex  service vaultwall
+floortex service rubbermat
+ownsigns
+bare     hall service street
+sets     brandt
+camera   0.85
+genmix        0.5 0.15
+gensection 1  sec.bt_wald lamp fire 0.8
+genroom  bt_waldrand park m
+genroom  bt_schatten park m @b
+gensection 2  sec.bt_altstadt lamp amber 0.8
+genroom  bt_brunnen street m @c
+genroom  bt_trambahn street m
+genroom  bt_laden street m @e  : bt_platz street s
+gensection 3  sec.bt_museum lamp white 0.9
+genroom  bt_modell hall m @d
+genroom  bt_stadtki hall m  : bt_lesen hall s
+genroom  bt_wand hall m
+gensection 4  sec.bt_akten lamp cold 0.8
+genroom  bt_regale service m
+genroom  bt_akte service m
+genroom  bt_halle hall b @g
+gentheme      park street hall service
 genwild       park
 genoutdoor    park
-genstarttheme street
+genstarttheme park
 genarenatheme hall
 genarena      taxator
 natives       puffball beast
@@ -50,7 +70,7 @@ genpack       ETT     2
 genpack       $$T     1.2
 genpack       ^^^     1.2
 genpack       12      1.2
-gendensity    1.15
+gendensity    1.3
 genelite      0.33
 gennote       note.l14_file note.l14_square
 
