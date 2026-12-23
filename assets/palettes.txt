@@ -17,7 +17,7 @@ spiegelfeld    8E98A4 2A3346 FFD24A FFFFFF 05070D | gleißende Spiegel
 # tamar          8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Kristallwald unter zwei Sonnen
 # brise          7FA79A E6D8B8 D8553A FFEBC4 2F3C4A | Flöße, Segeltuch, viel Luft
 # lohe           C9B02E 5A4A36 D83210 FFE87A 1C1810 | Schwefel
-# geschenk       8FB87A F0EDE2 BE2F80 FFF8E4 3A5560 | das zu schöne Geschenk
+geschenk       8FB87A F0EDE2 BE2F80 FFF8E4 3A5560 | das zu schöne Geschenk
 kehr           A9C4D8 54687E EA5E0C E8F4FF 14243A | Eisring
 saatstelle     C9D6D2 3E5A6E 1FA03C F4FAFF 101E2A | Labor, Keimgrün
 # hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall

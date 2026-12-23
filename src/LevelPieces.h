@@ -65,6 +65,13 @@ public:
      */
     bool spiegel( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of the Gift are known by (LevelGeschenk.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool geschenk( const std::string &name, unsigned v );
+    /**
      * @brief What the rooms of the founders' fleet are known by (LevelGruender.cpp).
      * @param[in] name  which
      * @param[in] v     its variant
