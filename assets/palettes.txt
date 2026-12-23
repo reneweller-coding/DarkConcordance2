@@ -12,7 +12,7 @@ schauerhalle   5C646A 3D6A4C B04048 FFDCA8 241A14 | Rumpfpanzer, Gewerkschaftsro
 # archiv         2B3F5C 9DB4C8 F7F0DA BFD8F5 080F1B | Winterblau
 # annabrock      2F5A5C B08A58 F2B84A FFDCA0 0C1718 | grüner Kutter, Holz
 hallig         6F7F78 3B5560 E9D9A8 E4EEF0 17252B | Watt und Himmel
-# tamar          8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Kristallwald unter zwei Sonnen
+tamar          8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Kristallwald unter zwei Sonnen
 # brise          7FA79A E6D8B8 D8553A FFEBC4 2F3C4A | Flöße, Segeltuch, viel Luft
 # lohe           C9B02E 5A4A36 D83210 FFE87A 1C1810 | Schwefel
 # geschenk       8FB87A F0EDE2 BE2F80 FFF8E4 3A5560 | das zu schöne Geschenk

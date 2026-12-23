@@ -6,9 +6,11 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  works minedeck
+floortex  works treadplate
 walltex  works minedeck
 walltex  dusk twinsunrock
+walltex  crystalwood glasscliff
+floortex  crystalwood dust
 sky      skytamar
 name     l7.name
 act      act.2
@@ -17,10 +19,10 @@ gravity  3.9
 skycolor 0.62 0.48 0.4
 fog      0.0012 0.005 0.4 0.8
 fogcolor 0.007 0.005 0.004
-ambient  0.13 0.11 0.1 0.06 0.06 0.07
+ambient  0.11 0.1 0.13 0.05 0.05 0.07
 walls    3.2
 sundir   -0.5 -0.75 0.4
-suncolor 2.6 1.9 1.4
+suncolor 1.35 0.95 0.75
 meter    climate 110 0
 climate  0.3 0.7
 faction  collegium
@@ -31,14 +33,34 @@ next     annabrock.txt
 gate     bossdead
 ambience dusk
 music    tamar
-floortex dusk crystalfield
+bare     works dusk crystalwood
+sets     tamar
+camera   0.85
+ownsigns
+floortex dusk dust
 bossmusic boss_machine
 
+genmix        0.5 0.1
+gensection 1  sec.tm_hof gravity 3.9 lamp amber 0.8
+genroom  tm_hof works m
+genroom  tm_brunnen dusk m @b
+genroom  tm_wohn works s
+gensection 2  sec.tm_wald gravity 3.9 lamp cold 0.8
+genroom  tm_tor crystalwood l @c
+genroom  tm_saeule crystalwood m
+genroom  tm_quelle dusk l  : tm_klang crystalwood m
+gensection 3  sec.tm_mine lamp amber 0.9
+genroom  tm_saege works m
+genroom  tm_stative dusk l
+genroom  tm_schlitten dusk l  : tm_rast works s
+gensection 4  sec.tm_vermessung lamp teal 0.8
+genroom  tm_messraum works s @d
+genroom  tm_modell works m @e
+genroom  tm_saat works m @g
+genroom  tm_relais crystalwood b
 genrooms      17
 genside       5
-gensize       11 17 10 15
 gentheme      crystalwood dusk crystalwood works
-genwild       crystalwood dusk
 genoutdoor    crystalwood dusk
 genstarttheme works
 genarenatheme crystalwood

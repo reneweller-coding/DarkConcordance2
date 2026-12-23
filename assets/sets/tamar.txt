@@ -1,0 +1,156 @@
+# The rooms of Tamar under two suns (tamar): the settlers' yard, the crystal wood, the mine, the survey. Format:
+# LevelSets.cpp, loadSets. Pieces: src/LevelTamar.cpp. Each section has fillers of its own.
+
+set tm_greenhouse free 9.8 3.9
+  piece tm_greenhouse 0 0
+set tm_pump free 9.8 3
+  piece tm_pump 0 0
+  decal coolant_2 1.0 1.6 1.4
+set tm_dome free 8 3.9
+  piece tm_dome 0.4 0
+set tm_gate free 9 3.6
+  piece tm_gate 0 0
+set tm_fallen free 9.8 3
+  piece tm_fallen 0 0
+  decal debris_1 1.0 1.6 1.6
+set tm_pool free 9 3.6
+  piece tm_pool 0 0
+set tm_sing free 8 3.6
+  piece tm_sing 0 -0.3
+set tm_saw free 9.8 3
+  piece tm_saw 0 0
+  decal scuff_2 0 1.8 2.0
+set tm_tripods free 8 5.8
+  piece tm_tripods 0 0
+set tm_sledge free 9 3.6
+  piece tm_sledge -0.3 0
+  decal boots_1 2.0 1.8 1.6
+set tm_shelter wall 8 2
+  piece tm_shelter -0.4 0
+set tm_shelter_free free 8 2
+  piece tm_shelter -0.4 -0.8
+set tm_model free 8 5.8
+  piece tm_model 0 0
+set tm_console wall 9.8 3
+  piece tm_console 0 0
+set tm_console_free free 9.8 3
+  piece tm_console 0 -1.2
+set tm_relay wall 9.8 3
+  piece tm_relay 0 0
+
+# The fillers: the farm.
+set tm_f_tanks wall 2.2 1
+  piece tm_tanks 0 0
+set tm_f_seedbed wall 2.4 1
+  piece tm_seedbed 0 0
+# The crystal wood.
+set tm_f_shards wall 2.4 1.6
+  piece tm_shards 0 0
+# The mine.
+set tm_f_orebin wall 2.2 1.2
+  piece tm_orebin 0 0
+set tm_f_drills wall 2.4 1
+  piece tm_drills 0 0
+# The survey.
+set tm_f_cases wall 2.6 1
+  piece tm_cases 0 0
+set tm_f_rack wall 2.6 1.2
+  piece corerack 0 0.1
+
+set tm_c_case middle 3 2
+  piece tm_cases 0 -0.5
+
+role tm_hof works 30 500
+  centre tm_c_case
+  light soft 0.8
+  use tm_greenhouse 1 at 0.5 0.35
+  use tm_f_seedbed 5
+  use tm_f_tanks 3
+  fill tm_f_seedbed tm_f_tanks
+role tm_brunnen dusk 30 500
+  light amber 0.7
+  use tm_pump 1 at 0.5 0.4
+  use tm_f_tanks 2
+  use tm_f_seedbed 2
+  fill tm_f_tanks tm_f_seedbed
+role tm_wohn works 16 300
+  light soft 1.0
+  use tm_dome 1 at 0.5 0.4
+  use tm_f_seedbed 1
+  fill tm_f_tanks tm_f_seedbed
+role tm_tor crystalwood 30 500
+  light amber 0.6
+  camera 1.15
+  use tm_gate 1 at 0.5 0.4
+  use tm_f_shards 4
+  fill tm_f_shards
+role tm_saeule crystalwood 30 500
+  light cold 0.6
+  use tm_fallen 1 at 0.5 0.4
+  use tm_f_shards 3
+  fill tm_f_shards
+role tm_quelle dusk 30 500
+  light teal 0.7
+  use tm_pool 1 at 0.5 0.4
+  use tm_f_shards 3
+  fill tm_f_shards
+role tm_klang crystalwood 16 300
+  light cold 0.6
+  use tm_sing 1 at 0.5 0.35
+  use tm_f_shards 1
+  fill tm_f_shards
+role tm_saege works 30 500
+  light amber 0.8
+  use tm_saw 1 at 0.5 0.35
+  use tm_f_drills 2
+  use tm_f_orebin 2
+  fill tm_f_orebin tm_f_drills
+role tm_stative dusk 30 500
+  light teal 0.6
+  use tm_tripods 1 at 0.5 0.45
+  use tm_f_orebin 1
+  use tm_f_drills 1
+  fill tm_f_drills tm_f_orebin
+role tm_schlitten dusk 30 500
+  centre tm_c_case
+  light amber 0.8
+  use tm_sledge 1 at 0.5 0.4
+  use tm_f_orebin 5
+  fill tm_f_orebin tm_f_drills
+role tm_rast works 16 300
+  light soft 1.0
+  use tm_shelter 1 at 0.5 0
+  or tm_shelter_free
+  use tm_f_drills 1
+  fill tm_f_orebin tm_f_drills
+role tm_messraum works 16 300
+  centre tm_c_case
+  light cold 1.0
+  use tm_f_cases 5
+  use tm_f_rack 4
+  fill tm_f_rack tm_f_cases
+role tm_modell works 30 500
+  light cold 0.6
+  use tm_model 1 at 0.5 0.45
+  use tm_f_rack 2
+  use tm_f_cases 2
+  fill tm_f_rack tm_f_cases
+role tm_saat works 30 500
+  centre tm_c_case
+  light teal 0.7
+  use tm_console 1 at 0.5 0
+  or tm_console_free
+  use tm_f_rack 4
+  use tm_f_cases 4
+  fill tm_f_cases tm_f_rack
+role tm_relais crystalwood 60 700
+  light cold 0.8
+  camera 1.2
+  use tm_relay 1 at 0.5 0
+  use tm_f_shards 6
+  use tm_f_cases 3
+  fill tm_f_shards
+role gang_tamar works,dusk,crystalwood 6 90 corridor
+  fill tm_f_shards handrail_tm tm_f_tanks
+set handrail_tm wall 2 0.4
+  piece handrail 0 0
