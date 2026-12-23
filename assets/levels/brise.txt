@@ -6,8 +6,12 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  deck airdeck
+floortex  deck harvestgrate
 walltex  deck harvestplate
+floortex  raft raftweave
+walltex  raft bladder
+floortex  service rubbermat
+walltex  service harvestplate
 sky      skybrise
 foevariant harpooner 0.3
 name     l8.name
@@ -35,12 +39,34 @@ next     annabrock.txt
 gate     bossdead
 ambience clouds
 music    brise
+bare     raft deck service
+sets     brise
+camera   0.85
+ownsigns
 bossmusic boss_machine
 
+genmix        0.5 0.1
+gensection 1  sec.br_anleger lamp soft 0.8
+genroom  br_floss raft m
+genroom  br_fracht raft s
+gensection 2  sec.br_dorf lamp amber 0.8
+genroom  br_huette raft m @b
+genroom  br_feuer raft m
+genroom  br_trocken raft l
+gensection 3  sec.br_fang lamp white 0.8
+genroom  br_harpune deck l @c
+genroom  br_flensdeck deck l
+genroom  br_oel deck m
+gensection 4  sec.br_herde lamp teal 0.8
+genroom  br_herde raft l @e
+genroom  br_kalb raft l @d
+gensection 5  sec.br_kontor lamp amber 1.9
+genroom  br_schuld service m @g
+genroom  br_presse service m
+genroom  br_liegeplatz deck b
 genrooms      16
 genside       4
-gensize       10 16 9 14
-gentheme      raft deck raft
+gentheme      raft deck raft service
 genoutdoor    raft deck
 genstarttheme deck
 genarenatheme deck

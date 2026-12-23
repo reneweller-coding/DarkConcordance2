@@ -1396,6 +1396,27 @@ What is there to rebuild them with:
   landmarks in src/LevelAbwrack.cpp (stern winch, looters' camp, opened hull, plasma cutter, scrap press, dead spiders,
   torn-off bridge, audit tags, cell cage, guard mess, interrogation chair, the chief's seat), own fillers and signs. The
   yard floor is heavyplate: scrapplate read as planks, deckrust as brick.
+- **Hallig to a room plan (23.12.2026).** Ebbhafen at low water is built to a plan: the flat (stranded tide buoy, wreck
+  in the silt, plankton pool in a creek and in a hollow), the stilt feet (tower foot with tide marks, ferry basket, a
+  store), the sluices (great sluice gate with its screw, pump hall, eel ladder), the dock (mud boat on the slip, net
+  loft) and SIEL's control wall with its water gauges before the arena. Pieces in `src/LevelHallig.cpp`, sets in
+  `assets/sets/hallig.txt`, screens and floor signs in `tools/make_screens_worlds.py`. The flat's floor and walls are
+  `mudflat` (the wet sand read as planks, the hull plate as ice). Camera 0.85, `ownsigns`.
+- **Hallig by night to a room plan (23.12.2026).** The same coast and the same pieces in the power cut: black water, red
+  emergency lamps, green plankton light, and five new things: the jammed gate, the plankton stairwell, the rescue drones'
+  landing mat, the hand pump and the water-filled hose barrier (`assets/sets/hallig2.txt`, pieces in
+  `src/LevelHallig.cpp`). Lamp gain 1.2 and a raised ambient, so that no room's middle falls under a median of about 30.
+- **Tamar to a room plan (23.12.2026).** The settlers' yard (greenhouse, water pump, dome), the crystal forest (crystal
+  gate, fallen column, hot mineral pools, singing stand), the mine (crystal saw, survey tripods, ore sledge, shelter),
+  the survey (model of the mine in light, seed grown through the console) and the arena. The second sun is faked: blue
+  shadows laid on the ground and an orange and a blue lamp at each landmark, as the engine casts one shadow only. Sun and
+  ambient were turned down against a washed-out floor. Pieces in `src/LevelTamar.cpp`, sets in `assets/sets/tamar.txt`.
+- **Brise to a room plan (23.12.2026).** The landing raft (drums, canvas, wind sock mast) and bale store with its
+  derrick, the village (hut under a bladder, cooking place, drying frames), the catch deck (harpoon winch, flensing
+  table, oil vats), the herd (a drifter moored at the raft's edge, a calf in a net) and the firm's office (debt board,
+  oil press) before the berth. Rafts and decks have no walls, so their fillers stand at the drop (`edge` sets). Large
+  free-standing pieces on the decks sealed the way for the autopilot twice; they are drawn smaller now and placed with a
+  walkable ring where they fit. Pieces in `src/LevelBrise.cpp`, sets in `assets/sets/brise.txt`.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.

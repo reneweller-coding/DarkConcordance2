@@ -6,8 +6,12 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  works wetsand
+floortex  works kerbsteel
 walltex  works stiltsteel
+floortex  mudflat mudflat
+walltex  mudflat mudflat
+floortex  sluice treadplate
+walltex  sluice stiltsteel
 sky      skyhallig
 foevariant netter 0.15
 foevariant firebrand 0.25
@@ -33,16 +37,36 @@ gate     bossdead
 ambience water
 music    hallig
 walltex  service hanseplate
-floortex service hansefloor
+floortex service rubbermat
 bossmusic boss_mob
 flares   75
 tide     1
+bare     mudflat works sluice service
+sets     hallig
+camera   0.85
+ownsigns
 
+genmix        0.5 0.1
+gensection 1  sec.hl_watt lamp soft 0.8
+genroom  hl_boje mudflat m
+genroom  hl_wrack mudflat m @b  : hl_priel mudflat m
+genroom  hl_tuempel mudflat m
+gensection 2  sec.hl_stelzen lamp amber 0.9
+genroom  hl_stelzenfuss works m @c
+genroom  hl_faehre works m  : hl_lager works s
+gensection 3  sec.hl_siele lamp cold 0.9
+genroom  hl_schott sluice m
+genroom  hl_pumpen sluice l @d  : hl_schieber service s
+genroom  hl_aale sluice m
+gensection 4  sec.hl_dock lamp soft 0.9
+genroom  hl_slip works m @e
+genroom  hl_netzboden works m
+gensection 5  sec.hl_siel lamp teal 0.9
+genroom  hl_pegel service m @g
+genroom  hl_hauptsiel sluice b
 genrooms      17
 genside       5
-gensize       10 16 9 14
 gentheme      mudflat sluice mudflat works sluice
-genwild       mudflat
 genoutdoor    mudflat
 genstarttheme service
 genarenatheme sluice
