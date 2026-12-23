@@ -323,7 +323,125 @@ def muehle2():
     muehle_signs()
 
 
-PLACES = [lohe, muehle2]
+# ---- Skerra ----------------------------------------------------------------------------------------------------------
+
+def wave():
+    """The listening post's spectrum: hiss, and in it one voice."""
+    s = Screen( 640, 200, 0, back=( 8, 22, 20 ) )
+    rng = random.Random( 15 )
+    pts = [( 8 + i * 6, 150 - rng.random() * 34 - ( 90 if 58 <= i <= 62 else 0 ) ) for i in range( 105 )]
+    s.line( pts, ( 96, 236, 170 ), 4 )
+    s.line( [( 8, 172 ), ( 632, 172 )], DIM, 4 )
+    s.box( 348, 24, 392, 176, line=AMBER, width=4 )
+    keep( s, "display_sk_wave", 1.2 )
+
+
+def dossier():
+    """A file leaf: a name, a photograph, lines, one of them struck."""
+    s = Screen( 320, 210, 0, back=( 226, 214, 182 ) )
+    ink = ( 52, 44, 38 )
+    s.box( 20, 22, 100, 122, line=ink, width=4 )
+    s.ring( 60, 58, 20, fill=ink )
+    s.box( 36, 84, 84, 120, fill=ink, r=14 )
+    s.rows( 120, 30, 300, 120, 4, ink )
+    s.rows( 20, 140, 300, 196, 2, ink )
+    s.line( [( 24, 150 ), ( 292, 150 )], ( 170, 50, 40 ), 7 )
+    keep( s, "display_sk_file", 0.35, corner=2 )
+
+
+def plan():
+    """The operation on one sheet: the worlds as rings, the lines from one desk."""
+    s = Screen( 640, 350, 0, back=( 20, 26, 40 ) )
+    pts = [( 90, 80 ), ( 210, 260 ), ( 320, 70 ), ( 440, 280 ), ( 560, 110 ), ( 130, 290 ), ( 520, 280 )]
+    for x, y in pts:
+        s.line( [( 320, 180 ), ( x, y )], ( 110, 150, 200 ), 3 )
+        s.ring( x, y, 24, line=PALE, width=5 )
+    s.ring( 320, 180, 34, fill=( 210, 150, 70 ) )
+    keep( s, "display_sk_plan", 0.8, corner=4 )
+
+
+def skerra_signs():
+    def lander( d ):
+        d.rounded_rectangle( ( 130, 170, 382, 300 ), 50, fill=255 )
+        for x, dx in ( ( 170, -60 ), ( 342, 60 ) ):
+            line( d, [( x, 290 ), ( x + dx, 400 )], 26 )
+
+    def antenna( d ):
+        line( d, [( 256, 80 ), ( 256, 420 )], 24 )
+        for x in ( 90, 422 ):
+            line( d, [( 256, 110 ), ( x, 420 )], 14 )
+
+    def ridge( d ):
+        d.polygon( [( 70, 410 ), ( 160, 130 ), ( 236, 410 )], fill=255 )
+        d.polygon( [( 276, 410 ), ( 352, 100 ), ( 442, 410 )], fill=255 )
+
+    def mast( d ):
+        d.polygon( [( 256, 70 ), ( 290, 420 ), ( 222, 420 )], fill=255 )
+        for y, w in ( ( 170, 90 ), ( 250, 130 ), ( 330, 170 ) ):
+            line( d, [( 256 - w, y ), ( 256 + w, y )], 18 )
+
+    def fence( d ):
+        for x in range( 110, 420, 76 ):
+            box( d, x, 150, x + 36, 400 )
+        line( d, [( 80, 220 ), ( 432, 220 )], 20 )
+
+    def cage( d ):
+        for x in ( 130, 214, 298, 382 ):
+            line( d, [( x, 120 ), ( x, 400 )], 18 )
+        for y in ( 120, 400 ):
+            line( d, [( 120, y ), ( 392, y )], 22 )
+
+    def ear( d ):
+        d.pieslice( ( 90, 40, 422, 372 ), 45, 225, fill=255 )
+        line( d, [( 210, 250 ), ( 340, 130 )], 18 )
+        disc( d, 352, 118, 26 )
+        box( d, 180, 370, 300, 430 )
+
+    def phones( d ):
+        d.arc( ( 110, 100, 402, 420 ), 180, 360, fill=255, width=34 )
+        for x in ( 90, 350 ):
+            d.rounded_rectangle( ( x, 250, x + 72, 380 ), 26, fill=255 )
+
+    def reels( d ):
+        for x in ( 160, 352 ):
+            ring( d, x, 220, 82, 30 )
+            disc( d, x, 220, 24 )
+        line( d, [( 160, 340 ), ( 352, 340 )], 20 )
+
+    def files( d ):
+        d.polygon( [( 100, 140 ), ( 230, 140 ), ( 260, 180 ), ( 412, 180 ), ( 412, 390 ), ( 100, 390 )], fill=255 )
+
+    def burn( d ):
+        d.polygon( [( 256, 80 ), ( 340, 220 ), ( 380, 190 ), ( 360, 320 ), ( 290, 360 ), ( 210, 360 ), ( 150, 300 ),
+                    ( 170, 220 ), ( 210, 240 )], fill=255 )
+        box( d, 110, 390, 402, 430 )
+
+    def key( d ):
+        ring( d, 180, 180, 62, 34 )
+        line( d, [( 225, 225 ), ( 400, 400 )], 34 )
+        line( d, [( 340, 340 ), ( 390, 290 )], 30 )
+
+    def shelter( d ):
+        d.arc( ( 90, 110, 422, 440 ), 180, 360, fill=255, width=40 )
+        box( d, 170, 340, 342, 372 )
+        for x in ( 200, 300 ):
+            box( d, x, 370, x + 16, 420 )
+
+    signs( ( ( "sk_lande", lander, IVORY ), ( "sk_anker", antenna, BLUE ), ( "sk_grat", ridge, TEAL ),
+             ( "sk_mastfeld", mast, LIME ), ( "sk_zaun", fence, IVORY ), ( "sk_kiste", cage, OCHRE ),
+             ( "sk_ohr", ear, BLUE ), ( "sk_horcher", phones, TEAL ), ( "sk_baender", reels, OCHRE ),
+             ( "sk_akten", files, IVORY ), ( "sk_ofen", burn, CORAL ), ( "sk_zimmer", key, OCHRE ),
+             ( "sk_halle", shelter, TEAL ) ) )
+
+
+def skerra():
+    wave()
+    dossier()
+    plan()
+    skerra_signs()
+
+
+PLACES = [lohe, muehle2, skerra]
 
 
 def main():
