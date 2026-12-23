@@ -1,0 +1,181 @@
+# The rooms of Brise, the drifting rafts (brise): the landing, the village under its bladders, the catch deck, the herd,
+# the harvest firm's office. Format: LevelSets.cpp, loadSets. Pieces: src/LevelBrise.cpp. Each section has fillers of its
+# own.
+
+set br_raft free 9.8 3.9
+  piece br_raft -0.13 0
+set br_hut free 9.8 3.9
+  piece br_hut 0 0
+set br_cook free 8 4
+  piece br_cook 0 0
+set br_drying middle 7.8 3.6
+  piece br_drying 0 0
+set br_harpoon middle 7.8 3.6
+  piece br_harpoon -0.5 0
+  decal blood_2 3.2 2.0 1.8
+set br_flense middle 7.8 3.6
+  piece br_flense -0.25 -0.25
+  decal blood_1 1.2 2.2 2.0
+set br_flense_free free 7.8 3.6
+  piece br_flense -0.25 -0.25
+  decal blood_1 1.2 2.2 2.0
+set br_vats middle 7.8 3.6
+  piece br_vats 0 -0.5
+  decal oil_1 -2.2 2.4 2.0
+set br_drifter wall 9 3.6
+  piece br_drifter 0 0
+set br_drifter_free free 9 3.6
+  piece br_drifter 0 -1.0
+set br_calf free 7 3.6
+  piece br_calf 0 0
+set br_board wall 9.8 3.6
+  piece br_board 0 0
+set br_board_free free 9.8 3.6
+  piece br_board 0 -1.56
+set br_press free 9.8 3.9
+  piece br_press -0.9 0
+set br_mooring wall 9.8 3.6
+  piece br_mooring 0 0
+
+set br_cargo free 6 3.6
+  piece br_cargo 0 0
+set br_mooring_free free 9.8 3.6
+  piece br_mooring 0 -1.2
+
+set br_f_floats wall 2.6 1.2
+  piece br_floats 0 0
+set br_f_bales wall 2.6 1.2
+  piece br_bales 0 0
+set br_f_jars wall 2.6 1.4
+  piece br_jars 0 0
+set br_f_bedroll wall 2.9 1.4
+  piece br_bedroll 0 0
+set br_f_hooks wall 2.9 1.2
+  piece br_hooks 0 0
+set br_f_casks wall 2.6 1.2
+  piece br_casks 0 0
+set br_f_bitt wall 2.4 1.7
+  piece br_bitt 0 0
+set br_f_ledgers wall 2.6 1.2
+  piece br_ledgers 0 0
+set br_f_desk wall 2.4 1.8
+  piece desk 0 0
+set br_f_rail wall 2 0.4
+  piece handrail 0 0
+
+set br_e_floats edge 2.6 1.2
+  piece br_floats 0 0
+set br_e_bales edge 2.6 1.2
+  piece br_bales 0 0
+set br_e_jars edge 2.6 1.4
+  piece br_jars 0 0
+set br_e_bedroll edge 2.9 1.4
+  piece br_bedroll 0 0
+set br_e_hooks edge 2.9 1.2
+  piece br_hooks 0 0
+set br_e_casks edge 2.6 1.2
+  piece br_casks 0 0
+set br_e_bitt edge 2.4 1.7
+  piece br_bitt 0 0
+set br_e_rail edge 2 0.4
+  piece handrail 0 0
+set br_c_coil middle 2.4 1.7
+  piece br_bitt 0 -0.5
+
+role br_floss raft 30 500
+  centre br_c_coil
+  light soft 0.8
+  use br_raft 1 at 0.5 0.4
+  use br_e_floats 4
+  use br_e_bales 4
+  fill br_e_rail br_e_floats br_e_bales
+role br_fracht raft 16 300
+  centre br_c_coil
+  light soft 0.8
+  use br_cargo 1 at 0.5 0.4
+  use br_e_bales 8
+  use br_e_floats 7
+  fill br_e_bales br_e_floats br_e_rail
+role br_huette raft 30 500
+  centre br_c_coil
+  light amber 0.7
+  use br_hut 1 at 0.5 0.35
+  use br_e_bedroll 4
+  use br_e_jars 3
+  fill br_e_jars br_e_bedroll
+role br_feuer raft 30 500
+  centre br_c_coil
+  light amber 0.6
+  use br_cook 1 at 0.5 0.45
+  use br_e_jars 5
+  use br_e_bedroll 3
+  fill br_e_jars br_e_rail
+role br_trocken raft 16 400
+  centre br_c_coil
+  light amber 0.8
+  use br_drying 1 at 0.5 0.35
+  use br_e_jars 6
+  fill br_e_rail br_e_jars
+role br_harpune deck 30 500
+  centre br_c_coil
+  light cold 0.7
+  use br_harpoon 1 at 0.5 0.35
+  use br_e_hooks 7
+  use br_e_casks 7
+  fill br_e_hooks br_e_rail br_e_casks
+role br_flensdeck deck 30 500
+  centre br_c_coil
+  light white 0.6
+  use br_flense 1 at 0.5 0.4
+  or br_flense_free
+  use br_e_hooks 8
+  use br_e_casks 6
+  use br_c_coil 3
+  fill br_e_hooks br_e_casks br_e_rail
+role br_oel deck 30 500
+  centre br_c_coil
+  light amber 0.8
+  use br_vats 1 at 0.5 0.35
+  use br_e_casks 6
+  fill br_e_casks br_e_rail
+role br_herde raft 30 500
+  centre br_c_coil
+  light teal 0.6
+  camera 1.25
+  use br_drifter 1 at 0.5 0
+  or br_drifter_free
+  use br_e_bitt 4
+  fill br_e_bitt br_e_rail
+role br_kalb raft 30 500
+  centre br_c_coil
+  light teal 0.6
+  use br_calf 1 at 0.5 0.4
+  use br_e_bitt 8
+  use br_c_coil 3
+  fill br_e_bitt br_e_rail
+role br_schuld service 30 500
+  light red 2.4
+  use br_board 1 at 0.5 0
+  or br_board_free
+  use br_f_ledgers 5
+  use br_f_desk 4
+  use br_c_coil 3
+  fill br_f_ledgers br_f_desk
+role br_presse service 30 500
+  centre br_c_coil
+  light amber 2.2
+  use br_press 1 at 0.5 0.4
+  use br_f_ledgers 1
+  use br_f_casks 3
+  fill br_f_casks br_f_ledgers
+role br_liegeplatz deck 60 700
+  light white 0.8
+  camera 1.2
+  use br_mooring 1 at 0.5 0
+  or br_mooring_free
+  use br_e_casks 6
+  use br_e_hooks 5
+  use br_e_bitt 5
+  fill br_e_rail br_e_casks br_e_bitt
+role gang_brise raft,deck,service 6 90 corridor
+  fill br_f_rail br_f_bitt br_f_rail br_f_floats

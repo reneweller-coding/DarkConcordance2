@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "MeshBuilder.h"
+#include "Ledger.h"
 
 #include <raymath.h>
 
@@ -672,6 +673,7 @@ std::vector<Mesh> MeshBuilder::build()
         memcpy( mesh.colors, c.m_col.data(), mesh.vertexCount * 4 );
         memcpy( mesh.indices, c.m_idx.data(), c.m_idx.size() * sizeof( unsigned short ) );
         UploadMesh( &mesh, false );
+        Ledger::book().enter( mesh );
         meshes.push_back( mesh );
     }
     m_done.clear();

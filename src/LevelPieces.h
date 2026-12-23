@@ -51,6 +51,34 @@ public:
      */
     bool market( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of the warehouse district are known by (LevelSpeicher.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool speicher( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of the mirror field are known by (LevelSpiegel.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool spiegel( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of the founders' fleet are known by (LevelGruender.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool gruender( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of the breakers' field are known by (LevelAbwrack.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool abwrack( const std::string &name, unsigned v );
+    /**
      * @brief What the ark's rooms are known by (LevelArk.cpp).
      * @param[in] name  which
      * @param[in] v     its variant
@@ -197,6 +225,27 @@ public:
      * @return false if there is no such piece
      */
     bool saat( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Hallig are known by, by day and by night (LevelHallig.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool hallig( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Tamar are known by (LevelTamar.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool tamar( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Brise are known by (LevelBrise.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool brise( const std::string &name, unsigned v );
     /**
      * @brief A house front of Sund on one cell's wall face (LevelSundDeck.cpp): the frame's place is the face's foot.
      * @param[in] d      which side of the open cell before it (0 north, 1 east, 2 south, 3 west)
@@ -376,13 +425,14 @@ private:
     /** @brief What a piece had built at a moment (mark). */
     struct Mark
     {
-        size_t m_metal, m_enamel, m_cloth, m_hazard, m_rust, m_glows, m_lights, m_props;
+        size_t m_metal, m_enamel, m_cloth, m_hazard, m_rust, m_grate, m_glows, m_lights, m_props, m_decals;
     };
     /** @return where the builders stand now */
     Mark mark() const
     {
-        return { m_kit.m_metal.count(), m_kit.m_enamel.count(), m_kit.m_cloth.count(),   m_kit.m_hazard.count(),
-                 m_kit.m_rust.count(),  m_kit.m_glows.size(),   m_level.m_lights.size(), m_level.m_props.size() };
+        return { m_kit.m_metal.count(),  m_kit.m_enamel.count(), m_kit.m_cloth.count(), m_kit.m_hazard.count(),
+                 m_kit.m_rust.count(),   m_kit.m_grate.count(),  m_kit.m_glows.size(),  m_level.m_lights.size(),
+                 m_level.m_props.size(), m_level.m_decals.size() };
     }
     /**
      * @brief Makes everything built since `from` larger about the piece's place (lamps and blocks with it).
@@ -397,6 +447,9 @@ private:
         m_kit.m_cloth.grow( from.m_cloth, m_at, k );
         m_kit.m_hazard.grow( from.m_hazard, m_at, k );
         m_kit.m_rust.grow( from.m_rust, m_at, k );
+        m_kit.m_grate.grow( from.m_grate, m_at, k );
+        for ( size_t i = from.m_decals; i < m_level.m_decals.size(); ++i )
+            for ( Vector3 &corner : m_level.m_decals[i].m_corner ) corner = at( corner );
         for ( size_t i = from.m_glows; i < m_kit.m_glows.size(); ++i )
         {
             m_kit.m_glows[i].m_at = at( m_kit.m_glows[i].m_at );
