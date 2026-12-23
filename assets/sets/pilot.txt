@@ -1,0 +1,208 @@
+# The rooms of Sund's traffic tower (lotsenturm): the foot with its stuck lift, the data rooms, the shafts, the traffic
+# control under the radar. Format: LevelSets.cpp, loadSets. Pieces: src/LevelPilot.cpp. Each section has fillers of its own.
+
+# What each room is known by from its door.
+set lt_lift free 10 4
+  piece lt_lift 0.46 -1.56
+set lt_lift_wall wall 10 3
+  piece lt_lift 0.46 0
+set lt_winch wall 7 3
+  piece lt_winch 0.00 0.00
+  decal oil_1 0.6 1.8 1.6
+  lamp key 0 2.6 2.0 2.6 5
+set lt_cables free 9 3
+  piece lt_cables -0.2 -1.0
+set lt_cables_wall wall 9 3
+  piece lt_cables -0.2 0
+set lt_racktowers middle 8 4
+  piece lt_racktowers 0 0
+set lt_emptyrack free 8 5
+  piece lt_emptyrack 0 -1.3
+set lt_nest middle 7 7
+  piece lt_nest 0 0
+set lt_splice free 5 4
+  piece lt_splice 0.00 0.00
+  lamp white 0 2.5 1.6 2.4 4.5
+  lamp soft 0 2.9 4.0 5.5 9
+set lt_exchanger free 8 4
+  piece lt_exchanger 0 -0.2
+  decal coolant_1 -1.8 1.8 1.6
+set lt_antenna wall 6 4
+  piece lt_antenna 0 0
+  lamp cold 0 2.9 4.0 3.5 9
+set lt_coolbath wall 5 2
+  piece lt_coolbath 0 0
+  decal coolant_2 0.8 2.1 1.4
+set lt_stacks wall 7 3
+  piece lt_stacks -0.2 0
+  decal scuff_2 1.6 2.2 1.6
+set lt_stacks_mid free 7 3
+  piece lt_stacks -0.2 -1.2
+set lt_strips wall 7 2
+  piece lt_strips 0 0
+set lt_nightdesk wall 5 3
+  piece lt_nightdesk 0.00 0.00
+  lamp soft 0 2.9 4.0 4.5 9
+set lt_globe middle 11 11
+  piece lt_globe 0 0
+set lt_globe_free free 11 11
+  piece lt_globe 0 0
+set lt_gallery wall 14 3
+  piece lt_gallery 0 0
+
+set lt_splice_wall wall 6 3
+  piece lt_splice 0 0
+
+# Where the wall is broken by doors: the same out in the room.
+set lt_strips_mid free 7 2
+  piece lt_strips 0 -0.8
+set lt_exchanger_w free 4 2
+  piece lt_exchanger_one 0 0
+
+set lt_nest_small free 6 6
+  piece lt_nest_one 0 0
+
+# Where a floor stays bare.
+set lt_c_rack middle 3 2
+  piece corerack 0 -0.3
+set lt_c_pump middle 3 2
+  piece pump 0 -0.3
+
+# The foot of the tower: what one puts down going in and out.
+set lt_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+set lt_f_rail wall 2 0.4
+  piece handrail 0 0
+set lt_f_reels wall 2.2 1
+  piece lt_reels 0 0
+set lt_f_junk wall 2 1.4
+  piece junk 0 0
+# The data rooms.
+set lt_f_rack wall 2.6 1.2
+  piece corerack 0 0.1
+set lt_f_modules wall 2.2 1
+  piece lt_modules 0 0
+# The shafts.
+set lt_f_valves wall 2 1
+  piece lt_valves 0 0
+  decal coolant_2 0.2 1.0 0.9
+set lt_f_pump wall 2.8 1.6
+  piece pump 0 0.1
+  piece drain 1.3 1.15
+set lt_f_gen wall 2.4 1.4
+  piece generator 0 0.1
+  lamp amber 0.3 2.2 1.0 1.8 3.6
+# The traffic control.
+set lt_f_desk wall 2.4 1.8
+  piece desk 0 0
+set lt_f_bench wall 2 1
+  piece bench 0 0.05
+set lt_f_shelf wall 2 1
+  piece shelf 0 0.1 0 3
+set lt_g_rail wall 2 0.4
+  piece handrail 0 0
+
+role turmfuss service 40 400
+  light soft 1.1
+  camera 1.1
+  use lt_lift 1 at 0.5 0.2
+  or lt_lift_wall
+  use lt_f_reels 1
+  use lt_f_lockers 1
+  use lt_f_junk 1
+  fill lt_f_rail lt_f_lockers
+role windenraum service 20 200
+  light amber 1.2
+  use lt_winch 1 at 0.5 0
+  use lt_f_junk 1
+  use lt_f_reels 1
+  fill lt_f_rail lt_f_reels
+role kabelkeller shaft 26 200
+  light cold 1.0
+  use lt_cables 1 at 0.5 0.15
+  or lt_cables_wall
+  use lt_f_reels 2
+  use lt_f_rail 2
+  fill lt_f_rail lt_f_lockers
+role rechnertuerme server 30 400
+  light cold 1.0
+  use lt_racktowers 1 at 0.5 0.45
+  use lt_f_rack 2 at 0.5 0
+  use lt_f_modules 3
+  fill lt_f_rack lt_f_modules
+  centre lt_c_rack
+role kuehlraum server 16 200
+  light teal 1.0
+  use lt_coolbath 1 at 0.5 0
+  use lt_f_modules 2
+  use lt_f_rack 1
+  fill lt_f_rail lt_f_modules
+role lotsenplatz server 26 300
+  light cold 0.6
+  use lt_emptyrack 1 at 0.5 0.3
+  use lt_f_rack 1 at 0 0.7
+  use lt_f_rack 1 at 1 0.7
+  fill lt_f_rail
+role kernlager server 16 200
+  light green 0.8
+  use lt_stacks 1 at 0.5 0
+  or lt_stacks_mid
+  use lt_f_shelf 1
+  use lt_f_modules 1
+  fill lt_f_rail lt_f_shelf
+role spinnenschacht shaft 26 300
+  light cold 0.9
+  use lt_nest 1 at 0.5 0.45
+  or lt_nest_small
+  use lt_f_valves 2
+  use lt_f_gen 1
+  fill lt_f_rail lt_f_valves
+role spleisserei shaft 16 200
+  light soft 1.6
+  use lt_splice 1 at 0.5 0.25
+  or lt_splice_wall
+  use lt_f_gen 1
+  use lt_f_junk 1
+  fill lt_f_rail lt_f_valves
+role waermetausch exchanger 30 400
+  light amber 1.1
+  use lt_exchanger 1 at 0.5 0.3
+  or lt_exchanger_w
+  use lt_f_pump 2 at 0.5 0
+  use lt_f_valves 3
+  use lt_f_pump 1 at 0 0.7
+  fill lt_f_pump lt_f_valves lt_f_pump lt_f_rail
+  centre lt_c_pump
+role sendeantrieb exchanger 16 200
+  light cold 1.3
+  use lt_antenna 1 at 0.5 0
+  use lt_f_gen 1
+  use lt_f_reels 1
+  fill lt_f_rail lt_f_lockers
+role streifenraum bridge 26 300
+  light soft 1.2
+  use lt_strips 1 at 0.5 0
+  or lt_strips_mid
+  use lt_f_desk 4
+  use lt_f_bench 3
+  use lt_f_shelf 3
+  fill lt_f_desk lt_f_shelf lt_f_bench
+  centre lt_f_desk cabintable
+role nachtwache bridge 16 200
+  light soft 1.3
+  use lt_nightdesk 1 at 0.5 0
+  use lt_f_bench 1
+  use lt_f_shelf 1
+  fill lt_f_bench lt_f_rail
+role turmkanzel bridge 60 500
+  light soft 0.9
+  camera 1.3
+  use lt_globe 1 at 0.5 0.45
+  or lt_globe_free
+  use lt_gallery 1 at 0.5 0
+  use lt_f_desk 4
+  use lt_f_shelf 3
+  use lt_f_bench 3
+  fill lt_f_shelf lt_g_rail lt_f_desk
+role gang_lotsenturm server,service,shaft,exchanger,bridge 6 80 corridor
+  fill lt_g_rail lt_f_modules lt_g_rail lt_f_reels

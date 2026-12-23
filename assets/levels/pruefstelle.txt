@@ -6,9 +6,16 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  hall inspectionfloor
-walltex  clinic inspection
 walltex  hall inspection
+floortex hall rubbermat
+walltex  clinic inspection
+floortex clinic composite
+walltex  server stationpanel
+floortex server rubbermat
+bare     hall clinic server
+sets     inspect
+camera   0.85
+ownsigns
 foevariant pulser 0.3
 name     l19.name
 act      act.4
@@ -16,8 +23,8 @@ intro    l19.intro
 gravity  9.0
 fog      0.0015 0.006 0.5 0.9
 fogcolor 0.004 0.004 0.005
-ambient  0.065 0.065 0.072 0.033 0.033 0.036
-lampgain 1.4 0.8
+ambient  0.18 0.185 0.2 0.095 0.1 0.115
+lampgain 2.0 1.0
 grade    1.05 1.12 0.0 0.15 1.0 1.0 1.0
 walls    3.2
 faction  citizen
@@ -33,10 +40,20 @@ ambience hearing
 music    pruefstelle
 bossmusic boss_kin
 
-genrooms      17
-genside       6
-gensize       10 16 9 14
-gentheme      hall clinic server hall
+genmix        0.5 0.15
+gensection 1  sec.ps_halle lamp white 0.9
+genroom  wartehalle hall m
+genroom  wartenummern hall m @b  : annahme hall s
+gensection 2  sec.ps_kammern lamp white 0.8
+genroom  pruefkammer clinic m @c  : beobachtung clinic s
+genroom  fragenarchiv clinic m
+gensection 3  sec.ps_technik lamp cold 0.8
+genroom  abschaltraum server m @d  : kuehlung server s
+genroom  eichwerkstatt server s
+gensection 4  sec.ps_malin lamp soft 0.8
+genroom  malinkammer clinic m @e  : notizwand clinic s
+genroom  grossekammer clinic b @g
+gentheme      hall clinic server
 genstarttheme hall
 genarenatheme clinic
 genarena      taxator

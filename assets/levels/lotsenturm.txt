@@ -15,7 +15,8 @@ intro    l1.intro
 gravity  8.5
 fog      0.003 0.012 0.6 1.2
 fogcolor 0.003 0.0035 0.0045
-ambient  0.085 0.085 0.095 0.045 0.05 0.06
+ambient  0.25 0.26 0.28 0.14 0.15 0.17
+lampgain 2.3 1.0
 walls    3.2
 sky      skysund
 faction  collegium
@@ -27,16 +28,36 @@ gate     bossdead
 ambience servers
 music    lotsenturm
 walltex  bridge hanseplate
-floortex bridge hansefloor
+floortex bridge hansestud
 walltex  service hanseplate
-floortex service hansefloor
+floortex service hansestud
+walltex  server composite
+floortex server rubbermat
+walltex  shaft stationpanel
+floortex shaft treadplate
+walltex  exchanger hullplate
+floortex exchanger treadplate
+bare     bridge service server shaft exchanger
+sets     pilot
+camera   0.85
+ownsigns
 bossmusic boss_h
 
-genrooms      11
-genside       3
-gensize       9 15 8 13
+genmix        0.5 0.15
+gensection 1  sec.lt_fuss lamp soft 0.8
+genroom  turmfuss service m
+genroom  kabelkeller shaft m @b  : windenraum service s
+gensection 2  sec.lt_daten gravity 7.5 lamp cold 0.8
+genroom  rechnertuerme server m  : kuehlraum server s
+genroom  lotsenplatz server m @e  + kernlager server s
+gensection 3  sec.lt_schaechte gravity 5.0 lamp amber 0.8
+genroom  spinnenschacht shaft m @d  : spleisserei shaft s
+genroom  waermetausch exchanger m  + sendeantrieb exchanger s
+gensection 4  sec.lt_leitung lamp white 0.8
+genroom  streifenraum bridge m @c  : nachtwache bridge s
+genroom  turmkanzel bridge b @g
 gentheme      server service shaft exchanger bridge
-genstarttheme bridge
+genstarttheme service
 genarenatheme server
 genarena      guardian
 genguard      T

@@ -766,6 +766,17 @@ bool Level::loadText( const std::string &text )
             kv >> th >> tex;
             ( key == "walltex" ? m_wallTex : key == "floortex" ? m_floorTex : m_hallTex ).push_back( { th, tex } );
         }
+        else if ( key == "ownsigns" )
+            m_ownSigns = true;
+        else if ( key == "walllean" )
+        {
+            WallLean w;
+            unsigned rgb = 0;
+            kv >> w.m_texture >> std::hex >> rgb >> std::dec >> w.m_share >> w.m_gain;
+            auto lin = []( unsigned b ) { return powf( ( b & 255u ) / 255.0f, 2.2f ); };
+            w.m_colour = { lin( rgb >> 16 ), lin( rgb >> 8 ), lin( rgb ) };
+            m_wallLean.push_back( w );
+        }
         else if ( key == "thing" )
         {
             Thing th;

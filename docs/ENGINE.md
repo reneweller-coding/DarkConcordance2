@@ -1309,6 +1309,31 @@ What is there to rebuild them with:
   its places, and a rebuilt place of part 2 brings its own (part 1's set files are the examples).
 - **Palette**: a place's line in `assets/palettes.txt` (ground, second, accent, key, shadow): the albedo leans to them
   (`Surface::m_lean`), wall lamps burn in key and accent, ambient and fog take the shadow's hue.
+- **Built to a plan.** Four sections (`gensection`): the foot of the tower, the data rooms (lower gravity), the cable
+  shafts (lower still), the traffic control; fourteen rooms. The stuck lift, the winch, the cable cellar, the three rack
+  towers, the coolant bath, LOTSE's empty rack with one seat before it, the moved core blocks, the spider's nest over the
+  open shaft, the splicing bench, the heat exchanger, the antenna drive, the strip board, the night watch; the last hall
+  (class `b`) is the tower's bridge, with the harbour picture as a table of light six metres across, its lanes and ships,
+  two knots of them jammed and red, in the ring of the controllers' desks
+  ([src/LevelPilot.cpp](src/LevelPilot.cpp), `assets/sets/pilot.txt`, screens and door signs from
+  `tools/make_screens_sund.py`).
+- **Built to a plan.** Four sections, each with its own deck: the forecourt (tread plate: strike kitchen with two long
+  tables, three banners on frames across the room, the bread store), the gallery (studded plate: pawn counter, strike
+  fund, the wall of the lost dockers' hooks with names), the signal floor (grating: the lever frame where LOTSE hides,
+  the only green lamps; battery room), the stage (bronze studs: two blocks of six rows of benches, the flag store, the
+  speaker's stage under the fourteen port flags, the envoy's white round); the last hall (class `b`) has the ship's bell.
+  Walls of the old hull armour with riveted patches in green and wine
+  ([src/LevelDockers.cpp](src/LevelDockers.cpp), `assets/sets/dockers.txt`).
+- **Built to a plan.** Five sections: the portal (scanning arch, the delegates' cloakroom), the counting rooms (the brass
+  lot drum, the ledger wall, the translators' cells), the flag gallery (fourteen port shields, the founders' ship model
+  under glass), the council's tavern (pewter wall and bar, kitchen), before the chamber (the masters' round table, the
+  Konkordanz delegation's white lounge); the last hall (class `b`) has the lot council's chairs and the 101st
+  ([src/LevelHanse.cpp](src/LevelHanse.cpp), `assets/sets/hanse.txt`).
+- **Built to a plan.** Four sections: the entrance (port windows of coloured glass with their light on the floor, the
+  waiting machines and the number board, the intake), the examination rooms (glass chamber with one chair and one
+  terminal, observation desk, question archive on rollers), the machinery (switch-off lever, server cooling,
+  calibration), Malin's chamber (her glass chamber, the notebook wall); the last hall (class `b`) is the great chamber
+  ([src/LevelInspect.cpp](src/LevelInspect.cpp), `assets/sets/inspect.txt`).
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.

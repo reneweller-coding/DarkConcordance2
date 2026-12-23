@@ -287,3 +287,79 @@ hud.net      = Netted
 hud.shutdown = Shut down
 hud.grip     = Gripped
 ui.section       = Section
+
+# Sund: the traffic tower
+sec.lt_fuss            = Foot of the Tower
+sec.lt_daten           = Data Rooms
+sec.lt_schaechte       = Cable Shafts
+sec.lt_leitung         = Traffic Control
+room.turmfuss          = Lift Shaft
+room.windenraum        = Winch Room
+room.kabelkeller       = Cable Cellar
+room.rechnertuerme     = Rack Towers
+room.kuehlraum         = Coolant Bath
+room.lotsenplatz       = LOTSE's Place
+room.kernlager         = Moved Cores
+room.spinnenschacht    = Cable Shaft
+room.spleisserei       = Splicing Bench
+room.waermetausch      = Heat Exchanger
+room.sendeantrieb      = Antenna Drive
+room.streifenraum      = Strip Board
+room.nachtwache        = Night Watch
+room.turmkanzel        = Tower Gallery
+
+# Sund: the dockers' hall
+sec.sh_vorplatz        = Forecourt
+sec.sh_umgang          = Gallery
+sec.sh_signal          = Signal Floor
+sec.sh_buehne          = The Stage
+room.suppenplatz       = Strike Kitchen
+room.transparente      = Banners
+room.brotlager         = Bread Store
+room.pfandleihe        = Tool Pawn
+room.hakenwand         = Wall of Hooks
+room.streikkasse       = Strike Fund
+room.signalboden       = Old Signal Station
+room.batterieraum      = Battery Room
+room.bankreihen        = Bench Rows
+room.fahnenkammer      = Flag Chamber
+room.rednerbuehne      = Rostrum
+room.gesandter         = Envoy's Chair
+room.glockenhalle      = Bell Hall
+
+# Sund: the Schuetting
+sec.sg_portal          = The Portal
+sec.sg_kontore         = Counting Rooms
+sec.sg_flaggen         = Flag Gallery
+sec.sg_wirtschaft      = Council Tavern
+sec.sg_saal            = Before the Chamber
+room.portal            = Portal
+room.garderobe         = Delegates' Cloakroom
+room.lotskammer        = Lot Drum
+room.kontor            = Ledgers
+room.dolmetschzellen   = Translators' Cells
+room.schildgang        = Gallery of Ports
+room.modellsaal        = Founders' Ship Model
+room.wirtschaft        = Pewter Bar
+room.kueche            = Kitchen
+room.meisterrunde      = Masters' Table
+room.delegation        = The Delegation
+room.ratssaal          = Lot Council Hall
+
+# Sund: the testing office
+sec.ps_halle           = Entrance Hall
+sec.ps_kammern         = Examination Rooms
+sec.ps_technik         = Machinery
+sec.ps_malin           = Malin's Chamber
+room.wartehalle        = Hall of Port Windows
+room.wartenummern      = Waiting Machines
+room.annahme           = Intake
+room.pruefkammer       = Glass Chamber
+room.beobachtung       = Observation Desk
+room.fragenarchiv      = Question Archive
+room.abschaltraum      = Switch-off Room
+room.kuehlung          = Server Cooling
+room.eichwerkstatt     = Calibration
+room.malinkammer       = Malin's Chamber
+room.notizwand         = Notebook Wall
+room.grossekammer      = Great Chamber

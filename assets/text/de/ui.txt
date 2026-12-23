@@ -287,3 +287,79 @@ hud.net      = Im Netz
 hud.shutdown = Abgeschaltet
 hud.grip     = Gepackt
 ui.section       = Sektion
+
+# Sund: the traffic tower
+sec.lt_fuss            = Fuß des Turms
+sec.lt_daten           = Datenräume
+sec.lt_schaechte       = Kabelschächte
+sec.lt_leitung         = Verkehrsleitung
+room.turmfuss          = Liftschacht
+room.windenraum        = Windenraum
+room.kabelkeller       = Kabelkeller
+room.rechnertuerme     = Rechnertürme
+room.kuehlraum         = Kühlbad
+room.lotsenplatz       = LOTSEs Platz
+room.kernlager         = Umgelagerte Kerne
+room.spinnenschacht    = Kabelschacht
+room.spleisserei       = Spleißerei
+room.waermetausch      = Wärmetauscher
+room.sendeantrieb      = Antennenantrieb
+room.streifenraum      = Streifentafel
+room.nachtwache        = Nachtwache
+room.turmkanzel        = Turmkanzel
+
+# Sund: the dockers' hall
+sec.sh_vorplatz        = Vorplatz
+sec.sh_umgang          = Umgang
+sec.sh_signal          = Signalboden
+sec.sh_buehne          = Bühne
+room.suppenplatz       = Streikküche
+room.transparente      = Transparente
+room.brotlager         = Brotlager
+room.pfandleihe        = Werkzeugpfand
+room.hakenwand         = Hakenwand
+room.streikkasse       = Streikkasse
+room.signalboden       = Alte Signalstation
+room.batterieraum      = Batterieraum
+room.bankreihen        = Bankreihen
+room.fahnenkammer      = Fahnenkammer
+room.rednerbuehne      = Rednerbühne
+room.gesandter         = Stuhl des Gesandten
+room.glockenhalle      = Glockenhalle
+
+# Sund: the Schuetting
+sec.sg_portal          = Portal
+sec.sg_kontore         = Kontore
+sec.sg_flaggen         = Flaggengang
+sec.sg_wirtschaft      = Ratswirtschaft
+sec.sg_saal            = Vor dem Ratssaal
+room.portal            = Schleusenportal
+room.garderobe         = Garderobe der Abgeordneten
+room.lotskammer        = Lostrommel
+room.kontor            = Hauptbücher
+room.dolmetschzellen   = Dolmetscherzellen
+room.schildgang        = Gang der Häfen
+room.modellsaal        = Modell des Gründerschiffs
+room.wirtschaft        = Zinnschänke
+room.kueche            = Küche
+room.meisterrunde      = Tisch der Meister
+room.delegation        = Die Delegation
+room.ratssaal          = Saal des Losrats
+
+# Sund: the testing office
+sec.ps_halle           = Eingangshalle
+sec.ps_kammern         = Prüfkammern
+sec.ps_technik         = Technik
+sec.ps_malin           = Malins Kammer
+room.wartehalle        = Halle der Hafenfenster
+room.wartenummern      = Wartende Maschinen
+room.annahme           = Annahme
+room.pruefkammer       = Prüfkammer
+room.beobachtung       = Beobachtungspult
+room.fragenarchiv      = Fragenarchiv
+room.abschaltraum      = Abschaltraum
+room.kuehlung          = Serverkühlung
+room.eichwerkstatt     = Eichwerkstatt
+room.malinkammer       = Malins Prüfkammer
+room.notizwand         = Notizwand
+room.grossekammer      = Große Kammer
