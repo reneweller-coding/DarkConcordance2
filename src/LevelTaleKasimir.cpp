@@ -51,15 +51,21 @@ bool Level::PieceFrame::taleKasimir( const std::string &name, unsigned v )
     };
 
     m_painted = true;
-    // The room's own mood: two broad lamps of its colour to either side of its landmark, that no two rooms look alike.
-    static const std::pair<const char *, const char *> Mood[] = { { "tk_desk", "amber" },  { "tk_rifle", "red" },
-                                                                  { "tk_record", "teal" }, { "tk_reset", "violet" },
-                                                                  { "tk_mess", "amber" },  { "tk_scope", "violet" },
-                                                                  { "tk_suits", "red" },   { "tk_copy", "green" },
-                                                                  { "tk_boats", "red" },   { "tk_hopper", "red" } };
+    // The room's own mood: four broad lamps of its colour about its landmark, strong enough to tint floor and walls.
+    static const struct
+    {
+        const char *m_piece, *m_colour;
+        float       m_power;
+    } Mood[] = {
+        { "tk_desk", "fire", 6.0f },   { "tk_rifle", "red", 13.0f }, { "tk_record", "teal", 9.0f },
+        { "tk_reset", "blue", 10.0f }, { "tk_mess", "amber", 8.0f }, { "tk_scope", "blue", 9.0f },
+        { "tk_suits", "red", 12.0f },  { "tk_copy", "green", 9.0f }, { "tk_boats", "red", 13.0f },
+        { "tk_hopper", "red", 12.0f },
+    };
     for ( const auto &mood : Mood )
-        if ( name == mood.first )
-            for ( float x : { -3.6f, 3.6f } ) light( x, 2.4f, 2.0f, mood.second, 5.0f, 6.5f );
+        if ( name == mood.m_piece )
+            for ( float x : { -3.8f, 3.8f } )
+                for ( float z : { -0.6f, 3.0f } ) light( x, 2.4f, z, mood.m_colour, mood.m_power, 7.0f );
     if ( name == "tk_desk" )
     {
         // His cabin: the bunk made up square, the fold-down desk with the letters under its lamp, a picture panel, the

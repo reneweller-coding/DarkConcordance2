@@ -20,7 +20,7 @@ set tk_record free 9 4
 set tk_record_tight free 3.8 2
   spread
   piece tk_record 0 -1.0
-set tk_reset free 9 4
+set tk_reset free 7 3
   spread
   piece tk_reset 0 -0.1
 set tk_reset_tight free 3.8 2
@@ -93,7 +93,7 @@ set tk_f_seat_c free 3 3
   piece tk_seat 0 0
 
 role tk_kabine clinic 30 500
-  light soft 1.76
+  light amber 1.2
   camera 1.1
   use tk_desk 1 at 0.5 0.3
   or tk_desk_tight
@@ -104,7 +104,7 @@ role tk_kabine clinic 30 500
   fill tk_f_locker tk_f_seat
   centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
 role tk_waffen bridge 30 500
-  light red 1.35
+  light red 1.8
   camera 1.1
   use tk_rifle 1 at 0.5 0.3
   or tk_rifle_tight
@@ -115,7 +115,7 @@ role tk_waffen bridge 30 500
   fill tk_f_locker tk_f_seat
   centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
 role tk_akte clinic 30 500
-  light cold 1.62
+  light teal 1.3
   camera 1.1
   use tk_record 1 at 0.5 0.3
   or tk_record_tight
@@ -126,9 +126,9 @@ role tk_akte clinic 30 500
   fill tk_f_seat tk_f_clean
   centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
 role tk_ruecksetz clinic 30 500
-  light cold 1.35
+  light blue 1.3
   camera 1.1
-  use tk_reset 1 at 0.5 0.35
+  use tk_reset 1 at 0.5 0.22
   or tk_reset_tight
   use tk_f_seat 2
   use tk_f_clean 1
@@ -137,7 +137,7 @@ role tk_ruecksetz clinic 30 500
   fill tk_f_seat tk_f_clean
   centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
 role tk_messe gangway 30 500
-  light soft 1.76
+  light amber 1.3
   camera 1.1
   use tk_mess 1 at 0.5 0.3
   or tk_mess_tight
@@ -148,7 +148,7 @@ role tk_messe gangway 30 500
   fill tk_f_locker tk_f_seat
   centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
 role tk_ausguck bridge 30 500
-  light cold 1.22
+  light blue 1.2
   camera 1.1
   use tk_scope 1 at 0.5 0.3
   or tk_scope_tight
@@ -159,7 +159,7 @@ role tk_ausguck bridge 30 500
   fill tk_f_seat tk_f_clean
   centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
 role tk_anzug gangway 30 500
-  light white 1.89
+  light red 1.7
   camera 1.1
   use tk_suits 1 at 0.5 0.3
   or tk_suits_tight
@@ -170,7 +170,7 @@ role tk_anzug gangway 30 500
   fill tk_f_crate tk_f_can
   centre tk_f_clean_c tk_f_can_c tk_f_crate_c
 role tk_abschrift clinic 30 500
-  light teal 1.49
+  light green 1.3
   camera 1.1
   use tk_copy 1 at 0.5 0.3
   or tk_copy_tight
@@ -181,7 +181,7 @@ role tk_abschrift clinic 30 500
   fill tk_f_seat tk_f_clean
   centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
 role tk_boote bridge 30 500
-  light red 1.35
+  light red 1.8
   camera 1.15
   use tk_boats 1 at 0.5 0.35
   or tk_boats_tight
@@ -192,7 +192,7 @@ role tk_boote bridge 30 500
   fill tk_f_crate tk_f_can
   centre tk_f_clean_c tk_f_can_c tk_f_crate_c
 role tk_hangar bridge 60 900
-  light white 1.76
+  light red 1.5
   camera 1.25
   use tk_hopper 1 at 0.5 0.35
   or tk_hopper_tight

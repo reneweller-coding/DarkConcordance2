@@ -36,11 +36,19 @@ floortex street wetcobble
 bossmusic boss_mob
 
 walltex  hall giftwhite
-floortex hall sundlino
+floortex hall  sundlino
 walltex  service vaultwall
 floortex service rubbermat
+walltex  clinic giftwhite
+floortex clinic hanselino
+walllean sundlino B8A488 0.95 1.0
+walllean hanselino 4C5668 0.95 0.8
+walllean giftwhite D8D2C4 0.85 0.85
+walllean rubbermat 55504C 0.95 1.0
+walllean vaultwall 8C8478 0.9 0.9
+novariant sundlino hanselino
 ownsigns
-bare     hall service street
+bare     hall service street clinic
 sets     brandt
 camera   0.85
 genmix        0.5 0.15
@@ -53,13 +61,13 @@ genroom  bt_trambahn street m
 genroom  bt_laden street m @e  : bt_platz street s
 gensection 3  sec.bt_museum lamp white 0.9
 genroom  bt_modell hall m @d
-genroom  bt_stadtki hall m  : bt_lesen hall s
-genroom  bt_wand hall m
+genroom  bt_stadtki hall m  : bt_lesen clinic s
+genroom  bt_wand clinic m
 gensection 4  sec.bt_akten lamp cold 0.8
 genroom  bt_regale service m
 genroom  bt_akte service m
 genroom  bt_halle hall b @g
-gentheme      park street hall service
+gentheme      park street hall service clinic
 genwild       park
 genoutdoor    park
 genstarttheme park

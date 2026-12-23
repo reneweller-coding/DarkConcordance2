@@ -246,9 +246,12 @@ void Game::loadRides()
             overlap = overlap || ( k.m_min.x < o.m_max.x && k.m_max.x > o.m_min.x && k.m_min.z < o.m_max.z &&
                                    k.m_max.z > o.m_min.z );
         if ( overlap ) continue;
-        k.m_alongX = left + right >= up + down;
+        // ("cranenorth": the beam lies east to west and rests north of the yard's middle, out of the way of the view.)
+        const bool north = m_level.num( "cranenorth", 0.0f ) > 0.0f;
+        k.m_alongX = !north && left + right >= up + down;
         k.m_floor = m_level.floorAt( t.m_pos.x, t.m_pos.z );
         k.m_hook = { t.m_pos.x, k.m_floor + LoadHang, t.m_pos.z };
+        if ( north ) k.m_hook.z = k.m_min.z + 1.0f;
         k.m_name = 1 + ( (int)( rnd() * CraneNames ) + (int)m_cranes.size() * 3 ) % CraneNames;
         m_cranes.push_back( k );
     }
@@ -363,6 +366,7 @@ void Game::updateRides( float dt )
         {
             // Running on its rails (the gantry) and across (the trolley) until the load hangs over its target.
             Vector3 aim = has ? target : Vector3Scale( Vector3Add( k.m_min, k.m_max ), 0.5f );
+            if ( !has && m_level.num( "cranenorth", 0.0f ) > 0.0f ) aim.z = k.m_min.z + 1.0f;
             float vx = k.m_alongX ? 2.2f : 2.8f, vz = k.m_alongX ? 2.8f : 2.2f;   // the gantry slower than the trolley
             k.m_hook.x += Clamp( aim.x - k.m_hook.x, -vx * dt, vx * dt );
             k.m_hook.z += Clamp( aim.z - k.m_hook.z, -vz * dt, vz * dt );

@@ -128,7 +128,7 @@ set gs_f_drum_c free 3 3
   piece gs_drum 0 0
 
 role gs_empfang service 24 400
-  light soft 1.6
+  light soft 0.45
   camera 1.1
   use gs_desk 1 at 0.5 0.3
   or gs_desk_tight
@@ -205,7 +205,7 @@ role gs_kueche street 16 400
   fill gs_f_case gs_f_pot
   centre gs_f_seat_c gs_f_pot_c gs_f_case_c
 role gs_wannen clinic 30 500
-  light white 1.5
+  light white 0.6
   camera 1.1
   use gs_tubs 1 at 0.5 0.35
   or gs_tubs_tight

@@ -74,15 +74,20 @@ bool Level::PieceFrame::taleLotse( const std::string &name, unsigned v )
     };
 
     m_painted = true;
-    // The room's own mood: two broad lamps of its colour to either side of its landmark, that no two rooms look alike.
-    static const std::pair<const char *, const char *> Mood[] = { { "tl_core", "teal" },     { "tl_picture", "cold" },
-                                                                  { "tl_dock", "amber" },    { "tl_fest", "fire" },
-                                                                  { "tl_window", "violet" }, { "tl_crane", "soft" },
-                                                                  { "tl_trunk", "violet" },  { "tl_files", "green" },
-                                                                  { "tl_exam", "soft" },     { "tl_watch", "red" } };
+    // The room's own mood: four broad lamps of its colour about its landmark, strong enough to tint floor and walls.
+    static const struct
+    {
+        const char *m_piece, *m_colour;
+        float       m_power;
+    } Mood[] = {
+        { "tl_core", "teal", 17.0f },   { "tl_picture", "amber", 10.0f }, { "tl_dock", "red", 13.0f },
+        { "tl_window", "blue", 11.0f }, { "tl_crane", "soft", 11.0f },    { "tl_trunk", "violet", 16.0f },
+        { "tl_files", "green", 15.0f }, { "tl_exam", "white", 7.0f },     { "tl_watch", "red", 9.0f },
+    };
     for ( const auto &mood : Mood )
-        if ( name == mood.first )
-            for ( float x : { -3.6f, 3.6f } ) light( x, 2.4f, 2.0f, mood.second, 5.0f, 6.5f );
+        if ( name == mood.m_piece )
+            for ( float x : { -3.8f, 3.8f } )
+                for ( float z : { -0.6f, 3.0f } ) light( x, 2.4f, z, mood.m_colour, mood.m_power, 7.0f );
     if ( name == "tl_core" )
     {
         // The core: a ring of racks about one column of light, and the line on the floor where the first question ran.
@@ -193,6 +198,14 @@ bool Level::PieceFrame::taleLotse( const std::string &name, unsigned v )
     }
     else if ( name == "tl_fest" )
     {
+        const struct
+        {
+            float       x, z;
+            const char *colour;
+        } lamp[4] = {
+            { -4.0f, 0.4f, "red" }, { 4.0f, 0.4f, "green" }, { -2.4f, 2.8f, "amber" }, { 2.4f, 2.8f, "violet" }
+        };
+        for ( const auto &l : lamp ) light( l.x, 1.9f, l.z, l.colour, 12.0f, 5.0f );
         // The festival: a stall in its striped canvas with the drinks and the dumplings, lines of lampions from mast to
         // mast over it, a little stand with a squeeze-box player, paper flags of the ports.
         soft( enamel, Wine, place( -1.6f, 0.55f, -0.2f ), 2.1f, 0.55f, 0.55f, 0.08f );

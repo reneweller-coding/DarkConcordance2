@@ -658,6 +658,8 @@ Vector3 Level::lampColour( const std::string &name ) const
         c = { 0.35f, 1.0f, 0.45f };
     else if ( name == "red" )
         c = { 1.0f, 0.12f, 0.05f };
+    else if ( name == "blue" )   // deep, a night window's
+        c = { 0.16f, 0.34f, 1.0f };
     float y = fmaxf( 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z, 1e-3f );
     return Vector3Scale( c, 1.0f / y );
 }

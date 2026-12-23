@@ -78,6 +78,19 @@ bool Level::PieceFrame::brandt( const std::string &name, unsigned v )
     };
 
     m_painted = true;
+    // The room's own mood: four broad lamps of its colour about its landmark, strong enough to tint floor and walls.
+    static const struct
+    {
+        const char *m_piece, *m_colour;
+        float       m_power;
+    } Mood[] = {
+        { "bt_model", "amber", 6.0f },    { "bt_mind", "green", 8.0f },   { "bt_reading", "fire", 3.5f },
+        { "bt_petitions", "blue", 5.5f }, { "bt_store", "violet", 8.0f },
+    };
+    for ( const auto &mood : Mood )
+        if ( name == mood.m_piece )
+            for ( float x : { -3.8f, 3.8f } )
+                for ( float z : { -0.6f, 3.0f } ) light( x, 2.4f, z, mood.m_colour, mood.m_power, 7.0f );
     if ( name == "bt_tree" )
     {
         // The old copper tree: a thick trunk that forks, three crowns, roots over the ground, a round seat about it.
@@ -92,12 +105,12 @@ bool Level::PieceFrame::brandt( const std::string &name, unsigned v )
                     { 1.9f * cosf( a ), 0.04f, -0.4f + 1.5f * sinf( a ) } },
                   0.13f );
         }
-        pipe( enamel, Bark, { { 0.0f, 2.0f, -0.4f }, { -1.0f, 2.9f, -0.5f }, { -2.4f, 3.3f, -0.6f } }, 0.2f );
-        pipe( enamel, Bark, { { 0.0f, 2.1f, -0.4f }, { 1.1f, 3.0f, -0.5f }, { 2.5f, 3.2f, -0.3f } }, 0.2f );
-        pipe( enamel, Bark, { { 0.0f, 2.2f, -0.4f }, { 0.2f, 3.3f, -1.0f }, { 0.4f, 4.0f, -1.3f } }, 0.18f );
-        crown( -2.7f, 3.4f, -0.7f, 1.7f, 36, 1 );
-        crown( 2.8f, 3.3f, -0.4f, 1.6f, 34, 100 );
-        crown( 0.3f, 4.1f, -1.4f, 1.9f, 40, 200 );
+        pipe( enamel, Bark, { { 0.0f, 2.0f, -0.4f }, { -1.0f, 2.4f, -0.4f }, { -2.2f, 2.6f, -0.3f } }, 0.2f );
+        pipe( enamel, Bark, { { 0.0f, 2.1f, -0.4f }, { 1.1f, 2.4f, -0.3f }, { 2.2f, 2.5f, -0.2f } }, 0.2f );
+        pipe( enamel, Bark, { { 0.0f, 2.2f, -0.4f }, { 0.2f, 2.6f, -0.6f }, { 0.3f, 2.9f, -0.6f } }, 0.18f );
+        crown( -2.4f, 2.7f, -0.3f, 1.5f, 36, 1 );
+        crown( 2.4f, 2.6f, -0.1f, 1.4f, 34, 100 );
+        crown( 0.3f, 3.0f, -0.6f, 1.6f, 40, 200 );
         for ( int i = 0; i < 26; ++i )
         {
             const float a = i * PI / 13.0f;

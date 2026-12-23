@@ -4,7 +4,7 @@
 # What each room is known by from its door.
 set bt_tree free 9 4
   spread
-  piece bt_tree 0 1.0
+  piece bt_tree 0 3.6
 set bt_tree_tight free 3.8 2
   spread
   piece bt_tree 0 0.0
@@ -126,7 +126,7 @@ set bt_f_bench_c free 3 3
 role bt_waldrand park 30 500
   light fire 1.00
   camera 1.15
-  use bt_tree 1 at 0.5 0.35
+  use bt_tree 1 at 0.5 0.42
   or bt_tree_tight
   use bt_f_stump 2
   use bt_f_fungus 1
@@ -190,7 +190,7 @@ role bt_platz street 16 400
   fill bt_f_pots bt_f_gas
   centre bt_f_bench_c bt_f_gas_c bt_f_pots_c
 role bt_modell hall 30 500
-  light white 0.45
+  light amber 0.6
   camera 1.1
   use bt_model 1 at 0.5 0.35
   or bt_model_tight
@@ -201,7 +201,7 @@ role bt_modell hall 30 500
   fill bt_f_case bt_f_bench
   centre bt_f_case_c bt_f_bench_c bt_f_case_c
 role bt_stadtki hall 30 500
-  light teal 0.40
+  light green 0.6
   camera 1.05
   use bt_mind 1 at 0.5 0.3
   or bt_mind_tight
@@ -211,8 +211,8 @@ role bt_stadtki hall 30 500
   use bt_f_case_c 1
   fill bt_f_case bt_f_bench
   centre bt_f_case_c bt_f_bench_c bt_f_case_c
-role bt_wand hall 30 500
-  light violet 0.45
+role bt_wand clinic 30 500
+  light blue 0.5
   camera 1.1
   use bt_petitions 1 at 0.5 0.25
   or bt_petitions_tight
@@ -222,8 +222,8 @@ role bt_wand hall 30 500
   use bt_f_case_c 1
   fill bt_f_case bt_f_bench
   centre bt_f_case_c bt_f_bench_c bt_f_case_c
-role bt_lesen hall 16 400
-  light amber 0.40
+role bt_lesen clinic 16 400
+  light fire 0.45
   camera 1.05
   use bt_reading 1 at 0.5 0.35
   or bt_reading_tight
@@ -234,7 +234,7 @@ role bt_lesen hall 16 400
   fill bt_f_case bt_f_bench
   centre bt_f_case_c bt_f_bench_c bt_f_case_c
 role bt_regale service 30 500
-  light teal 0.40
+  light cold 0.40
   camera 1.1
   use bt_compact 1 at 0.5 0.3
   or bt_compact_tight
@@ -245,7 +245,7 @@ role bt_regale service 30 500
   fill bt_f_boxes bt_f_cart
   centre bt_f_boxes_c bt_f_cart_c bt_f_boxes_c
 role bt_akte service 30 500
-  light cold 0.35
+  light soft 0.40
   camera 1.05
   use bt_file 1 at 0.5 0.4
   or bt_file_tight
@@ -256,7 +256,7 @@ role bt_akte service 30 500
   fill bt_f_boxes bt_f_cart
   centre bt_f_boxes_c bt_f_cart_c bt_f_boxes_c
 role bt_halle hall 60 900
-  light cold 0.45
+  light violet 0.60
   camera 1.25
   use bt_store 1 at 0.5 0.35
   or bt_store_tight

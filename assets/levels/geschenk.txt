@@ -35,9 +35,11 @@ music    geschenk
 bossmusic boss_gentle
 
 walltex  service giftwhite
-floortex service pearlfloor
+floortex service  tiles
 walltex  clinic giftwhite
-floortex clinic pearlfloor
+floortex clinic  tiles
+walllean tiles D8D4CA 0.8 0.25
+novariant tiles
 floortex park giftgarden
 walltex  street giftwhite
 floortex street wetcobble

@@ -9,31 +9,36 @@ name     tale.lotse.name
 act      tale.title
 intro    tale.lotse.intro
 teller   lotse
-grade    0.4 1.05 0.05 0.25 0.95 1.1 1.0
+grade  0.9 1.05 0.05 0.25 1.0 1.0 1.0
 gravity  8.5
 fog      0.0025 0.009 0.5 0.9
 fogcolor 0.003 0.0035 0.005
-ambient  0.20 0.21 0.235 0.10 0.11 0.125
+ambient  0.17 0.185 0.215 0.085 0.092 0.108
 walls    3.2
 sky      skysund
 faction  collegium
 area     0
 next     annabrock.txt
 cranes   2
+cranenorth 1
 gate     bossdead
 ambience servers
 music    erz_lotse
 bossmusic boss_machine
 
-walltex  bridge hullplate
-floortex bridge sunddeck
-walltex  service sundpanel
-floortex service sundlino
-walltex  server serverwall
-floortex server serverfloor
-walltex  shaft sundplate
+walltex  bridge  composite
+floortex bridge  sundplate
+walltex  service  composite
+floortex service  sundplate
+walltex  server  composite
+floortex server  hansestud
+walltex  shaft  composite
 floortex shaft catwalk
-floortex yard sunddeck
+floortex yard  hansestud
+walllean composite 707884 0.9 0.85
+walllean sundplate C8CCD0 0.9 0.95
+walllean hansestud 323C4C 0.9 1.2
+novariant sundplate hansestud composite
 ownsigns
 bare     bridge service server shaft yard
 sets     tale_lotse
