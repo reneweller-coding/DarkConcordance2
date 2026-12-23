@@ -18,7 +18,7 @@ hallig         6F7F78 3B5560 E9D9A8 E4EEF0 17252B | Watt und Himmel
 # geschenk       8FB87A F0EDE2 BE2F80 FFF8E4 3A5560 | das zu schöne Geschenk
 # kehr           A9C4D8 54687E EA5E0C E8F4FF 14243A | Eisring
 # saatstelle     C9D6D2 3E5A6E 1FA03C F4FAFF 101E2A | Labor, Keimgrün
-# hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall
+hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall
 # brandt         5E7F4E EDE3CC B23A2A FFF1D0 2C3E38 | gepflegte Provinz
 # skerra         22304A 6C86A0 4DF0A0 A6F0D8 070C1A | Polarlicht
 # gruenderflotte 3F6B52 7A5A38 F0CF7A FFE6B0 161A18 | Moosgärten auf Teak

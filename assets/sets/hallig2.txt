@@ -1,0 +1,125 @@
+# The same coast by night, the power cut, the spring tide in the lower decks (hallig2). It takes hallig.txt's sets again
+# (their lamps burn red where a level is dark) and brings five of its own. Format: LevelSets.cpp, loadSets.
+
+set h2_jam wall 9.8 3.6
+  piece h2_jam 0.48 0
+  decal coolant_1 -1.8 2.64 1.6
+set h2_jam_free free 9.8 3.6
+  piece h2_jam 0.48 -1.2
+set h2_stair wall 9.8 3.9
+  piece h2_stair -0.26 0
+set h2_stair_free free 9.8 3.9
+  piece h2_stair -0.26 -1.56
+set h2_pad free 8 3.9
+  piece h2_pad 0 0
+set h2_pump free 9.8 3.9
+  piece h2_pump 0 0
+set h2_hoses free 9 3.6
+  piece h2_hoses 0 -1.5
+set h2_hoses_wall wall 9 3.6
+  piece h2_hoses 0 0.25
+
+# What people set down in the night, a filler of its own.
+set h2_f_lanterns wall 2.6 1.4
+  piece hl_lanterns 0 0
+
+role h2_boje mudflat 30 500
+  light teal 0.8
+  use hl_buoy 1 at 0.5 0.35
+  use h2_f_lanterns 1
+  use hl_f_posts 2
+  fill hl_f_posts hl_f_drift
+  centre hl_c_puddle
+role h2_wrack mudflat 30 500
+  light teal 0.8
+  use hl_wreck 1 at 0.5 0.35
+  use hl_f_drift 3
+  fill hl_f_drift hl_f_posts
+  centre hl_c_puddle
+role h2_damm mudflat 16 400
+  light amber 0.7
+  use h2_hoses 1 at 0.5 0.4
+  or h2_hoses_wall
+  use h2_f_lanterns 5
+  use hl_f_drift 4
+  fill hl_f_posts hl_f_drift
+  centre hl_c_puddle
+role h2_tuempel mudflat 16 300
+  light teal 0.9
+  use hl_pool 1 at 0.5 0.45
+  use hl_f_posts 2
+  fill hl_f_posts
+role h2_treppe works 30 400
+  light teal 0.8
+  use h2_stair 1 at 0.5 0
+  or h2_stair_free
+  use h2_f_lanterns 2
+  use hl_f_coils 1
+  use hl_f_drums 1
+  fill hl_f_coils hl_f_rail
+  centre hl_c_puddle
+role h2_landeplatz works 30 500
+  light cold 0.8
+  use h2_pad 1 at 0.5 0.45
+  use h2_f_lanterns 2
+  use hl_f_drums 1
+  fill hl_f_rail h2_f_lanterns hl_f_coils
+role h2_korb works 16 300
+  light red 0.7
+  use hl_basket 1 at 0.5 0.4
+  use h2_f_lanterns 1
+  fill hl_f_rail hl_f_coils
+role h2_tor sluice 30 500
+  light red 0.7
+  use h2_jam 1 at 0.5 0
+  or h2_jam_free
+  use hl_f_valve 2
+  use h2_f_lanterns 1
+  fill hl_f_valve hl_f_rail
+  centre hl_c_puddle
+role h2_handpumpe sluice 30 500
+  light amber 0.7
+  use h2_pump 1 at 0.5 0.4
+  use hl_f_valve 2
+  use hl_f_drain 2
+  use h2_f_lanterns 1
+  fill hl_f_drain hl_f_rail
+  centre hl_c_puddle
+role h2_pumpen sluice 16 500
+  light red 0.7
+  use hl_pumps 1 at 0.5 0
+  or hl_pumps_free
+  use hl_f_drain 1
+  fill hl_f_rail hl_f_valve
+role h2_slip works 30 500
+  light red 0.6
+  use hl_slip 1 at 0.5 0.35
+  use hl_f_rack 2
+  use h2_f_lanterns 1
+  use hl_f_bench 1
+  fill hl_f_rack hl_f_bench
+  centre hl_c_puddle
+role h2_netze works 16 300
+  light amber 0.8
+  use hl_nets 1 at 0.5 0
+  or hl_nets_free
+  use h2_f_lanterns 4
+  fill hl_f_coils hl_f_rail
+role h2_pegel service 30 500
+  light teal 0.7
+  camera 1.1
+  use hl_siel 1 at 0.5 0
+  or hl_siel_free
+  use hl_f_cabinet 2
+  use h2_f_lanterns 1
+  fill hl_f_cabinet hl_f_rail
+role h2_hauptsiel sluice 60 700
+  light red 0.9
+  camera 1.2
+  use h2_jam 1 at 0.5 0
+  use h2_hoses 1 at 0.2 0.25
+  use hl_f_valve 4
+  use h2_f_lanterns 3
+  fill hl_f_rail hl_f_valve h2_f_lanterns
+role gang_hallig2 mudflat,works,sluice,service 6 90 corridor
+  fill hl_f_rail hl_f_posts hl_f_rail h2_f_lanterns

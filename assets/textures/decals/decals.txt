@@ -300,3 +300,17 @@ decal sign_hl_slip floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_hl_netzboden floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_hl_pegel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_hl_hauptsiel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_boje floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_wrack floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_tuempel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_damm floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_treppe floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_landeplatz floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_korb floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_tor floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_handpumpe floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_pumpen floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_slip floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_netze floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_pegel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_h2_hauptsiel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
