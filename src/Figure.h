@@ -318,6 +318,7 @@ private:
 
     std::shared_ptr<const FigureGear> m_gear;               ///< its own gear, if any
     Matrix                            m_root = {};          ///< where it stands (for the drapes)
+    float                             m_lit = 1.0f;         ///< how bright the gear's lamps burn (falls with it)
     FigureBody                        m_body;               ///< the skinned body, if any
     float                             m_bodyScale = 1.0f;   ///< the body's size to the boxes' (hips at the same height)
     Matrix                            m_offset[(int)BoneE::COUNT];     ///< each part's bone against the body's bone

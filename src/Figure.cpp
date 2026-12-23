@@ -1157,6 +1157,7 @@ void Figure::pose( const FigurePose &p, Vector4 glow, std::vector<Drawable> &out
     else
         solve( p );
     m_root = MatrixMultiply( MatrixRotateY( p.m_yaw ), MatrixTranslate( p.m_pos.x, p.m_pos.y, p.m_pos.z ) );
+    m_lit = 1.0f - 0.85f * Clamp( p.m_down * 1.5f, 0.0f, 1.0f );   // the gear's lamps die with their bearer
     emit( glow, true, out );
 }
 
@@ -1239,6 +1240,12 @@ void Figure::emitGear( std::vector<Drawable> &out )
         d.m_transform = m_bones[(int)piece.m_bone];
         d.m_tint = piece.m_tint;
         d.m_emissive = piece.m_emissive;
+        if ( d.m_emissive.x > 0.0f )
+        {
+            d.m_emissive.x *= m_lit;
+            d.m_emissive.y *= m_lit;
+            d.m_emissive.z *= m_lit;
+        }
         d.m_spotShadow = false;
         out.push_back( d );
     }
