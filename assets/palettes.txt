@@ -23,7 +23,7 @@ saatstelle     C9D6D2 3E5A6E 1FA03C F4FAFF 101E2A | Labor, Keimgrün
 # skerra         22304A 6C86A0 4DF0A0 A6F0D8 070C1A | Polarlicht
 # gruenderflotte 3F6B52 7A5A38 F0CF7A FFE6B0 161A18 | Moosgärten auf Teak
 # abwrack        555860 2E4650 F0A030 D4DEE8 0A0D11 | Schrott
-# muehle2        4E4440 D9A55A FF7A2A FFD898 120E0D | Glut
+muehle2        4E4440 D9A55A FF7A2A FFD898 120E0D | Glut
 # sund2          343C58 8A3B34 FF2E4E B8C6DA 0C0E16 | Sund ohne Wärme
 pruefstelle    D6DADC 6E7C88 2F8FD8 FFFFFF 2A343E | Amt, Glas
 archiv2        1F2E4A 6E88A4 FF7A4A A8C4EC 060A14 | Winterblau, verkabelt

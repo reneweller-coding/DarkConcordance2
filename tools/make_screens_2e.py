@@ -206,7 +206,124 @@ def lohe():
     lohe_signs()
 
 
-PLACES = [lohe]
+# ---- the Mill, rebuilt -----------------------------------------------------------------------------------------------
+
+def motto():
+    s = Screen( 640, 130, 0, back=( 40, 30, 22 ) )
+    s.box( 6, 6, 634, 124, line=( 214, 166, 86 ), width=4 )
+    s.text( 320, 66, "WIR HABEN WEITERGEDACHT", ( 246, 220, 160 ), 38, mid=True )
+    keep( s, "display_mu_motto", 0.8, corner=3 )
+
+
+def lesson():
+    """The school's board: sums, a plant drawn with its parts, letters."""
+    s = Screen( 640, 250, 0, back=( 24, 46, 40 ) )
+    chalk = ( 220, 232, 224 )
+    s.text( 30, 30, "7 + 5 = 12", chalk, 40 )
+    s.text( 30, 92, "A  B  C  D", chalk, 40 )
+    s.rows( 30, 160, 330, 220, 2, chalk )
+    s.line( [( 500, 220 ), ( 500, 70 )], chalk, 6 )
+    for dx, y in ( ( -60, 150 ), ( 60, 130 ), ( -50, 90 ) ):
+        s.ring( 500 + dx / 2, y, 32, 16, line=chalk, width=4 )
+    s.ring( 500, 55, 22, line=( 240, 120, 90 ), width=8 )
+    s.line( [( 420, 222 ), ( 590, 222 )], chalk, 5 )
+    keep( s, "display_mu_lesson", 0.45, corner=3 )
+
+
+def namelist():
+    s = Screen( 250, 160, 0, back=( 226, 220, 204 ) )
+    ink = ( 44, 40, 40 )
+    s.text( 16, 12, "40 000", ink, 28 )
+    s.rows( 16, 54, 232, 150, 6, ink )
+    keep( s, "display_mu_list", 0.3, corner=2 )
+
+
+def muehle_signs():
+    def gate( d ):
+        for x in ( 110, 290 ):
+            box( d, x, 150, x + 112, 410 )
+        box( d, 80, 100, 432, 136 )
+
+    def ladle( d ):
+        d.pieslice( ( 130, 160, 382, 420 ), 0, 180, fill=255 )
+        line( d, [( 130, 290 ), ( 256, 100 ), ( 382, 290 )], 24 )
+
+    def tomato( d ):
+        disc( d, 256, 300, 110 )
+        for a in ( -0.9, 0.0, 0.9 ):
+            line( d, [( 256, 190 ), ( 256 + 90 * math.sin( a ), 190 - 90 * math.cos( a ) )], 34 )
+
+    def tree( d ):
+        disc( d, 256, 190, 110 )
+        box( d, 236, 280, 276, 360 )
+        d.polygon( [( 150, 350 ), ( 362, 350 ), ( 320, 430 ), ( 192, 430 )], fill=255 )
+
+    def washing( d ):
+        line( d, [( 80, 150 ), ( 432, 150 )], 20 )
+        box( d, 120, 160, 210, 320 )
+        d.polygon( [( 270, 160 ), ( 400, 160 ), ( 430, 230 ), ( 385, 240 ), ( 385, 360 ), ( 285, 360 ), ( 285, 240 ),
+                    ( 240, 230 )], fill=255 )
+
+    def fire( d ):
+        d.polygon( [( 256, 80 ), ( 340, 220 ), ( 390, 190 ), ( 370, 350 ), ( 300, 420 ), ( 200, 420 ), ( 136, 340 ),
+                    ( 150, 230 ), ( 200, 260 )], fill=255 )
+
+    def loom( d ):
+        for y in ( 150, 360 ):
+            box( d, 90, y - 34, 422, y + 34 )
+        for x in range( 130, 400, 52 ):
+            line( d, [( x, 180 ), ( x, 330 )], 16 )
+
+    def school( d ):
+        box( d, 100, 120, 412, 250 )
+        box( d, 120, 140, 392, 230, 0 )
+        for x in ( 160, 256, 352 ):
+            disc( d, x, 320, 34 )
+        line( d, [( 110, 400 ), ( 402, 400 )], 30 )
+
+    def sun( d ):
+        disc( d, 256, 256, 80 )
+        for i in range( 8 ):
+            a = i * 0.785
+            line( d, [( 256 + 115 * math.cos( a ), 256 + 115 * math.sin( a ) ),
+                      ( 256 + 170 * math.cos( a ), 256 + 170 * math.sin( a ) )], 30 )
+
+    def prism( d ):
+        d.polygon( [( 256, 130 ), ( 140, 350 ), ( 372, 350 )], outline=255, width=28 )
+        line( d, [( 70, 270 ), ( 200, 260 )], 20 )
+        for y in ( 200, 260, 320 ):
+            line( d, [( 310, 265 ), ( 440, y )], 18 )
+
+    def wall( d ):
+        for y in range( 130, 400, 56 ):
+            line( d, [( 100, y ), ( 236, y )], 22 )
+            line( d, [( 276, y ), ( 412, y )], 22 )
+
+    def chisel( d ):
+        line( d, [( 140, 380 ), ( 330, 180 )], 34 )
+        box( d, 300, 100, 400, 190 )
+        line( d, [( 110, 430 ), ( 300, 430 )], 24 )
+
+    def dock( d ):
+        ring( d, 256, 256, 120, 40 )
+        for x, y in ( ( 140, 140 ), ( 372, 140 ), ( 140, 372 ), ( 372, 372 ) ):
+            disc( d, x, y, 40 )
+
+    signs( ( ( "mu_tor", gate, OCHRE ), ( "mu_messe", ladle, IVORY ), ( "mu_beete", tomato, CORAL ),
+             ( "mu_baum", tree, LIME ), ( "mu_leinen", washing, BLUE ), ( "mu_brand", fire, CORAL ),
+             ( "mu_weberei", loom, TEAL ), ( "mu_schule", school, IVORY ), ( "mu_sonne", sun, OCHRE ),
+             ( "mu_leiter", prism, TEAL ), ( "mu_namen", wall, IVORY ), ( "mu_gravur", chisel, OCHRE ),
+             ( "mu_andock", dock, CORAL ) ) )
+
+
+def muehle2():
+    motto()
+    lesson()
+    namelist()
+    muehle_signs()
+
+
+PLACES = [lohe, muehle2]
 
 
 def main():

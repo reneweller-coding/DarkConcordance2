@@ -205,6 +205,13 @@ public:
      */
     bool lohe( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of the rebuilt Mill are known by (LevelMill2.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool mill2( const std::string &name, unsigned v );
+    /**
      * @brief A house front of Sund on one cell's wall face (LevelSundDeck.cpp): the frame's place is the face's foot.
      * @param[in] d      which side of the open cell before it (0 north, 1 east, 2 south, 3 west)
      * @param[in] wr,wc  the wall cell: whose house it is

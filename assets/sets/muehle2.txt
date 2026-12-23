@@ -1,0 +1,240 @@
+# The Mill the night shift rebuilt (muehle2): the gate with the names, the mess, the gardens in the light of the small
+# sun, the works put to new use, the sun itself, the wall of names, the docking ring.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelMill2.cpp. Each section has fillers of its own.
+
+set mu_gate free 10 3
+  piece mu_gate 0 -1.0
+set mu_gate_wall wall 10 3
+  piece mu_gate 0 0
+set mu_mess free 9 5
+  piece mu_mess 0 -1.9
+set mu_mess_wall wall 9 5
+  piece mu_mess 0 0
+set mu_beds free 10 5
+  piece mu_beds 0 -2.4
+set mu_beds_wall wall 10 5
+  piece mu_beds 0 0
+set mu_tree free 7 6
+  piece mu_tree 0 -2.6
+set mu_tree_wall wall 7 6
+  piece mu_tree 0 0
+set mu_washing free 9 4
+  piece mu_washing 0 -2.3
+set mu_washing_wall wall 9 4
+  piece mu_washing 0 0
+set mu_burnt free 9 4
+  piece mu_burnt 0 -1.9
+set mu_burnt_wall wall 9 4
+  piece mu_burnt 0 0
+set mu_loom free 9 4
+  piece mu_loom 0 -1.7
+set mu_loom_wall wall 9 4
+  piece mu_loom 0 0
+set mu_school free 9 5
+  piece mu_school 0 -2.2
+set mu_school_wall wall 9 5
+  piece mu_school 0 0
+set mu_sun free 9 3
+  piece mu_sun 0 -1.1
+set mu_sun_wall wall 9 3
+  piece mu_sun 0 0
+set mu_guides free 8 4
+  piece mu_guides 0 -1.7
+set mu_guides_wall wall 8 4
+  piece mu_guides 0 0
+set mu_names free 10 2
+  piece mu_names 0 -0.7
+set mu_names_wall wall 10 2
+  piece mu_names 0 0
+set mu_scaffold free 9 3
+  piece mu_scaffold 0 -1.2
+set mu_scaffold_wall wall 9 3
+  piece mu_scaffold 0 0
+set mu_dock free 10 4
+  piece mu_dock 0 -1.6
+set mu_dock_wall wall 10 4
+  piece mu_dock 0 0
+
+set mu_f_cask wall 2 1
+  piece mu_cask 0 0
+set mu_c_cask middle 2 2
+  piece mu_cask 0 -0.5
+set mu_e_cask edge 2 1
+  piece mu_cask 0 0
+set mu_f_pots wall 2 1
+  piece mu_pots 0 0
+set mu_c_pots middle 2 2
+  piece mu_pots 0 -0.5
+set mu_e_pots edge 2 1
+  piece mu_pots 0 0
+set mu_f_tools wall 2 1
+  piece mu_tools 0 0
+set mu_c_tools middle 2 2
+  piece mu_tools 0 -0.5
+set mu_e_tools edge 2 1
+  piece mu_tools 0 0
+set mu_f_spools wall 2 1
+  piece mu_spools 0 0
+set mu_c_spools middle 2 2
+  piece mu_spools 0 -0.5
+set mu_e_spools edge 2 1
+  piece mu_spools 0 0
+set mu_f_crates wall 2 1
+  piece mu_crates 0 0
+set mu_c_crates middle 2 2
+  piece mu_crates 0 -0.5
+set mu_e_crates edge 2 1
+  piece mu_crates 0 0
+set mu_f_lamps wall 2 1
+  piece mu_lamps 0 0
+set mu_c_lamps middle 2 2
+  piece mu_lamps 0 -0.5
+set mu_e_lamps edge 2 1
+  piece mu_lamps 0 0
+set mu_f_bench wall 2 1
+  piece mu_bench 0 0
+set mu_c_bench middle 2 2
+  piece mu_bench 0 -0.5
+set mu_e_bench edge 2 1
+  piece mu_bench 0 0
+set mu_f_board wall 2 0.6
+  piece board 0 0
+set mu_f_shelf wall 2 1
+  piece shelf 0 0.1 0 2
+
+role mu_tor furnace 30 500
+  light soft 2.6
+  camera 1.15
+  use mu_gate 1 at 0.5 0.28
+  or mu_gate_wall
+  use mu_f_lamps 3
+  use mu_f_crates 2
+  fill mu_f_lamps mu_f_crates
+  centre mu_c_lamps mu_c_crates
+role mu_messe furnace 30 500
+  light soft 2.6
+  camera 1.15
+  use mu_mess 1 at 0.5 0.28
+  or mu_mess_wall
+  use mu_f_bench 3
+  use mu_f_cask 2
+  fill mu_f_bench mu_f_cask
+  centre mu_c_bench mu_c_cask
+role mu_beete park 30 600
+  light key 1.0
+  camera 1.15
+  use mu_beds 1 at 0.5 0.28
+  or mu_beds_wall
+  use mu_f_pots 3
+  use mu_f_tools 2
+  fill mu_c_pots mu_c_tools
+  use mu_c_pots 3
+  use mu_c_tools 3
+  use mu_e_pots 3
+  use mu_e_tools 3
+  centre mu_c_pots mu_c_tools
+role mu_baum park 30 600
+  light key 0.9
+  camera 1.15
+  use mu_tree 1 at 0.5 0.28
+  or mu_tree_wall
+  use mu_f_tools 3
+  use mu_f_pots 2
+  fill mu_c_tools mu_c_pots
+  use mu_c_tools 3
+  use mu_c_pots 3
+  use mu_e_tools 3
+  use mu_e_pots 3
+  centre mu_c_tools mu_c_pots
+role mu_leinen park 30 600
+  light white 1.0
+  camera 1.15
+  use mu_washing 1 at 0.5 0.28
+  or mu_washing_wall
+  use mu_f_cask 3
+  use mu_f_bench 2
+  fill mu_c_cask mu_c_bench
+  use mu_c_cask 3
+  use mu_c_bench 3
+  use mu_e_cask 3
+  use mu_e_bench 3
+  centre mu_c_cask mu_c_bench
+role mu_brand park 30 600
+  light fire 0.8
+  camera 1.15
+  use mu_burnt 1 at 0.5 0.28
+  or mu_burnt_wall
+  use mu_f_crates 3
+  use mu_f_cask 2
+  fill mu_c_crates mu_c_cask
+  use mu_c_crates 3
+  use mu_c_cask 3
+  use mu_e_crates 3
+  use mu_e_cask 3
+  centre mu_c_crates mu_c_cask
+role mu_weberei works 30 500
+  light soft 2.4
+  camera 1.15
+  use mu_loom 1 at 0.5 0.28
+  or mu_loom_wall
+  use mu_f_spools 3
+  use mu_f_crates 2
+  fill mu_f_spools mu_f_crates
+  centre mu_c_spools mu_c_crates
+role mu_schule works 30 500
+  light soft 2.4
+  camera 1.15
+  use mu_school 1 at 0.5 0.28
+  or mu_school_wall
+  use mu_f_bench 3
+  use mu_f_spools 2
+  fill mu_f_bench mu_f_spools
+  centre mu_c_bench mu_c_spools
+role mu_sonne furnace 30 600
+  light amber 2.2
+  camera 1.15
+  use mu_sun 1 at 0.5 0.28
+  or mu_sun_wall
+  use mu_f_crates 3
+  use mu_f_cask 2
+  fill mu_f_crates mu_f_cask
+  centre mu_c_crates mu_c_cask
+role mu_leiter furnace 30 500
+  light white 2.2
+  camera 1.15
+  use mu_guides 1 at 0.5 0.28
+  or mu_guides_wall
+  use mu_f_cask 3
+  use mu_f_crates 2
+  fill mu_f_cask mu_f_crates
+  centre mu_c_cask mu_c_crates
+role mu_namen net 30 500
+  light soft 1.8
+  camera 1.1
+  use mu_names 1 at 0.5 0.28
+  or mu_names_wall
+  use mu_f_lamps 3
+  use mu_f_bench 2
+  fill mu_f_lamps mu_f_bench
+  centre mu_c_lamps mu_c_bench
+role mu_gravur net 30 500
+  light white 2.0
+  camera 1.15
+  use mu_scaffold 1 at 0.5 0.28
+  or mu_scaffold_wall
+  use mu_f_bench 3
+  use mu_f_lamps 2
+  fill mu_f_bench mu_f_lamps
+  centre mu_c_bench mu_c_lamps
+role mu_andock furnace 100 700
+  light cold 3.0
+  camera 1.3
+  use mu_dock 1 at 0.5 0.45
+  or mu_dock_wall
+  use mu_f_crates 4
+  use mu_f_cask 3
+  fill mu_f_crates mu_f_cask
+role gang_mu furnace,works,net 6 80 corridor
+  fill mu_f_crates mu_f_lamps
+role gang_mu_garten park 6 80 corridor
+  fill mu_f_pots

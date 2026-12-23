@@ -8,9 +8,18 @@
 #   hallfloor furnace foundryplate   die Hallen der Schmelze aus rostigen, verrußten Platten wie in Teil 1s Mühle
 
 walltex  furnace millplate
-hallfloor furnace foundryplate
+walltex  works hullplate
 walltex  park gardenhull
-floortex  park soilbed
+walltex  net heavyplate
+floortex  furnace foundryplate
+floortex  works sundlino
+floortex  park sundmoss
+floortex  net rubbermat
+neutral  sundlino soilbed gardenhull rubbermat heavyplate sundmoss
+bare     furnace works net park
+sets     muehle2
+camera   0.85
+ownsigns
 garden   terraces
 foevariant firebrand 0.3
 name     l17c.name
@@ -20,7 +29,9 @@ gravity  6.0
 sky      skymill
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.007 0.005 0.003
-ambient  0.12 0.1 0.08 0.06 0.05 0.04
+ambient  0.24 0.21 0.17 0.12 0.1 0.08
+sundir   0.35 -1.0 0.25
+suncolor 2.2 1.9 1.35
 walls    3.2
 faction  security
 bossvariant 7
@@ -37,11 +48,28 @@ ambience furnace
 music    muehle2
 bossmusic boss_mob
 
-genrooms      18
-genside       5
-gensize       10 16 9 14
+genmix        0.5 0.15
+gensection 1  sec.mu_tor lamp soft 0.9
+genroom  mu_tor furnace m
+genroom  mu_messe furnace m
+gensection 2  sec.mu_gaerten lamp key 0.9
+genroom  mu_beete park l @b
+genroom  mu_baum park l
+genroom  mu_leinen park m
+genroom  mu_brand park m @e
+gensection 3  sec.mu_werk lamp soft 0.9
+genroom  mu_weberei works m
+genroom  mu_schule works m
+gensection 4  sec.mu_sonne lamp amber 0.9
+genroom  mu_sonne furnace l @d
+genroom  mu_leiter furnace m
+gensection 5  sec.mu_namen lamp white 0.9
+genroom  mu_namen net m @c
+genroom  mu_gravur net m
+genroom  mu_andock furnace b @g
 gentheme      furnace park net furnace
 genoutdoor    park
+genshape      park
 genstarttheme net
 genarenatheme furnace
 genarena      taxator
