@@ -1,0 +1,288 @@
+# The sulphur moon Lohe (lohe): the heat lock and the water ration, the sick quarters with the canteen and the doctor's table,
+# the sulphur field, the works with retorts and casting wheel, the Concordance's station behind its line, the raid.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelLohe.cpp. Each section has fillers of its own.
+
+set lo_lock free 10 3
+  piece lo_lock 0 -1.0
+set lo_lock_wall wall 10 3
+  piece lo_lock 0 0
+set lo_tap free 9 4
+  piece lo_tap 0 -1.5
+set lo_tap_wall wall 9 4
+  piece lo_tap 0 0
+set lo_dorm free 9 3
+  piece lo_dorm 0 -1.0
+set lo_dorm_wall wall 9 3
+  piece lo_dorm 0 0
+set lo_canteen free 8 4
+  piece lo_canteen 0 -1.5
+set lo_canteen_wall wall 8 4
+  piece lo_canteen 0 0
+set lo_doctor free 8 3
+  piece lo_doctor 0 -1.0
+set lo_doctor_wall wall 8 3
+  piece lo_doctor 0 0
+set lo_vent free 9 5
+  piece lo_vent 0 -2.4
+set lo_vent_wall wall 9 5
+  piece lo_vent 0 0
+set lo_sledge free 9 4
+  piece lo_sledge 0 -2.0
+set lo_sledge_wall wall 9 4
+  piece lo_sledge 0 0
+set lo_crack free 8 4
+  piece lo_crack 0 -1.5
+set lo_crack_wall wall 8 4
+  piece lo_crack 0 0
+set lo_retorts free 10 4
+  piece lo_retorts 0 -1.5
+set lo_retorts_wall wall 10 4
+  piece lo_retorts 0 0
+set lo_wheel free 8 5
+  piece lo_wheel 0 -2.6
+set lo_wheel_wall wall 8 5
+  piece lo_wheel 0 0.2
+set lo_dose free 6 3
+  piece lo_dose 0 -1.0
+set lo_dose_wall wall 6 3
+  piece lo_dose 0 0
+set lo_line free 10 3
+  piece lo_line 0 -1.0
+set lo_line_wall wall 10 3
+  piece lo_line 0 0
+set lo_arms free 8 5
+  piece lo_arms 0 -2.3
+set lo_arms_wall wall 8 5
+  piece lo_arms 0 0
+set lo_capsules free 9 4
+  piece lo_capsules 0 -1.5
+set lo_capsules_wall wall 9 4
+  piece lo_capsules 0 0
+set lo_raid free 11 4
+  piece lo_raid 0 -1.5
+set lo_raid_wall wall 11 4
+  piece lo_raid 0 0
+
+set lo_f_cans wall 2 1
+  piece lo_cans 0 0
+set lo_c_cans middle 2 2
+  piece lo_cans 0 -0.5
+set lo_e_cans edge 2 1
+  piece lo_cans 0 0
+set lo_f_suits wall 2 1
+  piece lo_suits 0 0
+set lo_c_suits middle 2 2
+  piece lo_suits 0 -0.5
+set lo_e_suits edge 2 1
+  piece lo_suits 0 0
+set lo_f_bedside wall 2 1
+  piece lo_bedside 0 0
+set lo_c_bedside middle 2 2
+  piece lo_bedside 0 -0.5
+set lo_e_bedside edge 2 1
+  piece lo_bedside 0 0
+set lo_f_wash wall 2 1
+  piece lo_wash 0 0
+set lo_c_wash middle 2 2
+  piece lo_wash 0 -0.5
+set lo_e_wash edge 2 1
+  piece lo_wash 0 0
+set lo_f_lumps wall 2 1
+  piece lo_lumps 0 0
+set lo_c_lumps middle 2 2
+  piece lo_lumps 0 -0.5
+set lo_e_lumps edge 2 1
+  piece lo_lumps 0 0
+set lo_f_picks wall 2 1
+  piece lo_picks 0 0
+set lo_c_picks middle 2 2
+  piece lo_picks 0 -0.5
+set lo_e_picks edge 2 1
+  piece lo_picks 0 0
+set lo_f_bars wall 2 1
+  piece lo_bars 0 0
+set lo_c_bars middle 2 2
+  piece lo_bars 0 -0.5
+set lo_e_bars edge 2 1
+  piece lo_bars 0 0
+set lo_f_valve wall 2 1
+  piece lo_valve 0 0
+set lo_c_valve middle 2 2
+  piece lo_valve 0 -0.5
+set lo_e_valve edge 2 1
+  piece lo_valve 0 0
+set lo_f_trolley wall 2 1
+  piece lo_trolley 0 0
+set lo_c_trolley middle 2 2
+  piece lo_trolley 0 -0.5
+set lo_e_trolley edge 2 1
+  piece lo_trolley 0 0
+set lo_f_lamp wall 1 1
+  piece lo_lamp 0 0
+set lo_c_lamp middle 1 2
+  piece lo_lamp 0 -0.5
+set lo_e_lamp edge 2 1
+  piece lo_lamp 0 0
+set lo_f_flood wall 1 1
+  piece lo_flood 0 0
+set lo_c_flood middle 1 2
+  piece lo_flood 0 -0.5
+set lo_e_flood edge 2 1
+  piece lo_flood 0 0
+set lo_f_board wall 2 0.6
+  piece board 0 0
+set lo_f_shelf wall 2 1
+  piece shelf 0 0.1 0 2
+
+role lo_schleuse station 30 500
+  light soft 3.4
+  camera 1.15
+  use lo_lock 1 at 0.5 0.28
+  or lo_lock_wall
+  use lo_f_suits 3
+  use lo_f_cans 2
+  fill lo_f_suits lo_f_cans
+  centre lo_c_suits lo_c_cans
+role lo_wasser station 30 500
+  light soft 5.0
+  camera 1.15
+  use lo_tap 1 at 0.5 0.28
+  or lo_tap_wall
+  use lo_f_cans 3
+  use lo_f_suits 2
+  fill lo_f_cans lo_f_suits
+  centre lo_c_cans lo_c_suits
+role lo_lager works 30 500
+  light soft 2.4
+  camera 1.15
+  use lo_dorm 1 at 0.5 0.28
+  or lo_dorm_wall
+  use lo_f_bedside 3
+  use lo_f_wash 2
+  fill lo_f_bedside lo_f_wash
+  centre lo_c_bedside lo_c_wash
+role lo_kantine works 30 500
+  light soft 2.4
+  camera 1.15
+  use lo_canteen 1 at 0.5 0.28
+  or lo_canteen_wall
+  use lo_f_wash 3
+  use lo_f_bedside 2
+  fill lo_f_wash lo_f_bedside
+  centre lo_c_wash lo_c_bedside
+role lo_arzt works 16 300
+  light soft 2.6
+  camera 1.05
+  use lo_doctor 1 at 0.5 0.28
+  or lo_doctor_wall
+  use lo_f_bedside 2
+  use lo_f_wash 1
+  fill lo_f_bedside lo_f_wash
+  centre lo_c_bedside lo_c_wash
+role lo_schlot sulphur 30 600
+  light key 0.4
+  camera 1.2
+  use lo_vent 1 at 0.5 0.45
+  or lo_vent_wall
+  use lo_f_lumps 3
+  use lo_f_picks 2
+  fill lo_c_lumps lo_c_picks
+  use lo_c_lumps 3
+  use lo_c_picks 3
+  use lo_e_lumps 3
+  use lo_e_picks 3
+  centre lo_c_lumps lo_c_picks
+role lo_schlitten sulphur 30 600
+  light key 0.4
+  camera 1.2
+  use lo_sledge 1 at 0.5 0.28
+  or lo_sledge_wall
+  use lo_f_picks 3
+  use lo_f_lumps 2
+  fill lo_c_picks lo_c_lumps
+  use lo_c_picks 3
+  use lo_c_lumps 3
+  use lo_e_picks 3
+  use lo_e_lumps 3
+  centre lo_c_picks lo_c_lumps
+role lo_riss sulphur 30 600
+  light fire 0.4
+  camera 1.2
+  use lo_crack 1 at 0.5 0.28
+  or lo_crack_wall
+  use lo_f_lumps 3
+  use lo_f_picks 2
+  fill lo_c_lumps lo_c_picks
+  use lo_c_lumps 3
+  use lo_c_picks 3
+  use lo_e_lumps 3
+  use lo_e_picks 3
+  centre lo_c_lumps lo_c_picks
+role lo_retorten furnace 30 500
+  light amber 3.6
+  camera 1.15
+  use lo_retorts 1 at 0.5 0.28
+  or lo_retorts_wall
+  use lo_f_bars 3
+  use lo_f_valve 2
+  fill lo_f_bars lo_f_valve
+  centre lo_c_bars lo_c_valve
+role lo_giess furnace 30 500
+  light amber 3.0
+  camera 1.15
+  use lo_wheel 1 at 0.5 0.28
+  or lo_wheel_wall
+  use lo_f_valve 3
+  use lo_f_bars 2
+  fill lo_f_valve lo_f_bars
+  centre lo_c_valve lo_c_bars
+role lo_dosis furnace 16 300
+  light key 2.4
+  camera 1.05
+  use lo_dose 1 at 0.5 0.28
+  or lo_dose_wall
+  use lo_f_valve 2
+  use lo_f_bars 1
+  fill lo_f_valve lo_f_bars
+  centre lo_c_valve lo_c_bars
+role lo_linie clinic 30 500
+  light cold 1.2
+  camera 1.15
+  use lo_line 1 at 0.5 0.28
+  or lo_line_wall
+  use lo_f_lamp 3
+  use lo_f_trolley 2
+  fill lo_f_lamp lo_f_trolley
+  centre lo_c_lamp lo_c_trolley
+role lo_klinik clinic 30 600
+  light cold 0.9
+  camera 1.2
+  use lo_arms 1 at 0.5 0.28
+  or lo_arms_wall
+  use lo_f_trolley 3
+  use lo_f_lamp 2
+  fill lo_f_trolley lo_f_lamp
+  centre lo_c_trolley lo_c_lamp
+role lo_kapseln clinic 30 500
+  light cold 1.2
+  camera 1.15
+  use lo_capsules 1 at 0.5 0.28
+  or lo_capsules_wall
+  use lo_f_lamp 3
+  use lo_f_trolley 2
+  fill lo_f_lamp lo_f_trolley
+  centre lo_c_lamp lo_c_trolley
+role lo_razzia furnace 100 700
+  light white 6.0
+  camera 1.3
+  use lo_raid 1 at 0.5 0.33
+  or lo_raid_wall
+  use lo_f_flood 4
+  use lo_f_bars 3
+  fill lo_f_flood lo_f_bars
+role gang_lohe station,works,furnace 6 80 corridor
+  fill lo_f_cans lo_f_valve
+role gang_lohe_white clinic 6 80 corridor
+  fill lo_f_lamp
+role gang_lohe_field sulphur 6 80 corridor
+  fill lo_f_lumps

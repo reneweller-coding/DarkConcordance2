@@ -608,6 +608,9 @@ void Game::leanSurfaces()
         const float   y = fmaxf( 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z, 1e-4f ) / w.m_gain;
         m_surfaces[known->second].m_lean = { c.x / y, c.y / y, c.z / y, w.m_share };
     }
+    // Inner rooms of a place in the open: their surfaces stay what they are.
+    for ( const std::string &name : m_level.m_neutral )
+        if ( m_ownSurfaces.count( name ) ) m_surfaces[m_ownSurfaces[name]].m_lean.w = 0.0f;
 }
 
 void Game::loadDecalDefs()
