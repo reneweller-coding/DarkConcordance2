@@ -43,6 +43,7 @@ music    skerra
 bossmusic boss_kin
 
 genmix        0.5 0.15
+genwealth     2 aurora
 gensection 1  sec.sk_lande lamp cold 0.9
 genroom  sk_lande aurora l
 genroom  sk_anker aurora m
@@ -52,13 +53,13 @@ genroom  sk_mastfeld aurora l
 genroom  sk_zaun aurora m @c  : sk_kiste station m @e
 gensection 3  sec.sk_horch lamp soft 0.9
 genroom  sk_ohr aurora m
-genroom  sk_horcher station m @d
-genroom  sk_baender station m
+genroom  sk_horcher station m 12x8+ @d
+genroom  sk_baender station m 14x8+
 gensection 4  sec.sk_akten lamp amber 0.9
-genroom  sk_akten server m
-genroom  sk_ofen server m
+genroom  sk_akten server m 14x10+
+genroom  sk_ofen server m 14x8+
 gensection 5  sec.sk_varn lamp soft 0.9
-genroom  sk_zimmer station m
+genroom  sk_zimmer station m 14x8+
 genroom  sk_halle server b @g
 gentheme      aurora station aurora server
 genwild       aurora

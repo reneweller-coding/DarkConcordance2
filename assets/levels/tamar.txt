@@ -42,23 +42,24 @@ bossmusic boss_machine
 
 genmix        0.5 0.1
 gensection 1  sec.tm_hof gravity 3.9 lamp amber 0.8
-genroom  tm_hof works m
+genroom  tm_hof works m 14x10+
 genroom  tm_brunnen dusk m @b
-genroom  tm_wohn works s
+genroom  tm_wohn works s 12x10+
 gensection 2  sec.tm_wald gravity 3.9 lamp cold 0.8
 genroom  tm_tor crystalwood l @c
 genroom  tm_saeule crystalwood m
 genroom  tm_quelle dusk l  : tm_klang crystalwood m
 gensection 3  sec.tm_mine lamp amber 0.9
-genroom  tm_saege works m
+genroom  tm_saege works m 14x8+
 genroom  tm_stative dusk l
-genroom  tm_schlitten dusk l  : tm_rast works s
+genroom  tm_schlitten dusk l  : tm_rast works s 10x6+
 gensection 4  sec.tm_vermessung lamp teal 0.8
 genroom  tm_messraum works s @d
-genroom  tm_modell works m @e
-genroom  tm_saat works m @g
+genroom  tm_modell works m 12x10+ @e
+genroom  tm_saat works m 14x10+ @g
 genroom  tm_relais crystalwood b
 genrooms      17
+genwealth     1 crystalwood dusk
 genside       5
 gentheme      crystalwood dusk crystalwood works
 genoutdoor    crystalwood dusk

@@ -19,6 +19,7 @@ ambient  0.25 0.26 0.28 0.14 0.15 0.17
 lampgain 2.3 1.0
 walls    3.2
 sky      skysund
+star     5200 -9000 -16000 1500
 faction  collegium
 bossname l1.boss
 evidence 5 200 640
@@ -44,18 +45,19 @@ ownsigns
 bossmusic boss_h
 
 genmix        0.5 0.15
+genwealth     2
 gensection 1  sec.lt_fuss lamp soft 0.8
-genroom  turmfuss service m
-genroom  kabelkeller shaft m @b  : windenraum service s
+genroom  turmfuss service m 14x10+
+genroom  kabelkeller shaft m 14x10+ @b  : windenraum service s 12x10+
 gensection 2  sec.lt_daten gravity 7.5 lamp cold 0.8
-genroom  rechnertuerme server m  : kuehlraum server s
-genroom  lotsenplatz server m @e  + kernlager server s
+genroom  rechnertuerme server m 12x10+  : kuehlraum server s 10x8+
+genroom  lotsenplatz server m 12x10+ @e  + kernlager server s 10x8+
 gensection 3  sec.lt_schaechte gravity 5.0 lamp amber 0.8
-genroom  spinnenschacht shaft m @d  : spleisserei shaft s
-genroom  waermetausch exchanger m  + sendeantrieb exchanger s
+genroom  spinnenschacht shaft m 12x14+ @d  : spleisserei shaft s 10x8+
+genroom  waermetausch exchanger m 12x8+  + sendeantrieb exchanger s 10x10+
 gensection 4  sec.lt_leitung lamp white 0.8
-genroom  streifenraum bridge m @c  : nachtwache bridge s
-genroom  turmkanzel bridge b @g
+genroom  streifenraum bridge m 16x12 =_ @c  : nachtwache bridge s 8x8+
+genroom  turmkanzel bridge b 32x26 @g
 gentheme      server service shaft exchanger bridge
 genstarttheme service
 genarenatheme server

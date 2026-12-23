@@ -44,8 +44,9 @@ ownsigns
 bossmusic boss_machine
 
 genmix        0.5 0.15
+genwealth     2 container yard
 gensection 1  sec.sp_schleuse lamp soft 0.8
-genroom  sp_kontor cargo s @b  : sp_gurte cargo s
+genroom  sp_kontor cargo s 10x8+ @b  : sp_gurte cargo s 10x8+
 gensection 2  sec.sp_gassen lamp amber 1.0
 genroom  sp_gasse container m @c
 genroom  sp_kippe yard m  : sp_wache container s
@@ -53,8 +54,8 @@ gensection 3  sec.sp_kran lamp amber 0.9
 genroom  sp_katze yard m @e
 genroom  sp_winde yard s
 gensection 4  sec.sp_zoll lamp cold 0.8
-genroom  sp_zoll cargo s @d  : sp_kuehl cargo s
-genroom  sp_waage cargo s
+genroom  sp_zoll cargo s 14x12 @d  : sp_kuehl cargo s 12x10+
+genroom  sp_waage cargo s 12x10+
 gensection 5  sec.sp_netz lamp green 0.7
 genroom  sp_netz yard s @g
 genroom  sp_schiene yard b

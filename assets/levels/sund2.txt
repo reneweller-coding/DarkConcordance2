@@ -49,23 +49,24 @@ enamelled
 bossmusic boss_mob
 
 genmix        0.5 0.15
+genwealth     2
 gensection 1  sec.s2_licht lamp amber 0.9
-genroom  s2_kurbel kontor m
-genroom  s2_ausgabe kontor m
+genroom  s2_kurbel kontor m 14x8+
+genroom  s2_ausgabe kontor m 14x10+
 gensection 2  sec.s2_gassen lamp soft 0.9
 genroom  s2_barrikade street l @b
 genroom  s2_hell street l
-genroom  s2_dunkel kontor m @c
+genroom  s2_dunkel kontor m 14x8+ @c
 genroom  s2_suppe street l @e
 gensection 3  sec.s2_kneipe lamp soft 0.9
 genroom  s2_lazarett bar l
-genroom  s2_schlange bar m @d
+genroom  s2_schlange bar m 14x8+ @d
 gensection 4  sec.s2_losamt lamp amber 0.9
-genroom  s2_los kontor m
-genroom  s2_wahl kontor m
+genroom  s2_los kontor m 12x10+
+genroom  s2_wahl kontor m 14x8+
 gensection 5  sec.s2_werk lamp cold 0.9
-genroom  s2_trafo works m
-genroom  s2_schalt works m
+genroom  s2_trafo works m 14x8+
+genroom  s2_schalt works m 14x8+
 genroom  s2_pruef street b @g
 gentheme      kontor street bar works
 genshape      works

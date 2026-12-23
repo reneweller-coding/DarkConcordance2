@@ -46,17 +46,18 @@ bunting  1
 bossmusic boss_mob
 
 genmix        0.5 0.15
+genwealth     2
 gensection 1  sec.sh_vorplatz lamp soft 0.9
-genroom  suppenplatz hall m
-genroom  transparente hall m @b  : brotlager hall s
+genroom  suppenplatz hall m 16x12+
+genroom  transparente hall m 16x8+ @b  : brotlager hall s
 gensection 2  sec.sh_umgang lamp soft 0.7
-genroom  pfandleihe station m  : streikkasse station s
-genroom  hakenwand station m
+genroom  pfandleihe station m 12x8+  : streikkasse station s 8x8+
+genroom  hakenwand station m 14x8+
 gensection 3  sec.sh_signal lamp amber 0.8
-genroom  signalboden works m @d  : batterieraum works s
+genroom  signalboden works m 14x10+ @d  : batterieraum works s
 gensection 4  sec.sh_buehne lamp white 0.8
-genroom  bankreihen bar l @c  : fahnenkammer bar s
-genroom  rednerbuehne bar l @e  + gesandter bar s
+genroom  bankreihen bar l @c  : fahnenkammer bar s 10x8+
+genroom  rednerbuehne bar l 28x14+ @e  + gesandter bar s 10x10+
 genroom  glockenhalle bar b @g
 gentheme      hall station works bar
 genstarttheme hall

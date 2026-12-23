@@ -44,17 +44,18 @@ bare     bridge service server shaft yard
 sets     tale_lotse
 camera   0.85
 genmix        0.5 0.15
+genwealth     2 yard
 gensection 1  sec.tl_erwachen lamp cold 0.9
-genroom  tl_kern server m
-genroom  tl_leitung service m @b
+genroom  tl_kern server m 14x8+
+genroom  tl_leitung service m 14x8+ @b
 gensection 2  sec.tl_fest lamp amber 0.9
-genroom  tl_spinnen shaft m
+genroom  tl_spinnen shaft m 16x8+
 genroom  tl_platz yard m @c
-genroom  tl_fenster service m
+genroom  tl_fenster service m 14x8+
 gensection 3  sec.tl_werk lamp white 0.9
 genroom  tl_hof yard m
-genroom  tl_schacht shaft m @e
-genroom  tl_ablage server m @d  : tl_pruefung service m
+genroom  tl_schacht shaft m 14x8+ @e
+genroom  tl_ablage server m 14x8+ @d  : tl_pruefung service m 14x10+
 gensection 4  sec.tl_leitstand lamp cold 1.0
 genroom  tl_stand bridge b @g
 genshape      yard

@@ -38,6 +38,7 @@ bare     park dusk works
 sets     tale_malin
 camera   0.85
 genmix        0.5 0.15
+genwealth     1 park dusk
 gensection 1  sec.tm_feld lamp soft 1.0
 genroom  tm_landung works m
 genroom  tm_feld dusk m

@@ -42,21 +42,22 @@ music    kehr
 bossmusic boss_kin
 
 genmix        0.5 0.15
+genwealth     1 ice snow
 gensection 1  sec.kr_anleger lamp cold 0.9
 genroom  kr_anker snow m
 genroom  kr_rutsche ice m @b
 gensection 2  sec.kr_stadt lamp amber 0.9
-genroom  kr_gasse snow m  : kr_hinterhof station m @e
+genroom  kr_gasse snow m  : kr_hinterhof station m 12x8+ @e
 genroom  kr_bank snow m
 genroom  kr_schmelze ice m
 gensection 3  sec.kr_kaserne lamp white 0.8
-genroom  kr_schlafsaal station m @c  : kr_karten station s
-genroom  kr_ziel station m
+genroom  kr_schlafsaal station m 14x8+ @c  : kr_karten station s 12x8+
+genroom  kr_ziel station m 12x8+
 gensection 4  sec.kr_steg lamp teal 0.8
 genroom  kr_steg ice m
 genroom  kr_saege ice m
 gensection 5  sec.kr_treff lamp soft 0.9
-genroom  kr_tee station m @d
+genroom  kr_tee station m 12x8+ @d
 genroom  kr_platz ice b @g
 gentheme      ice snow station
 genoutdoor    ice snow

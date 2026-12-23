@@ -47,9 +47,10 @@ music    saatstelle
 bossmusic boss_machine
 
 genmix        0.5 0.15
+genwealth     1 ice clinic=3
 gensection 1  sec.ss_bergwerk lamp amber 0.9
 genroom  ss_bohrer ice m @b
-genroom  ss_foerder works m
+genroom  ss_foerder works m 12x10+
 gensection 2  sec.ss_labor lamp white 0.9
 genroom  ss_wiegen clinic m @c
 genroom  ss_werkbank clinic m  : ss_rechner clinic s

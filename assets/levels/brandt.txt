@@ -52,20 +52,21 @@ bare     hall service street clinic
 sets     brandt
 camera   0.85
 genmix        0.5 0.15
+genwealth     3 park service=2
 gensection 1  sec.bt_wald lamp fire 0.8
 genroom  bt_waldrand park m
 genroom  bt_schatten park m @b
 gensection 2  sec.bt_altstadt lamp amber 0.8
 genroom  bt_brunnen street m @c
 genroom  bt_trambahn street m
-genroom  bt_laden street m @e  : bt_platz street s
+genroom  bt_laden street m @e  : bt_platz street s 12x8+
 gensection 3  sec.bt_museum lamp white 0.9
 genroom  bt_modell hall m @d
-genroom  bt_stadtki hall m  : bt_lesen clinic s
+genroom  bt_stadtki hall m  : bt_lesen clinic s 14x8+
 genroom  bt_wand clinic m
 gensection 4  sec.bt_akten lamp cold 0.8
-genroom  bt_regale service m
-genroom  bt_akte service m
+genroom  bt_regale service m 14x8+
+genroom  bt_akte service m 12x8+
 genroom  bt_halle hall b @g
 gentheme      park street hall service clinic
 genwild       park

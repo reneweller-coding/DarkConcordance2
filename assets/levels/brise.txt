@@ -61,10 +61,11 @@ gensection 4  sec.br_herde lamp teal 0.8
 genroom  br_herde raft l @e
 genroom  br_kalb raft l @d
 gensection 5  sec.br_kontor lamp amber 1.9
-genroom  br_schuld service m @g
-genroom  br_presse service m
+genroom  br_schuld service m 14x10+ @g
+genroom  br_presse service m 14x10+
 genroom  br_liegeplatz deck b
 genrooms      16
+genwealth     1 raft deck
 genside       4
 gentheme      raft deck raft service
 genoutdoor    raft deck

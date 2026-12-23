@@ -646,6 +646,7 @@ public:
         int m_from, m_to;   ///< the sections before and behind it
     };
     std::map<int, Section>       m_sections;         ///< by number (none: a place without)
+    bool                         m_tight = false;    ///< its rooms are as small as rooms aboard ("tightrooms": the generator says so)
     std::vector<RoleRect>        m_roles;            ///< its rooms and corridors by what they are for (a plan's)
     std::vector<Bulkhead>        m_bulkheads;        ///< the doors between its sections
     unsigned long long           m_bare = 0;         ///< themes whose walls run no pipes here ("bare gangway clinic")
@@ -689,6 +690,7 @@ public:
     float       m_lampReach = 1.0f;           ///< ... and their reach times this
     std::string m_planetTex = "reddwarf";     ///< the body in the sky ("star")
     float       m_planetGlow = 2.2f;          ///< its own light
+    float       m_turns = 0.0f;               ///< a turning station: seconds for one turn; the stars pass below its floor (0: still)
     std::string m_faction;                    ///< whose men: "" the Skimmers, "concession", "clearance", "security"
     float       m_pressure = 0.0f;            ///< seconds between the guard's reinforcements (0 none)
     std::string m_machine = "tug";            ///< the machine at the berth: tug, rig, bell, lance

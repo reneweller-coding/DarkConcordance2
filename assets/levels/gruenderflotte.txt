@@ -47,22 +47,23 @@ garden   decks
 bossmusic boss_machine
 
 genmix        0.5 0.15
+genwealth     2 hullgarden hull
 gensection 1  sec.gf_bruecke lamp soft 0.9
-genroom  gf_anleger gangway m
-genroom  gf_kraenze gangway s @b
+genroom  gf_anleger gangway m 14x8+
+genroom  gf_kraenze gangway s 12x8+ @b
 gensection 2  sec.gf_gaerten lamp soft 1.0
 genroom  gf_moos hullgarden m @c
 genroom  gf_glas hullgarden m  : gf_zisterne hull s
 genroom  gf_imker hull m
 gensection 3  sec.gf_sache lamp amber 0.9
-genroom  gf_kojen service s @e
-genroom  gf_kombuese service s
-genroom  gf_steuer gangway m @d
+genroom  gf_kojen service s 12x10+ @e
+genroom  gf_kombuese service s 12x10+
+genroom  gf_steuer gangway m 14x8+ @d
 gensection 4  sec.gf_schau lamp white 0.8
-genroom  gf_flotte bridge m  : gf_logbuch bridge s
+genroom  gf_flotte bridge m 14x8+  : gf_logbuch bridge s 12x8+
 gensection 5  sec.gf_brief lamp soft 0.8
-genroom  gf_urkunde bridge s @g
-genroom  gf_brand gangway s
+genroom  gf_urkunde bridge s 12x8+ @g
+genroom  gf_brand gangway s 12x10+
 genroom  gf_wachhalle bridge b
 genshape      hull hullgarden
 gentheme      hullgarden hull gangway hullgarden

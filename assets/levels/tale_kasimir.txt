@@ -37,6 +37,7 @@ bare     gangway bridge clinic
 sets     tale_kasimir
 camera   0.85
 genmix        0.5 0.15
+genwealth     3
 gensection 1  sec.tk_kammer lamp soft 0.9
 genroom  tk_kabine clinic m
 genroom  tk_waffen bridge m
@@ -45,9 +46,9 @@ genroom  tk_akte clinic m @b
 genroom  tk_ruecksetz clinic m
 genroom  tk_messe gangway m  : tk_ausguck bridge m
 gensection 3  sec.tk_achtern lamp white 0.9
-genroom  tk_anzug gangway m @c
+genroom  tk_anzug gangway m 16x10+ @c
 genroom  tk_abschrift clinic m
-genroom  tk_boote bridge m @d
+genroom  tk_boote bridge m 16x10+ @d
 gensection 4  sec.tk_hangar lamp red 0.7
 genroom  tk_hangar bridge b @g
 gentheme      clinic bridge gangway

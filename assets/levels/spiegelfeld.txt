@@ -44,13 +44,14 @@ ownsigns
 bossmusic boss_machine
 
 genmix        0.5 0.15
+genwealth     2 hull yard
 gensection 1  sec.sf_anleger lamp white 0.9
-genroom  sf_schleuse service s
-genroom  sf_boot hull m @b  : sf_dienst service s
+genroom  sf_schleuse service s 10x8+
+genroom  sf_boot hull m @b  : sf_dienst service s 10x8+
 gensection 2  sec.sf_spann lamp cold 0.9
 genroom  sf_winde yard m
 genroom  sf_zipfel hull m @c
-genroom  sf_folien service s  : sf_ersatz service s
+genroom  sf_folien service s 12x10+  : sf_ersatz service s 12x8+
 gensection 3  sec.sf_lenk lamp amber 0.9
 genroom  sf_lenkung yard m @e
 genroom  sf_sonne yard m

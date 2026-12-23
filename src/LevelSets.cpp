@@ -292,11 +292,13 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
     // (Enemies, scrap and stims on a level floor make way: a set may take their cell, they stand beside it then.)
     auto yields = [&]( const Marker &m )
     {
-        return std::string( "$%^*?LWETYUSH," ).find( m.m_kind ) != std::string::npos &&
+        // (Aboard, where it is tight, so do the other shooters, and a lamp hangs over what stands below it.)
+        return std::string( m_tight ? "$%^*?<LWETYUSH,\"'`-}AR" : "$%^*?LWETYUSH," ).find( m.m_kind ) !=
+                   std::string::npos &&
                cell( m.m_row, m.m_col ).m_height == 0.0f;
     };
     for ( const Marker &m : m_markers )
-        if ( !yields( m ) ) keep( m.m_row, m.m_col, m.m_kind == 'P' || m.m_kind == 'C' ? 1 : 0 );
+        if ( !yields( m ) ) keep( m.m_row, m.m_col, m.m_kind == 'P' || ( m.m_kind == 'C' && !m_tight ) ? 1 : 0 );
     for ( const Npc &n : m_npcs ) keep( n.m_row, n.m_col, 1 );
     for ( const Thing &t : m_things ) keep( t.m_row, t.m_col, 1 );
     // (So do the creatures that live there, in a place built to a plan.)
@@ -318,15 +320,19 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
     for ( auto &[id, room] : rooms )
     {
         int            cells = (int)room.m_cells.size(), r0 = room.m_cells[0].first, c0 = room.m_cells[0].second;
-        const RoleDef *best = nullptr;
+        const RoleDef *best = nullptr, *named = nullptr;
         float          bestScore = 1e9f;
         for ( const RoleDef &def : g_roles )
         {
             if ( !room.m_role.empty() && def.m_name == room.m_role )
             {
+                // (Its file may have it twice: for small rooms and for a large hall.)
+                if ( !named ) best = named = &def;
+                if ( def.m_family != named->m_family || cells < def.m_min || cells > def.m_max ) continue;
                 best = &def;
                 break;
             }
+            if ( named ) continue;
             if ( !( ( def.m_themes >> room.m_theme ) & 1u ) || cells < def.m_min || cells > def.m_max ||
                  def.m_corridor != room.m_corridor || ( !m_setFamily.empty() && def.m_family != m_setFamily ) )
                 continue;
@@ -347,10 +353,12 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
             TraceLog( LOG_WARNING, "ROOM: %s %d %.0f,%.0f", best->m_name.c_str(), cells, ( sc + 0.5f ) * CellSize,
                       ( sr + 0.5f ) * CellSize + 2.0f );
         }
+        // (In a room as small as aboard only the doorway itself: the way in is kept by open() below.)
+        const bool small = m_tight && cells < 48;
         for ( auto [mr, mc] : room.m_mouths )
         {
-            keep( mr, mc, 1 );
-            for ( int d = 0; d < 4; ++d )
+            keep( mr, mc, small ? 0 : 1 );
+            for ( int d = 0; d < 4 && !small; ++d )
                 if ( walkable( mr + DR[d], mc + DC[d] ) ) at( mr + DR[d], mc + DC[d] ) |= 4;
         }
         int top = r0, bottom = r0, left = c0, right = c0;
@@ -381,8 +389,8 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
         };
         // (What a room is known by may stand right beside a thing or a person if there is no other place.)
         bool close = false;
-        // (Out in the open one comes to a room from any side: what it is known by never turns its back to the camera.)
-        const bool openPlan = !m_outdoorThemes.empty() && !m_roles.empty();
+        // (What a planned room is known by turns its back to the camera only where no other wall takes it.)
+        const bool planned = !m_roles.empty();
         bool       faced = false;
         auto       freeCell = [&]( int r, int c )
         {
@@ -405,8 +413,9 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
                     float                            m_yaw, m_score;
                 };
                 std::vector<Spot> spots;
-                int               wide = std::max( 1, (int)ceilf( def.m_width / CellSize - 0.05f ) );
-                int               deep = std::max( 1, (int)ceilf( def.m_depth / CellSize - 0.05f ) );
+                const float       slack = m_tight ? 0.11f : 0.05f;   // (aboard a bunk of 2.2 m stands in two metres)
+                int               wide = std::max( 1, (int)ceilf( def.m_width / CellSize - slack ) );
+                int               deep = std::max( 1, (int)ceilf( def.m_depth / CellSize - slack ) );
                 int               over = (int)ceilf( def.m_over / CellSize - 0.05f );
                 const bool        edge = def.m_anchor == SetDef::EDGE;
                 for ( auto [r, c] : room.m_cells )
@@ -414,13 +423,24 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
                     if ( def.m_anchor == SetDef::MIDDLE || def.m_anchor == SetDef::FREE )
                     {
                         // Its cells free and (in the middle) one more all round walkable.
+                        // (Aboard it may stand with one side to a wall.)
                         Spot spot;
                         bool fine = true;
+                        int  walls = 0;
+                        if ( m_tight )
+                            for ( int d = 0; d < 4; ++d )
+                                walls |= !own.count( { d == 0 ? r - 1 : d == 2 ? r + deep : r,
+                                                       d == 3 ? c - 1 : d == 1 ? c + wide : c } )
+                                         << d;
+                        const bool oneWall = walls == 1 || walls == 2 || walls == 4 || walls == 8;
                         for ( int i = -1; i <= deep && fine; ++i )
                             for ( int j = -1; j <= wide && fine; ++j )
                             {
                                 bool inside = i >= 0 && j >= 0 && i < deep && j < wide;
                                 if ( !inside && def.m_anchor == SetDef::FREE ) continue;
+                                if ( oneWall && ( ( ( walls & 1 ) && i < 0 ) || ( ( walls & 4 ) && i == deep ) ||
+                                                  ( ( walls & 8 ) && j < 0 ) || ( ( walls & 2 ) && j == wide ) ) )
+                                    continue;
                                 fine = inside ? freeCell( r + i, c + j )
                                               : own.count( { r + i, c + j } ) && !( at( r + i, c + j ) & 2 );
                                 if ( inside ) spot.m_cells.push_back( { r + i, c + j } );
@@ -524,7 +544,7 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
         for ( const RoleUse &use : best->m_sets )
             for ( int n = 0; n < use.m_times; ++n )
             {
-                faced = openPlan && n == 0 && &use == best->m_sets.data();
+                faced = planned && n == 0 && &use == best->m_sets.data();
                 if ( !put( use.m_name, n, &use ) )
                 {
                     // (The first one a planned room names is what one knows it by: worth a second look, and a line in
@@ -534,7 +554,16 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
                     bool stands = known && put( use.m_name, n, &use );
                     close = false;
                     if ( !stands && !use.m_or.empty() ) stands = put( use.m_or, n, &use );
-                    if ( !stands && faced ) faced = false, stands = put( use.m_name, n, &use );
+                    if ( !stands && faced )
+                    {
+                        faced = false;
+                        for ( bool beside : { false, known } )
+                            if ( close = beside; !stands ) stands = put( use.m_name, n, &use );
+                        close = false;
+                        if ( stands && known )
+                            TraceLog( LOG_WARNING, "SETS: %s has its %s with the back to the camera",
+                                      best->m_name.c_str(), use.m_name.c_str() );
+                    }
                     if ( stands ) continue;
                     if ( known )
                         TraceLog( LOG_WARNING, "SETS: %s stands without its %s", best->m_name.c_str(),
@@ -614,6 +643,7 @@ void Level::placeSets( const LevelSurfaces &s, DressKit &kit )
     for ( Marker &m : m_markers )
     {
         int br = -1, bc = -1;
+        if ( m.m_kind == 'A' || m.m_kind == 'R' ) continue;   // (a lamp stays on its wall)
         if ( !yields( m ) || !( at( m.m_row, m.m_col ) & 2 ) || !aside( m.m_row, m.m_col, br, bc ) ) continue;
         auto elite = m_elites.find( m.m_row * 1000 + m.m_col );
         if ( elite != m_elites.end() )
@@ -671,24 +701,38 @@ const Level::RoleRect *Level::roomAt( int r, int c ) const
     return nullptr;
 }
 
+namespace
+{
+
+/** @return what this room is for as the sets have it (the version for its size, if its file has two), or null */
+const RoleDef *roleOf( const Level::RoleRect *room )
+{
+    const RoleDef *named = nullptr;
+    if ( !room ) return nullptr;
+    const int cells = ( room->m_r1 - room->m_r0 + 1 ) * ( room->m_c1 - room->m_c0 + 1 );
+    for ( const RoleDef &def : g_roles )
+    {
+        if ( def.m_name != room->m_role ) continue;
+        if ( !named ) named = &def;
+        if ( def.m_family == named->m_family && cells >= def.m_min && cells <= def.m_max ) return &def;
+    }
+    return named;
+}
+
+}   // namespace
+
 float Level::roomCamera( int r, int c ) const
 {
-    const RoleRect *room = roomAt( r, c );
-    for ( const RoleDef &def : g_roles )
-        if ( room && def.m_name == room->m_role ) return def.m_camera;
-    return 1.0f;
+    const RoleDef *def = roleOf( roomAt( r, c ) );
+    return def ? def->m_camera : 1.0f;
 }
 
 bool Level::roomLamp( int r, int c, std::string &colour, float &gain ) const
 {
-    const RoleRect *room = roomAt( r, c );
-    for ( const RoleDef &def : g_roles )
-        if ( room && def.m_name == room->m_role && !def.m_lamp.empty() )
-        {
-            colour = def.m_lamp, gain = def.m_gain;
-            return true;
-        }
-    return false;
+    const RoleDef *def = roleOf( roomAt( r, c ) );
+    if ( !def || def->m_lamp.empty() ) return false;
+    colour = def->m_lamp, gain = def->m_gain;
+    return true;
 }
 
 void Level::ceilingLamps()

@@ -49,23 +49,24 @@ music    muehle2
 bossmusic boss_mob
 
 genmix        0.5 0.15
+genwealth     2 park
 gensection 1  sec.mu_tor lamp soft 0.9
-genroom  mu_tor furnace m
-genroom  mu_messe furnace m
+genroom  mu_tor furnace m 14x8+
+genroom  mu_messe furnace m 14x10+
 gensection 2  sec.mu_gaerten lamp key 0.9
 genroom  mu_beete park l @b
 genroom  mu_baum park l
 genroom  mu_leinen park m
 genroom  mu_brand park m @e
 gensection 3  sec.mu_werk lamp soft 0.9
-genroom  mu_weberei works m
-genroom  mu_schule works m
+genroom  mu_weberei works m 14x8+
+genroom  mu_schule works m 14x10+
 gensection 4  sec.mu_sonne lamp amber 0.9
-genroom  mu_sonne furnace l @d
-genroom  mu_leiter furnace m
+genroom  mu_sonne furnace d @d
+genroom  mu_leiter furnace m 12x8+
 gensection 5  sec.mu_namen lamp white 0.9
-genroom  mu_namen net m @c
-genroom  mu_gravur net m
+genroom  mu_namen net m 14x8+ @c
+genroom  mu_gravur net m 14x8+
 genroom  mu_andock furnace b @g
 gentheme      furnace park net furnace
 genoutdoor    park

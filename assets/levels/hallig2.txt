@@ -48,19 +48,20 @@ genroom  h2_boje mudflat l
 genroom  h2_wrack mudflat m  : h2_tuempel mudflat s
 genroom  h2_damm mudflat l
 gensection 2  sec.h2_tuerme lamp teal 1.2
-genroom  h2_treppe works m @b
-genroom  h2_landeplatz works m @c  : h2_korb works m
+genroom  h2_treppe works m 14x10+ @b
+genroom  h2_landeplatz works m 12x8+ @c  : h2_korb works m 12x8+
 gensection 3  sec.h2_siele lamp red 1.2
-genroom  h2_tor sluice m @d
-genroom  h2_handpumpe sluice m  : h2_pumpen sluice s
+genroom  h2_tor sluice m 14x10+ @d
+genroom  h2_handpumpe sluice m 14x10+  : h2_pumpen sluice s 12x8+
 gensection 4  sec.h2_dock lamp amber 1.2
-genroom  h2_slip works m @e
-genroom  h2_netze works m
+genroom  h2_slip works m 14x10+ @e
+genroom  h2_netze works m 14x10+
 gensection 5  sec.h2_siel lamp teal 1.2
-genroom  h2_pegel service m @g
+genroom  h2_pegel service m 14x10+ @g
 genroom  h2_hauptsiel sluice b
 genoutdoor    mudflat
 genrooms      18
+genwealth     2 mudflat
 genside       4
 gentheme      sluice mudflat works sluice
 genwild       mudflat

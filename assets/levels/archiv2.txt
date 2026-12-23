@@ -46,21 +46,22 @@ music    archiv2
 bossmusic boss_final
 
 genmix        0.5 0.15
+genwealth     2
 gensection 1  sec.ar_schleuse lamp white 1.0
-genroom  ax_schleuse service m
-genroom  ax_waerter service s
+genroom  ax_schleuse service m 12x8+
+genroom  ax_waerter service s 10x8+
 gensection 2  sec.ar_aufnahme lamp red 0.8
-genroom  ax_kuehlbad cryo m @c  : ax_zuender cryo s @b
+genroom  ax_kuehlbad cryo m 12x10+ @c  : ax_zuender cryo s 12x6+ @b
 gensection 3  sec.ar_regale gravity 5.0 lamp amber 0.9
-genroom  ax_schlucht vault m
-genroom  ax_leiter vault m
-genroom  ax_leerregal vault m
+genroom  ax_schlucht vault m 14x12+
+genroom  ax_leiter vault m 12x10+
+genroom  ax_leerregal vault m 12x8+
 gensection 4  sec.ar_stille gravity 5.0 lamp white 1.1
-genroom  ax_weckstand vault m @e  : ax_lotse vault s
-genroom  ax_alte vault m
+genroom  ax_weckstand vault m 12x10+ @e  : ax_lotse vault s 10x8+
+genroom  ax_alte vault m 14x8+
 gensection 5  sec.ar_kaelte lamp cold 0.8
-genroom  ax_verdichter coldstore m @d
-genroom  ax_helium coldstore s
+genroom  ax_verdichter coldstore m 14x8+ @d
+genroom  ax_helium coldstore s 12x6+
 genroom  ax_gedenk vault b @g
 gentheme      vault coldstore cryo service
 genstarttheme service

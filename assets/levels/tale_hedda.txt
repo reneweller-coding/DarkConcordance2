@@ -39,9 +39,10 @@ bare     cargo service yard container
 sets     tale_hedda
 camera   0.85
 genmix        0.5 0.15
+genwealth     2 container yard
 gensection 1  sec.th_schicht lamp soft 0.9
-genroom  th_spind cargo m
-genroom  th_tafel service m
+genroom  th_spind cargo m 14x8+
+genroom  th_tafel service m 14x8+
 gensection 2  sec.th_gassen lamp amber 0.9
 genroom  th_duft container m @b
 genroom  th_lader yard m
@@ -49,7 +50,7 @@ genroom  th_diebe container m @c
 gensection 3  sec.th_kran lamp cold 1.0
 genroom  th_winde yard m
 genroom  th_huette yard m @d
-genroom  th_gleis container m  : th_lied service s
+genroom  th_gleis container m  : th_lied service s 12x8+
 gensection 4  sec.th_grete lamp cold 1.0
 genroom  th_fuss yard b @g
 genshape      container yard

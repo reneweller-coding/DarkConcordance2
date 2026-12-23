@@ -40,20 +40,21 @@ bunting  1
 bossmusic boss_final
 
 genmix        0.5 0.15
+genwealth     3 station=2
 gensection 1  sec.sg_portal lamp soft 0.9
-genroom  portal hall m @b
+genroom  portal hall m 16x10+ @b
 genroom  garderobe hall m
 gensection 2  sec.sg_kontore lamp soft 0.8
 genroom  lotskammer hall m @c
-genroom  kontor station m  : dolmetschzellen station s
+genroom  kontor station m 14x8+  : dolmetschzellen station s 12x8+
 gensection 3  sec.sg_flaggen lamp white 0.8
-genroom  schildgang hall m
+genroom  schildgang hall m 16x10+
 genroom  modellsaal hall m
 gensection 4  sec.sg_wirtschaft lamp soft 1.0
 genroom  wirtschaft bar m @e  : kueche bar s
 gensection 5  sec.sg_saal lamp soft 0.8
-genroom  meisterrunde hall m @d
-genroom  delegation hall m
+genroom  meisterrunde hall m 14x12+ @d
+genroom  delegation hall m 14x12+
 genroom  ratssaal hall b @g
 gentheme      hall station bar
 genstarttheme hall

@@ -700,6 +700,12 @@ bool Level::loadText( const std::string &text )
                 else if ( what == "lamp" )
                     kv >> sec.m_lamp >> sec.m_gain;
         }
+        else if ( key == "tightrooms" )
+        {
+            int on = 0;
+            kv >> on;
+            m_tight = on != 0;
+        }
         else if ( key == "roomrole" )
         {
             RoleRect at;
@@ -867,6 +873,8 @@ bool Level::loadText( const std::string &text )
             kv >> m_below;
         else if ( key == "planet" )
             kv >> m_planetTex >> m_planetGlow;
+        else if ( key == "turns" )
+            kv >> m_turns;
         else if ( key == "faction" )
             kv >> m_faction;
         else if ( key == "pressure" )

@@ -45,6 +45,7 @@ music    abwrack
 bossmusic boss_mob
 
 genmix        0.5 0.15
+genwealth     1 container yard
 gensection 1  sec.aw_schlepper lamp amber 0.9
 genroom  aw_winde yard m @b
 genroom  aw_lager yard m @d
@@ -53,11 +54,11 @@ genroom  aw_rumpf yard m @c
 genroom  aw_brenner yard m  : aw_presse container s
 gensection 3  sec.aw_friedhof lamp cold 0.8
 genroom  aw_spinnen yard m @e
-genroom  aw_bruecke yard m  : aw_marken hold s
+genroom  aw_bruecke yard m  : aw_marken hold s 10x8+
 gensection 4  sec.aw_kahn gravity 3.0 lamp cold 0.9
-genroom  aw_zelle hold s @g
-genroom  aw_messe hold s
-genroom  aw_verhoer hold s
+genroom  aw_zelle hold s 12x10+ @g
+genroom  aw_messe hold s 12x8+
+genroom  aw_verhoer hold s 12x8+
 genroom  aw_thron hold b
 genshape      yard container
 gentheme      container hold yard container

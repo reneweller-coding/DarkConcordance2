@@ -50,21 +50,22 @@ bare     service street clinic works
 sets     geschenk
 camera   0.85
 genmix        0.5 0.15
+genwealth     3 park works=2 service=2
 gensection 1  sec.gs_ankunft lamp soft 1.0
-genroom  gs_empfang service m
+genroom  gs_empfang service m 14x8+
 gensection 2  sec.gs_ufer lamp white 1.0
 genroom  gs_steg park m @b
 genroom  gs_spiel park m
 genroom  gs_fall park m @c
 gensection 3  sec.gs_stadt lamp soft 0.9
 genroom  gs_fronten street m
-genroom  gs_markt street m @e  : gs_kueche street s
+genroom  gs_markt street m @e  : gs_kueche street s 12x8+
 gensection 4  sec.gs_sorge lamp white 0.8
-genroom  gs_wannen clinic m  : gs_ruhe clinic s
+genroom  gs_wannen clinic m  : gs_ruhe clinic s 14x8+
 gensection 5  sec.gs_rueck lamp cold 1.0
-genroom  gs_pumpen works m @d
-genroom  gs_band works m
-genroom  gs_knoten works m
+genroom  gs_pumpen works m 14x8+ @d
+genroom  gs_band works m 14x8+
+genroom  gs_knoten works m 14x8+
 genroom  gs_halle works b @g
 gentheme      park street clinic works
 genwild       park
