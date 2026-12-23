@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "FigureKinds.h"
+#include "Ledger.h"
 
 #include <raymath.h>
 
@@ -161,6 +162,7 @@ void GearKit::drape( Color colour, const std::vector<Ring> &rings, float from, f
             for ( int i : { a, d, b, b, d, e } ) m.indices[t++] = (unsigned short)i;
         }
     UploadMesh( &m, false );
+    Ledger::book().enter( m );   // freed with its figure, or with the place
     FigureDrape out;
     out.m_mesh = m;
     out.m_surface = m_surfaces.m_cloth;

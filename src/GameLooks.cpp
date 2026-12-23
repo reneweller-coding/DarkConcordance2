@@ -8,6 +8,7 @@
 #include "GameShared.h"
 
 #include "FigureKinds.h"
+#include "Ledger.h"
 
 #include <raymath.h>
 
@@ -93,14 +94,13 @@ Figure *Game::lookFigure( const std::string &faction, const std::string &kind, i
         b.m_cloth = recipe.m_cloth;
         figure->body( b );
     }
-    // (The gear's meshes go with the last figure that wears them.)
+    // (The gear's meshes go with the last figure that wears them; through the ledger, which else frees them again.)
     figure->wear( std::shared_ptr<const FigureGear>( new FigureGear( std::move( recipe.m_gear ) ),
                                                      []( const FigureGear *gear )
                                                      {
-                                                         for ( const FigurePiece &p : gear->m_pieces )
-                                                             UnloadMesh( p.m_mesh );
-                                                         for ( const FigureDrape &d : gear->m_drapes )
-                                                             UnloadMesh( d.m_mesh );
+                                                         auto free = []( Mesh mesh ) { Ledger::book().free( mesh ); };
+                                                         for ( const FigurePiece &p : gear->m_pieces ) free( p.m_mesh );
+                                                         for ( const FigureDrape &d : gear->m_drapes ) free( d.m_mesh );
                                                          delete gear;
                                                      } ) );
     return ( m_looks[key] = std::move( figure ) ).get();
