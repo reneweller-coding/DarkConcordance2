@@ -140,9 +140,10 @@ role ax_helium coldstore 16 300
   or ar_helium
   use ax_puddle 2
   use ar_f_ice 3
-  use ar_f_spares 2
-  use ar_f_dewar 1
-  fill ar_f_ice
+  use ar_f_spares 4
+  use ar_f_dewar 3
+  use ar_c_ice 2
+  fill ar_f_ice ar_c_ice ax_c_puddle
 role ax_gedenk vault 100 700
   light white 0.9
   camera 1.3
