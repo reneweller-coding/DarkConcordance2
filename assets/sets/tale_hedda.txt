@@ -1,0 +1,228 @@
+# The rooms of Hedda's first night shift (tale_hedda): the harness room, the lanes of full containers, the Grete's
+# works; her foot in the last hall. Format: LevelSets.cpp, loadSets. Pieces: src/LevelTaleHedda.cpp.
+
+# What each room is known by from its door.
+set th_harness free 10 3
+  spread
+  piece th_harness 0 -0.6
+set th_harness_tight free 3.8 2
+  spread
+  piece th_harness 0 -1.0
+set th_shiftboard free 10 3
+  spread
+  piece th_shiftboard 0 -0.6
+set th_shiftboard_tight free 3.8 2
+  spread
+  piece th_shiftboard 0 -1.0
+set th_smell free 11 3
+  spread
+  piece th_smell 0 -0.3
+set th_smell_tight free 3.8 2
+  spread
+  piece th_smell 0 -0.8
+set th_tractor free 11 4
+  spread
+  piece th_tractor 0 0.0
+  decal oil_1 -2.0 1.4 1.6
+set th_tractor_tight free 3.8 2
+  spread
+  piece th_tractor 0 -0.6
+  decal oil_1 -2.0 1.4 1.6
+set th_thieves free 10 4
+  spread
+  piece th_thieves 0 -0.3
+  decal scorch_1 -1.4 1.6 1.8
+set th_thieves_tight free 3.8 2
+  spread
+  piece th_thieves 0 -0.8
+  decal scorch_1 -1.4 1.6 1.8
+set th_winch free 10 4
+  spread
+  piece th_winch 0 -0.4
+  decal oil_1 1.0 1.9 2.0
+set th_winch_tight free 3.8 2
+  spread
+  piece th_winch 0 -1.0
+  decal oil_1 1.0 1.9 2.0
+set th_hut free 11 3
+  spread
+  piece th_hut 0 -0.3
+set th_hut_tight free 3.8 2
+  spread
+  piece th_hut 0 -0.8
+set th_rail free 11 4
+  spread
+  piece th_rail 0 -0.2
+  decal scorch_2 1.4 0.6 2.0
+set th_rail_tight free 3.8 2
+  spread
+  piece th_rail 0 -0.8
+  decal scorch_2 1.4 0.6 2.0
+set th_song free 8 4
+  spread
+  piece th_song 0 -0.2
+set th_song_tight free 3.8 2
+  spread
+  piece th_song 0 -0.8
+set th_foot free 11 6
+  spread
+  piece th_foot 0 -0.2
+  decal cables_1 0.0 2.0 2.6
+set th_foot_tight free 3.8 2
+  spread
+  piece th_foot 0 -0.8
+  decal cables_1 0.0 2.0 2.6
+
+# Each section has small things of its own.
+set th_f_sacks wall 2 1
+  piece th_sacks 0 0
+set th_f_barrels wall 2 1
+  piece th_barrels 0 0
+set th_f_truck wall 2.2 1
+  piece th_truck 0 0
+set th_f_coil wall 2 1
+  piece th_coil 0 0
+set th_f_cone wall 2 1
+  piece th_cone 0 0
+set th_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+set th_f_bench wall 2 1
+  piece bench 0 0.05
+set th_f_sacks_c free 3 3
+  spread
+  piece th_sacks 0 0
+set th_f_barrels_c free 3 3
+  spread
+  piece th_barrels 0 0
+set th_f_truck_c free 3 3
+  spread
+  piece th_truck 0 0
+set th_f_coil_c free 3 3
+  spread
+  piece th_coil 0 0
+set th_f_cone_c free 3 3
+  spread
+  piece th_cone 0 0
+set th_f_lockers_c free 3 3
+  spread
+  piece lockers 0 0.1
+set th_f_bench_c free 3 3
+  spread
+  piece bench 0 0.05
+
+role th_spind cargo 30 500
+  light soft 3.0
+  camera 1.1
+  use th_harness 1 at 0.5 0.3
+  or th_harness_tight
+  use th_f_lockers 2
+  use th_f_bench 1
+  use th_f_truck_c 1
+  use th_f_lockers_c 1
+  fill th_f_lockers th_f_bench
+  centre th_f_truck_c th_f_bench_c th_f_lockers_c
+role th_tafel service 30 500
+  light soft 1.92
+  camera 1.1
+  use th_shiftboard 1 at 0.5 0.3
+  or th_shiftboard_tight
+  use th_f_lockers 2
+  use th_f_bench 1
+  use th_f_truck_c 1
+  use th_f_lockers_c 1
+  fill th_f_lockers th_f_bench
+  centre th_f_truck_c th_f_bench_c th_f_lockers_c
+role th_duft container 30 500
+  light amber 1.92
+  camera 1.15
+  use th_smell 1 at 0.5 0.3
+  or th_smell_tight
+  use th_f_sacks 2
+  use th_f_barrels 1
+  use th_f_truck_c 1
+  use th_f_sacks_c 1
+  fill th_f_sacks th_f_barrels
+  centre th_f_truck_c th_f_barrels_c th_f_sacks_c
+role th_lader yard 30 500
+  light amber 1.76
+  camera 1.15
+  use th_tractor 1 at 0.5 0.35
+  or th_tractor_tight
+  use th_f_sacks 2
+  use th_f_barrels 1
+  use th_f_truck_c 1
+  use th_f_sacks_c 1
+  use th_f_barrels_c 1
+  use th_f_sacks 2
+  fill th_f_sacks th_f_barrels
+  centre th_f_truck_c th_f_barrels_c th_f_sacks_c
+role th_diebe container 30 500
+  light cold 1.44
+  camera 1.15
+  use th_thieves 1 at 0.5 0.35
+  or th_thieves_tight
+  use th_f_sacks 2
+  use th_f_barrels 1
+  use th_f_truck_c 1
+  use th_f_sacks_c 1
+  fill th_f_sacks th_f_barrels
+  centre th_f_truck_c th_f_barrels_c th_f_sacks_c
+role th_winde yard 30 500
+  light cold 1.92
+  camera 1.15
+  use th_winch 1 at 0.5 0.35
+  or th_winch_tight
+  use th_f_coil 2
+  use th_f_cone 1
+  use th_f_barrels_c 1
+  use th_f_coil_c 1
+  use th_f_cone_c 1
+  use th_f_coil 2
+  fill th_f_coil th_f_cone
+  centre th_f_barrels_c th_f_cone_c th_f_coil_c
+role th_huette yard 30 500
+  light red 1.28
+  camera 1.15
+  use th_hut 1 at 0.5 0.3
+  or th_hut_tight
+  use th_f_coil 2
+  use th_f_cone 1
+  use th_f_barrels_c 1
+  use th_f_coil_c 1
+  fill th_f_coil th_f_cone
+  centre th_f_barrels_c th_f_cone_c th_f_coil_c
+role th_gleis container 30 500
+  light red 1.44
+  camera 1.15
+  use th_rail 1 at 0.5 0.35
+  or th_rail_tight
+  use th_f_coil 2
+  use th_f_cone 1
+  use th_f_barrels_c 1
+  use th_f_coil_c 1
+  use th_f_cone_c 1
+  use th_f_coil 2
+  fill th_f_coil th_f_cone
+  centre th_f_barrels_c th_f_cone_c th_f_coil_c
+role th_lied service 16 400
+  light amber 1.92
+  camera 1.05
+  use th_song 1 at 0.5 0.35
+  or th_song_tight
+  use th_f_lockers 2
+  use th_f_bench 1
+  use th_f_truck_c 1
+  use th_f_lockers_c 1
+  fill th_f_lockers th_f_bench
+  centre th_f_truck_c th_f_bench_c th_f_lockers_c
+role th_fuss yard 60 900
+  light cold 3.0
+  camera 1.25
+  use th_foot 1 at 0.5 0.35
+  or th_foot_tight
+  use th_f_coil 2
+  use th_f_cone 1
+  use th_f_barrels_c 1
+  use th_f_coil_c 1
+  fill th_f_coil th_f_cone
+  centre th_f_barrels_c th_f_cone_c th_f_coil_c

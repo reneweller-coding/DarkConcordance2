@@ -409,6 +409,8 @@ decal display_bt_plaque floor 1.00 0.708 1.60 0.25 0.2 a 0.60 0.60 0.60
 decal display_bt_mind floor 1.00 0.400 1.60 0.25 1.2 a 0.60 0.60 0.60
 decal display_bt_reader floor 1.00 0.667 1.60 0.25 0.6 a 0.60 0.60 0.60
 decal display_bt_page floor 1.00 1.396 1.60 0.25 0.8 a 0.60 0.60 0.60
+decal display_th_shift floor 1.00 0.310 1.60 0.25 0.3 a 0.60 0.60 0.60
+decal display_th_song floor 1.00 0.708 1.60 0.25 0.1 a 0.60 0.60 0.60
 decal sign_gs_empfang floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_steg floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_spiel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
@@ -435,3 +437,13 @@ decal sign_bt_wand floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_bt_regale floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_bt_akte floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_bt_halle floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_spind floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_tafel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_duft floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_lader floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_diebe floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_winde floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_huette floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_gleis floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_lied floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_th_fuss floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60

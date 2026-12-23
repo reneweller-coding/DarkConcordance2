@@ -12,7 +12,7 @@ gravity  2.6
 space    1
 fog      0.0015 0.006 0.4 0.8
 fogcolor 0.003 0.003 0.004
-ambient  0.08 0.08 0.09 0.04 0.045 0.05
+ambient  0.27 0.27 0.30 0.135 0.145 0.165
 walls    3.2
 sky      skysund
 star     3000 -6000 -9000 3600
@@ -26,13 +26,34 @@ gate     bossdead
 ambience transport
 music    erz_hedda
 bossmusic boss_machine
+
 walltex  container containers
 walltex  cargo containers
-
-genrooms      11
-genside       3
-gensize       10 15 9 13
-gentheme      container cargo yard container
+floortex container heavyplate
+floortex yard treadplate
+floortex cargo hansestud
+walltex  service hullplate
+floortex service rubbermat
+ownsigns
+bare     cargo service yard container
+sets     tale_hedda
+camera   0.85
+genmix        0.5 0.15
+gensection 1  sec.th_schicht lamp soft 0.9
+genroom  th_spind cargo m
+genroom  th_tafel service m
+gensection 2  sec.th_gassen lamp amber 0.9
+genroom  th_duft container m @b
+genroom  th_lader yard m
+genroom  th_diebe container m @c
+gensection 3  sec.th_kran lamp cold 1.0
+genroom  th_winde yard m
+genroom  th_huette yard m @d
+genroom  th_gleis container m  : th_lied service s
+gensection 4  sec.th_grete lamp cold 1.0
+genroom  th_fuss yard b @g
+genshape      container yard
+gentheme      container cargo yard service
 genoutdoor    container yard
 genstarttheme cargo
 genarenatheme yard
