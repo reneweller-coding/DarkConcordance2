@@ -58,6 +58,13 @@ public:
      */
     bool speicher( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of the mirror field are known by (LevelSpiegel.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool spiegel( const std::string &name, unsigned v );
+    /**
      * @brief What the ark's rooms are known by (LevelArk.cpp).
      * @param[in] name  which
      * @param[in] v     its variant

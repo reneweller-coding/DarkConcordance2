@@ -296,3 +296,16 @@ decal sign_sp_kuehl floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_sp_waage floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_sp_netz floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_sp_schiene floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_schleuse floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_boot floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_dienst floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_winde floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_zipfel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_folien floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_ersatz floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_lenkung floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_sonne floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_brand floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_kreisel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_duese floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sf_plattform floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
