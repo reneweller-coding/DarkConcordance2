@@ -19,6 +19,10 @@ epilogue ending
 next     end sund.txt
 ambience hearing
 music    hansetag
+walltex   hall hanseplate
+floortex  hall sunddark
+enamelled
+inlay     sectors 40 26 15
 zone     0 0 25 39 hall
 autotalk rohwedder
 route    22 20  6 20

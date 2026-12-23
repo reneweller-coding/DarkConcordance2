@@ -36,7 +36,7 @@ ambience ring
 music    geschenk
 walltex  street giftwhite
 walltex  clinic giftwhite
-floortex street harbourstone
+floortex street sunddeck
 bossmusic boss_gentle
 
 genrooms      16

@@ -58,7 +58,7 @@ KEYS = [
     "sky      skysund",
     "view      planet",
     "ambience  shiphub",
-    "music     annabrock", "walltex   cargo containers", "floortex  cargo hansefloor", "walltex   bridge hanseplate", "floortex  bridge hansefloor",
+    "music     annabrock", "walltex   cargo containers", "floortex  cargo hansefloor", "walltex   bridge hanseplate", "floortex  bridge hansefloor", "walltex   bar sundpad", "floortex  bar sundlino", "enamelled", "inlay     wood 31 20.05",
     "menutitle nav.title",
     "back      done.hallig",
     "autotalk  lotse",

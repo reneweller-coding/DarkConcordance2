@@ -24,7 +24,8 @@ LEVELS = {
         keys=["sky      skysund", "foevariant pulser 0.15", "foevariant netter 0.2", "film     act4_start", "name     l18.name", "bossname l18.boss", "act      act.4", "intro    l18.intro", "gravity  9.0", "skycolor 0.08 0.1 0.14",
               "view     ring", "vista    10", "fog      0.002 0.008 0.5 0.9", "fogcolor 0.003 0.003 0.004",
               "ambient  0.07 0.07 0.08 0.035 0.035 0.04", "walls    4.2", "faction  security", "crowd    24",
-              "area     21", "arches   4", "next     pruefstelle.txt", "gate     bossdead", "ambience street", "music    sund2", "bunting  1", "ringstyle city", "walltex  street kontor", "floortex street harbourstone",
+              "area     21", "arches   4", "next     pruefstelle.txt", "gate     bossdead", "ambience street", "music    sund2", "bunting  1", "ringstyle city", "walltex  street sundplate", "walltex  kontor sundplate", "walltex  bar sundpad", "floortex street sunddeck",
+              "floortex kontor sunddeck", "floortex bar sundpanel", "enamelled",
               "bossmusic boss_mob"],
         recipe=["genrooms      17", "genside       5", "gensize       10 16 9 14", "gentheme      kontor street bar works",
                 "genstarttheme street", "genarenatheme street", "genarena      guardian", "genguard      %$T",
@@ -136,7 +137,7 @@ HEAD = """# Level 22: Der Hansetag (Akt IV, das Finale). Kein Kampf mehr, nur no
 """
 KEYS = ["name     l22.name", "act      act.4", "intro    l22.intro", "gravity  9.0", "fog      0.0008 0.003 0.4 0.75",
         "fogcolor 0.006 0.0055 0.005", "ambient  0.15 0.14 0.13 0.075 0.07 0.065", "walls    7.0",
-        "peaceful 1", "epilogue ending", "next     end sund.txt", "ambience hearing", "music    hansetag",
+        "peaceful 1", "epilogue ending", "next     end sund.txt", "ambience hearing", "music    hansetag", "walltex   hall hanseplate", "floortex  hall sunddark", "enamelled", "inlay     sectors 40 26 15",
         "zone     0 0 25 39 hall", "autotalk rohwedder",
         "route    22 20  6 20"]
 SECTIONS = [
