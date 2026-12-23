@@ -1187,7 +1187,7 @@ Tamar's and Malin's crystal crust). Part 1's alien slabs, pavers and the dust's,
 and scree are not here: no place of part 2 lays them. Tints like part 1's: the cabin linoleum 100 (0.09 linear), the
 kontor's tiles 90 (0.15), the setts warmed and darker ({190, 140, 120}). The setts laid in fans had turned Sund's warm
 square of herringbone brick into a busy, washed-out grey (the mistake part 1 made with its concrete): the Hanse's squares
-keep their brick, and only the dockers' hall and the Schütting lay the setts in their street's halls (`hallfloor street
+kept their brick until Sund became a station of steel ("The harbour station Sund" below), and only the dockers' hall and the Schütting lay the setts in their street's halls (`hallfloor street
 portsetts`, where they look well round the fountains); the Hanse's painted marks lie on dark plates (the motif's tint for dark floors), its setts, the
 guilds' wood, Hallig's stones and the company's inlay on lighter ones. A motif lies only where its whole square is the
 middle's place, and none in a bar (in the Anna Brock a mosaic of setts lay across the bar's boards and the deck). Part 1's
@@ -1339,6 +1339,7 @@ What is there to rebuild them with:
   planters, cells, monoliths, lashed cargo) instead of the heat exchangers in every boss's hall. The footprint and the
   height stay, the floor goes on under it. `cover <kind>` sets one kind for a place, `cover exchanger` keeps the old
   ones; drawn places keep theirs.
+- The harbour station Sund is built of station material. It keeps the shape of an old Hanse town (stepped gables, square, alleys, town hall, harbour); plan, `map` rows, ways, people, zones and triggers are unchanged. House fronts are enamelled ship's plate, one colour per house (oxblood, bottle green, ochre, navy, cream), with brass-framed port windows, handwheel hatches, louvre grilles, conduits, house marks and stencilled berth numbers (`src/LevelSundDeck.cpp`, `PieceFrame::sundFront`). Square and alleys are ribbed and studded deck plates with brass seams, the harbour star of fourteen points, two crane rails and rubber runners; shops have polymer panels; the park stands on moss over mesh with welded planting tubs, grow lamps and irrigation pipes. The Hansetag's marble is replaced by dark polished composite with fourteen brass sectors and the ports' colours; the Anna Brock has padded bulkheads, cabin linoleum and one framed board of real wood; the copied square in `geschenk` has the steel deck. Two new level keys: `enamelled` and `inlay kind x z [size] [degrees]` (star, sectors, rails, runner, pipes, tub, growlamp, wood). The surfaces (`sundplate`, `sunddeck`, `sundalley`, `sundpanel`, `sunddark`, `sundpad`, `sundlino`, `sundmoss`, three variants each) are procedural, made by `tools/make_sund.py`; no AI pictures. Brick textures stay for Brandt.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.

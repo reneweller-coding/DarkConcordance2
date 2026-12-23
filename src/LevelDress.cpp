@@ -1538,12 +1538,15 @@ void Level::wallKit( int r, int c, int d, Vector3 face, Vector3 n, float base, i
     case CLEAN:
     case STREET:   // the bar: warm panelling below, sconces above
     {
-        bool  bar = group == STREET;
-        Color strip = bar ? Color{ 90, 60, 42, 255 } : pale;
-        paint( bar ? kit.m_box : kit.m_metal, strip )
+        bool bar = group == STREET;
+        // (A station's bar has an enamelled dado with a brass rail, no wooden panelling.)
+        Color strip = bar ? ( m_enamelled ? Color{ 46, 92, 78, 255 } : Color{ 90, 60, 42, 255 } ) : pale;
+        paint( bar && !m_enamelled ? kit.m_box : kit.m_metal, strip )
             .box( M( 0.0f, bar ? 0.55f : 0.08f, 0.07f ), { 1.0f, bar ? 0.55f : 0.08f, 0.03f } );
         if ( bar )
-            paint( kit.m_box, { 70, 46, 32, 255 } ).box( M( 0.0f, 1.12f, 0.1f ), { 1.0f, 0.03f, 0.04f } );
+            paint( m_enamelled ? kit.m_metal : kit.m_box,
+                   m_enamelled ? Color{ 190, 150, 80, 255 } : Color{ 70, 46, 32, 255 } )
+                .box( M( 0.0f, 1.12f, 0.1f ), { 1.0f, 0.03f, 0.04f } );
         else
         {
             // Seams that cut the wall into panels, a lit cove under the top.

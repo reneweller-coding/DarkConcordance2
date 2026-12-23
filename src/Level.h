@@ -712,9 +712,21 @@ public:
         float       m_share = 0.8f;   ///< how far the albedo leans to it
         float       m_gain = 1.0f;    ///< how much lighter than by its own drawing
     };
-    std::vector<WallLean> m_wallLean;            ///< see WallLean
-    bool                  m_ownSigns = false;    ///< each room is marked once, with its own sign ("ownsigns")
-    std::map<std::string, std::string> m_keys;   ///< the later places' settings by key (see GameAct34.cpp)
+    std::vector<WallLean> m_wallLean;           ///< see WallLean
+    bool                  m_ownSigns = false;   ///< each room is marked once, with its own sign ("ownsigns")
+    /** @brief A station's place: no wood, no brick; house fronts, tables and crates are enamelled steel ("enamelled"). */
+    bool m_enamelled = false;
+    /** @brief Something laid into or standing on the deck ("inlay kind x z [size] [degrees]"). */
+    struct Inlay
+    {
+        std::string m_kind;          ///< see PieceFrame::sundInlay
+        float       m_x = 0.0f;      ///< metres
+        float       m_z = 0.0f;      ///< metres
+        float       m_size = 0.0f;   ///< radius or length
+        float       m_a = 0.0f;      ///< turned (degrees)
+    };
+    std::vector<Inlay>                 m_inlays;   ///< see Inlay
+    std::map<std::string, std::string> m_keys;     ///< the later places' settings by key (see GameAct34.cpp)
     /**
      * @param[in] key   a setting of the later places
      * @param[in] def   its value when the level does not set it
@@ -995,6 +1007,16 @@ private:
      * @param[in,out] kit    the builders
      */
     void wallKit( int r, int c, int d, Vector3 face, Vector3 n, float base, int walls, bool decal, DressKit &kit );
+    /**
+     * @param[in] r,c  a wall cell
+     * @return what an enamelled house's textured walls are multiplied with (LevelSundDeck.cpp)
+     */
+    Color houseWall( int r, int c ) const;
+    /**
+     * @brief Lays the inlays (LevelSundDeck.cpp).
+     * @param[in,out] kit  the builders
+     */
+    void sundInlays( DressKit &kit );
     /**
      * @brief What lies on the top of a wall by an open cell (LevelDress.cpp): a coping along the edge, runs of pipes,
      *        cable trays or ducts that line up along the wall, lines of light, now and then a machine; it dissolves with

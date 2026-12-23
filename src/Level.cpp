@@ -6,6 +6,8 @@
  */
 #include "Level.h"
 
+#include "LevelPieces.h"
+
 #include "LevelGen.h"
 #include "MeshBuilder.h"
 
@@ -770,6 +772,17 @@ bool Level::loadText( const std::string &text )
         }
         else if ( key == "ownsigns" )
             m_ownSigns = true;
+        else if ( key == "enamelled" )
+            m_enamelled = true;
+        else if ( key == "inlay" )
+        {
+            Inlay item;
+            kv >> item.m_kind >> item.m_x >> item.m_z;
+            float v = 0.0f;
+            if ( kv >> v ) item.m_size = v;
+            if ( kv >> v ) item.m_a = v;
+            m_inlays.push_back( item );
+        }
         else if ( key == "walllean" )
         {
             WallLean w;
@@ -1839,6 +1852,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                                   : ownFloor || groundS != s.m_rock ? themed[groundS * 2]
                                                                     : *allGround;
             MeshBuilder &plate = ownFloor || plateS != s.m_hull ? themed[plateS * 2] : *allPlate;
+            // (A station has no walls of stone among its gardens.)
+            if ( m_enamelled ) inGarden = false;
             // Its own surfaces carry their colour: the tints are for the common ones.
             Look look = Looks[(int)theme( r, c )];
             if ( ownWall ) look.m_rock = look.m_lining = WHITE, look.m_liningChance *= 0.3f;
@@ -1955,6 +1970,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 {
                     // Flat roofs (the camera looks down on them): a skylight lit from below, a low vent.
                     hull.m_color = { 125, 116, 104, 255 };
+                    // (An enamelled house's roof in its own colour, a little duller: one knows it from above.)
+                    if ( m_enamelled ) hull.m_color = ColorBrightness( houseWall( r, c ), -0.25f );
                     hull.box( place( { mid.x, m_wallHeight + 0.01f, mid.z } ), lid );
                     hull.m_color = WHITE;
                     unsigned h = hashCell( r, c, 97 );
@@ -2027,6 +2044,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 float        bottom = nearVoid( r, c ) && !m_space ? -PitDepth : -0.5f;
                 MeshBuilder &wall = look.m_walls >= 2 ? hull : rock;
                 wall.m_color = look.m_walls == 3 ? FrontPaint[hashCell( r / 4, c / 4, 98 ) % 5] : look.m_rock;
+                if ( m_enamelled && ( theme( r, c ) == ThemeE::STREET || theme( r, c ) == ThemeE::KONTOR ) )
+                    wall.m_color = houseWall( r, c );
                 // In two blocks, split where the occlusion of the floor's corner has faded (0.7 m over the lowest floor
                 // beside it): baked into the corners of the faces, it darkens only the wall's foot.
                 float foot = 1e9f;
@@ -2107,6 +2126,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 wall.m_color = look.m_walls == 3   ? FrontPaint[hashCell( r / 4, c / 4, 98 ) % 5]
                                : look.m_walls == 0 ? look.m_rock
                                                    : WHITE;
+                if ( m_enamelled && ( theme( r, c ) == ThemeE::STREET || theme( r, c ) == ThemeE::KONTOR ) )
+                    wall.m_color = houseWall( r, c );
                 wall.box( place( { mid.x, ( DoorHeight + m_wallHeight ) * 0.5f, mid.z } ),
                           { alongX ? CellSize * 0.5f : 0.3f, ( m_wallHeight - DoorHeight ) * 0.5f,
                             alongX ? 0.3f : CellSize * 0.5f } );
@@ -2612,9 +2633,22 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 float y0 = k.m_kind == CellE::VOID ? -PitDepth + 2.0f : base;
                 if ( ( theme( r, c ) == ThemeE::STREET || theme( r, c ) == ThemeE::KONTOR ) && k.m_kind != CellE::VOID )
                 {
-                    front( r, c, d, face, n, yaw, base );
+                    if ( m_enamelled )
+                        PieceFrame( *this, hashCell( r, c, 120 + d ), { face.x, base, face.z }, atan2f( n.x, n.z ),
+                                    kit )
+                            .sundFront( d, nr, nc, m_wallHeight - base );
+                    else
+                        front( r, c, d, face, n, yaw, base );
                     continue;
                 }
+                // (The framed board of real wood takes the wall it hangs on: no shelves, no fittings there.)
+                const bool framed = std::any_of( m_inlays.begin(), m_inlays.end(),
+                                                 [&]( const Inlay &i )
+                                                 {
+                                                     return i.m_kind == "wood" && fabsf( i.m_x - face.x ) < 1.6f &&
+                                                            fabsf( i.m_z - face.z ) < 0.4f;
+                                                 } );
+                if ( framed ) continue;
                 if ( theme( r, c ) == ThemeE::BAR && m_peaceful && DR[d] < 0 && k.m_kind == CellE::FLOOR &&
                      !( r == m_boardRow && c >= m_boardCol && c < m_boardCol + m_boardWidth ) )
                 {
@@ -2624,9 +2658,10 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                                                { 0.35f, 0.35f, 0.38f, 0.0f } };
                     for ( float y : { 1.35f, 2.05f } )
                     {
-                        crate.m_color = { 70, 52, 40, 255 };
-                        crate.box( place( { face.x, base + y, face.z + 0.36f } ), { 0.95f, 0.025f, 0.12f } );
-                        crate.m_color = WHITE;
+                        MeshBuilder &shelf = m_enamelled ? metal : crate;
+                        shelf.m_color = m_enamelled ? Color{ 170, 140, 90, 255 } : Color{ 70, 52, 40, 255 };
+                        shelf.box( place( { face.x, base + y, face.z + 0.36f } ), { 0.95f, 0.025f, 0.12f } );
+                        shelf.m_color = WHITE;
                         for ( int i = 0; i < 6; ++i )
                         {
                             unsigned hb = hashCell( r, c * 8 + i, (int)( y * 10.0f ) );
@@ -2863,10 +2898,11 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 // A round table on one leg, two stools to sit at it.
                 Vector3 t = Vector3Add( at, Vector3Scale( n, 0.25f ) );
                 rust.cylinder( place( { t.x, 0.0f, t.z } ), 0.07f, 0.74f, 10 );
-                crate.m_color = { 90, 64, 48, 255 };
-                crate.lathe( place( { t.x, 0.74f, t.z } ),
-                             { { 0.0f, 0.0f }, { 0.48f, 0.0f }, { 0.5f, 0.05f }, { 0.0f, 0.05f } }, 20 );
-                crate.m_color = WHITE;
+                MeshBuilder &top = m_enamelled ? metal : crate;
+                top.m_color = m_enamelled ? Color{ 176, 168, 146, 255 } : Color{ 90, 64, 48, 255 };
+                top.lathe( place( { t.x, 0.74f, t.z } ),
+                           { { 0.0f, 0.0f }, { 0.48f, 0.0f }, { 0.5f, 0.05f }, { 0.0f, 0.05f } }, 20 );
+                top.m_color = WHITE;
                 for ( float side : { -1.0f, 1.0f } )
                 {
                     float   a = turn + side * 1.2f;
@@ -2893,7 +2929,8 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                 {
                 case 0:
                     // A tub of greens.
-                    rust.m_color = { 150, 90, 60, 255 };
+                    // (A station's tub is welded plate, no terracotta.)
+                    rust.m_color = m_enamelled ? Color{ 92, 104, 108, 255 } : Color{ 150, 90, 60, 255 };
                     rust.lathe( place( { at.x, 0.0f, at.z } ),
                                 { { 0.0f, 0.0f }, { 0.3f, 0.0f }, { 0.38f, 0.55f }, { 0.34f, 0.55f }, { 0.0f, 0.5f } },
                                 16 );
@@ -2912,8 +2949,20 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
                     break;
                 case 1:
                     // Crates and a couple of bags.
-                    crate.roundedBox( place( { at.x, 0.38f, at.z }, { 0.0f, turn, 0.0f } ), { 0.45f, 0.38f, 0.4f },
-                                      0.04f, 2 );
+                    if ( m_enamelled )
+                    {
+                        // (A sealed case of plate with its bands, not a wooden crate.)
+                        metal.m_color = h & 32 ? Color{ 72, 118, 102, 255 } : Color{ 150, 76, 60, 255 };
+                        metal.roundedBox( place( { at.x, 0.38f, at.z }, { 0.0f, turn, 0.0f } ), { 0.45f, 0.36f, 0.4f },
+                                          0.08f, 3 );
+                        metal.m_color = { 70, 72, 76, 255 };
+                        for ( float y : { 0.14f, 0.62f } )
+                            metal.box( place( { at.x, y, at.z }, { 0.0f, turn, 0.0f } ), { 0.47f, 0.03f, 0.42f } );
+                        metal.m_color = WHITE;
+                    }
+                    else
+                        crate.roundedBox( place( { at.x, 0.38f, at.z }, { 0.0f, turn, 0.0f } ), { 0.45f, 0.38f, 0.4f },
+                                          0.04f, 2 );
                     cloth.m_color = { 50, 52, 56, 255 };
                     for ( int i = 0; i < 2; ++i )
                         cloth.roundedBox( place( { at.x + ( i ? 0.5f : -0.5f ) * ( 1.0f - fabsf( n.x ) ), 0.25f,
@@ -3338,9 +3387,10 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
             Vector3 along = { fabsf( n.z ) > 0.5f ? 1.0f : 0.0f, 0.0f, fabsf( n.z ) > 0.5f ? 0.0f : 1.0f };
             float   yaw = fabsf( n.x ) > 0.5f ? PI * 0.5f : 0.0f;
             Vector3 t = Vector3Subtract( p, Vector3Scale( n, 0.25f ) );
-            crate.m_color = { 95, 72, 55, 255 };
-            crate.box( place( { t.x, 0.42f, t.z }, { 0.0f, yaw, 0.0f } ), { 0.9f, 0.42f, 0.38f } );
-            crate.m_color = WHITE;
+            MeshBuilder &table = m_enamelled ? metal : crate;
+            table.m_color = m_enamelled ? Color{ 92, 112, 108, 255 } : Color{ 95, 72, 55, 255 };
+            table.box( place( { t.x, 0.42f, t.z }, { 0.0f, yaw, 0.0f } ), { 0.9f, 0.42f, 0.38f } );
+            table.m_color = WHITE;
             const Color goods[5] = { { 170, 60, 40, 255 },
                                      { 90, 140, 60, 255 },
                                      { 200, 160, 60, 255 },
@@ -3544,6 +3594,7 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
     dress( s, kit );
     motifs( s );
     bayLines( s );
+    sundInlays( kit );
     // Shallow water over the lawn by the ways (only seen; the game draws it, GameWorld.cpp).
     if ( withGardens )
         planShallows();

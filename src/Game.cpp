@@ -99,6 +99,9 @@ void Game::themeSurfaces( LevelSurfaces &ls )
             m_gfx->surface( sharedTexture( dir + name + "_albedo.png" ), sharedTexture( dir + name + "_orm.png" ),
                             sharedTexture( dir + name + "_normal.png" ), Texture2D{} );
         surf.m_uvScale = 0.3f;
+        // (Sund's deck plates in fields of 2 m, its quilted bulkheads and moss mesh at their own size, however laid.)
+        if ( name.rfind( "sunddeck", 0 ) == 0 ) surf.m_uvScale = 0.25f;
+        if ( name.rfind( "sundpad", 0 ) == 0 || name.rfind( "sundmoss", 0 ) == 0 ) surf.m_uvScale = 0.5f;
         surf.m_params = { 1.0f, 1.0f, 1.2f, 0.0f };
         surf.m_variation = 0.4f;
         surf.m_tint = WHITE;
@@ -173,9 +176,11 @@ void Game::themeSurfaces( LevelSurfaces &ls )
     // Their patterns' scale (texture repeats per metre; the places' own floors 0.3): a tread plate's diamonds, a
     // grating's bars, boards and carpet tiles finer.
     static const std::pair<const char *, float> scales[] = {
-        { "treadplate", 0.45f },   { "catwalk", 0.5f },    { "rubbermat", 0.4f },  { "woodboards", 0.4f },
-        { "carpet", 0.4f },        { "kerbsteel", 0.5f },  { "metal", 0.6f },      { "composite", 0.35f },
-        { "foundryplate", 0.25f }, { "hansestud", 0.45f }, { "hanselino", 0.35f }, { "hansekerb", 0.5f }
+        { "treadplate", 0.45f }, { "catwalk", 0.5f },       { "rubbermat", 0.4f },  { "woodboards", 0.4f },
+        { "carpet", 0.4f },      { "kerbsteel", 0.5f },     { "metal", 0.6f },      { "composite", 0.35f },
+        { "sunddeck", 0.25f },   { "sundalley", 0.3f },     { "sundpanel", 0.35f }, { "sundlino", 0.25f },
+        { "sunddark", 0.25f },   { "foundryplate", 0.25f }, { "hansestud", 0.45f }, { "hanselino", 0.35f },
+        { "hansekerb", 0.5f }
     };
     // ... and the pale ones darker (their pictures' white concrete, terrazzo and panels shone like snow under the lamps;
     // the tint multiplies the linear colour: a hall's floor some two to three times as light as the dark plates it
@@ -223,6 +228,12 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         { "dockplank", nullptr, "harbourstone", "kontortile", "kerbstone", "kerbstone", "guild" },
         // The Hansetag's hall of marble: the Hanse's star in its middle.
         { "marble", nullptr, "composite", "carpet", "darkstone", "metal", "port" },
+        // Sund as a station (LevelSundDeck.cpp): ribbed and studded deck plates with brass inlays on the square,
+        // ribbed plates in the alleys, polymer panels in shops and offices, steel kerbs.
+        { "sunddeck", nullptr, "sundalley", "sundpanel", "kerbsteel", "metal", "hanse" },
+        { "sundpanel", nullptr, "sundpanel", "hanselino", "hansekerb", "metal", "-" },
+        // The Hansetag: polished dark composite with brass joints.
+        { "sunddark", nullptr, "composite", "sunddark", "kerbsteel", "metal", "-" },
         // Hallig: the stilt sheds' wet sand with plank walks, the sluices' tarred planks, dyke stone along the walls.
         { "wetsand", nullptr, "tarplank", "tarplank", "dykestone", "metal", "tidal" },
         { "tarplank", nullptr, nullptr, nullptr, "dykestone", "metal", "tidal" },

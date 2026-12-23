@@ -118,7 +118,7 @@ LEVELS = {
               "ambient  0.17 0.17 0.18 0.08 0.08 0.09", "walls    3.8", "sundir   0.3 -1.0 0.2",
               "suncolor 2.2 2.1 1.95", "faction  collegium", "gentle   1", "swarm    drones 12 3",
               "area     11", "npcafter merle bossdead", "next     annabrock.txt", "gate     bossdead",
-              "ambience ring", "music    geschenk", "walltex  street giftwhite", "walltex  clinic giftwhite", "floortex street harbourstone", "bossmusic boss_gentle"],
+              "ambience ring", "music    geschenk", "walltex  street giftwhite", "walltex  clinic giftwhite", "floortex street sunddeck", "bossmusic boss_gentle"],
         recipe=["genrooms      16", "genside       5", "gensize       10 16 9 14", "gentheme      park street clinic park",
                 "genoutdoor    park", "genstarttheme service", "genarenatheme park", "genarena      guardian",
                 "genpack       ^^^     2.5", "genpack       ^^^^    1.5", "genpack       ***     1",
