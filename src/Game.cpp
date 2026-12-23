@@ -126,6 +126,13 @@ void Game::themeSurfaces( LevelSurfaces &ls )
         m_surfaces[m_ownSurfaces["snowfield"]].m_tint = { 105, 110, 120, 255 };
     for ( const auto &wt : m_level.m_wallTex ) set( wt.first, wt.second.c_str(), nullptr );
     for ( const auto &ft : m_level.m_floorTex ) set( ft.first, nullptr, ft.second.c_str() );
+    // (Kehr's ring snow and ice lie in the open under many lamps: as their pictures are they glared white.)
+    for ( const auto &[name, shade] : { std::pair{ "ringsnow", 100 }, std::pair{ "ringice", 135 } } )
+        if ( m_ownSurfaces.count( name ) )
+        {
+            const unsigned char g = (unsigned char)shade;
+            m_surfaces[m_ownSurfaces[name]].m_tint = { g, g, g, 255 };
+        }
     // Part 2's palest own floors darker (the look at every place, 13.11.2026: Brise's bleached decks, 0.42 linear, and
     // the Prüfstelle's white clinic tiles, 0.80, read washed out in the sun and under the lamps; the raft's reeds less).
     static const std::pair<const char *, unsigned char> pale[] = { { "airdeck", 80 },

@@ -1340,6 +1340,41 @@ What is there to rebuild them with:
   height stay, the floor goes on under it. `cover <kind>` sets one kind for a place, `cover exchanger` keeps the old
   ones; drawn places keep theirs.
 - The harbour station Sund is built of station material. It keeps the shape of an old Hanse town (stepped gables, square, alleys, town hall, harbour); plan, `map` rows, ways, people, zones and triggers are unchanged. House fronts are enamelled ship's plate, one colour per house (oxblood, bottle green, ochre, navy, cream), with brass-framed port windows, handwheel hatches, louvre grilles, conduits, house marks and stencilled berth numbers (`src/LevelSundDeck.cpp`, `PieceFrame::sundFront`). Square and alleys are ribbed and studded deck plates with brass seams, the harbour star of fourteen points, two crane rails and rubber runners; shops have polymer panels; the park stands on moss over mesh with welded planting tubs, grow lamps and irrigation pipes. The Hansetag's marble is replaced by dark polished composite with fourteen brass sectors and the ports' colours; the Anna Brock has padded bulkheads, cabin linoleum and one framed board of real wood; the copied square in `geschenk` has the steel deck. Two new level keys: `enamelled` and `inlay kind x z [size] [degrees]` (star, sectors, rails, runner, pipes, tub, growlamp, wood). The surfaces (`sundplate`, `sunddeck`, `sundalley`, `sundpanel`, `sunddark`, `sundpad`, `sundlino`, `sundmoss`, three variants each) are procedural, made by `tools/make_sund.py`; no AI pictures. Brick textures stay for Brandt.
+- **The archive of the switched-off (archiv).** Five sections to the plan: the sledge lock with the keeper's one warm
+  room, the admission with cooling bath, core register and engraving bench, the shelf halls (canyon, rolling ladder, the
+  shelf left empty), the quiet row (the oldest in their cases, the place the pilot looks up) and the cold works
+  (compressors, the console of the old defences, helium), then the memorial wall in the boss's hall. 14 rooms, pieces in
+  `src/LevelArchive.cpp`, sets in `assets/sets/archive.txt`, screens and floor signs from `tools/make_screens_cold.py`
+  (also used by the other cold places). plancheck 200 seeds: 0 failed. leitstueck 22-27: 84 rooms, 0 without landmark.
+  leere 22-24: 25-42 % furnished (memorial hall 11 %, the boss's hall). hell 22: medians 23-105; the four small or dark
+  rooms lie below 30-50 because the frame shows the void round them (register 23, keeper's room 29, lock 50). bereit4
+  normal 7/8 and schwer 9: finished, 0 deaths. Unsure: the walls still read as small blue panels; the frost floor is
+  nearly white and very even; the lock's and the keeper's floor are darker than the rest.
+- **The archive again (archiv2).** The same rooms after the attack: the lock broken open, shelves wired with charges and
+  blinking detonators, the waking station with cameras and lamps in place of the engraving bench, a fuse board, the
+  keeper's barricade, thawed puddles. Five pieces of its own (`ax_*` in `src/LevelArchive.cpp`), the rest are the archive's
+  in their wired variant; sets in `assets/sets/archive2.txt`. 13 rooms. plancheck 200 seeds: 0 failed. leitstueck 22-27:
+  78 rooms, 0 without landmark. leere 22-24: 26-38 % (memorial hall 12 %, the boss's hall; the helium room 23 %,
+  still under 25 after more fillers were added). hell 22: medians 23-98 (fuse room 23, keeper's room 30,
+  lock 49). bereit4 normal 7/8 and schwer 9: all finished, 0 deaths on normal, 2 on schwer. Unsure: the helium room and the empty shelf room look sparse;
+  the red light is only strong in some rooms.
+- **The ring town (kehr).** Five sections to the plan: the ice landing with the anchor chain and the ice-block slide, the
+  ring town (street of heated doors, the family's smashed care robot, the warm bench, the water melter), the barracks
+  (bunks, map table, the training spider on its target rig), the ice jetty with the saw, Brock's tea room, the gate of the
+  meeting place. 13 rooms, pieces in `src/LevelKehr.cpp`, sets in `assets/sets/kehr.txt`. The level now draws the gas
+  giant (`planet gasgiant`), its sun is weaker, and `Game::themeSurfaces` tints ring snow and ring ice darker (they glared
+  white). plancheck 200 seeds: 0 failed. leitstueck 22-27: 0 rooms without landmark. leere 22-24: 27-34 %, bunk room
+  23 % (under 25, adding lockers did not move it), gate hall 4 % (the boss's hall). hell 22: medians 48-138. bereit4
+  normal 7/8 and schwer 9: finished, 0 deaths. Unsure: there are no ice walls round the open platforms, the white-green
+  ice is only in the landmarks' backs; the outdoor fillers stand in rows along the platform edges and repeat.
+- **The seeding station (saatstelle).** Five sections to the plan: the old mine (ice drill, ore hoist), the laboratory
+  (seed cradles with machines in ice blocks, clean bench, computer, sample carousel), the waking room (bed with its
+  cables, observation window), the comet's face (dish, gas breaking from cracks), Lind's wall of plans, the automaton
+  hall. 12 rooms, pieces in `src/LevelSaat.cpp`, sets in `assets/sets/saat.txt`. plancheck 200 seeds: 0 failed.
+  leitstueck 22-27: 0 rooms without landmark. leere 22-24: 25-39 %, automaton hall 10 % (the boss's hall). hell 22: medians
+  about 49-127. bereit4 normal 7/8 and schwer 9: finished, 0 deaths. Unsure: the laboratory floor and walls are one dark
+  grey, the white of the lab is mostly light strips and machines; the outdoor crust is very busy and the small floor
+  pieces are hard to see on it; no visible tail or blinding sun from the camera's height.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.

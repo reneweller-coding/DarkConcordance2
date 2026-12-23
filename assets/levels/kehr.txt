@@ -7,8 +7,14 @@
 #   auf dem Weg, g der Gang zur Halle.
 
 floortex  snow ringsnow
-walltex  station kehrplate
 floortex  ice ringice
+floortex  station rubbermat
+walltex  station kehrplate
+bare     station
+walllean kehrplate 9CC8BA 0.55 1.1
+sets     kehr
+camera   0.85
+ownsigns
 foevariant netter 0.25
 name     l11.name
 act      act.2
@@ -17,12 +23,13 @@ gravity  3.0
 space    1
 sky      skykehr
 view     planet
+planet   gasgiant 0.4
 fog      0.001 0.004 0.4 0.7
 fogcolor 0.004 0.005 0.007
 ambient  0.09 0.1 0.12 0.045 0.05 0.06
 walls    3.2
 sundir   -0.2 -0.8 0.5
-suncolor 2.3 2.2 2.0
+suncolor 0.75 0.8 0.95
 faction  security
 bossvariant 10
 bossname l11.boss
@@ -34,11 +41,26 @@ ambience ice
 music    kehr
 bossmusic boss_kin
 
-genrooms      17
-genside       5
-gensize       10 16 9 14
-gentheme      ice snow station ice
+genmix        0.5 0.15
+gensection 1  sec.kr_anleger lamp cold 0.9
+genroom  kr_anker snow m
+genroom  kr_rutsche ice m @b
+gensection 2  sec.kr_stadt lamp amber 0.9
+genroom  kr_gasse snow m  : kr_hinterhof station m @e
+genroom  kr_bank snow m
+genroom  kr_schmelze ice m
+gensection 3  sec.kr_kaserne lamp white 0.8
+genroom  kr_schlafsaal station m @c  : kr_karten station s
+genroom  kr_ziel station m
+gensection 4  sec.kr_steg lamp teal 0.8
+genroom  kr_steg ice m
+genroom  kr_saege ice m
+gensection 5  sec.kr_treff lamp soft 0.9
+genroom  kr_tee station m @d
+genroom  kr_platz ice b @g
+gentheme      ice snow station
 genoutdoor    ice snow
+genshape      ice snow
 genstarttheme station
 genarenatheme ice
 genarena      taxator
