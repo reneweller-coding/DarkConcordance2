@@ -9,9 +9,9 @@ set gf_bell free 9 3
 set gf_bell_tight free 3.8 2
   spread
   piece gf_bell 0 0.2
-set gf_wreath wall 7 3
+set gf_wreath free 7 3
   spread
-  piece gf_wreath 0 0.0
+  piece gf_wreath 0 -1.2
 set gf_wreath_tight free 3.8 2
   spread
   piece gf_wreath 0 -1.2
@@ -39,9 +39,9 @@ set gf_tank free 7 3
 set gf_tank_tight free 3.8 2
   spread
   piece gf_tank -0.4 -0.4
-set gf_berths wall 7 3
+set gf_berths free 7 3
   spread
-  piece gf_berths 0 0.0
+  piece gf_berths 0 -1.1
 set gf_berths_tight free 3.8 2
   spread
   piece gf_berths 0 -1.1
@@ -63,9 +63,9 @@ set gf_model free 9 3
 set gf_model_tight free 3.8 2
   spread
   piece gf_model 0 -0.4
-set gf_readers wall 7 3
+set gf_readers free 7 3
   spread
-  piece gf_readers 0 0.0
+  piece gf_readers 0 -1.4
 set gf_readers_tight free 3.8 2
   spread
   piece gf_readers 0 -1.4
@@ -85,6 +85,12 @@ set gf_cart_tight free 3.8 2
   piece gf_cart -0.4 -0.1
   decal spill_2 2.0 0.8 2.0
   decal scorch_1 3.2 -0.3 2.4
+set gf_bow free 11 4
+  spread
+  piece gf_bow 0 0
+set gf_bow_tight free 3.8 2
+  spread
+  piece gf_bow 0 0
 set gf_guard wall 13 2
   spread
   piece gf_guard 0 0.0
@@ -110,6 +116,8 @@ set gf_f_shelf wall 2 1
 set gf_f_bench wall 2 1
   piece bench 0 0.05
 # The museum and the charter.
+set gf_f_picture wall 1.8 0.6
+  piece gf_picture 0 0
 set gf_f_case wall 1.8 1.2
   piece gf_vitrine 0 0
 
@@ -128,7 +136,7 @@ set gf_c_2 free 4 3.8
   piece gf_vitrine 1.3 0.7
 
 role gf_anleger gangway 24 500
-  light soft 2.9
+  light soft 1.2
   camera 1.1
   use gf_bell 1 at 0.5 0.2
   or gf_bell_tight
@@ -139,13 +147,14 @@ role gf_anleger gangway 24 500
   use gf_c_1 1
   centre gf_c_2 gf_c_0
 role gf_kraenze gangway 16 400
-  light soft 2.7
-  use gf_wreath 1 at 0.5 0
+  light soft 1.2
+  use gf_wreath 1 at 0.5 0.15
   or gf_wreath_tight
   use gf_f_beds 2
   fill gf_f_lamp
   use gf_c_1 1
   use gf_c_2 1
+  use gf_f_picture 3
   centre gf_c_0 gf_c_1
 role gf_moos hullgarden 30 500
   light soft 2.5
@@ -192,8 +201,8 @@ role gf_zisterne hull 16 400
   use gf_c_0 1
   centre gf_c_1 gf_c_2
 role gf_kojen service 24 400
-  light soft 3.1
-  use gf_berths 1 at 0.5 0
+  light amber 1.2
+  use gf_berths 1 at 0.5 0.15
   or gf_berths_tight
   use gf_f_lockers 2
   use gf_f_bench 1
@@ -202,7 +211,7 @@ role gf_kojen service 24 400
   use gf_c_1 1
   centre gf_c_2 gf_c_0
 role gf_kombuese service 24 400
-  light amber 2.7
+  light amber 1.2
   use gf_galley 1 at 0.5 0
   or gf_galley_tight
   use gf_f_shelf 2
@@ -212,7 +221,7 @@ role gf_kombuese service 24 400
   use gf_c_2 1
   centre gf_c_0 gf_c_1
 role gf_steuer gangway 24 500
-  light soft 2.7
+  light soft 1.2
   camera 1.1
   use gf_helm 1 at 0.5 0.3
   or gf_helm_tight
@@ -220,9 +229,10 @@ role gf_steuer gangway 24 500
   fill gf_f_case
   use gf_c_2 1
   use gf_c_0 1
+  use gf_f_picture 3
   centre gf_c_1 gf_c_2
 role gf_flotte bridge 30 500
-  light white 2.7
+  light soft 1.2
   camera 1.1
   use gf_model 1 at 0.5 0.45
   or gf_model_tight
@@ -230,27 +240,30 @@ role gf_flotte bridge 30 500
   fill gf_f_case gf_f_bench
   use gf_c_0 1
   use gf_c_1 1
+  use gf_f_picture 3
   centre gf_c_2 gf_c_0
 role gf_logbuch bridge 16 300
-  light soft 2.9
-  use gf_readers 1 at 0.5 0
+  light soft 1.2
+  use gf_readers 1 at 0.5 0.15
   or gf_readers_tight
   use gf_f_case 2
   fill gf_f_case
   use gf_c_1 1
   use gf_c_2 1
+  use gf_f_picture 3
   centre gf_c_0 gf_c_1
 role gf_urkunde bridge 24 400
-  light soft 2.5
+  light soft 1.2
   use gf_charter 1 at 0.5 0.4
   or gf_charter_tight
   use gf_f_case 2
   fill gf_f_case gf_f_lamp
   use gf_c_2 1
   use gf_c_0 1
+  use gf_f_picture 3
   centre gf_c_1 gf_c_2
 role gf_brand gangway 24 500
-  light soft 2.9
+  light soft 1.2
   use gf_cart 1 at 0.5 0.4
   or gf_cart_tight
   use gf_f_beds 2
@@ -259,10 +272,12 @@ role gf_brand gangway 24 500
   use gf_c_1 1
   centre gf_c_2 gf_c_0
 role gf_wachhalle bridge 60 600
-  light soft 2.5
+  light soft 1.2
   camera 1.25
+  use gf_bow 1 at 0.5 0.35
+  or gf_bow_tight
   use gf_guard 1 at 0.5 0
-  or gf_guard_tight
+  use gf_f_picture 4
   use gf_f_case 3
   use gf_f_lamp 3
   fill gf_f_case gf_f_lamp

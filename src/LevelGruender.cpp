@@ -4,7 +4,7 @@
  *          bell, the wreath stand, the moss garden round a hatch, the glasshouse on a docking ring, the beehives, the
  *          water tank with its hand pump, the founders' sleeper berths, the old galley, the wheel of the first ship,
  *          the model of the fleet under glass, the log readers, the charter in its case, the fuel cart of the burning
- *          detachment, and the articles' wall in the last hall.
+ *          detachment, the articles' wall and the oldest ship's bow in the last hall.
  * @details Built with a piece's frame (LevelPieces.h).
  * @author  Rene Weller
  */
@@ -701,6 +701,75 @@ bool Level::PieceFrame::gruender( const std::string &name, unsigned v )
             block( x, 0.4f, 0.4f );
         }
     }
+    else if ( name == "gf_bow" )
+    {
+        // The bow of the oldest ship, cut off behind its first frame and set on a cradle, broadside to who comes in:
+        // weathered plate with brass bands, a row of lit ports, the ribs bare at the cut, its name plate under lamps.
+        for ( float x : { -3.4f, -0.6f, 2.2f } )
+        {
+            box( metal, Iron6, place( x, 0.25f, 0.0f ), 0.45f, 0.25f, 1.05f );
+            box( metal, Bronze, place( x, 0.55f, 0.0f ), 0.55f, 0.06f, 0.8f );
+        }
+        soft( enamel, Pale, place( -2.4f, 2.0f, 0.0f ), 2.2f, 1.4f, 1.05f, 0.35f );
+        soft( enamel, Pale, place( 0.6f, 1.9f, 0.0f ), 1.4f, 1.25f, 0.95f, 0.5f );
+        ball( enamel, Pale, 1.5f, 1.85f, 0.0f, { 3.1f, 1.15f, 0.9f }, 0.0f, 20 );
+        // (Six hundred years of patches on her plate.)
+        for ( int i = 0; i < 16; ++i )
+            box( enamel,
+                 i % 3 == 0   ? Iron6
+                 : i % 3 == 1 ? Verd
+                              : Bronze,
+                 place( -4.2f + rnd( i ) * 4.6f, i % 2 ? 2.85f + rnd( i + 7 ) * 0.4f : 1.15f + rnd( i + 7 ) * 0.25f,
+                        1.06f ),
+                 0.14f + 0.24f * rnd( i + 11 ), 0.08f + 0.12f * rnd( i + 23 ), 0.012f );
+        for ( float x : { -3.9f, -0.5f, 1.9f } ) box( metal, Bronze, place( x, 1.95f, 0.0f ), 0.09f, 1.3f, 1.08f );
+        box( enamel, Verd, place( -1.6f, 0.85f, 0.0f ), 2.9f, 0.22f, 1.09f );
+        for ( int i = 0; i < 7; ++i ) glow( -3.6f + i * 0.68f, 2.9f, 1.08f, { 0.11f, 0.09f, 0.01f }, Honey );
+        // (The frame it was cut at, and the ribs behind it.)
+        for ( float x : { -4.65f, -5.0f } )
+        {
+            std::vector<Vector3> rib;
+            for ( int i = 0; i <= 12; ++i )
+            {
+                const float a = i * PI / 12.0f;
+                rib.push_back( { x, 0.6f + 2.7f * sinf( a ), 1.05f * cosf( a ) } );
+            }
+            pipe( metal, Iron6, rib, 0.11f );
+        }
+        for ( float y : { 1.1f, 2.0f, 2.9f } ) rod( metal, Copper, -4.8f, y, 0.0f, 0.09f, 0.9f, 10 );
+        hoop( metal, Bronze, 4.55f, 1.85f, 0.0f, 0.3f, 0.0f, 2.0f * PI, 0.09f );
+        // The name plate, and the letters struck into it.
+        box( metal, Bronze, place( -1.5f, 2.05f, 1.14f ), 2.2f, 0.55f, 0.05f );
+        box( enamel, Sun, place( -1.5f, 2.05f, 1.2f ), 2.05f, 0.42f, 0.02f );
+        for ( int i = 0; i < 11; ++i )
+            if ( i != 5 )
+            {
+                const float x = -3.3f + i * 0.36f;
+                box( metal, Black, place( x, 2.05f, 1.23f ), 0.045f, 0.24f, 0.01f );
+                box( metal, Black, place( x + 0.1f, 2.05f + 0.2f * ( (int)( rnd( i ) * 3.0f ) - 1 ), 1.23f ), 0.08f,
+                     0.04f, 0.01f );
+            }
+        for ( float x : { -2.8f, -0.2f } )
+        {
+            pipe( metal, Bronze, { { x, 2.6f, 1.1f }, { x, 3.0f, 1.3f }, { x, 2.85f, 1.6f } }, 0.035f );
+            glow( x, 2.82f, 1.6f, { 0.2f, 0.03f, 0.06f }, Honey );
+            light( x, 2.7f, 1.9f, "soft", 2.6f, 4.0f );
+        }
+        for ( int i = 0; i < 9; ++i ) block( -4.4f + i * 1.1f, 0.0f, 1.0f );
+    }
+    else if ( name == "gf_picture" )
+    {
+        // A framed sheet of the founders' on the wall, a brass picture lamp over it.
+        box( metal, Bronze, place( 0.0f, 1.55f, 0.05f ), 0.72f, 0.56f, 0.04f );
+        box( enamel, Pale, place( 0.0f, 1.55f, 0.1f ), 0.62f, 0.46f, 0.01f );
+        for ( int i = 0; i < 5; ++i )
+            box( enamel, i % 2 ? Verd : Iron6, place( ( rnd( v + i ) - 0.5f ) * 0.3f, 1.25f + i * 0.14f, 0.12f ),
+                 0.18f + 0.22f * rnd( v + i + 9 ), 0.016f, 0.005f );
+        pipe( metal, Bronze, { { 0.0f, 2.1f, 0.05f }, { 0.0f, 2.32f, 0.18f }, { 0.0f, 2.27f, 0.36f } }, 0.025f );
+        rod( metal, Bronze, 0.0f, 2.27f, 0.36f, 0.06f, 0.6f, 10 );
+        glow( 0.0f, 2.2f, 0.36f, { 0.26f, 0.012f, 0.03f }, Day );
+        light( 0.0f, 2.05f, 0.7f, "soft", 1.1f, 2.6f );
+    }
     else if ( name == "gf_beds" )
     {
         bed( 0.0f, 0.55f, 1.35f, 0.4f, v * 7u + 1u, v % 2 == 0 );
@@ -744,7 +813,7 @@ bool Level::PieceFrame::gruender( const std::string &name, unsigned v )
     } Larger[] = { { "gf_bell", 1.15f },  { "gf_wreath", 1.20f }, { "gf_hatch", 1.30f },   { "gf_glasshouse", 1.20f },
                    { "gf_hives", 1.25f }, { "gf_tank", 1.25f },   { "gf_berths", 1.15f },  { "gf_galley", 1.20f },
                    { "gf_helm", 1.35f },  { "gf_model", 1.20f },  { "gf_readers", 1.30f }, { "gf_charter", 1.45f },
-                   { "gf_cart", 1.30f },  { "gf_guard", 1.25f } };
+                   { "gf_cart", 1.30f },  { "gf_guard", 1.25f },  { "gf_bow", 1.15f } };
     for ( const auto &large : Larger )
         if ( name == large.m_name ) grow( from, large.m_factor );
     return true;

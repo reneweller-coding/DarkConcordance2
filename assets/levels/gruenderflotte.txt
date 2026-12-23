@@ -6,12 +6,12 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex gangway hansestud
+floortex gangway vaultfloor
 walltex  gangway founderbrass
-walltex  service hanseplate
-floortex service rubbermat
+walltex  service vaultwall
+floortex service vaultwall
 walltex  bridge founderbrass
-floortex bridge hansestud
+floortex bridge vaultfloor
 bare     hull hullgarden gangway service bridge
 sets     gruender
 camera   0.85
@@ -38,6 +38,9 @@ next     annabrock.txt
 gate     bossdead
 ambience ring
 music    gruenderflotte
+# Over the palette's moss green: the museum's floor stays a warm light grey, the living quarters stay cream.
+walllean vaultfloor c8beae 0.9 0.8
+walllean vaultwall e6d3ac 0.9 0.8
 walltex  hull gardenhull
 floortex hull gardenhull
 garden   decks
