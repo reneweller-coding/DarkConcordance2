@@ -6,9 +6,21 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  vault archivefloor
-walltex  cryo archivebrass
 walltex  vault archivebrass
+walltex  cryo archivebrass
+walltex  coldstore stationpanel
+walltex  service composite
+floortex  vault frostplate
+floortex  cryo frostplate
+floortex  coldstore frostplate
+floortex  service treadplate
+bare     vault cryo coldstore service
+walllean archivebrass 7E7880 0.8 0.36
+walllean frostplate A6B8D0 0.7 0.75
+walllean composite 8A4636 0.6 0.9
+sets     archive2
+camera   0.85
+ownsigns
 foevariant holder 0.25
 foevariant mirrorshield 0.4
 name     l20.name
@@ -33,10 +45,24 @@ ambience vault
 music    archiv2
 bossmusic boss_final
 
-genrooms      18
-genside       5
-gensize       10 16 9 14
-gentheme      vault coldstore cryo vault
+genmix        0.5 0.15
+gensection 1  sec.ar_schleuse lamp white 1.0
+genroom  ax_schleuse service m
+genroom  ax_waerter service s
+gensection 2  sec.ar_aufnahme lamp red 0.8
+genroom  ax_kuehlbad cryo m @c  : ax_zuender cryo s @b
+gensection 3  sec.ar_regale gravity 5.0 lamp amber 0.9
+genroom  ax_schlucht vault m
+genroom  ax_leiter vault m
+genroom  ax_leerregal vault m
+gensection 4  sec.ar_stille gravity 5.0 lamp white 1.1
+genroom  ax_weckstand vault m @e  : ax_lotse vault s
+genroom  ax_alte vault m
+gensection 5  sec.ar_kaelte lamp cold 0.8
+genroom  ax_verdichter coldstore m @d
+genroom  ax_helium coldstore s
+genroom  ax_gedenk vault b @g
+gentheme      vault coldstore cryo service
 genstarttheme service
 genarenatheme vault
 genarena      taxator
