@@ -284,3 +284,15 @@ decal sign_eichwerkstatt floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_malinkammer floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_notizwand floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_grossekammer floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_kontor floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_gurte floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_gasse floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_kippe floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_wache floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_katze floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_winde floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_zoll floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_kuehl floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_waage floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_netz floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_sp_schiene floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60

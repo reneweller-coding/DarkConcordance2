@@ -1,0 +1,270 @@
+# The rooms of the warehouse district (speicherstadt): the lock's counting house, the lanes between the stacked
+# containers, the crane's way, the customs and cold store, the knot of the net; the end of the rail in the last hall.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelSpeicher.cpp. Each section has fillers of its own.
+
+# What each room is known by from its door.
+set sp_tally wall 7 3
+  spread
+  piece sp_tally 0 0.0
+set sp_tally_tight free 3.8 2
+  spread
+  piece sp_tally 0 -1.3
+set sp_harness wall 7 3
+  spread
+  piece sp_harness 0 0.0
+set sp_harness_tight free 3.8 2
+  spread
+  piece sp_harness 0 -0.8
+set sp_canyon free 9 3
+  spread
+  piece sp_canyon 0 0.0
+  decal oil_2 -1.6 0.4 1.6
+  decal papers_1 1.4 -0.2 1.3
+  decal litter_1 3.0 0.8 1.2
+set sp_canyon_tight free 3.8 2
+  spread
+  piece sp_canyon 0 0.0
+  decal oil_2 -1.6 0.4 1.6
+  decal papers_1 1.4 -0.2 1.3
+  decal litter_1 3.0 0.8 1.2
+set sp_spill free 9 3
+  spread
+  piece sp_spill 0 0.3
+  decal spill_2 2.4 0.9 1.6
+  decal debris_3 -0.4 1.9 1.4
+set sp_spill_tight free 3.8 2
+  spread
+  piece sp_spill 0 0.3
+  decal spill_2 2.4 0.9 1.6
+  decal debris_3 -0.4 1.9 1.4
+set sp_watch free 7 3
+  spread
+  piece sp_watch 0 -0.3
+  decal boots_1 0.2 1.3 1.4
+set sp_watch_tight free 3.8 2
+  spread
+  piece sp_watch 0 -0.3
+  decal boots_1 0.2 1.3 1.4
+set sp_trolley free 9 3
+  spread
+  piece sp_trolley 0 0.2
+set sp_trolley_tight free 3.8 2
+  spread
+  piece sp_trolley 0 0.2
+set sp_winch free 7 3
+  spread
+  piece sp_winch 0 0.0
+  decal oil_1 -0.4 1.4 1.8
+set sp_winch_tight free 3.8 2
+  spread
+  piece sp_winch 0 0.0
+  decal oil_1 -0.4 1.4 1.8
+set sp_cage wall 7 3
+  spread
+  piece sp_cage 0 2.3
+set sp_cage_tight free 3.8 2
+  spread
+  piece sp_cage 0 0.1
+set sp_reefer wall 7 3
+  spread
+  piece sp_reefer 0 0.0
+set sp_reefer_tight free 3.8 2
+  spread
+  piece sp_reefer 0 -1.0
+set sp_scale wall 7 3
+  spread
+  piece sp_scale 0 1.3
+set sp_scale_tight free 3.8 2
+  spread
+  piece sp_scale 0 -0.3
+set sp_nest free 7 3
+  spread
+  piece sp_nest 0 0.3
+  decal cables_1 -2.6 1.4 1.8
+  decal cables_2 2.6 1.3 1.8
+set sp_nest_tight free 3.8 2
+  spread
+  piece sp_nest 0 0.3
+  decal cables_1 -2.6 1.4 1.8
+  decal cables_2 2.6 1.3 1.8
+set sp_buffers free 17 6
+  spread
+  piece sp_buffers 0 -1.6
+set sp_buffers_tight free 3.8 2
+  spread
+  piece sp_buffers 0 -1.6
+
+# The lock: what one drops going through.
+set sp_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+set sp_f_bench wall 2 1
+  piece bench 0 0.05
+set sp_f_truck wall 1.2 1
+  piece sp_truck 0 0
+set sp_f_shelf wall 2 1
+  piece shelf 0 0.1 0 3
+# The lanes: people live here.
+set sp_f_home wall 2.4 1
+  piece sp_home 0 0
+set sp_f_stack wall 2.8 1.4
+  piece sp_stack 0 0
+set sp_f_junk wall 2 1.4
+  piece junk 0 0
+# The crane's way: lashing gear.
+set sp_f_chains wall 2 1.2
+  piece sp_chains 0 0
+set sp_f_gen wall 2.4 1.4
+  piece generator 0 0.1
+# The customs and the cold.
+set sp_f_desk wall 2.4 1.8
+  piece desk 0 0
+set sp_f_pump wall 2.8 1.6
+  piece pump 0 0.1
+# The net.
+set sp_f_rack wall 2.6 1.2
+  piece corerack 0 0.1
+
+# What stands out in the middle of a room that would be bare.
+set sp_c_0 free 4 3.8
+  spread
+  piece sp_stack -0.6 -1.4
+  piece sp_home 0.9 1.0
+set sp_c_1 free 4 3.8
+  spread
+  piece sp_chains -0.5 -1.3
+  piece sp_stack 0.8 0.6
+set sp_c_2 free 4 3.8
+  spread
+  piece sp_truck -0.6 -1.3
+  piece sp_home 0.7 0.7
+
+role sp_kontor cargo 24 400
+  light soft 1.8
+  use sp_tally 1 at 0.5 0
+  or sp_tally_tight
+  use sp_f_lockers 2
+  use sp_f_bench 1
+  fill sp_f_lockers sp_f_bench
+  use sp_c_0 1
+  use sp_c_1 1
+  centre sp_c_2 sp_c_0
+role sp_gurte cargo 16 300
+  light soft 1.8
+  use sp_harness 1 at 0.5 0
+  or sp_harness_tight
+  use sp_f_truck 2
+  use sp_f_shelf 1
+  fill sp_f_truck sp_f_shelf
+  use sp_c_1 1
+  use sp_c_2 1
+  centre sp_c_0 sp_c_1
+role sp_gasse container 40 500
+  light amber 1.1
+  camera 1.15
+  use sp_canyon 1 at 0.5 0.35
+  or sp_canyon_tight
+  use sp_f_home 2
+  use sp_f_junk 1
+  fill sp_f_home sp_f_junk
+  use sp_c_2 1
+  use sp_c_0 1
+  use sp_c_2 1
+  use sp_c_0 1
+  centre sp_c_1 sp_c_2
+role sp_kippe yard 40 500
+  light amber 1.1
+  camera 1.1
+  use sp_spill 1 at 0.5 0.4
+  or sp_spill_tight
+  use sp_f_stack 2
+  use sp_f_junk 1
+  fill sp_f_stack
+  use sp_c_0 1
+  use sp_c_1 1
+  use sp_c_2 1
+  use sp_c_0 1
+  centre sp_c_2 sp_c_0
+role sp_wache container 16 300
+  light soft 1.8
+  use sp_watch 1 at 0.5 0.3
+  or sp_watch_tight
+  use sp_f_home 1
+  fill sp_f_home
+  use sp_c_1 1
+  use sp_c_2 1
+  centre sp_c_0 sp_c_1
+role sp_katze yard 40 500
+  light amber 1.1
+  camera 1.15
+  use sp_trolley 1 at 0.5 0.4
+  or sp_trolley_tight
+  use sp_f_chains 2
+  use sp_f_stack 1
+  fill sp_f_chains sp_f_stack
+  use sp_c_2 1
+  use sp_c_0 1
+  use sp_c_2 1
+  use sp_c_0 1
+  centre sp_c_1 sp_c_2
+role sp_winde yard 16 300
+  light fire 0.8
+  use sp_winch 1 at 0.5 0.3
+  or sp_winch_tight
+  use sp_f_chains 1
+  use sp_f_gen 1
+  fill sp_f_chains
+  use sp_c_0 1
+  use sp_c_1 1
+  use sp_c_2 1
+  use sp_c_0 1
+  centre sp_c_2 sp_c_0
+role sp_zoll cargo 24 400
+  light cold 3.5
+  use sp_cage 1 at 0.5 0
+  or sp_cage_tight
+  use sp_f_desk 1
+  use sp_f_pump 1
+  fill sp_f_desk
+  use sp_c_1 1
+  use sp_c_2 1
+  centre sp_c_0 sp_c_1
+role sp_kuehl cargo 16 300
+  light cold 1.8
+  use sp_reefer 1 at 0.5 0
+  or sp_reefer_tight
+  use sp_f_pump 1
+  fill sp_f_pump
+  use sp_c_2 1
+  use sp_c_0 1
+  centre sp_c_1 sp_c_2
+role sp_waage cargo 16 300
+  light amber 3.5
+  use sp_scale 1 at 0.5 0
+  or sp_scale_tight
+  use sp_f_truck 2
+  use sp_f_desk 1
+  fill sp_f_truck
+  use sp_c_0 1
+  use sp_c_1 1
+  centre sp_c_2 sp_c_0
+role sp_netz yard 16 300
+  light green 0.8
+  use sp_nest 1 at 0.5 0.3
+  or sp_nest_tight
+  use sp_f_rack 2
+  fill sp_f_rack
+  use sp_c_1 1
+  use sp_c_2 1
+  use sp_c_2 1
+  use sp_c_0 1
+  centre sp_c_0 sp_c_1
+role sp_schiene yard 60 600
+  light amber 1.1
+  camera 1.25
+  use sp_buffers 1 at 0.5 0.3
+  or sp_buffers_tight
+  use sp_f_stack 3
+  use sp_f_gen 1
+  fill sp_f_stack sp_f_gen
+role gang_speicher container,cargo,yard 6 80 corridor
+  fill sp_f_chains sp_f_junk
