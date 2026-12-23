@@ -1,0 +1,181 @@
+# The rooms of Ebbhafen at low water (hallig): the flat, the feet of the stilt towers, the sluices, the dry dock, SIEL.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelHallig.cpp. Each section has fillers of its own.
+# hallig2.txt (the night) takes these sets again.
+
+set hl_buoy free 9 3.6
+  piece hl_buoy 0 0
+  decal crack_1 2.03 2.03 2.0
+set hl_wreck free 9.8 3.9
+  piece hl_wreck 0 0
+  decal debris_1 -3.25 2.34 1.6
+set hl_pool free 9.1 3.9
+  piece hl_pool 0 0
+set hl_stilt wall 9.8 3.6
+  piece hl_stilt 0 0
+set hl_stilt_free free 9.8 3.6
+  piece hl_stilt 0 -1.44
+set hl_basket free 8 3.6
+  piece hl_basket 0 0
+set hl_gate wall 9.8 3.6
+  piece hl_gate 0.48 0
+  decal coolant_1 -1.8 2.64 1.6
+set hl_gate_free free 9.8 3.6
+  piece hl_gate 0.48 -1.2
+set hl_pumps wall 9 3.6
+  piece hl_pumps 0 0
+  decal oil_1 1.82 3.12 1.5
+set hl_pumps_free free 9 3.6
+  piece hl_pumps 0 -1.69
+set hl_eels wall 9.8 3.9
+  piece hl_eels 0.43 0
+set hl_eels_free free 9.8 3.9
+  piece hl_eels 0.43 -1.45
+set hl_slip free 9.8 3.9
+  piece hl_slip 0 0
+  decal oil_1 -1.35 2.43 1.6
+set hl_nets wall 9.8 3.9
+  piece hl_nets 0 0
+set hl_nets_free free 9.8 3.9
+  piece hl_nets 0 -1.3
+set hl_siel wall 9.8 3.8
+  piece hl_siel 0 0
+set hl_siel_free free 9.8 3.8
+  piece hl_siel 0 -1.75
+
+# The fillers: the flat.
+set hl_f_posts wall 2.6 1.2
+  piece hl_posts 0 0
+set hl_f_drift wall 2.9 1.7
+  piece hl_drift 0 0
+# The stilt feet and the ferry.
+set hl_f_coils wall 2.4 1.2
+  piece hl_coils 0 0
+set hl_f_drums wall 2.6 1.9
+  piece hl_drums 0 0
+# The sluices.
+set hl_f_valve wall 2.6 1.2
+  piece hl_valve 0 0
+  decal coolant_2 0.48 1.2 1.0
+set hl_f_drain wall 2.4 1.4
+  piece generator 0 0.1
+  lamp amber 0.3 2.2 1.0 1.8 3.6
+# The dock.
+set hl_f_rack wall 3.1 1.2
+  piece hl_toolrack 0 0
+set hl_f_bench wall 2 1
+  piece bench 0 0.05
+# SIEL.
+set hl_f_cabinet wall 2.6 1.2
+  piece hl_cabinet 0 0
+set hl_f_rail wall 2 0.4
+  piece handrail 0 0
+# The middle of a bare floor: water left by the tide.
+set hl_c_puddle middle 4 2
+  piece hl_puddle 0 0
+
+role hl_boje mudflat 30 500
+  light soft 0.8
+  use hl_buoy 1 at 0.5 0.35
+  use hl_f_drift 2
+  use hl_f_posts 2
+  fill hl_f_posts hl_f_drift
+  centre hl_c_puddle
+role hl_wrack mudflat 30 500
+  light soft 0.8
+  use hl_wreck 1 at 0.5 0.35
+  use hl_f_drift 3
+  use hl_f_posts 1
+  fill hl_f_drift hl_f_posts
+  centre hl_c_puddle
+role hl_priel mudflat 16 300
+  light teal 0.8
+  use hl_pool 1 at 0.5 0.4
+  use hl_f_posts 2
+  fill hl_f_posts hl_f_drift
+role hl_tuempel mudflat 16 300
+  light teal 0.9
+  use hl_pool 1 at 0.5 0.45
+  use hl_f_drift 2
+  fill hl_f_posts
+  centre hl_c_puddle
+role hl_stelzenfuss works 30 400
+  light amber 0.9
+  use hl_stilt 1 at 0.5 0
+  or hl_stilt_free
+  use hl_f_coils 2
+  use hl_f_drums 2
+  fill hl_f_coils hl_f_drums hl_f_rail
+  centre hl_c_puddle
+role hl_faehre works 16 300
+  light amber 0.9
+  use hl_basket 1 at 0.5 0.4
+  use hl_f_drums 1
+  use hl_f_coils 1
+  fill hl_f_rail hl_f_coils
+role hl_lager works 16 300
+  light amber 1.0
+  use hl_f_drums 2
+  use hl_f_coils 2
+  fill hl_f_drums hl_f_coils
+  centre hl_c_puddle
+role hl_schott sluice 30 500
+  light cold 0.8
+  use hl_gate 1 at 0.5 0
+  or hl_gate_free
+  use hl_f_valve 2
+  use hl_f_drain 1
+  fill hl_f_valve hl_f_rail
+role hl_pumpen sluice 30 500
+  light cold 0.8
+  use hl_pumps 1 at 0.5 0
+  or hl_pumps_free
+  use hl_f_drain 2
+  use hl_f_valve 2
+  fill hl_f_drain hl_f_valve hl_f_rail
+  centre hl_c_puddle
+role hl_aale sluice 16 300
+  light teal 0.9
+  use hl_eels 1 at 0.5 0
+  or hl_eels_free
+  use hl_f_valve 4
+  fill hl_f_rail hl_f_valve
+role hl_schieber service 16 300
+  light cold 1.0
+  use hl_f_valve 2
+  use hl_f_drain 1
+  use hl_f_bench 1
+  fill hl_f_valve hl_f_rail
+  centre hl_c_puddle
+role hl_slip works 30 500
+  light soft 0.8
+  use hl_slip 1 at 0.5 0.35
+  use hl_f_rack 2
+  use hl_f_bench 2
+  use hl_f_drums 1
+  fill hl_f_rack hl_f_bench
+  centre hl_c_puddle
+role hl_netzboden works 16 300
+  light soft 0.9
+  use hl_nets 1 at 0.5 0
+  or hl_nets_free
+  use hl_f_coils 3
+  use hl_f_bench 3
+  fill hl_f_coils hl_f_rail
+role hl_pegel service 30 500
+  light teal 0.9
+  camera 1.1
+  use hl_siel 1 at 0.5 0
+  or hl_siel_free
+  use hl_f_cabinet 3
+  use hl_f_bench 1
+  fill hl_f_cabinet hl_f_rail
+role hl_hauptsiel sluice 60 700
+  light cold 1.0
+  camera 1.2
+  use hl_gate 1 at 0.5 0
+  use hl_pumps 1 at 0.15 0
+  use hl_f_valve 4
+  use hl_f_drain 3
+  fill hl_f_rail hl_f_valve hl_f_drain
+role gang_hallig mudflat,works,sluice,service 6 90 corridor
+  fill hl_f_rail hl_f_posts hl_f_rail hl_f_coils
