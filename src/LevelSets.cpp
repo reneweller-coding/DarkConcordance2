@@ -658,6 +658,8 @@ Vector3 Level::lampColour( const std::string &name ) const
         c = { 0.35f, 1.0f, 0.45f };
     else if ( name == "red" )
         c = { 1.0f, 0.12f, 0.05f };
+    else if ( name == "blue" )   // deep, a night window's
+        c = { 0.16f, 0.34f, 1.0f };
     float y = fmaxf( 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z, 1e-3f );
     return Vector3Scale( c, 1.0f / y );
 }
@@ -2014,7 +2016,9 @@ void Level::piece( const std::string &name, unsigned v, unsigned h, Vector3 at, 
              !large.speicher( name, v ) && !large.spiegel( name, v ) && !large.gruender( name, v ) &&
              !large.abwrack( name, v ) && !large.hallig( name, v ) && !large.tamar( name, v ) &&
              !large.brise( name, v ) && !large.lohe( name, v ) && !large.mill2( name, v ) &&
-             !large.skerra( name, v ) && !large.sundTwo( name, v ) )
+             !large.skerra( name, v ) && !large.sundTwo( name, v ) && !large.geschenk( name, v ) &&
+             !large.brandt( name, v ) && !large.taleHedda( name, v ) && !large.taleKasimir( name, v ) &&
+             !large.taleLotse( name, v ) && !large.taleMalin( name, v ) )
             TraceLog( LOG_WARNING, "SETS: no piece named %s", name.c_str() );
     }
     for ( MeshBuilder *b : { &kit.m_metal, &kit.m_rust, &kit.m_enamel, &kit.m_box, &kit.m_cloth, &kit.m_enamel,

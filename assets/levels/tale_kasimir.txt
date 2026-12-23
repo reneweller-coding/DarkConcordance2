@@ -7,11 +7,11 @@ name     tale.kasimir.name
 act      tale.title
 intro    tale.kasimir.intro
 teller   kasimir
-grade    0.45 1.0 0.08 0.2 0.95 1.0 1.08
+grade  0.85 1.0 0.05 0.2 1.0 1.0 1.0
 gravity  9.0
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.004 0.0045 0.005
-ambient  0.12 0.125 0.13 0.06 0.065 0.07
+ambient  0.12 0.125 0.13 0.06 0.063 0.067
 walls    3.2
 sky      nebula
 faction  collegium
@@ -21,24 +21,45 @@ next     annabrock.txt
 gate     bossdead
 ambience shiphub
 music    erz_kasimir
-walltex  gangway warshipwhite
-walltex  bridge warshipwhite
-walltex  clinic warshipwhite
 bossmusic boss_h
 
-genrooms      11
-genside       3
-gensize       9 14 8 12
-gentheme      clinic bridge gangway clinic
-genstarttheme gangway
+walltex  gangway warshipwhite
+floortex gangway  hanselino
+walltex  bridge warshipwhite
+floortex bridge  hanselino
+walltex  clinic warshipwhite
+floortex clinic  sundlino
+walllean hanselino 363E4A 0.95 0.6
+walllean sundlino A8B0B4 0.95 1.0
+novariant hanselino sundlino
+ownsigns
+bare     gangway bridge clinic
+sets     tale_kasimir
+camera   0.85
+genmix        0.5 0.15
+gensection 1  sec.tk_kammer lamp soft 0.9
+genroom  tk_kabine clinic m
+genroom  tk_waffen bridge m
+gensection 2  sec.tk_befund lamp cold 0.9
+genroom  tk_akte clinic m @b
+genroom  tk_ruecksetz clinic m
+genroom  tk_messe gangway m  : tk_ausguck bridge m
+gensection 3  sec.tk_achtern lamp white 0.9
+genroom  tk_anzug gangway m @c
+genroom  tk_abschrift clinic m
+genroom  tk_boote bridge m @d
+gensection 4  sec.tk_hangar lamp red 0.7
+genroom  tk_hangar bridge b @g
+gentheme      clinic bridge gangway
+genstarttheme clinic
 genarenatheme bridge
 genarena      guardian
 genguard      $T
 genpack       ETT     1.6
 genpack       $T      1.2
 genpack       ^^^     1.2
-gendensity    0.85
-genelite      0.2
+gendensity    0.78
+genelite      0.08
 gennote       note.tk_1 note.tk_2 note.tk_3
 
 [lines]

@@ -9,29 +9,55 @@ name     tale.lotse.name
 act      tale.title
 intro    tale.lotse.intro
 teller   lotse
-grade    0.4 1.05 0.05 0.25 0.95 1.1 1.0
+grade  0.9 1.05 0.05 0.25 1.0 1.0 1.0
 gravity  8.5
 fog      0.0025 0.009 0.5 0.9
 fogcolor 0.003 0.0035 0.005
-ambient  0.08 0.085 0.1 0.04 0.045 0.055
+ambient  0.17 0.185 0.215 0.085 0.092 0.108
 walls    3.2
 sky      skysund
 faction  collegium
 area     0
 next     annabrock.txt
 cranes   2
+cranenorth 1
 gate     bossdead
 ambience servers
 music    erz_lotse
 bossmusic boss_machine
-walltex  bridge hanseplate
-floortex bridge hansefloor
-walltex  service hanseplate
-floortex service hansefloor
 
-genrooms      11
-genside       3
-gensize       9 14 8 12
+walltex  bridge  composite
+floortex bridge  sundplate
+walltex  service  composite
+floortex service  sundplate
+walltex  server  composite
+floortex server  hansestud
+walltex  shaft  composite
+floortex shaft catwalk
+floortex yard  hansestud
+walllean composite 707884 0.9 0.85
+walllean sundplate C8CCD0 0.9 0.95
+walllean hansestud 323C4C 0.9 1.2
+novariant sundplate hansestud composite
+ownsigns
+bare     bridge service server shaft yard
+sets     tale_lotse
+camera   0.85
+genmix        0.5 0.15
+gensection 1  sec.tl_erwachen lamp cold 0.9
+genroom  tl_kern server m
+genroom  tl_leitung service m @b
+gensection 2  sec.tl_fest lamp amber 0.9
+genroom  tl_spinnen shaft m
+genroom  tl_platz yard m @c
+genroom  tl_fenster service m
+gensection 3  sec.tl_werk lamp white 0.9
+genroom  tl_hof yard m
+genroom  tl_schacht shaft m @e
+genroom  tl_ablage server m @d  : tl_pruefung service m
+gensection 4  sec.tl_leitstand lamp cold 1.0
+genroom  tl_stand bridge b @g
+genshape      yard
 gentheme      server service yard shaft bridge
 genoutdoor    yard
 genstarttheme server
@@ -39,11 +65,11 @@ genarenatheme bridge
 genarena      guardian
 genguard      ^
 genpack       ^^      2
-genpack       ^*      1.4
-genpack       ***     1.2
+genpack       ^*       1.0
+genpack       ***      0.3
 genthing      crane 0.6 main
-gendensity    0.8
-genelite      0.2
+gendensity    0.55
+genelite      0.08
 gennote       note.tl_log1 note.tl_log2 note.tl_log3
 
 [lines]

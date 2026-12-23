@@ -392,6 +392,8 @@ void Game::themeSurfaces( LevelSurfaces &ls )
     // Each wall's and floor's variants (tools/make_dress.py): the plain one's look with other maps.
     auto variants = [&]( int base, const std::string &name )
     {
+        // (A place may want a floor without its patchwork: "novariant <texture> ...".)
+        if ( ( " " + m_level.word( "novariant" ) + " " ).find( " " + name + " " ) != std::string::npos ) return;
         for ( int n = 1; n <= 4; ++n )
         {
             std::string v = dir + name + "_v" + std::to_string( n );

@@ -1,0 +1,204 @@
+# The rooms of Kasimir's last night aboard (tale_kasimir): his cabin and the arms, what the ship wants of him, the
+# white way aft; the boat in the last hall. Format: LevelSets.cpp, loadSets. Pieces: src/LevelTaleKasimir.cpp.
+
+# What each room is known by from its door.
+set tk_desk free 9 3
+  spread
+  piece tk_desk 0 -0.3
+set tk_desk_tight free 3.8 2
+  spread
+  piece tk_desk 0 -0.8
+set tk_rifle free 10 4
+  spread
+  piece tk_rifle 0 -0.5
+set tk_rifle_tight free 3.8 2
+  spread
+  piece tk_rifle 0 -0.9
+set tk_record free 9 4
+  spread
+  piece tk_record 0 -0.4
+set tk_record_tight free 3.8 2
+  spread
+  piece tk_record 0 -1.0
+set tk_reset free 7 3
+  spread
+  piece tk_reset 0 -0.1
+set tk_reset_tight free 3.8 2
+  spread
+  piece tk_reset 0 -0.7
+set tk_mess free 10 4
+  spread
+  piece tk_mess 0 -0.4
+set tk_mess_tight free 3.8 2
+  spread
+  piece tk_mess 0 -0.9
+set tk_scope free 10 3
+  spread
+  piece tk_scope 0 -0.3
+set tk_scope_tight free 3.8 2
+  spread
+  piece tk_scope 0 -0.8
+set tk_suits free 11 3
+  spread
+  piece tk_suits 0 -0.6
+set tk_suits_tight free 3.8 2
+  spread
+  piece tk_suits 0 -1.0
+set tk_copy free 10 4
+  spread
+  piece tk_copy 0 -0.3
+set tk_copy_tight free 3.8 2
+  spread
+  piece tk_copy 0 -0.8
+set tk_boats free 11 5
+  spread
+  piece tk_boats 0 -0.1
+  decal oil_1 -2.6 1.3 1.2
+set tk_boats_tight free 3.8 2
+  spread
+  piece tk_boats 0 -0.8
+  decal oil_1 -2.6 1.3 1.2
+set tk_hopper free 11 6
+  spread
+  piece tk_hopper 0 -0.3
+set tk_hopper_tight free 3.8 2
+  spread
+  piece tk_hopper 0 -0.9
+
+# Each section has small things of its own.
+set tk_f_crate wall 2 1
+  piece tk_crate 0 0
+set tk_f_can wall 2 1
+  piece tk_canister 0 0
+set tk_f_clean wall 1.8 1
+  piece tk_cleaner 0 0
+set tk_f_locker wall 2.2 1
+  piece tk_locker 0 0
+set tk_f_seat wall 2 1
+  piece tk_seat 0 0
+set tk_f_crate_c free 3 3
+  spread
+  piece tk_crate 0 0
+set tk_f_can_c free 3 3
+  spread
+  piece tk_canister 0 0
+set tk_f_clean_c free 3 3
+  spread
+  piece tk_cleaner 0 0
+set tk_f_locker_c free 3 3
+  spread
+  piece tk_locker 0 0
+set tk_f_seat_c free 3 3
+  spread
+  piece tk_seat 0 0
+
+role tk_kabine clinic 30 500
+  light amber 1.2
+  camera 1.1
+  use tk_desk 1 at 0.5 0.3
+  or tk_desk_tight
+  use tk_f_locker 2
+  use tk_f_seat 1
+  use tk_f_crate_c 1
+  use tk_f_locker_c 1
+  fill tk_f_locker tk_f_seat
+  centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
+role tk_waffen bridge 30 500
+  light red 1.8
+  camera 1.1
+  use tk_rifle 1 at 0.5 0.3
+  or tk_rifle_tight
+  use tk_f_locker 2
+  use tk_f_seat 1
+  use tk_f_crate_c 1
+  use tk_f_locker_c 1
+  fill tk_f_locker tk_f_seat
+  centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
+role tk_akte clinic 30 500
+  light teal 1.3
+  camera 1.1
+  use tk_record 1 at 0.5 0.3
+  or tk_record_tight
+  use tk_f_seat 2
+  use tk_f_clean 1
+  use tk_f_locker_c 1
+  use tk_f_seat_c 1
+  fill tk_f_seat tk_f_clean
+  centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
+role tk_ruecksetz clinic 30 500
+  light blue 1.3
+  camera 1.1
+  use tk_reset 1 at 0.5 0.22
+  or tk_reset_tight
+  use tk_f_seat 2
+  use tk_f_clean 1
+  use tk_f_locker_c 1
+  use tk_f_seat_c 1
+  fill tk_f_seat tk_f_clean
+  centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
+role tk_messe gangway 30 500
+  light amber 1.3
+  camera 1.1
+  use tk_mess 1 at 0.5 0.3
+  or tk_mess_tight
+  use tk_f_locker 2
+  use tk_f_seat 1
+  use tk_f_crate_c 1
+  use tk_f_locker_c 1
+  fill tk_f_locker tk_f_seat
+  centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
+role tk_ausguck bridge 30 500
+  light blue 1.2
+  camera 1.1
+  use tk_scope 1 at 0.5 0.3
+  or tk_scope_tight
+  use tk_f_seat 2
+  use tk_f_clean 1
+  use tk_f_locker_c 1
+  use tk_f_seat_c 1
+  fill tk_f_seat tk_f_clean
+  centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
+role tk_anzug gangway 30 500
+  light red 1.7
+  camera 1.1
+  use tk_suits 1 at 0.5 0.3
+  or tk_suits_tight
+  use tk_f_crate 2
+  use tk_f_can 1
+  use tk_f_clean_c 1
+  use tk_f_crate_c 1
+  fill tk_f_crate tk_f_can
+  centre tk_f_clean_c tk_f_can_c tk_f_crate_c
+role tk_abschrift clinic 30 500
+  light green 1.3
+  camera 1.1
+  use tk_copy 1 at 0.5 0.3
+  or tk_copy_tight
+  use tk_f_seat 2
+  use tk_f_clean 1
+  use tk_f_locker_c 1
+  use tk_f_seat_c 1
+  fill tk_f_seat tk_f_clean
+  centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
+role tk_boote bridge 30 500
+  light red 1.8
+  camera 1.15
+  use tk_boats 1 at 0.5 0.35
+  or tk_boats_tight
+  use tk_f_crate 2
+  use tk_f_can 1
+  use tk_f_clean_c 1
+  use tk_f_crate_c 1
+  fill tk_f_crate tk_f_can
+  centre tk_f_clean_c tk_f_can_c tk_f_crate_c
+role tk_hangar bridge 60 900
+  light red 1.5
+  camera 1.25
+  use tk_hopper 1 at 0.5 0.35
+  or tk_hopper_tight
+  use tk_f_crate 2
+  use tk_f_can 1
+  use tk_f_clean_c 1
+  use tk_f_crate_c 1
+  fill tk_f_crate tk_f_can
+  centre tk_f_clean_c tk_f_can_c tk_f_crate_c

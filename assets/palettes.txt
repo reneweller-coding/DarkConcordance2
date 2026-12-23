@@ -22,9 +22,12 @@ tamar          8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Kristallwald unter zwei Sonn
 brise          7FA79A E6D8B8 D8553A FFEBC4 2F3C4A | Flöße, Segeltuch, viel Luft
 # lohe           B4AC90 5A4A36 D83210 FFE87A 1C1810 | Schwefel
 # geschenk       8FB87A F0EDE2 BE2F80 FFF8E4 3A5560 | das zu schöne Geschenk
+# lohe           C9B02E 5A4A36 D83210 FFE87A 1C1810 | Schwefel
+geschenk       8FB87A F0EDE2 BE2F80 FFF8E4 3A5560 | das zu schöne Geschenk
 kehr           A9C4D8 54687E EA5E0C E8F4FF 14243A | Eisring
 saatstelle     C9D6D2 3E5A6E 1FA03C F4FAFF 101E2A | Labor, Keimgrün
 # hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall
+brandt         5E7F4E EDE3CC B23A2A FFF1D0 2C3E38 | gepflegte Provinz
 # kehr           A9C4D8 54687E EA5E0C E8F4FF 14243A | Eisring
 # saatstelle     C9D6D2 3E5A6E 1FA03C F4FAFF 101E2A | Labor, Keimgrün
 hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall
@@ -44,3 +47,7 @@ archiv2        1F2E4A 6E88A4 FF7A4A A8C4EC 060A14 | Winterblau, verkabelt
 schuetting     726460 2F6E58 E8BE5A FFD49A 201410 | altes Holz, Billardgrün
 # hansetag       3E2A3A C2A878 F5E6C0 FFE4B4 130D12 | Ratssaal, dunkles Weinrot
 # tiefen         2F3F44 6A4A38 7FE0C0 B4D0D4 080E11 | Kielwasser
+tale_hedda     3A3E44 8C5A32 FFB040 D8E2F0 08090C | Nachtschicht unterm Kran
+tale_kasimir   3A4450 8A96A0 FF4A30 E4ECF4 0A0D12 | Streifenschiff, Gefechtsrot
+tale_lotse     6A7480 2F5A50 F5B24A FFF0E0 0A0E14 | Hafenfest auf Sund
+tale_malin     8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Gewächshäuser zwischen Kristall

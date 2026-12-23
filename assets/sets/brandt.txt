@@ -1,0 +1,268 @@
+# The rooms of Brandt: the edge of the woods, the old town kept like a stage, the museum of the integration, the
+# files; the store of the city's memory in the last hall. Format: LevelSets.cpp, loadSets. Pieces: src/LevelBrandt.cpp.
+
+# What each room is known by from its door.
+set bt_tree free 9 4
+  spread
+  piece bt_tree 0 3.6
+set bt_tree_tight free 3.8 2
+  spread
+  piece bt_tree 0 0.0
+set bt_hanging free 9 4
+  spread
+  piece bt_hanging 0 0.0
+set bt_hanging_tight free 3.8 2
+  spread
+  piece bt_hanging 0 -0.8
+set bt_well free 9 4
+  spread
+  piece bt_well 0 -0.2
+set bt_well_tight free 3.8 2
+  spread
+  piece bt_well 0 -0.8
+set bt_tram free 10 3
+  spread
+  piece bt_tram 0 -0.3
+set bt_tram_tight free 3.8 2
+  spread
+  piece bt_tram 0 -0.9
+set bt_window free 10 3
+  spread
+  piece bt_window 0 -0.4
+set bt_window_tight free 3.8 2
+  spread
+  piece bt_window 0 -1.0
+set bt_plaque free 8 3
+  spread
+  piece bt_plaque 0 -0.3
+set bt_plaque_tight free 3.8 2
+  spread
+  piece bt_plaque 0 -0.9
+set bt_model free 8 4
+  spread
+  piece bt_model 0 -0.4
+set bt_model_tight free 3.8 2
+  spread
+  piece bt_model 0 -1.0
+set bt_mind free 7 4
+  spread
+  piece bt_mind 0 -0.3
+set bt_mind_tight free 3.8 2
+  spread
+  piece bt_mind 0 -1.0
+set bt_petitions free 10 3
+  spread
+  piece bt_petitions 0 -0.6
+set bt_petitions_tight free 3.8 2
+  spread
+  piece bt_petitions 0 -1.1
+set bt_reading free 9 4
+  spread
+  piece bt_reading 0 -0.2
+set bt_reading_tight free 3.8 2
+  spread
+  piece bt_reading 0 -0.8
+set bt_compact free 10 3
+  spread
+  piece bt_compact 0 -0.3
+set bt_compact_tight free 3.8 2
+  spread
+  piece bt_compact 0 -1.0
+set bt_file free 8 4
+  spread
+  piece bt_file 0 -0.2
+set bt_file_tight free 3.8 2
+  spread
+  piece bt_file 0 -0.8
+set bt_store free 9 5
+  spread
+  piece bt_store 0 0.0
+set bt_store_tight free 3.8 2
+  spread
+  piece bt_store 0 -0.8
+
+# Each section has small things of its own.
+set bt_f_stump wall 2 1
+  piece bt_stump 0 0
+set bt_f_fungus wall 1.8 1
+  piece bt_fungus 0 0
+set bt_f_gas wall 1 1
+  piece bt_gas 0 0
+set bt_f_pots wall 2 1
+  piece bt_pots 0 0
+set bt_f_case wall 1.6 1
+  piece bt_case 0 0
+set bt_f_boxes wall 2 1
+  piece bt_boxes 0 0
+set bt_f_cart wall 2.2 1
+  piece bt_cart 0 0
+set bt_f_bench wall 2 1
+  piece bench 0 0.05
+set bt_f_stump_c free 3 3
+  spread
+  piece bt_stump 0 0
+set bt_f_fungus_c free 3 3
+  spread
+  piece bt_fungus 0 0
+set bt_f_gas_c free 3 3
+  spread
+  piece bt_gas 0 0
+set bt_f_pots_c free 3 3
+  spread
+  piece bt_pots 0 0
+set bt_f_case_c free 3 3
+  spread
+  piece bt_case 0 0
+set bt_f_boxes_c free 3 3
+  spread
+  piece bt_boxes 0 0
+set bt_f_cart_c free 3 3
+  spread
+  piece bt_cart 0 0
+set bt_f_bench_c free 3 3
+  spread
+  piece bench 0 0.05
+
+role bt_waldrand park 30 500
+  light fire 1.00
+  camera 1.15
+  use bt_tree 1 at 0.5 0.42
+  or bt_tree_tight
+  use bt_f_stump 2
+  use bt_f_fungus 1
+  use bt_f_stump_c 1
+  use bt_f_stump_c 1
+  fill bt_f_stump bt_f_fungus
+  centre bt_f_stump_c bt_f_fungus_c bt_f_stump_c
+role bt_schatten park 30 500
+  light violet 1.00
+  camera 1.15
+  use bt_hanging 1 at 0.5 0.35
+  or bt_hanging_tight
+  use bt_f_stump 2
+  use bt_f_fungus 1
+  use bt_f_stump_c 1
+  use bt_f_stump_c 1
+  fill bt_f_stump bt_f_fungus
+  centre bt_f_stump_c bt_f_fungus_c bt_f_stump_c
+role bt_brunnen street 30 500
+  light soft 1.30
+  camera 1.15
+  use bt_well 1 at 0.5 0.35
+  or bt_well_tight
+  use bt_f_pots 2
+  use bt_f_gas 1
+  use bt_f_bench_c 1
+  use bt_f_pots_c 1
+  fill bt_f_pots bt_f_gas
+  centre bt_f_bench_c bt_f_gas_c bt_f_pots_c
+role bt_trambahn street 30 500
+  light amber 1.30
+  camera 1.15
+  use bt_tram 1 at 0.5 0.35
+  or bt_tram_tight
+  use bt_f_pots 2
+  use bt_f_gas 1
+  use bt_f_bench_c 1
+  use bt_f_pots_c 1
+  fill bt_f_pots bt_f_gas
+  centre bt_f_bench_c bt_f_gas_c bt_f_pots_c
+role bt_laden street 30 500
+  light amber 1.20
+  camera 1.15
+  use bt_window 1 at 0.5 0.3
+  or bt_window_tight
+  use bt_f_pots 2
+  use bt_f_gas 1
+  use bt_f_bench_c 1
+  use bt_f_pots_c 1
+  fill bt_f_pots bt_f_gas
+  centre bt_f_bench_c bt_f_gas_c bt_f_pots_c
+role bt_platz street 16 400
+  light soft 1.7
+  camera 1.05
+  use bt_plaque 1 at 0.5 0.35
+  or bt_plaque_tight
+  use bt_f_pots 2
+  use bt_f_gas 1
+  use bt_f_bench_c 1
+  use bt_f_pots_c 1
+  fill bt_f_pots bt_f_gas
+  centre bt_f_bench_c bt_f_gas_c bt_f_pots_c
+role bt_modell hall 30 500
+  light amber 0.6
+  camera 1.1
+  use bt_model 1 at 0.5 0.35
+  or bt_model_tight
+  use bt_f_case 2
+  use bt_f_bench 1
+  use bt_f_case_c 1
+  use bt_f_case_c 1
+  fill bt_f_case bt_f_bench
+  centre bt_f_case_c bt_f_bench_c bt_f_case_c
+role bt_stadtki hall 30 500
+  light green 0.6
+  camera 1.05
+  use bt_mind 1 at 0.5 0.3
+  or bt_mind_tight
+  use bt_f_case 2
+  use bt_f_bench 1
+  use bt_f_case_c 1
+  use bt_f_case_c 1
+  fill bt_f_case bt_f_bench
+  centre bt_f_case_c bt_f_bench_c bt_f_case_c
+role bt_wand clinic 30 500
+  light blue 0.5
+  camera 1.1
+  use bt_petitions 1 at 0.5 0.25
+  or bt_petitions_tight
+  use bt_f_case 2
+  use bt_f_bench 1
+  use bt_f_case_c 1
+  use bt_f_case_c 1
+  fill bt_f_case bt_f_bench
+  centre bt_f_case_c bt_f_bench_c bt_f_case_c
+role bt_lesen clinic 16 400
+  light fire 0.45
+  camera 1.05
+  use bt_reading 1 at 0.5 0.35
+  or bt_reading_tight
+  use bt_f_case 2
+  use bt_f_bench 1
+  use bt_f_case_c 1
+  use bt_f_case_c 1
+  fill bt_f_case bt_f_bench
+  centre bt_f_case_c bt_f_bench_c bt_f_case_c
+role bt_regale service 30 500
+  light cold 0.40
+  camera 1.1
+  use bt_compact 1 at 0.5 0.3
+  or bt_compact_tight
+  use bt_f_boxes 2
+  use bt_f_cart 1
+  use bt_f_boxes_c 1
+  use bt_f_boxes_c 1
+  fill bt_f_boxes bt_f_cart
+  centre bt_f_boxes_c bt_f_cart_c bt_f_boxes_c
+role bt_akte service 30 500
+  light soft 0.40
+  camera 1.05
+  use bt_file 1 at 0.5 0.4
+  or bt_file_tight
+  use bt_f_boxes 2
+  use bt_f_cart 1
+  use bt_f_boxes_c 1
+  use bt_f_boxes_c 1
+  fill bt_f_boxes bt_f_cart
+  centre bt_f_boxes_c bt_f_cart_c bt_f_boxes_c
+role bt_halle hall 60 900
+  light violet 0.60
+  camera 1.25
+  use bt_store 1 at 0.5 0.35
+  or bt_store_tight
+  use bt_f_boxes 2
+  use bt_f_cart 1
+  use bt_f_boxes_c 1
+  use bt_f_boxes_c 1
+  fill bt_f_boxes bt_f_cart
+  centre bt_f_boxes_c bt_f_cart_c bt_f_boxes_c

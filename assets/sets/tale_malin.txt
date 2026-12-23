@@ -1,0 +1,186 @@
+# The places of Malin's third examination (tale_malin): the field she comes to, the gardeners' houses, the water, the
+# way to the computer; the computer itself in the last hall. Format: LevelSets.cpp, loadSets. Pieces:
+# src/LevelTaleMalin.cpp.
+
+# What each room is known by from its door.
+set tm_rover free 11 4
+  spread
+  piece tm_rover 0 -0.3
+set tm_rover_tight free 3.8 2
+  spread
+  piece tm_rover 0 -0.8
+set tm_house free 10 4
+  spread
+  piece tm_house 0 -0.1
+set tm_house_tight free 3.8 2
+  spread
+  piece tm_house 0 -0.6
+set tm_potting free 11 3
+  spread
+  piece tm_potting 0 -0.3
+set tm_potting_tight free 3.8 2
+  spread
+  piece tm_potting 0 -0.8
+set tm_broken free 10 4
+  spread
+  piece tm_broken 0 -0.1
+set tm_broken_tight free 3.8 2
+  spread
+  piece tm_broken 0 -0.6
+set tm_drones free 11 4
+  spread
+  piece tm_drones 0 -0.3
+set tm_drones_tight free 3.8 2
+  spread
+  piece tm_drones 0 -0.8
+set tm_pumps free 11 4
+  spread
+  piece tm_pumps 0 -0.2
+set tm_pumps_tight free 3.8 2
+  spread
+  piece tm_pumps 0 -0.8
+set tm_main free 11 4
+  spread
+  piece tm_main 0 0.0
+set tm_main_tight free 3.8 2
+  spread
+  piece tm_main 0 -0.4
+set tm_crystals free 10 5
+  spread
+  piece tm_crystals 0 -0.3
+set tm_crystals_tight free 3.8 2
+  spread
+  piece tm_crystals 0 -0.9
+set tm_machine free 11 5
+  spread
+  piece tm_machine 0 -0.2
+set tm_machine_tight free 3.8 2
+  spread
+  piece tm_machine 0 -0.7
+
+# Each section has small things of its own.
+set tm_f_basket wall 2 1
+  piece tm_baskets 0 0
+set tm_f_sprout wall 1.6 1
+  piece tm_sprouts 0 0
+set tm_f_hose wall 2 1
+  piece tm_hose 0 0
+set tm_f_seed wall 2 1
+  piece tm_seedbed 0 0
+set tm_f_sack wall 2 1
+  piece tm_sacks 0 0
+set tm_f_basket_c free 3 3
+  spread
+  piece tm_baskets 0 0
+set tm_f_sprout_c free 3 3
+  spread
+  piece tm_sprouts 0 0
+set tm_f_hose_c free 3 3
+  spread
+  piece tm_hose 0 0
+set tm_f_seed_c free 3 3
+  spread
+  piece tm_seedbed 0 0
+set tm_f_sack_c free 3 3
+  spread
+  piece tm_sacks 0 0
+
+role tm_landung works 30 500
+  light soft 1.2
+  camera 1.15
+  use tm_rover 1 at 0.5 0.35
+  or tm_rover_tight
+  use tm_f_sprout 2
+  use tm_f_sack 1
+  use tm_f_sprout_c 1
+  use tm_f_sprout_c 1
+  fill tm_f_sprout tm_f_sack
+  centre tm_f_sprout_c tm_f_sack_c tm_f_sprout_c
+role tm_tomaten park 30 500
+  light violet 1.0
+  camera 1.15
+  use tm_house 1 at 0.5 0.35
+  or tm_house_tight
+  use tm_f_basket 2
+  use tm_f_seed 1
+  use tm_f_sack_c 1
+  use tm_f_basket_c 1
+  fill tm_f_basket tm_f_seed
+  centre tm_f_sack_c tm_f_seed_c tm_f_basket_c
+role tm_schuppen works 30 500
+  light soft 1.3
+  camera 1.15
+  use tm_potting 1 at 0.5 0.3
+  or tm_potting_tight
+  use tm_f_basket 2
+  use tm_f_seed 1
+  use tm_f_sack_c 1
+  use tm_f_basket_c 1
+  fill tm_f_basket tm_f_seed
+  centre tm_f_sack_c tm_f_seed_c tm_f_basket_c
+role tm_bruch dusk 30 500
+  light violet 1.0
+  camera 1.15
+  use tm_broken 1 at 0.5 0.35
+  or tm_broken_tight
+  use tm_f_sprout 2
+  use tm_f_sack 1
+  use tm_f_sprout_c 1
+  use tm_f_sprout_c 1
+  fill tm_f_sprout tm_f_sack
+  centre tm_f_sprout_c tm_f_sack_c tm_f_sprout_c
+role tm_nest works 30 500
+  light cold 1.1
+  camera 1.15
+  use tm_drones 1 at 0.5 0.3
+  or tm_drones_tight
+  use tm_f_hose 2
+  use tm_f_sprout 1
+  use tm_f_sack_c 1
+  use tm_f_hose_c 1
+  fill tm_f_hose tm_f_sprout
+  centre tm_f_sack_c tm_f_sprout_c tm_f_hose_c
+role tm_wasser works 30 500
+  light teal 1.1
+  camera 1.15
+  use tm_pumps 1 at 0.5 0.35
+  or tm_pumps_tight
+  use tm_f_hose 2
+  use tm_f_sprout 1
+  use tm_f_sack_c 1
+  use tm_f_hose_c 1
+  fill tm_f_hose tm_f_sprout
+  centre tm_f_sack_c tm_f_sprout_c tm_f_hose_c
+role tm_leitung park 30 500
+  light green 0.9
+  camera 1.15
+  use tm_main 1 at 0.5 0.35
+  or tm_main_tight
+  use tm_f_hose 2
+  use tm_f_sprout 1
+  use tm_f_sack_c 1
+  use tm_f_hose_c 1
+  fill tm_f_hose tm_f_sprout
+  centre tm_f_sack_c tm_f_sprout_c tm_f_hose_c
+role tm_feld dusk 30 500
+  light violet 1.2
+  camera 1.15
+  use tm_crystals 1 at 0.5 0.35
+  or tm_crystals_tight
+  use tm_f_sprout 2
+  use tm_f_sack 1
+  use tm_f_sprout_c 1
+  use tm_f_sprout_c 1
+  fill tm_f_sprout tm_f_sack
+  centre tm_f_sprout_c tm_f_sack_c tm_f_sprout_c
+role tm_rechner works 60 900
+  light green 0.8
+  camera 1.25
+  use tm_machine 1 at 0.5 0.35
+  or tm_machine_tight
+  use tm_f_hose 2
+  use tm_f_sprout 1
+  use tm_f_sack_c 1
+  use tm_f_hose_c 1
+  fill tm_f_hose tm_f_sprout
+  centre tm_f_sack_c tm_f_sprout_c tm_f_hose_c

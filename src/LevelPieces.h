@@ -65,6 +65,48 @@ public:
      */
     bool spiegel( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of the Gift are known by (LevelGeschenk.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool geschenk( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Brandt are known by (LevelBrandt.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool brandt( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Hedda's first night shift are known by (LevelTaleHedda.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool taleHedda( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Kasimir's last night aboard are known by (LevelTaleKasimir.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool taleKasimir( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of the night of the harbour festival are known by (LevelTaleLotse.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool taleLotse( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of Malin's third examination are known by (LevelTaleMalin.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool taleMalin( const std::string &name, unsigned v );
+    /**
      * @brief What the rooms of the founders' fleet are known by (LevelGruender.cpp).
      * @param[in] name  which
      * @param[in] v     its variant

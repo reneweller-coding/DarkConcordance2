@@ -1442,6 +1442,37 @@ What is there to rebuild them with:
   cable); the pub as a field hospital and the medical station with its numbers; the lot office (the drum, the voting
   booths); the switch yard (transformers, the great breaker) and the checkpoint with its probe arch. It stays a steel
   station: enamelled plate, ribbed decks, brass, rubber, canvas; plan keys `enamelled`, `bunting`, `ringstyle` as before.
+- **geschenk:** das Geschenk is built to a room plan (sets/geschenk.txt, src/LevelGeschenk.cpp): thirteen planned rooms in five
+  sections, from the welcome desk that knows the visitor's name over the lake shore (pier with boats that never sink,
+  playground without edges, a waterfall into a basin), the replica town (house fronts one plate thick, a market whose
+  fruit is all alike, a kitchen) and the care ward (warm tubs, the couch where they take away what hurts) to the machine
+  rooms behind the sky (pumps, the belt, the node's feed) and the node's hall. Floors change with the act: pearl floor,
+  the garden's lawn, pale tile in the town, tread plate behind the sky; the machine rooms have their own cold, amber and
+  green work light. The level stays gentle: no line of the story and no enemy rule changed.
+- **brandt:** brandt is built to a room plan (sets/brandt.txt, src/LevelBrandt.cpp): thirteen planned rooms, the edge of the woods
+  (the copper-leaved tree, the hanging garden's shadow), the old town kept like a stage (well, tram that never leaves,
+  shop window with wax people, a small square with its plaque), the museum (the city's model, the city mind's case, the
+  wall of petitions, the reading room), the files (compact shelving, the file on the table) and the store of the city's
+  memory in the last hall. Planet materials outside (copper wood, violet bark, cobbles, brick), linoleum and rubber in the
+  museum.
+- **tale_hedda:** hedda's first night shift is built to a room plan (sets/tale_hedda.txt, src/LevelTaleHedda.cpp): ten planned rooms, the
+  harness room and the shift board, the lanes of containers (the smell from the forced one, the loader, the thieves), the
+  works of the crane Lange Grete (winch, hut, torn rail, the room with the song) and her foot in the last hall. Steel
+  floors (tread plate, heavy plate, stud deck, rubber mat); each room has two lamps of its own colour beside its
+  landmark.
+- **tale_kasimir:** kasimir's last night aboard is built to a room plan (sets/tale_kasimir.txt, src/LevelTaleKasimir.cpp): ten planned
+  rooms of a patrol ship, cabin and arms rack, the record, the reset couch, mess and lookout, the suits, the copy of his
+  file, the boats and the boat in the last hall. White warship walls, linoleum, tread plate and heavy plate; red light of
+  action stations in the arms, suit, boat and hangar rooms.
+- **tale_lotse:** the night of the harbour festival is built to a room plan (sets/tale_lotse.txt, src/LevelTaleLotse.cpp): ten planned
+  rooms on the steel station Sund, the core where LOTSE notices itself, the traffic desk with the harbour picture, the
+  spiders' dock, the festival stall under lines of lampions, the window on the fireworks, the portal crane, the cable
+  trunk, the store of files, the terminal of the first examination and the watch's stand in the last hall. Only the
+  station's materials (enamelled plate, linoleum, catwalk, stud deck); no wood, cobbles, plaster or candles.
+- **tale_malin:** malin's third examination is built to a room plan (sets/tale_malin.txt, src/LevelTaleMalin.cpp): nine planned rooms of
+  Tamar's east field, the crawler she came with, the stand of crystals, the tomato house, the gardeners' bench with the
+  note, the house the crystals grew into, the drone roost, pumps and tank, the water main and the irrigation computer
+  with its one green light in the last hall.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.

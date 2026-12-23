@@ -6,8 +6,6 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  clinic pearlfloor
-floortex  park giftgarden
 garden   bred
 sky      skygift
 foevariant holder 0.5
@@ -34,24 +32,50 @@ next     annabrock.txt
 gate     bossdead
 ambience ring
 music    geschenk
-walltex  street giftwhite
-walltex  clinic giftwhite
-floortex street sunddeck
 bossmusic boss_gentle
 
-genrooms      16
-genside       5
-gensize       10 16 9 14
-gentheme      park street clinic park
+walltex  service giftwhite
+floortex service  tiles
+walltex  clinic giftwhite
+floortex clinic  tiles
+walllean tiles D8D4CA 0.8 0.25
+novariant tiles
+floortex park giftgarden
+walltex  street giftwhite
+floortex street wetcobble
+walltex  works heavyplate
+floortex works treadplate
+ownsigns
+bare     service street clinic works
+sets     geschenk
+camera   0.85
+genmix        0.5 0.15
+gensection 1  sec.gs_ankunft lamp soft 1.0
+genroom  gs_empfang service m
+gensection 2  sec.gs_ufer lamp white 1.0
+genroom  gs_steg park m @b
+genroom  gs_spiel park m
+genroom  gs_fall park m @c
+gensection 3  sec.gs_stadt lamp soft 0.9
+genroom  gs_fronten street m
+genroom  gs_markt street m @e  : gs_kueche street s
+gensection 4  sec.gs_sorge lamp white 0.8
+genroom  gs_wannen clinic m  : gs_ruhe clinic s
+gensection 5  sec.gs_rueck lamp cold 1.0
+genroom  gs_pumpen works m @d
+genroom  gs_band works m
+genroom  gs_knoten works m
+genroom  gs_halle works b @g
+gentheme      park street clinic works
 genwild       park
 genoutdoor    park
 genstarttheme service
-genarenatheme park
+genarenatheme works
 genarena      guardian
 genpack       ^^^     2.5
 genpack       ^^^^    1.5
 genpack       ***     1
-gendensity    1.02
+gendensity    1.3
 genelite      0.25
 gennote       note.l10_welcome note.l10_house
 

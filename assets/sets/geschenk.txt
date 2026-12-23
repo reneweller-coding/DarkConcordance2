@@ -1,0 +1,272 @@
+# The rooms of the Gift (geschenk): the arrival, the lake's shore, the copied town, the care house, the back of the
+# sky; the node of the Kollegium in the last hall. Format: LevelSets.cpp, loadSets. Pieces: src/LevelGeschenk.cpp.
+
+# What each room is known by from its door.
+set gs_desk free 10 3
+  spread
+  piece gs_desk 0 -0.6
+set gs_desk_tight free 3.8 2
+  spread
+  piece gs_desk 0 -1.1
+set gs_pier free 10 5
+  spread
+  piece gs_pier 0 0.0
+set gs_pier_tight free 3.8 2
+  spread
+  piece gs_pier 0 -0.8
+set gs_play free 10 5
+  spread
+  piece gs_play 0 0.0
+set gs_play_tight free 3.8 2
+  spread
+  piece gs_play 0 -0.8
+set gs_fall free 9 4
+  spread
+  piece gs_fall 0 -0.2
+set gs_fall_tight free 3.8 2
+  spread
+  piece gs_fall 0 -0.8
+set gs_fronts free 10 3
+  spread
+  piece gs_fronts 0 -0.6
+set gs_fronts_tight free 3.8 2
+  spread
+  piece gs_fronts 0 -1.0
+set gs_market free 10 3
+  spread
+  piece gs_market 0 -0.3
+set gs_market_tight free 3.8 2
+  spread
+  piece gs_market 0 -0.8
+set gs_kitchen free 8 4
+  spread
+  piece gs_kitchen 0 -0.8
+set gs_kitchen_tight free 3.8 2
+  spread
+  piece gs_kitchen 0 -1.1
+set gs_tubs free 10 4
+  spread
+  piece gs_tubs 0 -0.2
+set gs_tubs_tight free 3.8 2
+  spread
+  piece gs_tubs 0 -0.8
+set gs_couch free 9 4
+  spread
+  piece gs_couch 0 -0.4
+set gs_couch_tight free 3.8 2
+  spread
+  piece gs_couch 0 -1.0
+set gs_pumps free 10 4
+  spread
+  piece gs_pumps 0 -0.2
+  decal oil_1 0.0 1.8 1.6
+set gs_pumps_tight free 3.8 2
+  spread
+  piece gs_pumps 0 -0.8
+  decal oil_1 0.0 1.8 1.6
+set gs_band free 10 3
+  spread
+  piece gs_band 0 0.6
+set gs_band_tight free 3.8 2
+  spread
+  piece gs_band 0 -0.2
+set gs_feed free 9 4
+  spread
+  piece gs_feed 0 -0.5
+  decal cables_1 0.0 1.6 2.4
+set gs_feed_tight free 3.8 2
+  spread
+  piece gs_feed 0 -1.0
+  decal cables_1 0.0 1.6 2.4
+set gs_node free 10 6
+  spread
+  piece gs_node 0 0.0
+set gs_node_tight free 3.8 2
+  spread
+  piece gs_node 0 -0.8
+
+# Each section has small things of its own.
+set gs_f_case wall 2 1
+  piece gs_cases 0 0
+set gs_f_pot wall 2.2 1
+  piece gs_tubpot 0 0
+set gs_f_seat wall 2.2 1
+  piece gs_seat 0 0
+set gs_f_ball wall 2 1
+  piece gs_balls 0 0
+set gs_f_fruit wall 2 1
+  piece gs_fruit 0 0
+set gs_f_towel wall 1.4 1
+  piece gs_towels 0 0
+set gs_f_valve wall 1.6 1
+  piece gs_valve 0 0
+set gs_f_drum wall 2.2 1
+  piece gs_drum 0 0
+set gs_f_case_c free 3 3
+  spread
+  piece gs_cases 0 0
+set gs_f_pot_c free 3 3
+  spread
+  piece gs_tubpot 0 0
+set gs_f_seat_c free 3 3
+  spread
+  piece gs_seat 0 0
+set gs_f_ball_c free 3 3
+  spread
+  piece gs_balls 0 0
+set gs_f_fruit_c free 3 3
+  spread
+  piece gs_fruit 0 0
+set gs_f_towel_c free 3 3
+  spread
+  piece gs_towels 0 0
+set gs_f_valve_c free 3 3
+  spread
+  piece gs_valve 0 0
+set gs_f_drum_c free 3 3
+  spread
+  piece gs_drum 0 0
+
+role gs_empfang service 24 400
+  light soft 0.45
+  camera 1.1
+  use gs_desk 1 at 0.5 0.3
+  or gs_desk_tight
+  use gs_f_case 2
+  use gs_f_pot 1
+  use gs_f_seat_c 1
+  use gs_f_case_c 1
+  fill gs_f_case gs_f_pot
+  centre gs_f_seat_c gs_f_pot_c gs_f_case_c
+role gs_steg park 30 500
+  light white 1.3
+  camera 1.1
+  use gs_pier 1 at 0.5 0.4
+  or gs_pier_tight
+  use gs_f_ball 2
+  use gs_f_seat 1
+  use gs_f_pot_c 1
+  use gs_f_ball_c 1
+  fill gs_f_ball gs_f_seat
+  centre gs_f_pot_c gs_f_seat_c gs_f_ball_c
+role gs_spiel park 30 500
+  light key 1.2
+  camera 1.1
+  use gs_play 1 at 0.5 0.4
+  or gs_play_tight
+  use gs_f_ball 2
+  use gs_f_seat 1
+  use gs_f_pot_c 1
+  use gs_f_ball_c 1
+  fill gs_f_ball gs_f_seat
+  centre gs_f_pot_c gs_f_seat_c gs_f_ball_c
+role gs_fall park 30 500
+  light teal 1.0
+  camera 1.1
+  use gs_fall 1 at 0.5 0.35
+  or gs_fall_tight
+  use gs_f_ball 2
+  use gs_f_seat 1
+  use gs_f_pot_c 1
+  use gs_f_ball_c 1
+  fill gs_f_ball gs_f_seat
+  centre gs_f_pot_c gs_f_seat_c gs_f_ball_c
+role gs_fronten street 30 500
+  light soft 0.6
+  camera 1.1
+  use gs_fronts 1 at 0.5 0.3
+  or gs_fronts_tight
+  use gs_f_fruit 2
+  use gs_f_pot 1
+  use gs_f_case_c 1
+  use gs_f_fruit_c 1
+  fill gs_f_fruit gs_f_pot
+  centre gs_f_case_c gs_f_pot_c gs_f_fruit_c
+role gs_markt street 30 500
+  light key 0.5
+  camera 1.1
+  use gs_market 1 at 0.5 0.35
+  or gs_market_tight
+  use gs_f_fruit 2
+  use gs_f_pot 1
+  use gs_f_case_c 1
+  use gs_f_fruit_c 1
+  fill gs_f_fruit gs_f_pot
+  centre gs_f_case_c gs_f_pot_c gs_f_fruit_c
+role gs_kueche street 16 400
+  light amber 0.6
+  camera 1.0
+  use gs_kitchen 1 at 0.5 0.3
+  or gs_kitchen_tight
+  use gs_f_case 2
+  use gs_f_pot 1
+  use gs_f_seat_c 1
+  use gs_f_case_c 1
+  fill gs_f_case gs_f_pot
+  centre gs_f_seat_c gs_f_pot_c gs_f_case_c
+role gs_wannen clinic 30 500
+  light white 0.6
+  camera 1.1
+  use gs_tubs 1 at 0.5 0.35
+  or gs_tubs_tight
+  use gs_f_towel 2
+  use gs_f_seat 1
+  use gs_f_pot_c 1
+  use gs_f_towel_c 1
+  fill gs_f_towel gs_f_seat
+  centre gs_f_pot_c gs_f_seat_c gs_f_towel_c
+role gs_ruhe clinic 16 400
+  light accent 1.0
+  camera 1.0
+  use gs_couch 1 at 0.5 0.3
+  or gs_couch_tight
+  use gs_f_towel 2
+  use gs_f_seat 1
+  use gs_f_pot_c 1
+  use gs_f_towel_c 1
+  fill gs_f_towel gs_f_seat
+  centre gs_f_pot_c gs_f_seat_c gs_f_towel_c
+role gs_pumpen works 30 500
+  light cold 1.2
+  camera 1.15
+  use gs_pumps 1 at 0.5 0.3
+  or gs_pumps_tight
+  use gs_f_valve 2
+  use gs_f_drum 1
+  use gs_f_valve_c 1
+  use gs_f_valve_c 1
+  fill gs_f_valve gs_f_drum
+  centre gs_f_valve_c gs_f_drum_c gs_f_valve_c
+role gs_band works 30 500
+  light amber 1.2
+  camera 1.15
+  use gs_band 1 at 0.5 0.3
+  or gs_band_tight
+  use gs_f_valve 2
+  use gs_f_drum 1
+  use gs_f_valve_c 1
+  use gs_f_valve_c 1
+  fill gs_f_valve gs_f_drum
+  centre gs_f_valve_c gs_f_drum_c gs_f_valve_c
+role gs_knoten works 30 500
+  light green 1.0
+  camera 1.1
+  use gs_feed 1 at 0.5 0.3
+  or gs_feed_tight
+  use gs_f_valve 2
+  use gs_f_drum 1
+  use gs_f_valve_c 1
+  use gs_f_valve_c 1
+  fill gs_f_valve gs_f_drum
+  centre gs_f_valve_c gs_f_drum_c gs_f_valve_c
+role gs_halle works 60 900
+  light cold 1.3
+  camera 1.25
+  use gs_node 1 at 0.5 0.35
+  or gs_node_tight
+  use gs_f_valve 2
+  use gs_f_drum 1
+  use gs_f_valve_c 1
+  use gs_f_valve_c 1
+  fill gs_f_valve gs_f_drum
+  centre gs_f_valve_c gs_f_drum_c gs_f_valve_c
