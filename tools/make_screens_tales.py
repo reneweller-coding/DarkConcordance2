@@ -141,10 +141,58 @@ def hedda():
     marks( "th_fuss", AMBER, ( "e", ( 90, 90, 422, 422 ), 26 ), ( "r", ( 170, 170, 230, 230 ) ), ( "r", ( 282, 170, 342, 230 ) ), ( "r", ( 170, 282, 230, 342 ) ), ( "r", ( 282, 282, 342, 342 ) ) )
 
 
+# ---- Kasimir's last night ---------------------------------------------------------------------------------------------
+
+def kasimir():
+    s = Screen( 320, 160, 0, back=( 6, 10, 30 ) )
+    rng = random.Random( 19 )
+    for _ in range( 120 ):
+        s.ring( rng.uniform( 8, 312 ), rng.uniform( 8, 152 ), 1, fill=PALE )
+    s.ring( 250, 120, 60, line=CYAN, width=3 )
+    keep( s, "display_tk_letter", 0.5 )
+    s = Screen( 320, 264, 0 )
+    s.text( 18, 14, "THAL, K.", PALE, 34 )
+    s.rows( 18, 70, 300, 190, 6, CYAN )
+    s.box( 18, 204, 302, 246, fill=RED )
+    s.text( 160, 225, "!  DEFEKT  !", PALE, 26, mid=True )
+    keep( s, "display_tk_record", 0.9 )
+    s = Screen( 320, 264, 0 )
+    s.rows( 18, 18, 300, 246, 11, DIM )
+    keep( s, "display_tk_rows", 0.6 )
+    s = Screen( 248, 148, 0 )
+    s.ring( 124, 74, 52, line=CYAN, width=3 )
+    s.ring( 124, 74, 30, line=PALE, width=3 )
+    s.line( [( 20, 74 ), ( 94, 74 )], AMBER, 3 )
+    s.line( [( 154, 74 ), ( 228, 74 )], AMBER, 3 )
+    keep( s, "display_tk_reset", 0.9 )
+    s = Screen( 480, 272, 40 )
+    for r in ( 40, 80, 120 ):
+        s.ring( 180, 140, r, line=DIM, width=2 )
+    s.line( [( 20, 240 ), ( 180, 140 ), ( 330, 90 )], AMBER, 3 )
+    s.ring( 330, 90, 12, line=RED, width=4 )
+    s.text( 350, 60, "GUTE HOFFNUNG", PALE, 18 )
+    keep( s, "display_tk_plot", 0.8 )
+    s = Screen( 320, 56, 0, back=( 130, 30, 26 ) )
+    s.text( 140, 28, "BEIBOOTE", PALE, 30, mid=True )
+    s.line( [( 244, 28 ), ( 296, 28 ), ( 276, 14 ), ( 296, 28 ), ( 276, 42 )], PALE, 5 )
+    keep( s, "display_tk_boats", 0.8 )
+    marks( "tk_kabine", CREAM, ( "r", ( 90, 170, 422, 360 ), 24 ), ( "l", [( 90, 170 ), ( 256, 280 ), ( 422, 170 )], 22 ) )
+    marks( "tk_waffen", RED, ( "l", [( 80, 280 ), ( 432, 280 )], 30 ), ( "r", ( 180, 210, 310, 245 ) ), ( "p", [( 120, 280 ), ( 170, 280 ), ( 130, 380 ), ( 90, 360 )] ) )
+    marks( "tk_akte", ICE, ( "r", ( 120, 90, 392, 420 ), 26 ), ( "l", [( 170, 180 ), ( 340, 180 )], 22 ), ( "l", [( 170, 250 ), ( 340, 250 )], 22 ), ( "e", ( 280, 310, 350, 380 ) ) )
+    marks( "tk_ruecksetz", RED, ( "l", [( 390, 190 ), ( 330, 110 ), ( 220, 90 ), ( 130, 150 ), ( 100, 260 ), ( 150, 370 ), ( 270, 420 ), ( 380, 360 )], 36 ), ( "p", [( 440, 130 ), ( 440, 260 ), ( 330, 210 )] ) )
+    marks( "tk_messe", BRASS, ( "r", ( 160, 210, 310, 380 ), 28 ), ( "e", ( 290, 230, 370, 320 ), 22 ), ( "l", [( 200, 160 ), ( 215, 100 )], 18 ), ( "l", [( 265, 160 ), ( 280, 100 )], 18 ) )
+    marks( "tk_ausguck", ICE, ( "e", ( 120, 120, 392, 392 ), 30 ), ( "l", [( 256, 80 ), ( 256, 432 )], 14 ), ( "l", [( 80, 256 ), ( 432, 256 )], 14 ) )
+    marks( "tk_anzug", CREAM, ( "e", ( 190, 80, 322, 212 ), 30 ), ( "p", [( 140, 420 ), ( 170, 240 ), ( 342, 240 ), ( 372, 420 )] ) )
+    marks( "tk_abschrift", ICE, ( "r", ( 130, 120, 382, 200 ), 22 ), ( "r", ( 130, 220, 382, 300 ), 22 ), ( "r", ( 130, 320, 382, 400 ), 22 ), ( "e", ( 236, 240, 276, 280 ) ) )
+    marks( "tk_boote", AMBER, ( "p", [( 90, 280 ), ( 160, 200 ), ( 330, 200 ), ( 440, 270 ), ( 330, 330 ), ( 160, 330 )] ), ( "l", [( 150, 390 ), ( 370, 390 )], 24 ) )
+    marks( "tk_hangar", RED, ( "e", ( 80, 80, 432, 432 ), 24 ), ( "p", [( 256, 130 ), ( 340, 350 ), ( 256, 300 ), ( 172, 350 )] ) )
+
+
 def main():
     gift()
     brandt()
     hedda()
+    kasimir()
     path = os.path.join( DECALS, "decals.txt" )
     mine = [n for n, _ in SCREENS] + SIGNS
     with open( path, encoding="utf-8" ) as f:

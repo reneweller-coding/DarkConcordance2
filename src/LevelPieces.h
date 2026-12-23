@@ -86,6 +86,13 @@ public:
      */
     bool taleHedda( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of Kasimir's last night aboard are known by (LevelTaleKasimir.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool taleKasimir( const std::string &name, unsigned v );
+    /**
      * @brief What the rooms of the founders' fleet are known by (LevelGruender.cpp).
      * @param[in] name  which
      * @param[in] v     its variant

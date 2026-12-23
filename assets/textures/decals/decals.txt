@@ -411,6 +411,12 @@ decal display_bt_reader floor 1.00 0.667 1.60 0.25 0.6 a 0.60 0.60 0.60
 decal display_bt_page floor 1.00 1.396 1.60 0.25 0.8 a 0.60 0.60 0.60
 decal display_th_shift floor 1.00 0.310 1.60 0.25 0.3 a 0.60 0.60 0.60
 decal display_th_song floor 1.00 0.708 1.60 0.25 0.1 a 0.60 0.60 0.60
+decal display_tk_letter floor 1.00 0.500 1.60 0.25 0.5 a 0.60 0.60 0.60
+decal display_tk_record floor 1.00 0.825 1.60 0.25 0.9 a 0.60 0.60 0.60
+decal display_tk_rows floor 1.00 0.825 1.60 0.25 0.6 a 0.60 0.60 0.60
+decal display_tk_reset floor 1.00 0.597 1.60 0.25 0.9 a 0.60 0.60 0.60
+decal display_tk_plot floor 1.00 0.567 1.60 0.25 0.8 a 0.60 0.60 0.60
+decal display_tk_boats floor 1.00 0.175 1.60 0.25 0.8 a 0.60 0.60 0.60
 decal sign_gs_empfang floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_steg floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_spiel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
@@ -447,3 +453,13 @@ decal sign_th_huette floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_th_gleis floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_th_lied floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_th_fuss floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_kabine floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_waffen floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_akte floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_ruecksetz floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_messe floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_ausguck floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_anzug floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_abschrift floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_boote floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tk_hangar floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60

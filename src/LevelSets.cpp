@@ -2013,7 +2013,7 @@ void Level::piece( const std::string &name, unsigned v, unsigned h, Vector3 at, 
              !large.archive( name, v ) && !large.kehr( name, v ) && !large.saat( name, v ) &&
              !large.speicher( name, v ) && !large.spiegel( name, v ) && !large.gruender( name, v ) &&
              !large.abwrack( name, v ) && !large.geschenk( name, v ) && !large.brandt( name, v ) &&
-             !large.taleHedda( name, v ) )
+             !large.taleHedda( name, v ) && !large.taleKasimir( name, v ) )
             TraceLog( LOG_WARNING, "SETS: no piece named %s", name.c_str() );
     }
     for ( MeshBuilder *b : { &kit.m_metal, &kit.m_rust, &kit.m_enamel, &kit.m_box, &kit.m_cloth, &kit.m_enamel,

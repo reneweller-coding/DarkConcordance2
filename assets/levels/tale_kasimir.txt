@@ -11,7 +11,7 @@ grade    0.45 1.0 0.08 0.2 0.95 1.0 1.08
 gravity  9.0
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.004 0.0045 0.005
-ambient  0.12 0.125 0.13 0.06 0.065 0.07
+ambient  0.20 0.205 0.215 0.10 0.105 0.11
 walls    3.2
 sky      nebula
 faction  collegium
@@ -21,16 +21,34 @@ next     annabrock.txt
 gate     bossdead
 ambience shiphub
 music    erz_kasimir
-walltex  gangway warshipwhite
-walltex  bridge warshipwhite
-walltex  clinic warshipwhite
 bossmusic boss_h
 
-genrooms      11
-genside       3
-gensize       9 14 8 12
-gentheme      clinic bridge gangway clinic
-genstarttheme gangway
+walltex  gangway warshipwhite
+floortex gangway heavyplate
+walltex  bridge warshipwhite
+floortex bridge treadplate
+walltex  clinic warshipwhite
+floortex clinic sundlino
+ownsigns
+bare     gangway bridge clinic
+sets     tale_kasimir
+camera   0.85
+genmix        0.5 0.15
+gensection 1  sec.tk_kammer lamp soft 0.9
+genroom  tk_kabine clinic m
+genroom  tk_waffen bridge m
+gensection 2  sec.tk_befund lamp cold 0.9
+genroom  tk_akte clinic m @b
+genroom  tk_ruecksetz clinic m
+genroom  tk_messe gangway m  : tk_ausguck bridge m
+gensection 3  sec.tk_achtern lamp white 0.9
+genroom  tk_anzug gangway m @c
+genroom  tk_abschrift clinic m
+genroom  tk_boote bridge m @d
+gensection 4  sec.tk_hangar lamp red 0.7
+genroom  tk_hangar bridge b @g
+gentheme      clinic bridge gangway
+genstarttheme clinic
 genarenatheme bridge
 genarena      guardian
 genguard      $T
