@@ -176,7 +176,13 @@ public:
      * @return false if there is no such piece
      */
     bool inspect( const std::string &name, unsigned v );
-
+    /**
+     * @brief What the rooms of the archive of the switched-off are known by (LevelArchive.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool archive( const std::string &name, unsigned v );
 private:
     static constexpr Vector3 U = { 0.0f, 1.0f, 0.0f };
     static constexpr Color   Steel = { 150, 154, 158, 255 }, Dark = { 50, 54, 60, 255 }, Iron = { 98, 102, 106, 255 };

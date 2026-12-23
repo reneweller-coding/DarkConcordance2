@@ -1,0 +1,202 @@
+# The archive of the switched-off (archiv): the sledge lock and the keeper's warm room, the cooling bath, the register
+# and the engraving bench, the shelf halls, the quiet row of the oldest, the cold works, the memorial wall.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelArchive.cpp. Each section has fillers of its own.
+
+set ar_sledlock wall 7 4
+  piece ar_sledlock 0 0
+set ar_sledlock_free free 7 4
+  piece ar_sledlock 0 -1.8
+set ar_keeper wall 7 3
+  piece ar_keeper 0 0
+set ar_keeper_free free 7 3
+  piece ar_keeper 0 -1.1
+set ar_bath free 8 4
+  piece ar_bath 0 -0.2
+set ar_bath_wall wall 8 4
+  piece ar_bath 0 1.9
+set ar_engraver wall 6 3
+  piece ar_engraver 0 0
+set ar_engraver_free free 6 3
+  piece ar_engraver 0 -1.0
+set ar_register wall 7 2
+  piece ar_register 0 0
+set ar_register_free free 7 2
+  piece ar_register 0 -0.8
+set ar_canyon wall 10 5
+  piece ar_canyon 0 0
+set ar_canyon_free free 10 5
+  piece ar_canyon 0 -2.0
+set ar_ladder wall 8 3
+  piece ar_ladder 0 0
+set ar_ladder_free free 8 3
+  piece ar_ladder 0 -1.2
+set ar_empty wall 6 3
+  piece ar_empty 0 0
+set ar_empty_free free 6 3
+  piece ar_empty 0 -1.6
+set ar_oldest free 9 3
+  piece ar_oldest 0 0
+set ar_oldest_wall wall 9 3
+  piece ar_oldest 0 1.5
+set ar_lotse wall 6 4
+  piece ar_lotse 0 0
+set ar_lotse_free free 6 4
+  piece ar_lotse 0 -1.6
+set ar_compressor wall 9 3
+  piece ar_compressor 0 0
+set ar_compressor_free free 9 3
+  piece ar_compressor 0 -1.0
+set ar_helium wall 7 2
+  piece ar_helium 0 0
+set ar_helium_free free 7 2
+  piece ar_helium 0 -0.9
+set ar_defence wall 7 3
+  piece ar_defence 0 0
+set ar_defence_free free 7 3
+  piece ar_defence 0 -1.1
+set ar_memorial wall 13 3
+  piece ar_memorial 0 0
+set ar_memorial_free free 13 3
+  piece ar_memorial 0 -1.2
+
+set ar_f_runners wall 2 1
+  piece ar_runners 0 0
+set ar_f_suit wall 1 1
+  piece ar_suit 0 0
+set ar_f_dewar wall 2 1
+  piece ar_dewar 0 0
+set ar_f_blanks wall 2 1
+  piece ar_blanks 0 0
+set ar_f_cart wall 2 1
+  piece ar_cart 0 0
+set ar_f_steps wall 2 1
+  piece ar_steps 0 0
+set ar_f_seat wall 2 1
+  piece ar_seat 0 0
+set ar_f_post wall 1 1
+  piece ar_post 0 0
+set ar_f_ice wall 2 1
+  piece ar_ice 0 0
+set ar_f_spares wall 2 1
+  piece ar_spares 0 0
+set ar_c_cart middle 2 2
+  piece ar_cart 0 -0.5
+set ar_c_dewar middle 2 2
+  piece ar_dewar 0 -0.45
+set ar_c_ice middle 2 2
+  piece ar_ice 0 -0.45
+set ar_c_suit middle 2 2
+  piece ar_suit 0 -0.4
+
+role ar_schleuse service 40 500
+  light soft 0.8
+  camera 1.15
+  use ar_sledlock_free 1 at 0.5 0.3
+  or ar_sledlock
+  use ar_f_suit 3
+  use ar_f_runners 2
+  fill ar_f_runners ar_f_suit
+  centre ar_c_suit
+role ar_waerter service 16 300
+  light soft 2.0
+  use ar_keeper_free 1 at 0.5 0.3
+  or ar_keeper
+  use ar_f_runners 1
+  use ar_f_suit 1
+  fill ar_f_runners
+role ar_kuehlbad cryo 30 500
+  light teal 0.7
+  camera 1.1
+  use ar_bath 1 at 0.5 0.3
+  or ar_bath_wall
+  use ar_f_dewar 3
+  use ar_f_blanks 1
+  fill ar_f_dewar
+  centre ar_c_dewar
+role ar_register cryo 16 200
+  light teal 1.4
+  use ar_register_free 1 at 0.5 0.3
+  or ar_register
+  use ar_f_blanks 2
+  fill ar_f_blanks
+role ar_gravur cryo 16 300
+  light white 0.6
+  use ar_engraver_free 1 at 0.5 0.3
+  or ar_engraver
+  use ar_f_dewar 2
+  use ar_f_blanks 2
+  fill ar_f_blanks ar_f_dewar
+  centre ar_c_dewar
+role ar_schlucht vault 30 500
+  light amber 0.6
+  camera 1.2
+  use ar_canyon_free 1 at 0.5 0.3
+  or ar_canyon
+  use ar_f_cart 2
+  use ar_f_steps 1
+  fill ar_f_cart
+  centre ar_c_cart
+role ar_leiter vault 30 500
+  light amber 0.6
+  camera 1.15
+  use ar_ladder_free 1 at 0.5 0.3
+  or ar_ladder
+  use ar_f_cart 2
+  use ar_f_steps 2
+  fill ar_f_steps ar_f_cart
+  centre ar_c_cart
+role ar_leerregal vault 16 300
+  light cold 1.2
+  use ar_empty_free 1 at 0.5 0.3
+  or ar_empty
+  use ar_f_steps 2
+  use ar_f_cart 2
+  centre ar_c_cart
+  fill ar_f_steps
+role ar_alte vault 30 500
+  light soft 0.55
+  camera 1.15
+  use ar_oldest 1 at 0.5 0.3
+  or ar_oldest_wall
+  use ar_f_seat 2
+  use ar_f_post 3
+  fill ar_f_post ar_f_seat
+  centre ar_c_cart
+role ar_lotse vault 16 300
+  light soft 0.4
+  use ar_lotse_free 1 at 0.5 0.3
+  or ar_lotse
+  use ar_f_seat 3
+  fill ar_f_seat
+role ar_verdichter coldstore 30 500
+  light cold 0.8
+  camera 1.15
+  use ar_compressor_free 1 at 0.5 0.3
+  or ar_compressor
+  use ar_f_ice 4
+  use ar_f_spares 2
+  fill ar_f_ice ar_f_spares
+  centre ar_c_ice
+role ar_abwehr coldstore 16 200
+  light red 1.6
+  use ar_defence_free 1 at 0.5 0.3
+  or ar_defence
+  use ar_f_spares 2
+  fill ar_f_spares
+role ar_helium coldstore 16 300
+  light cold 0.8
+  use ar_helium_free 1 at 0.5 0.3
+  or ar_helium
+  use ar_f_ice 3
+  use ar_f_spares 2
+  fill ar_f_ice
+  centre ar_c_ice
+role ar_gedenk vault 100 700
+  light soft 0.6
+  camera 1.3
+  use ar_memorial_free 1 at 0.5 0.3
+  or ar_memorial
+  use ar_f_post 4
+  fill ar_f_post
+role gang_archiv vault,cryo,coldstore,service 6 80 corridor
+  fill ar_f_post

@@ -9,7 +9,7 @@ lotsenturm     2E4A52 A9B7B4 F5B83D DDEBF0 0A171B | Petrol, Signalgelb
 # speicherstadt  5A6672 2F6F73 E8702A F0F4FA 0C1118 | Containerbezirk, Grau und Türkis
 schauerhalle   5C646A 3D6A4C B04048 FFDCA8 241A14 | Rumpfpanzer, Gewerkschaftsrot, Kerzen
 # spiegelfeld    8E98A4 2A3346 FFD24A FFFFFF 05070D | gleißende Spiegel
-# archiv         2B3F5C 9DB4C8 F7F0DA BFD8F5 080F1B | Winterblau
+archiv         2B3F5C 9DB4C8 F7F0DA BFD8F5 080F1B | Winterblau
 # annabrock      2F5A5C B08A58 F2B84A FFDCA0 0C1718 | grüner Kutter, Holz
 # hallig         6F7F78 3B5560 E9D9A8 E4EEF0 17252B | Watt und Himmel
 # tamar          8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Kristallwald unter zwei Sonnen
@@ -26,7 +26,7 @@ schauerhalle   5C646A 3D6A4C B04048 FFDCA8 241A14 | Rumpfpanzer, Gewerkschaftsro
 # muehle2        4E4440 D9A55A FF7A2A FFD898 120E0D | Glut
 # sund2          343C58 8A3B34 FF2E4E B8C6DA 0C0E16 | Sund ohne Wärme
 pruefstelle    D6DADC 6E7C88 2F8FD8 FFFFFF 2A343E | Amt, Glas
-# archiv2        1F2E4A 6E88A4 FF7A4A A8C4EC 060A14 | Winterblau, verkabelt
+archiv2        1F2E4A 6E88A4 FF7A4A A8C4EC 060A14 | Winterblau, verkabelt
 schuetting     726460 2F6E58 E8BE5A FFD49A 201410 | altes Holz, Billardgrün
 # hansetag       3E2A3A C2A878 F5E6C0 FFE4B4 130D12 | Ratssaal, dunkles Weinrot
 # tiefen         2F3F44 6A4A38 7FE0C0 B4D0D4 080E11 | Kielwasser
