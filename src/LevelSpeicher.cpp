@@ -271,15 +271,11 @@ bool Level::PieceFrame::speicher( const std::string &name, unsigned v )
             for ( int k = 0; k < 4; ++k )
                 arc( metal, Copper, -3.2f + i * 0.85f, 0.05f + k * 0.07f, 1.45f + ( i % 2 ) * 0.35f, 0.34f, 0.0f,
                      2.0f * PI, 0.035f );
-        container( -2.2f, 0.0f, -2.6f, 0.0f, Ochre, 1.55f, 0.6f, 0.55f );
-        container( 1.15f, 0.0f, -2.6f, 0.0f, Rose, 1.55f, 0.6f, 0.55f );
-        container( -1.4f, 1.12f, -2.65f, 0.08f, Leaf, 1.55f, 0.6f, 0.55f, 1 );
         cyl( metal, Iron, 4.1f, 0.0f, -1.4f, 0.06f, 2.9f, 10 );
         sodium( 4.1f, 2.9f, -1.3f, 4.0f );
         light( -0.6f, 2.6f, 1.6f, "soft", 2.6f, 4.6f );
         light( 1.8f, 0.7f, -0.3f, "teal", 1.8f, 3.2f );
         for ( float x : { -3.4f, -2.1f, -0.8f, 0.4f } ) block( x, -0.35f, 0.8f );
-        for ( float x : { -3.4f, -2.2f, -1.0f, 0.4f, 1.6f, 2.6f } ) block( x, -2.6f, 0.65f );
     }
     else if ( name == "sp_watch" )
     {
