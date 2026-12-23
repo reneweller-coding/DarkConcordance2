@@ -1,0 +1,270 @@
+# The rooms of the founders' fleet (gruenderflotte): the landing bridge, the gardens on the hulls, the Common Cause, the
+# exhibition, the charter's chamber; the articles' wall in the last hall. Format: LevelSets.cpp, loadSets.
+# Pieces: src/LevelGruender.cpp. Each section has fillers of its own.
+
+# What each room is known by from its door.
+set gf_bell free 9 3
+  spread
+  piece gf_bell 0 0.2
+set gf_bell_tight free 3.8 2
+  spread
+  piece gf_bell 0 0.2
+set gf_wreath wall 7 3
+  spread
+  piece gf_wreath 0 0.0
+set gf_wreath_tight free 3.8 2
+  spread
+  piece gf_wreath 0 -1.2
+set gf_hatch free 9 3
+  spread
+  piece gf_hatch 0 0.0
+set gf_hatch_tight free 3.8 2
+  spread
+  piece gf_hatch 0 0.0
+set gf_glasshouse free 9 3
+  spread
+  piece gf_glasshouse 0 0.2
+set gf_glasshouse_tight free 3.8 2
+  spread
+  piece gf_glasshouse 0 0.2
+set gf_hives free 9 3
+  spread
+  piece gf_hives 0 0.0
+set gf_hives_tight free 3.8 2
+  spread
+  piece gf_hives 0 0.0
+set gf_tank free 7 3
+  spread
+  piece gf_tank -0.4 -0.4
+set gf_tank_tight free 3.8 2
+  spread
+  piece gf_tank -0.4 -0.4
+set gf_berths wall 7 3
+  spread
+  piece gf_berths 0 0.0
+set gf_berths_tight free 3.8 2
+  spread
+  piece gf_berths 0 -1.1
+set gf_galley wall 7 3
+  spread
+  piece gf_galley 0 0.0
+set gf_galley_tight free 3.8 2
+  spread
+  piece gf_galley 0 -0.7
+set gf_helm free 9 3
+  spread
+  piece gf_helm 0 0.1
+set gf_helm_tight free 3.8 2
+  spread
+  piece gf_helm 0 0.1
+set gf_model free 9 3
+  spread
+  piece gf_model 0 -0.4
+set gf_model_tight free 3.8 2
+  spread
+  piece gf_model 0 -0.4
+set gf_readers wall 7 3
+  spread
+  piece gf_readers 0 0.0
+set gf_readers_tight free 3.8 2
+  spread
+  piece gf_readers 0 -1.4
+set gf_charter free 7 3
+  spread
+  piece gf_charter 0 0.0
+set gf_charter_tight free 3.8 2
+  spread
+  piece gf_charter 0 0.0
+set gf_cart free 7 3
+  spread
+  piece gf_cart -0.4 -0.1
+  decal spill_2 2.0 0.8 2.0
+  decal scorch_1 3.2 -0.3 2.4
+set gf_cart_tight free 3.8 2
+  spread
+  piece gf_cart -0.4 -0.1
+  decal spill_2 2.0 0.8 2.0
+  decal scorch_1 3.2 -0.3 2.4
+set gf_guard wall 13 2
+  spread
+  piece gf_guard 0 0.0
+set gf_guard_tight free 3.8 2
+  spread
+  piece gf_guard 0 0.0
+
+# The bridge head: what grows there.
+set gf_f_beds wall 3 1
+  piece gf_beds 0 0
+set gf_f_lamp wall 1.4 1
+  piece gf_lamp 0 0
+# The gardens.
+set gf_f_tubs wall 3 1
+  piece gf_beds 0 0 0 0
+set gf_f_water wall 2 1
+  piece barrels 0 0.1
+# The Common Cause.
+set gf_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+set gf_f_shelf wall 2 1
+  piece shelf 0 0.1 0 3
+set gf_f_bench wall 2 1
+  piece bench 0 0.05
+# The museum and the charter.
+set gf_f_case wall 1.8 1.2
+  piece gf_vitrine 0 0
+
+# What stands out in the middle of a room that would be bare.
+set gf_c_0 free 4 3.8
+  spread
+  piece gf_beds 0 -1.3
+  piece gf_lamp 1.6 0.9
+set gf_c_1 free 4 3.8
+  spread
+  piece gf_vitrine -0.5 -1.2
+  piece gf_lamp 0.9 0.8
+set gf_c_2 free 4 3.8
+  spread
+  piece gf_beds -0.3 -1.3
+  piece gf_vitrine 1.3 0.7
+
+role gf_anleger gangway 24 500
+  light soft 2.9
+  camera 1.1
+  use gf_bell 1 at 0.5 0.2
+  or gf_bell_tight
+  use gf_f_beds 2
+  use gf_f_lamp 2
+  fill gf_f_beds gf_f_lamp
+  use gf_c_0 1
+  use gf_c_1 1
+  centre gf_c_2 gf_c_0
+role gf_kraenze gangway 16 400
+  light soft 2.7
+  use gf_wreath 1 at 0.5 0
+  or gf_wreath_tight
+  use gf_f_beds 2
+  fill gf_f_lamp
+  use gf_c_1 1
+  use gf_c_2 1
+  centre gf_c_0 gf_c_1
+role gf_moos hullgarden 30 500
+  light soft 2.5
+  camera 1.15
+  use gf_hatch 1 at 0.5 0.5
+  or gf_hatch_tight
+  use gf_f_tubs 3
+  use gf_f_lamp 2
+  fill gf_f_tubs gf_f_lamp
+  use gf_c_2 1
+  use gf_c_0 1
+  centre gf_c_1 gf_c_2
+role gf_glas hullgarden 30 500
+  light soft 2.5
+  camera 1.15
+  use gf_glasshouse 1 at 0.5 0.35
+  or gf_glasshouse_tight
+  use gf_f_water 1
+  use gf_f_tubs 2
+  fill gf_f_water gf_f_tubs
+  use gf_c_0 1
+  use gf_c_1 1
+  use gf_c_2 1
+  use gf_c_0 1
+  centre gf_c_2 gf_c_0
+role gf_imker hull 30 500
+  light amber 2.3
+  camera 1.1
+  use gf_hives 1 at 0.5 0.35
+  or gf_hives_tight
+  use gf_f_tubs 3
+  use gf_f_lamp 1
+  fill gf_f_tubs
+  use gf_c_1 1
+  use gf_c_2 1
+  centre gf_c_0 gf_c_1
+role gf_zisterne hull 16 400
+  light cold 2.2
+  use gf_tank 1 at 0.5 0.3
+  or gf_tank_tight
+  use gf_f_water 2
+  fill gf_f_water gf_f_lamp
+  use gf_c_2 1
+  use gf_c_0 1
+  centre gf_c_1 gf_c_2
+role gf_kojen service 24 400
+  light soft 3.1
+  use gf_berths 1 at 0.5 0
+  or gf_berths_tight
+  use gf_f_lockers 2
+  use gf_f_bench 1
+  fill gf_f_lockers gf_f_bench
+  use gf_c_0 1
+  use gf_c_1 1
+  centre gf_c_2 gf_c_0
+role gf_kombuese service 24 400
+  light amber 2.7
+  use gf_galley 1 at 0.5 0
+  or gf_galley_tight
+  use gf_f_shelf 2
+  use gf_f_bench 1
+  fill gf_f_shelf
+  use gf_c_1 1
+  use gf_c_2 1
+  centre gf_c_0 gf_c_1
+role gf_steuer gangway 24 500
+  light soft 2.7
+  camera 1.1
+  use gf_helm 1 at 0.5 0.3
+  or gf_helm_tight
+  use gf_f_case 2
+  fill gf_f_case
+  use gf_c_2 1
+  use gf_c_0 1
+  centre gf_c_1 gf_c_2
+role gf_flotte bridge 30 500
+  light white 2.7
+  camera 1.1
+  use gf_model 1 at 0.5 0.45
+  or gf_model_tight
+  use gf_f_case 3
+  fill gf_f_case gf_f_bench
+  use gf_c_0 1
+  use gf_c_1 1
+  centre gf_c_2 gf_c_0
+role gf_logbuch bridge 16 300
+  light soft 2.9
+  use gf_readers 1 at 0.5 0
+  or gf_readers_tight
+  use gf_f_case 2
+  fill gf_f_case
+  use gf_c_1 1
+  use gf_c_2 1
+  centre gf_c_0 gf_c_1
+role gf_urkunde bridge 24 400
+  light soft 2.5
+  use gf_charter 1 at 0.5 0.4
+  or gf_charter_tight
+  use gf_f_case 2
+  fill gf_f_case gf_f_lamp
+  use gf_c_2 1
+  use gf_c_0 1
+  centre gf_c_1 gf_c_2
+role gf_brand gangway 24 500
+  light soft 2.9
+  use gf_cart 1 at 0.5 0.4
+  or gf_cart_tight
+  use gf_f_beds 2
+  fill gf_f_beds
+  use gf_c_0 1
+  use gf_c_1 1
+  centre gf_c_2 gf_c_0
+role gf_wachhalle bridge 60 600
+  light soft 2.5
+  camera 1.25
+  use gf_guard 1 at 0.5 0
+  or gf_guard_tight
+  use gf_f_case 3
+  use gf_f_lamp 3
+  fill gf_f_case gf_f_lamp
+role gang_gruender gangway,hull,hullgarden,service,bridge 6 80 corridor
+  fill gf_f_lamp gf_f_beds

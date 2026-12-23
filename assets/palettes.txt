@@ -21,7 +21,7 @@ spiegelfeld    8E98A4 2A3346 FFD24A FFFFFF 05070D | gleißende Spiegel
 # hallig2        3A4A52 5E6E64 FFB347 9CB8C8 0B1418 | dieselbe Küste bei Stromausfall
 # brandt         5E7F4E EDE3CC B23A2A FFF1D0 2C3E38 | gepflegte Provinz
 # skerra         22304A 6C86A0 4DF0A0 A6F0D8 070C1A | Polarlicht
-# gruenderflotte 3F6B52 7A5A38 F0CF7A FFE6B0 161A18 | Moosgärten auf Teak
+gruenderflotte 3F6B52 7A5A38 F0CF7A FFE6B0 161A18 | Moosgärten auf Teak
 # abwrack        555860 2E4650 F0A030 D4DEE8 0A0D11 | Schrott
 # muehle2        4E4440 D9A55A FF7A2A FFD898 120E0D | Glut
 # sund2          343C58 8A3B34 FF2E4E B8C6DA 0C0E16 | Sund ohne Wärme
