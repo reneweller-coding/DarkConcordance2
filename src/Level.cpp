@@ -717,6 +717,11 @@ bool Level::loadText( const std::string &text )
             std::string name;
             while ( kv >> name ) m_bare |= 1ull << (int)themeOf( name );
         }
+        else if ( key == "neutral" )
+        {
+            std::string name;
+            while ( kv >> name ) m_neutral.push_back( name );
+        }
         else if ( key == "camera" )
             kv >> m_near;   // the camera's distance here, times the player's own (0.85: closer)
         else if ( key == "lampgain" )
@@ -1460,7 +1465,10 @@ void Level::build( const LevelSurfaces &s, std::vector<Drawable> &out )
         for ( int c = 0; c < m_cols; ++c )
         {
             auto free = [&]( int y, int x )
-            { return y < m_rows && x < m_cols && cell( y, x ).m_kind == CellE::FIN && !covered[(size_t)y * m_cols + x]; };
+            {
+                return y < m_rows && x < m_cols && cell( y, x ).m_kind == CellE::FIN &&
+                       !covered[(size_t)y * m_cols + x];
+            };
             if ( !free( r, c ) ) continue;
             int r1 = r, c1 = c;
             while ( c1 - c < 3 && free( r, c1 + 1 ) ) ++c1;

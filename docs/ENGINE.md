@@ -1417,6 +1417,31 @@ What is there to rebuild them with:
   oil press) before the berth. Rafts and decks have no walls, so their fillers stand at the drop (`edge` sets). Large
   free-standing pieces on the decks sealed the way for the autopilot twice; they are drawn smaller now and placed with a
   walkable ring where they fit. Pieces in `src/LevelBrise.cpp`, sets in `assets/sets/brise.txt`.
+- **The sulphur moon (lohe).** Five sections to the plan: the dome lock (heat lock, water ration tap), the settlement
+  (sick quarters with drip stands, canteen, the colony doctor's table), the sulphur field (vent, cutters' sledge, lava
+  crack with its bridge), the furnace house (retort row, casting wheel, the dose board of shift 4), the Concordance's
+  medical station (the line nobody crosses, the doctor with empty arms, empty healing capsules), then the Inspectorate's
+  raid with the arrested doctor in its cage in the boss's hall. 15 rooms, pieces in `src/LevelLohe.cpp`, sets in
+  `assets/sets/lohe.txt`, screens and floor signs from `tools/make_screens_2e.py`. The level key `neutral <surface...>`
+  came over from part 1: the interiors keep their own colours under the sulphur palette.
+- **The Mill, the night shift's town** (muehle2, `assets/sets/muehle2.txt`, `src/LevelMill2.cpp`). Thirteen rooms in five
+  sections: the old gate with the names begun and the kitchen under the ladle; the gardens in the light of the small sun
+  (tomato beds in slag cars, the tree in the old crucible, washing lines, the burning glasshouse); the works put to new use
+  (the loom built from a roller stand, the school under the crane); the port on the sun and the light conductors; the wall
+  of names and the engraver's scaffold; the docking ring. The gardens are open ground with a moss floor under a warm sun,
+  the works are rusty plate, the names' rooms are dark walls with picture lamps and rubber mats.
+- **Skerra** (skerra, `assets/sets/skerra.txt`, `src/LevelSkerra.cpp`). Thirteen rooms in five sections: the landing on
+  the black glass (the lander over its own reflection, the guyed antenna); the glass plain (the split ridge, the mast the
+  aurora crawls down, the snow fence with the shielded chamber beside it); the listening post (the great ear, the
+  listeners' desks, the tape wall); the files (the carousel, the paper burner stopped half way); Varn's room with the copy
+  in its case, and the shelter of black glass with one table. Outside black glass under green and violet light, inside
+  enamel, rubber and amber lamps.
+- **Sund under the state of emergency** (sund2, `assets/sets/sund2.txt`, `src/LevelSund2.cpp`). Thirteen rooms in five
+  sections: the emergency light (the crank station, the battery issue with its queue); the lanes as a chessboard (the
+  barricade of market stalls, the lane on the Concordance's power, the lane that said no, Ottla's soup on a borrowed
+  cable); the pub as a field hospital and the medical station with its numbers; the lot office (the drum, the voting
+  booths); the switch yard (transformers, the great breaker) and the checkpoint with its probe arch. It stays a steel
+  station: enamelled plate, ribbed decks, brass, rubber, canvas; plan keys `enamelled`, `bunting`, `ringstyle` as before.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.

@@ -6,8 +6,22 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  works minerplate
-walltex  works minerplate
+floortex  station treadplate
+floortex  works sundlino
+floortex  sulphur sulphurcrust
+floortex  furnace foundryplate
+floortex  clinic frontierdeck
+hallfloor furnace treadplate
+walltex  station lohewall
+walltex  works stationpanel
+walltex  furnace heavyplate
+walltex  clinic warshipwhite
+walltex  sulphur lohewall
+neutral  sulphurcrust lohewall frontierdeck warshipwhite sundlino stationpanel foundryplate heavyplate treadplate
+bare     clinic station works
+sets     lohe
+camera   0.85
+ownsigns
 foevariant pulser 0.2
 name     l9.name
 act      act.2
@@ -16,7 +30,7 @@ gravity  5.5
 sky      skylohe
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.008 0.006 0.002
-ambient  0.13 0.1 0.05 0.07 0.05 0.03
+ambient  0.21 0.20 0.18 0.10 0.095 0.08
 walls    3.2
 lava     1
 sleds    3
@@ -30,15 +44,30 @@ next     annabrock.txt
 gate     bossdead
 ambience furnace
 music    lohe
-floortex moon sulphur
-floortex furnace lavacrust
 bossmusic boss_kin
 
-genrooms      17
-genside       5
-gensize       10 16 9 14
+genmix        0.5 0.15
+gensection 1  sec.lo_schleuse lamp soft 0.9
+genroom  lo_schleuse station m
+genroom  lo_wasser station m @b
+gensection 2  sec.lo_siedlung lamp soft 0.9
+genroom  lo_lager works m @c
+genroom  lo_kantine works m  : lo_arzt works s @e
+gensection 3  sec.lo_feld lamp key 0.8
+genroom  lo_schlot sulphur l
+genroom  lo_schlitten sulphur m
+genroom  lo_riss sulphur m
+gensection 4  sec.lo_ofen lamp fire 0.9
+genroom  lo_retorten furnace m
+genroom  lo_giess furnace m  : lo_dosis furnace s
+gensection 5  sec.lo_station lamp white 1.0
+genroom  lo_linie clinic m @d
+genroom  lo_klinik clinic l
+genroom  lo_kapseln clinic m
+genroom  lo_razzia furnace b @g
 gentheme      sulphur furnace sulphur works
 genoutdoor    sulphur
+genshape      sulphur
 genstarttheme works
 genarenatheme furnace
 genarena      taxator
@@ -48,7 +77,7 @@ genpack       ETT     2
 genpack       $T      1.3
 genpack       %T      1
 genpack       12      1.4
-gendensity    1.12
+gendensity    1.05
 genelite      0.30
 gennote       note.l9_doctor note.l9_dose
 

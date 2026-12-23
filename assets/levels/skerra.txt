@@ -6,8 +6,17 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-walltex  station stationpanel
-walltex  snow frostfern
+walltex  station millplate
+walltex  server magnethut
+walltex  aurora blackglass
+floortex aurora blackglass
+floortex station foundryplate
+floortex server rubbermat
+neutral  stationpanel magnethut sundlino rubbermat blackglass millplate sundpanel foundryplate
+bare     station server aurora
+sets     skerra
+camera   0.85
+ownsigns
 sky      skyskerra
 name     l15.name
 act      act.3
@@ -17,7 +26,9 @@ space    1
 skycolor 0.1 0.22 0.18
 fog      0.0012 0.005 0.4 0.8
 fogcolor 0.002 0.005 0.004
-ambient  0.06 0.1 0.08 0.03 0.05 0.04
+ambient  0.26 0.27 0.24 0.14 0.12 0.11
+sundir   0.3 -1.0 0.3
+suncolor 0.8 1.7 1.5
 walls    3.2
 flares   60
 faction  collegium
@@ -29,15 +40,30 @@ next     annabrock.txt
 gate     bossdead
 ambience snow
 music    skerra
-floortex snow blackglass
 bossmusic boss_kin
 
-genrooms      17
-genside       5
-gensize       10 16 9 14
-gentheme      aurora station snow server
-genwild       aurora snow
-genoutdoor    aurora snow
+genmix        0.5 0.15
+gensection 1  sec.sk_lande lamp cold 0.9
+genroom  sk_lande aurora l
+genroom  sk_anker aurora m
+gensection 2  sec.sk_ebene lamp teal 0.9
+genroom  sk_grat aurora m @b
+genroom  sk_mastfeld aurora l
+genroom  sk_zaun aurora m @c  : sk_kiste station m @e
+gensection 3  sec.sk_horch lamp soft 0.9
+genroom  sk_ohr aurora m
+genroom  sk_horcher station m @d
+genroom  sk_baender station m
+gensection 4  sec.sk_akten lamp amber 0.9
+genroom  sk_akten server m
+genroom  sk_ofen server m
+gensection 5  sec.sk_varn lamp soft 0.9
+genroom  sk_zimmer station m
+genroom  sk_halle server b @g
+gentheme      aurora station aurora server
+genwild       aurora
+genoutdoor    aurora
+genshape      aurora
 genstarttheme station
 genarenatheme server
 genarena      taxator

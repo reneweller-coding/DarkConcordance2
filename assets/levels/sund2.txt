@@ -20,7 +20,7 @@ view     ring
 vista    10
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.003 0.003 0.004
-ambient  0.07 0.07 0.08 0.035 0.035 0.04
+ambient  0.1 0.1 0.11 0.05 0.05 0.06
 walls    3.2
 faction  security
 crowd    24
@@ -35,23 +35,47 @@ ringstyle city
 walltex  street sundplate
 walltex  kontor sundplate
 walltex  bar sundpad
+walltex  works heavyplate
 floortex street sunddeck
-floortex kontor sunddeck
-floortex bar sundpanel
+floortex kontor sundlino
+floortex bar rubbermat
+floortex works treadplate
+neutral  sundplate sundpad heavyplate sunddeck sundlino sundpanel treadplate rubbermat
+bare     street kontor bar works
+sets     sund2
+camera   0.85
+ownsigns
 enamelled
 bossmusic boss_mob
 
-genrooms      17
-genside       5
-gensize       10 16 9 14
+genmix        0.5 0.15
+gensection 1  sec.s2_licht lamp amber 0.9
+genroom  s2_kurbel kontor m
+genroom  s2_ausgabe kontor m
+gensection 2  sec.s2_gassen lamp soft 0.9
+genroom  s2_barrikade street l @b
+genroom  s2_hell street l
+genroom  s2_dunkel kontor m @c
+genroom  s2_suppe street l @e
+gensection 3  sec.s2_kneipe lamp soft 0.9
+genroom  s2_lazarett bar l
+genroom  s2_schlange bar m @d
+gensection 4  sec.s2_losamt lamp amber 0.9
+genroom  s2_los kontor m
+genroom  s2_wahl kontor m
+gensection 5  sec.s2_werk lamp cold 0.9
+genroom  s2_trafo works m
+genroom  s2_schalt works m
+genroom  s2_pruef street b @g
 gentheme      kontor street bar works
+genshape      works
 genstarttheme street
 genarenatheme street
 genarena      guardian
 genguard      %$T
-genpack       ETT     2
-genpack       $$T     1.5
-genpack       %T      1.2
+genpack       ETTT    2
+genpack       $$TT    1.5
+genpack       %TT     1.2
 genpack       EEE     1
 gendensity    1.20
 genelite      0.35

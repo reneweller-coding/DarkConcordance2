@@ -649,7 +649,8 @@ public:
     std::vector<RoleRect>        m_roles;            ///< its rooms and corridors by what they are for (a plan's)
     std::vector<Bulkhead>        m_bulkheads;        ///< the doors between its sections
     unsigned long long           m_bare = 0;         ///< themes whose walls run no pipes here ("bare gangway clinic")
-    std::string                  m_cover;              ///< what its blocks are ("cover rock"; "": after the room's kind)
+    std::vector<std::string>     m_neutral;          ///< surfaces the palette leaves their own colour ("neutral")
+    std::string                  m_cover;            ///< what its blocks are ("cover rock"; "": after the room's kind)
     std::string                  m_setFamily;        ///< whose roles furnish it ("sets ship"; "": any)
     bool                         m_signed = false;   ///< signs before its doors say what lies behind them
     const std::vector<DecalDef> *m_displayDefs = nullptr;   ///< the decals there are, while the sets are placed
