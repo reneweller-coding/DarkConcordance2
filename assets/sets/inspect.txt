@@ -1,0 +1,174 @@
+# The testing office (pruefstelle): the waiting hall under the port windows, the glass examination rooms, the rooms
+# where machines are switched off, cooled and calibrated, Malin's own chamber, the great chamber.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelInspect.cpp. Each section has fillers of its own.
+
+set ps_windows wall 11 3
+  piece ps_windows 0 0
+set ps_windows_free free 11 3
+  piece ps_windows 0 -1.0
+set ps_waiting middle 9 4
+  piece ps_waiting 0 0
+set ps_waiting_free free 8 4
+  piece ps_waiting 0 0
+set ps_intake free 8 3
+  piece ps_intake 0 -1.3
+set ps_intake_wall wall 8 3
+  piece ps_intake 0 0
+set ps_chamber middle 8 5
+  piece ps_chamber 0.00 0.00
+set ps_chamber_free free 5 5
+  piece ps_chamber 0.00 0.00
+set ps_malin middle 8 5
+  piece ps_malin 0.00 0.00
+set ps_malin_free free 5 5
+  piece ps_malin 0.00 0.00
+set ps_observer wall 7 3
+  piece ps_observer 0 0
+set ps_observer_free free 7 3
+  piece ps_observer 0 -1.0
+set ps_archive wall 8 3
+  piece ps_archive 0 0
+set ps_archive_free free 8 3
+  piece ps_archive 0 -1.0
+set ps_lever free 8 4
+  piece ps_lever 0 -1.8
+set ps_lever_wall wall 8 4
+  piece ps_lever 0 0
+set ps_cooling wall 9 2
+  piece ps_cooling 0 0
+  decal coolant_1 -1.8 1.9 1.4
+set ps_cooling_free free 9 2
+  piece ps_cooling 0 -0.8
+set ps_calibration wall 6 3
+  piece ps_calibration 0 0
+  lamp white 0 2.9 3.0 3.5 8
+set ps_notebooks wall 8 3
+  piece ps_notebooks 0 0
+set ps_notebooks_free free 8 3
+  piece ps_notebooks 0 -1.1
+set ps_great free 12 4
+  piece ps_great 0 -1.7
+set ps_great_wall wall 12 4
+  piece ps_great 0 0
+
+# Where a floor stays bare.
+set ps_c_bench middle 4 2
+  piece ps_calibration 0 -0.95
+
+# The waiting hall.
+set ps_f_bollards wall 2 1
+  piece ps_bollards 0 0
+set ps_f_tags wall 2 1
+  piece ps_tagshelf 0 0
+# The examination rooms.
+set ps_f_bench wall 2 1
+  piece bench 0 0.05
+set ps_f_desk wall 2.4 1.8
+  piece desk 0 0
+# The technical rooms.
+set ps_f_coolant wall 2 1
+  piece ps_coolant 0 0
+set ps_f_rack wall 2.6 1.2
+  piece corerack 0 0.1
+# Malin's own.
+set ps_f_shelf wall 2 1
+  piece shelf 0 0.1 0 2
+set ps_f_board wall 2 0.6
+  piece board 0 0
+set ps_g_rail wall 2 0.4
+  piece handrail 0 0
+set ps_c_bollards middle 2 2
+  piece ps_bollards 0 -0.45
+
+role wartehalle hall 40 500
+  light white 0.6
+  camera 1.15
+  use ps_windows 1 at 0.5 0
+  or ps_windows_free
+  use ps_f_bollards 3
+  use ps_f_tags 2
+  fill ps_f_bollards ps_f_bench
+  centre ps_c_bollards
+role wartenummern hall 40 500
+  light white 0.75
+  camera 1.1
+  use ps_waiting 1 at 0.5 0.45
+  or ps_waiting_free
+  use ps_f_tags 3
+  use ps_f_bollards 2
+  fill ps_f_tags ps_f_bollards
+role annahme hall 26 300
+  light white 0.6
+  use ps_intake 1 at 0.5 0.2
+  or ps_intake_wall
+  use ps_f_tags 2
+  use ps_f_bench 2
+  fill ps_f_tags ps_f_bench ps_g_rail
+role pruefkammer clinic 26 400
+  light white 0.45
+  camera 1.05
+  use ps_chamber 1 at 0.5 0.4
+  or ps_chamber_free
+  use ps_f_bench 2
+  use ps_f_desk 1
+  fill ps_f_bench ps_g_rail
+  centre ps_c_bollards
+role beobachtung clinic 20 300
+  light cold 0.6
+  use ps_observer 1 at 0.5 0
+  or ps_observer_free
+  use ps_f_desk 2
+  fill ps_f_desk ps_g_rail
+role fragenarchiv clinic 20 300
+  light white 0.55
+  use ps_archive_free 1 at 0.5 0.3
+  or ps_archive
+  use ps_f_desk 4
+  use ps_f_bench 3
+  fill ps_f_bench ps_g_rail
+role abschaltraum server 26 400
+  light amber 0.8
+  use ps_lever 1 at 0.5 0.2
+  or ps_lever_wall
+  use ps_f_coolant 2
+  use ps_f_rack 2
+  fill ps_f_rack ps_g_rail
+role kuehlung server 20 300
+  light cold 1.2
+  use ps_cooling 1 at 0.5 0
+  or ps_cooling_free
+  use ps_f_coolant 4
+  use ps_f_rack 2
+  fill ps_f_coolant ps_f_rack
+role eichwerkstatt server 16 200
+  light soft 2.0
+  use ps_calibration 1 at 0.5 0
+  use ps_f_coolant 3
+  use ps_f_rack 3
+  fill ps_g_rail ps_f_coolant
+  centre ps_c_bench
+role malinkammer clinic 26 400
+  light soft 0.45
+  camera 1.05
+  use ps_malin 1 at 0.5 0.4
+  or ps_malin_free
+  use ps_f_shelf 2
+  use ps_f_board 1
+  fill ps_f_shelf ps_g_rail
+  centre ps_c_bollards
+role notizwand clinic 16 300
+  light soft 0.55
+  use ps_notebooks_free 1 at 0.5 0.35
+  or ps_notebooks
+  use ps_f_shelf 2
+  use ps_f_board 2
+  fill ps_f_shelf ps_f_board
+role grossekammer clinic 100 700
+  light white 0.55
+  camera 1.3
+  use ps_great 1 at 0.5 0.1
+  or ps_great_wall
+  use ps_f_bench 2
+  fill ps_g_rail ps_f_bench
+role gang_pruefstelle hall,clinic,server 6 80 corridor
+  fill ps_g_rail ps_f_bollards ps_g_rail ps_f_tags
