@@ -441,7 +441,120 @@ def skerra():
     skerra_signs()
 
 
-PLACES = [lohe, muehle2, skerra]
+# ---- Sund in the dark ------------------------------------------------------------------------------------------------
+
+def number():
+    """The number board at the battery counter and the medical window: now served."""
+    s = Screen( 320, 220, 0 )
+    s.text( 160, 44, "Nummer", PALE, 40, mid=True )
+    s.text( 160, 140, "4.112", AMBER, 88, mid=True )
+    keep( s, "display_s2_number", 1.1 )
+
+
+def banner():
+    """Painted on a sheet over the barricade."""
+    s = Screen( 640, 140, 0, back=( 214, 204, 176 ) )
+    s.text( 320, 72, "UNSER LICHT", ( 120, 34, 30 ), 76, mid=True )
+    keep( s, "display_s2_banner", 0.35, corner=2 )
+
+
+def lots():
+    """The hundred and one: a list of names by number, drawn so far marked."""
+    s = Screen( 640, 240, 0, back=( 226, 220, 204 ) )
+    ink = ( 44, 40, 40 )
+    rng = random.Random( 101 )
+    for i in range( 101 ):
+        x, y = 16 + ( i % 17 ) * 36.5, 18 + ( i // 17 ) * 36
+        s.box( x, y, x + 28, y + 22, fill=( 176, 60, 44 ) if rng.random() < 0.16 else None, line=ink, width=2 )
+    keep( s, "display_s2_lots", 0.4, corner=3 )
+
+
+def dark_signs():
+    def crank( d ):
+        ring( d, 220, 270, 110, 34 )
+        line( d, [( 220, 270 ), ( 370, 270 ), ( 370, 150 ), ( 430, 150 )], 28 )
+
+    def cell( d ):
+        d.rounded_rectangle( ( 170, 130, 342, 420 ), 24, outline=255, width=28 )
+        box( d, 222, 90, 290, 130 )
+        d.polygon( [( 280, 180 ), ( 210, 300 ), ( 260, 300 ), ( 232, 380 ), ( 310, 250 ), ( 260, 250 )], fill=255 )
+
+    def stall( d ):
+        for y0, y1 in ( ( 150, 330 ), ):
+            line( d, [( 90, y1 ), ( 420, y0 )], 40 )
+            line( d, [( 90, y0 ), ( 420, y1 )], 40 )
+        line( d, [( 70, 400 ), ( 442, 400 )], 30 )
+
+    def bulb( d ):
+        disc( d, 256, 210, 110 )
+        box( d, 214, 300, 298, 390 )
+        line( d, [( 214, 420 ), ( 298, 420 )], 18 )
+
+    def bulb_off( d ):
+        ring( d, 256, 210, 100, 24 )
+        box( d, 214, 300, 298, 390 )
+        line( d, [( 110, 90 ), ( 402, 420 )], 34 )
+
+    def soup( d ):
+        d.pieslice( ( 116, 150, 396, 420 ), 0, 180, fill=255 )
+        line( d, [( 80, 285 ), ( 432, 285 )], 32 )
+        for x in ( 196, 256, 316 ):
+            line( d, [( x, 110 ), ( x + 20, 160 ), ( x, 210 )], 20 )
+
+    def cross( d ):
+        box( d, 210, 90, 302, 422 )
+        box( d, 90, 210, 422, 302 )
+
+    def queue( d ):
+        for x in ( 110, 210, 310, 410 ):
+            disc( d, x, 190, 36 )
+            d.rounded_rectangle( ( x - 40, 240, x + 40, 380 ), 30, fill=255 )
+
+    def drum_( d ):
+        ring( d, 256, 256, 140, 30 )
+        for i in range( 4 ):
+            a = i * 0.785
+            line( d, [( 256 - 140 * math.cos( a ), 256 - 140 * math.sin( a ) ),
+                      ( 256 + 140 * math.cos( a ), 256 + 140 * math.sin( a ) )], 14 )
+
+    def vote( d ):
+        box( d, 120, 270, 392, 420 )
+        box( d, 190, 270, 322, 300, 0 )
+        d.polygon( [( 210, 90 ), ( 330, 130 ), ( 286, 270 ), ( 200, 250 )], fill=255 )
+
+    def coil( d ):
+        for x in ( 140, 256, 372 ):
+            box( d, x - 34, 220, x + 34, 420 )
+            for y in ( 110, 146, 182 ):
+                line( d, [( x - 30, y ), ( x + 30, y )], 18 )
+
+    def breaker( d ):
+        disc( d, 150, 370, 36 )
+        disc( d, 362, 370, 36 )
+        line( d, [( 150, 370 ), ( 340, 130 )], 34 )
+
+    def probe( d ):
+        d.arc( ( 110, 90, 402, 420 ), 180, 360, fill=255, width=40 )
+        for x in ( 130, 382 ):
+            box( d, x - 20, 250, x + 20, 430 )
+        for y in ( 270, 330, 390 ):
+            line( d, [( 180, y ), ( 332, y )], 14 )
+
+    signs( ( ( "s2_kurbel", crank, OCHRE ), ( "s2_ausgabe", cell, OCHRE ), ( "s2_barrikade", stall, CORAL ),
+             ( "s2_hell", bulb, BLUE ), ( "s2_dunkel", bulb_off, OCHRE ), ( "s2_suppe", soup, IVORY ),
+             ( "s2_lazarett", cross, LIME ), ( "s2_schlange", queue, IVORY ), ( "s2_los", drum_, OCHRE ),
+             ( "s2_wahl", vote, IVORY ), ( "s2_trafo", coil, TEAL ), ( "s2_schalt", breaker, BLUE ),
+             ( "s2_pruef", probe, CORAL ) ) )
+
+
+def sund2():
+    number()
+    banner()
+    lots()
+    dark_signs()
+
+
+PLACES = [lohe, muehle2, skerra, sund2]
 
 
 def main():

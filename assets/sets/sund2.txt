@@ -1,0 +1,218 @@
+# Sund under the state of emergency (sund2): the crank lamps, the chessboard of lit and dark streets, the field
+# hospital in the pub, the lot office, the switch yard, the checkpoint.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelSund2.cpp. Each section has fillers of its own.
+
+set s2_crank free 9 4
+  piece s2_crank 0 -1.8
+set s2_crank_wall wall 9 4
+  piece s2_crank 0 0
+set s2_batteries free 10 5
+  piece s2_batteries 0 -2.1
+set s2_batteries_wall wall 10 5
+  piece s2_batteries 0 0
+set s2_barricade free 10 3
+  piece s2_barricade 0 -2.1
+set s2_barricade_wall wall 10 3
+  piece s2_barricade 0 0
+set s2_powered free 10 3
+  piece s2_powered 0 -1.3
+set s2_powered_wall wall 10 3
+  piece s2_powered 0 0
+set s2_dark free 9 4
+  piece s2_dark 0 -1.9
+set s2_dark_wall wall 9 4
+  piece s2_dark 0 0
+set s2_soup free 9 3
+  piece s2_soup 0 -1.8
+set s2_soup_wall wall 9 3
+  piece s2_soup 0 0
+set s2_fieldward free 10 5
+  piece s2_fieldward 0 -2.4
+set s2_fieldward_wall wall 10 5
+  piece s2_fieldward 0 0
+set s2_medqueue free 9 4
+  piece s2_medqueue 0 -2.0
+set s2_medqueue_wall wall 9 4
+  piece s2_medqueue 0 0
+set s2_lotdrum free 8 4
+  piece s2_lotdrum 0 -1.8
+set s2_lotdrum_wall wall 8 4
+  piece s2_lotdrum 0 0
+set s2_booths free 10 4
+  piece s2_booths 0 -2.0
+set s2_booths_wall wall 10 4
+  piece s2_booths 0 0
+set s2_transformer free 10 3
+  piece s2_transformer 0 -1.6
+set s2_transformer_wall wall 10 3
+  piece s2_transformer 0 0
+set s2_breaker free 9 4
+  piece s2_breaker 0 -1.7
+set s2_breaker_wall wall 9 4
+  piece s2_breaker 0 0
+set s2_checkpoint free 11 4
+  piece s2_checkpoint 0 -2.0
+set s2_checkpoint_wall wall 11 4
+  piece s2_checkpoint 0 0
+
+set s2_f_supplies wall 2 1
+  piece s2_supplies 0 0
+set s2_c_supplies middle 2 2
+  piece s2_supplies 0 -0.5
+set s2_e_supplies edge 2 1
+  piece s2_supplies 0 0
+set s2_f_lampcrate wall 2 1
+  piece s2_lampcrate 0 0
+set s2_c_lampcrate middle 2 2
+  piece s2_lampcrate 0 -0.5
+set s2_e_lampcrate edge 2 1
+  piece s2_lampcrate 0 0
+set s2_f_stretcher wall 2 2
+  piece s2_stretcher 0 0
+set s2_c_stretcher middle 2 3
+  piece s2_stretcher 0 -0.5
+set s2_e_stretcher edge 2 1
+  piece s2_stretcher 0 0
+set s2_f_notice wall 1 1
+  piece s2_notice 0 0
+set s2_c_notice middle 1 2
+  piece s2_notice 0 -0.5
+set s2_e_notice edge 2 1
+  piece s2_notice 0 0
+set s2_f_coil wall 2 1
+  piece s2_coil 0 0
+set s2_c_coil middle 2 2
+  piece s2_coil 0 -0.5
+set s2_e_coil edge 2 1
+  piece s2_coil 0 0
+set s2_f_barrier wall 2 1
+  piece s2_barrier 0 0
+set s2_c_barrier middle 2 2
+  piece s2_barrier 0 -0.5
+set s2_e_barrier edge 2 1
+  piece s2_barrier 0 0
+set s2_f_board wall 2 0.6
+  piece board 0 0
+set s2_f_shelf wall 2 1
+  piece shelf 0 0.1 0 2
+
+role s2_kurbel kontor 30 500
+  light amber 2.4
+  camera 1.15
+  use s2_crank 1 at 0.5 0.28
+  or s2_crank_wall
+  use s2_f_lampcrate 3
+  use s2_f_supplies 2
+  fill s2_f_lampcrate s2_f_supplies
+  centre s2_c_lampcrate s2_c_supplies
+role s2_ausgabe kontor 30 500
+  light amber 2.4
+  camera 1.15
+  use s2_batteries 1 at 0.5 0.28
+  or s2_batteries_wall
+  use s2_f_supplies 3
+  use s2_f_notice 2
+  fill s2_f_supplies s2_f_notice
+  centre s2_c_supplies s2_c_notice
+role s2_barrikade street 30 600
+  light amber 2.2
+  camera 1.15
+  use s2_barricade 1 at 0.5 0.28
+  or s2_barricade_wall
+  use s2_f_barrier 3
+  use s2_f_supplies 2
+  fill s2_f_barrier s2_f_supplies
+  centre s2_c_barrier s2_c_supplies
+role s2_hell street 30 600
+  light white 3.2
+  camera 1.15
+  use s2_powered 1 at 0.5 0.28
+  or s2_powered_wall
+  use s2_f_notice 3
+  use s2_f_coil 2
+  fill s2_f_notice s2_f_coil
+  centre s2_c_notice s2_c_coil
+role s2_dunkel kontor 30 600
+  light amber 0.6
+  camera 1.15
+  use s2_dark 1 at 0.5 0.28
+  or s2_dark_wall
+  use s2_f_lampcrate 3
+  use s2_f_notice 2
+  fill s2_f_lampcrate s2_f_notice
+  centre s2_c_lampcrate s2_c_notice
+role s2_suppe street 30 600
+  light soft 2.6
+  camera 1.15
+  use s2_soup 1 at 0.5 0.28
+  or s2_soup_wall
+  use s2_f_supplies 3
+  use s2_f_lampcrate 2
+  fill s2_f_supplies s2_f_lampcrate
+  centre s2_c_supplies s2_c_lampcrate
+role s2_lazarett bar 30 600
+  light soft 3.0
+  camera 1.15
+  use s2_fieldward 1 at 0.5 0.28
+  or s2_fieldward_wall
+  use s2_f_stretcher 3
+  use s2_f_supplies 2
+  fill s2_f_stretcher s2_f_supplies
+  centre s2_c_stretcher s2_c_supplies
+role s2_schlange bar 30 500
+  light white 2.6
+  camera 1.15
+  use s2_medqueue 1 at 0.5 0.28
+  or s2_medqueue_wall
+  use s2_f_notice 3
+  use s2_f_stretcher 2
+  fill s2_f_notice s2_f_stretcher
+  centre s2_c_notice s2_c_stretcher
+role s2_los kontor 30 500
+  light amber 2.4
+  camera 1.15
+  use s2_lotdrum 1 at 0.5 0.28
+  or s2_lotdrum_wall
+  use s2_f_lampcrate 3
+  use s2_f_notice 2
+  fill s2_f_lampcrate s2_f_notice
+  centre s2_c_lampcrate s2_c_notice
+role s2_wahl kontor 30 500
+  light soft 2.4
+  camera 1.15
+  use s2_booths 1 at 0.5 0.28
+  or s2_booths_wall
+  use s2_f_notice 3
+  use s2_f_lampcrate 2
+  fill s2_f_notice s2_f_lampcrate
+  centre s2_c_notice s2_c_lampcrate
+role s2_trafo works 30 500
+  light cold 6.5
+  camera 1.15
+  use s2_transformer 1 at 0.5 0.28
+  or s2_transformer_wall
+  use s2_f_coil 3
+  use s2_f_barrier 2
+  fill s2_f_coil s2_f_barrier
+  centre s2_c_coil s2_c_barrier
+role s2_schalt works 30 500
+  light cold 6.5
+  camera 1.15
+  use s2_breaker 1 at 0.5 0.28
+  or s2_breaker_wall
+  use s2_f_coil 3
+  use s2_f_supplies 2
+  fill s2_f_coil s2_f_supplies
+  centre s2_c_coil s2_c_supplies
+role s2_pruef street 100 700
+  light white 3.0
+  camera 1.3
+  use s2_checkpoint 1 at 0.5 0.3
+  or s2_checkpoint_wall
+  use s2_f_barrier 4
+  use s2_f_supplies 3
+  fill s2_f_barrier s2_f_supplies
+role gang_s2 kontor,bar,works 6 80 corridor
+  fill s2_f_supplies s2_f_notice
+role gang_s2_gasse street 6 80 corridor
+  fill s2_f_coil s2_f_barrier
