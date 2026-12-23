@@ -2,8 +2,8 @@
  * @file LevelPilot.cpp
  * @brief   What the rooms of Sund's traffic tower are known by (sets/pilot.txt): the lift that stuck between two floors,
  *          the cable cellar, the rack towers and the empty rack of LOTSE with one seat before it, the spider's nest of
- *          lines in the shaft, the heat exchanger, the strip board, the great harbour picture with its jammed lights and
- *          the controllers' ring desk; at the end the gallery of windows under the radar.
+ *          lines in the shaft, the heat exchanger, the strip board, the great harbour picture, a table of light with its
+ *          jammed lanes in the ring of the controllers' desks; at the end the gallery of windows under the radar.
  * @details Built with a piece's frame (LevelPieces.h).
  * @author  Rene Weller
  */
@@ -36,6 +36,7 @@ bool Level::PieceFrame::pilot( const std::string &name, unsigned v )
     };
 
     m_painted = true;
+    const Mark from = mark();
     if ( name == "lt_lift" )
     {
         // The shaft with its cabin stuck half a floor up, tilted on its ropes; beside it the second shaft, its doors shut.
@@ -295,7 +296,7 @@ bool Level::PieceFrame::pilot( const std::string &name, unsigned v )
         block( 0.0f, sz, 0.45f );
         block( 0.0f, sz - 0.85f, 0.4f );
     }
-    else if ( name == "lt_nest" )
+    else if ( name == "lt_nest" || name == "lt_nest_one" )   // (_one: not enlarged, for a tight room)
     {
         // Over the open cable shaft: lines drawn from the rim and from four posts into one knot, a maintenance spider in it.
         cyl( metal, Black, 0.0f, 0.0f, 0.0f, 1.7f, 0.008f, 48 );
@@ -595,75 +596,79 @@ bool Level::PieceFrame::pilot( const std::string &name, unsigned v )
         block( 1.05f, 0.6f, 0.55f );
         block( 1.05f, 1.5f, 0.55f );
     }
-    else if ( name == "lt_harbour" )
+    else if ( name == "lt_globe" )
     {
-        // The great harbour picture: the whole roads of Sund on one glass, the lights jammed in clusters.
-        soft( enamel, Jade, place( 0.0f, 0.35f, 0.42f ), 5.6f, 0.35f, 0.4f, 0.05f );
-        rivets( 0.0f, 0.55f, 0.83f, 5.3f, 24 );
-        const Matrix screen = place( 0.0f, 2.2f, 0.34f, 0.0f, -0.14f );
-        box( metal, Black, screen, 5.0f, 1.55f, 0.09f );
-        show( "lt_hafen", screen, 0.0f, 4.88f, 1.45f, 0.096f, false );
-        for ( float s : { -1.0f, 1.0f } )
+        // The great harbour picture: a table of light six metres across with the roads of Sund standing over it, the
+        // ships as points, the lanes as lines, jammed knots of them red; the controllers' desks in a ring about it.
+        const Vector4 Lane = { 0.35f, 1.9f, 2.6f, 0.0f }, Ship = { 3.2f, 3.6f, 3.8f, 0.0f },
+                      Jam = { 5.5f, 0.35f, 0.15f, 0.0f };
+        cyl( enamel, Jade, 0.0f, 0.0f, 0.0f, 2.35f, 0.55f, 48 );
+        cyl( metal, Brass, 0.0f, 0.55f, 0.0f, 2.95f, 0.2f, 64 );
+        cyl( enamel, Night, 0.0f, 0.75f, 0.0f, 2.8f, 0.03f, 64 );
+        arc( metal, Brass, 0.0f, 0.79f, 0.0f, 2.86f, 0.0f, 2.0f * PI, 0.06f );
+        for ( int i = 0; i < 24; ++i )
+            glow( 2.96f * cosf( i * PI / 12.0f ), 0.65f, 2.96f * sinf( i * PI / 12.0f ), { 0.05f, 0.04f, 0.05f },
+                  i % 3 ? Amb : Lane );
+        // The station in the middle, the rings of the roads about it.
+        ball( enamel, Cream, 0.0f, 1.25f, 0.0f, { 0.3f, 0.3f, 0.3f }, 0.0f, 16 );
+        arc( metal, Brass, 0.0f, 1.25f, 0.0f, 0.45f, 0.0f, 2.0f * PI, 0.025f );
+        for ( int k = 0; k < 3; ++k )
         {
-            soft( enamel, Wine, place( s * 5.3f, 1.95f, 0.3f ), 0.3f, 1.95f, 0.28f, 0.05f );
-            box( metal, Brass, by( screen, 0.0f, s * 1.6f, 0.05f ), 5.05f, 0.05f, 0.08f );
-            for ( int i = 0; i < 8; ++i )
-                glow( s * 5.3f, 0.95f + i * 0.27f, 0.6f, { 0.11f, 0.07f, 0.008f },
-                      rnd( (unsigned)( i + ( s > 0 ? 20 : 0 ) ) ) > 0.55f ? Stop : Amb );
+            const float r = 0.9f + 0.75f * k;
+            for ( int i = 0; i < 72; ++i )
+                if ( i % 6 != 5 )
+                    glow( r * cosf( i * PI / 36.0f ), 0.82f, r * sinf( i * PI / 36.0f ), { 0.022f, 0.006f, 0.022f },
+                          Vector4Scale( Lane, 0.6f ) );
         }
-        // The jammed ships stand out of the glass: three clusters of lamps on short stalks.
-        const float cl[][2] = { { -2.7f, 0.25f }, { 0.55f, -0.35f }, { 3.0f, 0.45f } };
-        for ( int c = 0; c < 3; ++c )
-            for ( int i = 0; i < 9; ++i )
+        // Six lanes in from outside, each a chain of dots rising and falling, with its ships.
+        for ( int l = 0; l < 6; ++l )
+        {
+            const float a = l * PI / 3.0f + 0.35f;
+            const bool  jammed = l % 3 == 0;
+            for ( int i = 0; i < 26; ++i )
             {
-                const float   dx = ( rnd( c * 20 + i ) - 0.5f ) * 0.9f, dy = ( rnd( c * 20 + i + 9 ) - 0.5f ) * 0.55f;
-                const Vector3 q = Vector3Transform( { cl[c][0] + dx, cl[c][1] + dy, 0.14f }, screen );
-                const Vector3 rel = Vector3Subtract( q, m_at );
-                glow( Vector3DotProduct( rel, R ), rel.y, Vector3DotProduct( rel, F ), { 0.04f, 0.04f, 0.02f },
-                      i % 4 == 0 ? Amb : Stop );
+                const float t = i / 25.0f, r = 0.45f + 2.2f * t, at = a + 0.55f * t * t;
+                const float y = 1.25f - 0.35f * t + 0.35f * sinf( t * PI ) * ( l % 2 ? 1.0f : -0.4f );
+                glow( r * cosf( at ), y, r * sinf( at ), { 0.028f, 0.014f, 0.028f },
+                      jammed && i > 9 && i < 19 ? Jam : Lane );
             }
-        for ( int i = 0; i < 9; ++i )
-        {
-            gauge( -4.0f + i * 1.0f, 0.38f, 0.86f, 0.14f, -0.7f + 1.4f * rnd( 80 + i ), i % 3 == 0 );
+            for ( int i = 0; i < ( jammed ? 14 : 4 ); ++i )
+            {
+                const float t = jammed ? 0.38f + 0.34f * rnd( l * 30 + i ) : 0.15f + 0.8f * rnd( l * 30 + i );
+                const float r = 0.45f + 2.2f * t + ( rnd( l * 30 + i + 5 ) - 0.5f ) * 0.3f,
+                            at = a + 0.55f * t * t + ( rnd( l * 30 + i + 9 ) - 0.5f ) * 0.3f;
+                const float y = 1.3f - 0.35f * t + 0.35f * sinf( t * PI ) * ( l % 2 ? 1.0f : -0.4f ) +
+                                0.2f * ( rnd( l * 30 + i + 17 ) - 0.5f );
+                glow( r * cosf( at ), y, r * sinf( at ), { 0.055f, 0.05f, 0.055f }, jammed ? Jam : Ship );
+                if ( !jammed )
+                    pipe( metal, Steel,
+                          { { r * cosf( at ), 0.78f, r * sinf( at ) }, { r * cosf( at ), y, r * sinf( at ) } },
+                          0.006f );
+            }
+            if ( jammed ) light( 1.6f * cosf( a + 0.15f ), 1.8f, 1.6f * sinf( a + 0.15f ), "red", 3.0f, 3.4f, 0.7f );
         }
-        for ( float x : { -3.2f, 0.0f, 3.2f } )
+        light( 0.0f, 3.0f, 0.0f, "teal", 4.6f, 6.0f );
+        // The controllers' desks in their ring, open at the four quarters.
+        for ( int i = 0; i < 12; ++i )
         {
-            light( x, 2.4f, 1.5f, "cold", 3.4f, 4.6f );
-        }
-        light( 0.55f, 1.8f, 1.2f, "red", 2.0f, 3.2f, 0.5f );
-        for ( int i = 0; i < 13; ++i ) block( -5.3f + i * 0.88f, 0.42f, 0.5f );
-    }
-    else if ( name == "lt_ringdesk" )
-    {
-        // The controllers' horseshoe desk, open to the picture: five places, headsets, a chair knocked over.
-        cyl( enamel, Slate, 0.0f, 0.0f, -0.2f, 2.9f, 0.006f, 56 );
-        arc( metal, Brass, 0.0f, 0.012f, -0.2f, 2.9f, 0.0f, 2.0f * PI, 0.02f );
-        for ( int i = 0; i < 5; ++i )
-        {
-            const float  a = PI * ( 0.1f + 0.2f * i ), x = 2.35f * cosf( a ), z = 2.35f * sinf( a ) - 0.9f;
-            const float  spin = atan2f( x, z + 0.9f );
+            if ( i % 3 == 1 ) continue;
+            const float  a = i * PI / 6.0f, x = 4.3f * cosf( a ), z = 4.3f * sinf( a );
+            const float  spin = atan2f( x, z );
             const Matrix m = place( x, 0.0f, z, spin );
-            soft( enamel, Jade, by( m, 0.0f, 0.4f, 0.0f ), 0.68f, 0.4f, 0.3f, 0.05f );
-            soft( enamel, Cream, by( m, 0.0f, 0.84f, 0.0f ), 0.74f, 0.04f, 0.42f, 0.02f );
-            box( metal, Brass, by( m, 0.0f, 0.84f, 0.43f ), 0.74f, 0.022f, 0.016f );
-            const Matrix top = MatrixMultiply( MatrixRotateX( -0.35f ), by( m, 0.0f, 1.04f, -0.14f ) );
-            soft( enamel, Night, top, 0.56f, 0.2f, 0.035f, 0.02f );
-            show( i == 2 ? "lt_hafen" : board( v + i ), top, 0.0f, 0.5f, 0.16f, 0.042f, false );
-            for ( int k = 0; k < 6; ++k )
-                glow( x + ( k - 2.5f ) * 0.09f * cosf( spin ), 0.885f, z - ( k - 2.5f ) * 0.09f * sinf( spin ),
-                      { 0.022f, 0.008f, 0.022f }, rnd( i * 8 + k ) > 0.6f ? Stop : Amb );
-            const float cx = 3.15f * cosf( a ), cz = 3.15f * sinf( a ) - 0.9f;
-            if ( i != 3 )
-                seat( cx, 0.0f, cz, spin, 0.85f );
+            soft( enamel, Jade, by( m, 0.0f, 0.4f, 0.0f ), 0.82f, 0.4f, 0.3f, 0.05f );
+            soft( enamel, i % 2 ? Signal : Cream, by( m, 0.0f, 0.84f, 0.0f ), 0.9f, 0.04f, 0.42f, 0.02f );
+            const Matrix top = MatrixMultiply( MatrixRotateX( -0.35f ), by( m, 0.0f, 1.08f, -0.16f ) );
+            soft( enamel, Night, top, 0.66f, 0.24f, 0.035f, 0.02f );
+            show( i % 4 == 0 ? "lt_hafen" : board( v + i ), top, 0.0f, 0.6f, 0.2f, 0.042f, false );
+            if ( i != 8 )
+                seat( 5.05f * cosf( a ), 0.0f, 5.05f * sinf( a ), spin, 0.9f );
             else
-            {
-                soft( cloth, Wine, by( place( cx, 0.18f, cz + 0.1f, 0.8f ), 0, 0, 0, 1.4f ), 0.08f, 0.34f, 0.26f,
-                      0.05f );
-                cyl( metal, Iron, cx + 0.3f, 0.02f, cz, 0.24f, 0.05f, 14 );
-            }
-            block( x, z, 0.62f );
+                cyl( metal, Iron, 5.4f * cosf( a ), 0.02f, 5.4f * sinf( a ), 0.26f, 0.06f, 14 );
+            light( 3.9f * cosf( a ), 1.7f, 3.9f * sinf( a ), "soft", 1.8f, 2.6f );
+            block( x, z, 0.75f );
         }
-        light( 0.0f, 1.8f, 0.2f, "soft", 2.8f, 4.4f );
+        for ( int i = 0; i < 10; ++i ) block( 2.2f * cosf( i * PI / 5.0f ), 2.2f * sinf( i * PI / 5.0f ), 0.9f );
+        block( 0.0f, 0.0f, 1.4f );
     }
     else if ( name == "lt_gallery" )
     {
@@ -750,6 +755,13 @@ bool Level::PieceFrame::pilot( const std::string &name, unsigned v )
     }
     else
         return false;
+    // Large enough to be what their rooms are known by.
+    if ( name == "lt_lift" ) grow( from, 1.30f );
+    if ( name == "lt_winch" ) grow( from, 1.35f );
+    if ( name == "lt_nest" ) grow( from, 1.15f );
+    if ( name == "lt_antenna" ) grow( from, 1.20f );
+    if ( name == "lt_splice" ) grow( from, 1.30f );
+    if ( name == "lt_nightdesk" ) grow( from, 1.20f );
     return true;
 }
 

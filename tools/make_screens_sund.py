@@ -113,6 +113,373 @@ def panes():
     keep( s, "display_lt_fenster", 1.1, corner=4 )
 
 
+def tariff():
+    """The pawn's rates: a tool drawn, a price in strokes."""
+    s = Screen( 320, 190, 0, back=( 206, 196, 162 ) )
+    ink = ( 44, 40, 34 )
+    for i in range( 4 ):
+        y = 26 + i * 40
+        s.ring( 34, y, 13, line=ink, width=4 )
+        s.line( [( 44, y + 8 ), ( 70, y + 16 )], ink, 4 )
+        for k in range( 3 + i * 2 ):
+            s.line( [( 110 + k * 16 + ( k // 5 ) * 8, y - 12 ), ( 110 + k * 16 + ( k // 5 ) * 8, y + 12 )], ink, 4 )
+        s.box( 278, y - 10, 300, y + 10, fill=( 140, 40, 44 ) )
+    keep( s, "display_sh_tariff", 0.2, corner=2 )
+
+
+def tally():
+    """The strike fund's board: days struck, coin by coin."""
+    s = Screen( 480, 280, 0, back=( 26, 40, 34 ) )
+    chalk = ( 224, 226, 214 )
+    rng = random.Random( 5 )
+    for r in range( 5 ):
+        for g in range( 1 + ( r * 3 + 4 ) % 7 ):
+            x, y = 40 + g * 62, 34 + r * 52
+            for k in range( 4 ):
+                s.line( [( x + k * 10 + rng.uniform( -2, 2 ), y - 16 ), ( x + k * 10, y + 16 )], chalk, 3 )
+            s.line( [( x - 8, y + 10 ), ( x + 40, y - 10 )], chalk, 3 )
+    s.box( 420, 20, 460, 260, line=( 196, 152, 76 ), width=3 )
+    s.box( 426, 150, 454, 254, fill=( 176, 54, 44 ) )
+    keep( s, "display_sh_tally", 0.25, corner=2 )
+
+
+def signals():
+    """The hall's track of lamps: the lanes to the clamps, most of them dark, one asking."""
+    s = Screen( 1024, 200, 40, back=( 20, 34, 30 ) )
+    cream = ( 210, 200, 170 )
+    for y in ( 56, 100, 144 ):
+        s.line( [( 40, y ), ( 984, y )], cream, 4 )
+    for a, b in ( ( ( 200, 56 ), ( 290, 100 ) ), ( ( 430, 100 ), ( 520, 144 ) ), ( ( 640, 100 ), ( 730, 56 ) ) ):
+        s.line( [a, b], cream, 4 )
+    rng = random.Random( 11 )
+    for x in range( 80, 980, 72 ):
+        for y in ( 56, 100, 144 ):
+            q = rng.random()
+            s.ring( x, y, 11, fill=RED if q > 0.86 else AMBER if q > 0.7 else ( 60, 70, 60 ), line=cream, width=2 )
+    s.ring( 872, 100, 22, line=GREEN, width=5 )
+    s.ring( 872, 100, 10, fill=GREEN )
+    keep( s, "display_sh_signal", 1.0 )
+
+
+def docker_signs():
+    ivory, ochre, red, blue, green = ( 232, 226, 204 ), ( 232, 184, 84 ), ( 222, 92, 70 ), ( 130, 190, 224 ), ( 140, 204, 150 )
+
+    def line( d, pts, w=30 ):
+        d.line( pts, fill=255, width=w, joint="curve" )
+
+    def box( d, x0, y0, x1, y1 ):
+        d.rectangle( ( x0, y0, x1, y1 ), fill=255 )
+
+    def disc( d, x, y, r ):
+        d.ellipse( ( x - r, y - r, x + r, y + r ), fill=255 )
+
+    def pot( d ):
+        d.pieslice( ( 110, 140, 402, 430 ), 0, 180, fill=255 )
+        box( d, 90, 260, 422, 290 )
+        for x in ( 196, 256, 316 ):
+            line( d, [( x, 220 ), ( x - 20, 170 ), ( x + 10, 110 )], 22 )
+
+    def banner( d ):
+        line( d, [( 110, 90 ), ( 110, 430 )] )
+        line( d, [( 402, 90 ), ( 402, 430 )] )
+        box( d, 110, 130, 402, 270 )
+
+    def bread( d ):
+        d.pieslice( ( 90, 170, 422, 430 ), 180, 360, fill=255 )
+        box( d, 90, 300, 422, 370 )
+
+    def pawn( d ):
+        for x, y in ( ( 186, 130 ), ( 326, 130 ), ( 256, 240 ) ):
+            disc( d, x, y, 58 )
+        line( d, [( 120, 390 ), ( 392, 390 )], 36 )
+
+    def hook( d ):
+        line( d, [( 280, 90 ), ( 280, 310 )], 40 )
+        d.arc( ( 140, 230, 300, 420 ), 0, 180, fill=255, width=40 )
+        line( d, [( 160, 325 ), ( 160, 270 )], 40 )
+
+    def safe( d ):
+        d.rectangle( ( 100, 110, 412, 410 ), outline=255, width=34 )
+        d.ellipse( ( 196, 200, 316, 320 ), outline=255, width=28 )
+
+    def lever( d ):
+        for i, x in enumerate( ( 140, 256, 372 ) ):
+            line( d, [( x, 400 ), ( x + ( 50 if i == 1 else -30 ), 150 )] )
+            disc( d, x + ( 50 if i == 1 else -30 ), 140, 34 )
+        line( d, [( 90, 420 ), ( 422, 420 )] )
+
+    def cells( d ):
+        for x in ( 90, 214, 338 ):
+            box( d, x, 180, x + 84, 410 )
+            box( d, x + 24, 130, x + 60, 180 )
+
+    def benches( d ):
+        for y in ( 130, 230, 330 ):
+            box( d, 80, y, 232, y + 44 )
+            box( d, 280, y, 432, y + 44 )
+
+    def flags( d ):
+        for x in ( 110, 240, 370 ):
+            line( d, [( x, 90 ), ( x, 430 )], 20 )
+            d.polygon( [( x, 100 ), ( x + 90, 140 ), ( x, 190 )], fill=255 )
+
+    def rostrum( d ):
+        d.polygon( [( 180, 220 ), ( 332, 220 ), ( 310, 380 ), ( 202, 380 )], fill=255 )
+        box( d, 90, 390, 422, 430 )
+        disc( d, 256, 140, 46 )
+
+    def chair( d ):
+        box( d, 190, 80, 322, 300 )
+        box( d, 140, 300, 372, 350 )
+        d.polygon( [( 226, 350 ), ( 286, 350 ), ( 330, 440 ), ( 182, 440 )], fill=255 )
+
+    def bell( d ):
+        d.pieslice( ( 150, 100, 362, 340 ), 180, 360, fill=255 )
+        d.polygon( [( 150, 218 ), ( 362, 218 ), ( 430, 360 ), ( 82, 360 )], fill=255 )
+        disc( d, 256, 400, 40 )
+
+    for role, draw, k in ( ( "suppenplatz", pot, ochre ), ( "transparente", banner, red ), ( "brotlager", bread, ochre ),
+                           ( "pfandleihe", pawn, ochre ), ( "hakenwand", hook, ivory ), ( "streikkasse", safe, green ),
+                           ( "signalboden", lever, green ), ( "batterieraum", cells, blue ), ( "bankreihen", benches, ivory ),
+                           ( "fahnenkammer", flags, red ), ( "rednerbuehne", rostrum, red ), ( "gesandter", chair, blue ),
+                           ( "glockenhalle", bell, ochre ) ):
+        sign( role, draw, k )
+        MINE.append( ( "sign_" + role, 0.0 ) )
+
+
+def paper( name, w, h, rows, seed, stamp=None ):
+    """A written page: lines of ink on cream."""
+    s = Screen( w, h, 0, back=( 212, 200, 166 ) )
+    rng = random.Random( seed )
+    ink = ( 54, 46, 38 )
+    for i in range( rows ):
+        x, y = 16, 18 + i * ( h - 30 ) / rows
+        while x < w - 30:
+            long = rng.randint( 10, 34 )
+            s.box( x, y, min( x + long, w - 16 ), y + 4, fill=ink )
+            x += long + 7
+    if stamp:
+        s.ring( w - 46, h - 46, 26, line=stamp, width=5 )
+    keep( s, name, 0.12, corner=2 )
+
+
+def lots():
+    """The hundred and one: a field of seats, those drawn filled."""
+    s = Screen( 660, 210, 0, back=( 24, 48, 40 ) )
+    rng = random.Random( 101 )
+    for i in range( 100 ):
+        x, y = 30 + ( i % 20 ) * 31, 26 + ( i // 20 ) * 36
+        s.ring( x, y, 9, line=( 206, 180, 110 ), width=2, fill=( 214, 196, 150 ) if rng.random() < 0.7 else None )
+    s.ring( 638, 170, 14, fill=( 236, 180, 60 ), line=( 240, 230, 200 ), width=3 )
+    keep( s, "display_sg_lots", 0.45, corner=2 )
+
+
+def plate( name, text, w, h, size ):
+    s = Screen( w, h, 0, back=( 168, 132, 66 ) )
+    s.box( 5, 5, w - 6, h - 6, line=( 60, 44, 24 ), width=3 )
+    s.text( w / 2, h / 2, text, ( 48, 34, 18 ), size, mid=True )
+    keep( s, name, 0.2, corner=3 )
+
+
+def hanse_signs():
+    ivory, ochre, red, blue, green = ( 232, 226, 204 ), ( 232, 184, 84 ), ( 222, 92, 70 ), ( 130, 190, 224 ), ( 140, 204, 150 )
+
+    def line( d, pts, w=30 ):
+        d.line( pts, fill=255, width=w, joint="curve" )
+
+    def box( d, x0, y0, x1, y1 ):
+        d.rectangle( ( x0, y0, x1, y1 ), fill=255 )
+
+    def disc( d, x, y, r ):
+        d.ellipse( ( x - r, y - r, x + r, y + r ), fill=255 )
+
+    def arch( d ):
+        d.arc( ( 130, 90, 382, 350 ), 180, 360, fill=255, width=44 )
+        box( d, 130, 220, 174, 430 )
+        box( d, 338, 220, 382, 430 )
+
+    def coat( d ):
+        d.arc( ( 220, 80, 300, 170 ), 140, 90, fill=255, width=24 )
+        d.polygon( [( 256, 160 ), ( 420, 280 ), ( 360, 300 ), ( 390, 430 ), ( 122, 430 ), ( 152, 300 ), ( 92, 280 )], fill=255 )
+
+    def drum( d ):
+        d.ellipse( ( 110, 100, 402, 392 ), outline=255, width=34 )
+        for x, y in ( ( 200, 300 ), ( 260, 320 ), ( 320, 296 ), ( 240, 260 ) ):
+            disc( d, x, y, 28 )
+        line( d, [( 100, 430 ), ( 412, 430 )] )
+
+    def book( d ):
+        d.polygon( [( 90, 140 ), ( 246, 170 ), ( 246, 410 ), ( 90, 380 )], fill=255 )
+        d.polygon( [( 422, 140 ), ( 266, 170 ), ( 266, 410 ), ( 422, 380 )], fill=255 )
+
+    def tube( d ):
+        line( d, [( 110, 160 ), ( 250, 160 ), ( 250, 350 ), ( 380, 350 )], 44 )
+        disc( d, 110, 160, 50 )
+        disc( d, 390, 350, 62 )
+
+    def shields( d ):
+        for x, y in ( ( 90, 110 ), ( 270, 110 ), ( 90, 280 ), ( 270, 280 ) ):
+            d.polygon( [( x, y ), ( x + 140, y ), ( x + 140, y + 80 ), ( x + 70, y + 140 ), ( x, y + 80 )], fill=255 )
+
+    def ship( d ):
+        box( d, 80, 236, 380, 276 )
+        for x in ( 120, 190, 260 ):
+            box( d, x, 190, x + 46, 322 )
+        d.ellipse( ( 340, 120, 420, 392 ), outline=255, width=26 )
+
+    def jug( d ):
+        d.polygon( [( 180, 120 ), ( 310, 120 ), ( 340, 420 ), ( 150, 420 )], fill=255 )
+        d.arc( ( 280, 170, 420, 330 ), 270, 90, fill=255, width=34 )
+
+    def ladle( d ):
+        d.pieslice( ( 90, 250, 290, 430 ), 0, 180, fill=255 )
+        line( d, [( 260, 340 ), ( 420, 110 )], 36 )
+
+    def table( d ):
+        d.ellipse( ( 150, 150, 362, 362 ), outline=255, width=36 )
+        for a in range( 0, 360, 60 ):
+            disc( d, 256 + 170 * math.cos( math.radians( a ) ), 256 + 170 * math.sin( math.radians( a ) ), 30 )
+
+    def oval( d ):
+        d.ellipse( ( 80, 170, 432, 342 ), outline=255, width=30 )
+        disc( d, 256, 256, 34 )
+
+    def chair( d ):
+        box( d, 170, 80, 206, 430 )
+        box( d, 170, 270, 350, 306 )
+        box( d, 314, 270, 350, 430 )
+        box( d, 170, 90, 260, 180 )
+
+    for role, draw, k in ( ( "portal", arch, ivory ), ( "garderobe", coat, ochre ), ( "lotskammer", drum, ochre ),
+                           ( "kontor", book, green ), ( "dolmetschzellen", tube, blue ), ( "schildgang", shields, red ),
+                           ( "modellsaal", ship, ivory ), ( "wirtschaft", jug, ochre ), ( "kueche", ladle, ivory ),
+                           ( "meisterrunde", table, green ), ( "delegation", oval, blue ), ( "ratssaal", chair, ochre ) ):
+        sign( role, draw, k )
+        MINE.append( ( "sign_" + role, 0.0 ) )
+
+
+def question():
+    """The terminal in a glass chamber: the question, the answer coming."""
+    s = Screen( 360, 260, 0, back=( 6, 16, 28 ) )
+    s.rows( 20, 24, 340, 100, 3, CYAN )
+    for i in range( 18 ):
+        s.box( 20 + i * 18, 140 - ( i * 7 ) % 23, 32 + i * 18, 170, fill=DIM )
+    s.rows( 20, 196, 260, 220, 1, AMBER )
+    s.box( 270, 196, 290, 220, fill=PALE )
+    keep( s, "display_ps_question", 1.2 )
+
+
+def dark():
+    """Malin's terminal: put out, one line left: 94 %."""
+    s = Screen( 360, 260, 0, back=( 4, 8, 12 ) )
+    s.text( 180, 120, "94 %", ( 140, 230, 180 ), 64, mid=True )
+    s.line( [( 60, 180 ), ( 300, 180 )], DIM, 3 )
+    keep( s, "display_ps_dark", 0.9 )
+
+
+def number():
+    s = Screen( 480, 136, 0, back=( 12, 14, 18 ) )
+    s.text( 150, 68, "418", AMBER, 80, mid=True )
+    poly( s.d, [( 540, 100 ), ( 660, 136 ), ( 540, 172 )], fill=AMBER )
+    s.text( 400, 68, "7", PALE, 80, mid=True )
+    keep( s, "display_ps_number", 1.4 )
+
+
+def inspect_signs():
+    ivory, ochre, red, blue, green = ( 232, 226, 204 ), ( 232, 184, 84 ), ( 222, 92, 70 ), ( 130, 190, 224 ), ( 140, 204, 150 )
+
+    def line( d, pts, w=30 ):
+        d.line( pts, fill=255, width=w, joint="curve" )
+
+    def box( d, x0, y0, x1, y1 ):
+        d.rectangle( ( x0, y0, x1, y1 ), fill=255 )
+
+    def disc( d, x, y, r ):
+        d.ellipse( ( x - r, y - r, x + r, y + r ), fill=255 )
+
+    def lancets( d ):
+        for x in ( 90, 214, 338 ):
+            d.pieslice( ( x, 90, x + 84, 200 ), 180, 360, fill=255 )
+            box( d, x, 145, x + 84, 420 )
+
+    def queue( d ):
+        for x in ( 130, 256, 382 ):
+            disc( d, x, 220, 52 )
+        line( d, [( 80, 310 ), ( 432, 310 )] )
+        line( d, [( 120, 310 ), ( 120, 420 )] )
+        line( d, [( 392, 310 ), ( 392, 420 )] )
+
+    def stamp( d ):
+        disc( d, 256, 140, 60 )
+        box( d, 226, 180, 286, 310 )
+        box( d, 130, 310, 382, 380 )
+        line( d, [( 100, 430 ), ( 412, 430 )] )
+
+    def glass( d ):
+        d.rectangle( ( 90, 90, 422, 422 ), outline=255, width=30 )
+        box( d, 270, 180, 300, 320 )
+        box( d, 270, 300, 370, 330 )
+        box( d, 130, 200, 200, 260 )
+
+    def eye( d ):
+        d.arc( ( 80, 160, 432, 460 ), 210, 330, fill=255, width=34 )
+        d.arc( ( 80, 52, 432, 352 ), 30, 150, fill=255, width=34 )
+        disc( d, 256, 256, 58 )
+
+    def cards( d ):
+        for y in ( 110, 230, 350 ):
+            d.rectangle( ( 100, y, 412, y + 90 ), outline=255, width=26 )
+            box( d, 226, y + 30, 286, y + 56 )
+
+    def lever( d ):
+        line( d, [( 180, 400 ), ( 330, 130 )], 44 )
+        disc( d, 340, 120, 46 )
+        box( d, 110, 390, 402, 440 )
+
+    def frost( d ):
+        for a in range( 0, 180, 60 ):
+            c, s = math.cos( math.radians( a ) ), math.sin( math.radians( a ) )
+            line( d, [( 256 - 170 * c, 256 - 170 * s ), ( 256 + 170 * c, 256 + 170 * s )], 34 )
+        disc( d, 256, 256, 50 )
+
+    def scales( d ):
+        line( d, [( 90, 150 ), ( 422, 150 )] )
+        line( d, [( 256, 150 ), ( 256, 420 )] )
+        for x in ( 110, 402 ):
+            d.pieslice( ( x - 70, 190, x + 70, 330 ), 0, 180, fill=255 )
+        box( d, 170, 400, 342, 436 )
+
+    def lamp( d ):
+        d.pieslice( ( 130, 110, 382, 370 ), 180, 360, fill=255 )
+        line( d, [( 256, 240 ), ( 256, 420 )] )
+        line( d, [( 170, 420 ), ( 342, 420 )] )
+
+    def notes( d ):
+        for x in ( 100, 180, 260, 340 ):
+            box( d, x, 120 + ( x % 3 ) * 20, x + 56, 400 )
+
+    def chamber( d ):
+        d.polygon( [( 256, 70 ), ( 440, 180 ), ( 440, 420 ), ( 72, 420 ), ( 72, 180 )], outline=255, width=30 )
+        box( d, 160, 290, 352, 340 )
+
+    for role, draw, k in ( ( "wartehalle", lancets, red ), ( "wartenummern", queue, ochre ), ( "annahme", stamp, ivory ),
+                           ( "pruefkammer", glass, blue ), ( "beobachtung", eye, blue ), ( "fragenarchiv", cards, ivory ),
+                           ( "abschaltraum", lever, red ), ( "kuehlung", frost, blue ), ( "eichwerkstatt", scales, ochre ),
+                           ( "malinkammer", lamp, green ), ( "notizwand", notes, green ), ( "grossekammer", chamber, ivory ) ):
+        sign( role, draw, k )
+        MINE.append( ( "sign_" + role, 0.0 ) )
+
+
+def name_plates():
+    """A strip of name plates, four of them: what stands under the hooks."""
+    s = Screen( 768, 48, 0, back=( 26, 20, 16 ) )
+    for i, n in enumerate( ( "I. ROOS  2391", "P. HAAS  2444", "M. DUNKER  2502", "A. SIEM  2519" ) ):
+        x = 6 + i * 192
+        s.box( x, 4, x + 178, 43, fill=( 214, 200, 160 ) )
+        s.text( x + 89, 24, n, ( 40, 30, 20 ), 21, mid=True )
+    keep( s, "display_sh_names", 0.35, corner=1 )
+
+
 def icon_signs():
     """A stencil before each door: what lies behind it."""
     ivory, ochre, red, blue, green = ( 232, 226, 204 ), ( 232, 184, 84 ), ( 222, 92, 70 ), ( 130, 190, 224 ), ( 140, 204, 150 )
@@ -202,11 +569,6 @@ def icon_signs():
         d.pieslice( ( 110, 100, 390, 380 ), 50, 310, fill=255 )
         d.ellipse( ( 200, 70, 440, 310 ), fill=0 )
 
-    def roads( d ):
-        d.arc( ( 60, 250, 452, 640 ), 200, 340, fill=255, width=40 )
-        for x, y in ( ( 140, 160 ), ( 180, 120 ), ( 210, 175 ), ( 320, 190 ), ( 355, 140 ), ( 385, 200 ), ( 260, 95 ) ):
-            disc( d, x, y, 24 )
-
     def gallery( d ):
         for i in range( 3 ):
             poly( d, [( 80 + i * 126, 130 ), ( 176 + i * 126, 130 ), ( 160 + i * 126, 320 ), ( 96 + i * 126, 320 )] )
@@ -216,7 +578,7 @@ def icon_signs():
                            ( "rechnertuerme", racks, blue ), ( "kuehlraum", bath, blue ), ( "lotsenplatz", seat, ivory ),
                            ( "kernlager", moved, green ), ( "spinnenschacht", web, blue ), ( "spleisserei", splice, ochre ),
                            ( "waermetausch", heat, red ), ( "sendeantrieb", antenna, red ), ( "streifenraum", strips, ochre ),
-                           ( "nachtwache", night, ivory ), ( "hafenbild", roads, blue ), ( "turmkanzel", gallery, green ) ):
+                           ( "nachtwache", night, ivory ), ( "turmkanzel", gallery, green ) ):
         sign( role, draw, k )
         MINE.append( ( "sign_" + role, 0.0 ) )
 
@@ -229,6 +591,23 @@ def main():
     harbour()
     panes()
     icon_signs()
+    tariff()
+    tally()
+    signals()
+    docker_signs()
+    paper( "display_sg_list", 260, 190, 11, 3, ( 30, 110, 70 ) )
+    paper( "display_sg_page", 300, 180, 10, 8 )
+    lots()
+    plate( "display_sg_plate", "ANNA ROSE  ·  I", 300, 80, 28 )
+    plate( "display_sg_101", "101", 128, 100, 48 )
+    name_plates()
+    hanse_signs()
+    question()
+    dark()
+    number()
+    paper( "display_ps_page", 260, 180, 10, 31, ( 160, 40, 40 ) )
+    plate( "display_ps_motto", "WIR PRÜFEN, DAMIT WIR FREI BLEIBEN", 960, 80, 30 )
+    inspect_signs()
     path = os.path.join( DECALS, "decals.txt" )
     names = { n for n, _ in MINE }
     with open( path, encoding="utf-8" ) as f:
