@@ -111,15 +111,13 @@ void hood( GearKit &kit, Color c, bool deep )
                 { { 0.25f, 0.0f }, { 0.215f, 0.08f }, { 0.11f, 0.17f } }, 20, { 1.05f, 0.82f } );
 }
 
-/** @brief Sleeves over the arms and gloves (the bodies' work suits leave the arms bare). */
+/** @brief Sleeves over the forearms and gloves (the bodies' work suits have them rolled up). */
 void sleeves( GearKit &kit, Color c, bool left = true, bool right = true )
 {
     for ( int side = 0; side < 2; ++side )
     {
         if ( !( side ? right : left ) ) continue;
-        const BoneE up = side ? BoneE::UPPER_R : BoneE::UPPER_L, fore = side ? BoneE::FORE_R : BoneE::FORE_L;
-        kit.turned( up, GearE::CLOTH, c, { 0.0f, -0.33f, 0.0f }, {},
-                    { { 0.054f, 0.0f }, { 0.064f, 0.18f }, { 0.075f, 0.3f }, { 0.04f, 0.37f } }, 10 );
+        const BoneE fore = side ? BoneE::FORE_R : BoneE::FORE_L;
         kit.turned( fore, GearE::CLOTH, c, { 0.0f, -0.27f, 0.0f }, {},
                     { { 0.058f, 0.0f }, { 0.047f, 0.02f }, { 0.056f, 0.2f }, { 0.056f, 0.29f } }, 10 );
         kit.box( fore, GearE::DARK, WHITE, { 0.0f, -0.31f, 0.0f }, { 0.043f, 0.052f, 0.038f }, 0.022f );
@@ -719,9 +717,6 @@ void dress( GearKit &kit, const FigureAsk &ask, const Style &s, FigureRecipe &ou
         sleeves( kit, s.m_main );
         chestLamp( kit, s.m_light );
         armband( kit, s.m_accent, BoneE::UPPER_L );
-        for ( BoneE shin : { BoneE::SHIN_L, BoneE::SHIN_R } )
-            kit.turned( shin, GearE::DARK, WHITE, { 0.0f, -0.4f, 0.0f }, {}, { { 0.08f, 0.0f }, { 0.09f, 0.24f } },
-                        12 );
         if ( !hooded ) flatCap( kit, s.m_second, s.m_accent, v );
     }
     else if ( f == "salvage" )
@@ -824,9 +819,6 @@ void dress( GearKit &kit, const FigureAsk &ask, const Style &s, FigureRecipe &ou
             kit.box( BoneE::HEAD, GearE::CLOTH, s.m_main, { 0.0f, 0.075f, -0.17f }, { 0.12f, 0.09f, 0.015f }, 0.012f,
                      { 0.35f, 0, 0 } );
         }
-        for ( BoneE shin : { BoneE::SHIN_L, BoneE::SHIN_R } )
-            kit.turned( shin, GearE::DARK, WHITE, { 0.0f, -0.4f, 0.0f }, {}, { { 0.082f, 0.0f }, { 0.096f, 0.3f } },
-                        12 );
         kit.lamp( BoneE::SPINE, s.m_light, { 0.1f, 0.38f, 0.205f }, { 0.022f, 0.022f, 0.01f } );
     }
     else
@@ -874,6 +866,7 @@ bool hanseRecipe( const FigureAsk &ask, GearKit &kit, FigureRecipe &out )
     bool                     known = false;
     for ( const char *kind : kinds ) known = known || ask.m_kind == kind;
     if ( !s || !known ) return false;
+    kit.thin();
     dress( kit, ask, *s, out );
     out.m_gear.m_weapon = false;
     out.m_gear.m_shield = false;

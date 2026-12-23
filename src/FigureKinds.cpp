@@ -63,14 +63,17 @@ void weigh( float x, float y, unsigned char ids[4], float weights[4] )
 MeshBuilder &GearKit::on( BoneE bone, GearE what, Color colour, Vector4 glow )
 {
     if ( what != GearE::CLOTH ) colour = WHITE;
-    const Key key = { (int)bone,
-                      (int)what,
-                      colour.r << 16 | colour.g << 8 | colour.b,
-                      (int)( glow.x * 100.0f ),
-                      (int)( glow.y * 100.0f ),
+    // The dark parts (straps' buckles, grips, soles) are drawn as near-black cloth: one draw less on most bones.
+    if ( what == GearE::DARK ) what = GearE::CLOTH, colour = { 44, 44, 48, 255 };
+    if ( m_thin && what == GearE::BRASS ) what = GearE::CLOTH, colour = { 196, 154, 72, 255 };
+    // One mesh, one draw, for all of a bone's pieces of one stuff: their colours go into the vertices (in linear light,
+    // as the shader multiplies them onto a white tint).
+    const Key key = { (int)bone, (int)what, (int)( glow.x * 100.0f ), (int)( glow.y * 100.0f ),
                       (int)( glow.z * 100.0f ) };
     auto      known = m_batches.find( key );
-    if ( known == m_batches.end() ) known = m_batches.emplace( key, Batch{ bone, what, colour, glow, {} } ).first;
+    if ( known == m_batches.end() ) known = m_batches.emplace( key, Batch{ bone, what, glow, {} } ).first;
+    auto linear = []( unsigned char c ) { return (unsigned char)( 255.0f * powf( c / 255.0f, 2.2f ) + 0.5f ); };
+    known->second.m_shapes.m_color = { linear( colour.r ), linear( colour.g ), linear( colour.b ), 255 };
     return known->second.m_shapes;
 }
 
@@ -177,7 +180,7 @@ FigureGear GearKit::build()
             p.m_mesh = mesh;
             p.m_surface = surface[(int)b.m_what];
             p.m_bone = b.m_bone;
-            p.m_tint = { b.m_colour.r / 255.0f, b.m_colour.g / 255.0f, b.m_colour.b / 255.0f, 0.0f };
+            p.m_tint = { 1.0f, 1.0f, 1.0f, 0.0f };
             p.m_emissive = b.m_glow;
             gear.m_pieces.push_back( p );
         }

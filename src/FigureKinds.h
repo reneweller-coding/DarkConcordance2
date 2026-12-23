@@ -136,23 +136,28 @@ public:
     void drape( Color colour, const std::vector<Ring> &rings, float from = 0.0f, float to = 6.2831853f,
                 float ragged = 0.0f );
 
+    /**
+     * @brief For the many (foot soldiers, not bosses): brass is drawn as golden cloth, one draw less on many bones.
+     */
+    void thin() { m_thin = true; }
+
     /** @return the gear, its meshes uploaded (the kit is empty afterwards) */
     FigureGear build();
 
 private:
-    using Key = std::tuple<int, int, int, int, int, int>;   ///< bone, stuff, colour, glow (hundredths)
+    using Key = std::tuple<int, int, int, int, int>;   ///< bone, stuff, glow (hundredths)
 
     /** @brief What one builder is for. */
     struct Batch
     {
         BoneE       m_bone;     ///< the bone
         GearE       m_what;     ///< the stuff
-        Color       m_colour;   ///< the colour
         Vector4     m_glow;     ///< the glow
         MeshBuilder m_shapes;   ///< what is in it
     };
 
     GearSurfaces             m_surfaces;
+    bool                     m_thin = false;   ///< brass as cloth
     std::map<Key, Batch>     m_batches;
     std::vector<FigureDrape> m_drapes;
 };
