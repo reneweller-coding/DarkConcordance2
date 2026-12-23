@@ -207,7 +207,7 @@ role s2_schalt works 30 500
 role s2_pruef street 100 700
   light white 3.0
   camera 1.3
-  use s2_checkpoint 1 at 0.5 0.3
+  use s2_checkpoint 1 at 0.5 0.45
   or s2_checkpoint_wall
   use s2_f_barrier 4
   use s2_f_supplies 3

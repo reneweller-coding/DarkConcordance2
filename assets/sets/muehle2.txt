@@ -136,7 +136,7 @@ role mu_beete park 30 600
 role mu_baum park 30 600
   light key 0.9
   camera 1.15
-  use mu_tree 1 at 0.5 0.28
+  use mu_tree 1 at 0.5 0.48
   or mu_tree_wall
   use mu_f_tools 3
   use mu_f_pots 2

@@ -200,9 +200,9 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
         pipe( enamel, Trunk, { { 0.0f, 1.3f, 2.6f }, { 0.15f, 2.2f, 2.5f }, { -0.05f, 3.0f, 2.6f } }, 0.27f );
         pipe( enamel, Trunk, { { 0.1f, 2.1f, 2.52f }, { 1.1f, 2.9f, 2.9f } }, 0.13f );
         pipe( enamel, Trunk, { { 0.05f, 2.4f, 2.55f }, { -1.15f, 3.05f, 2.2f } }, 0.12f );
-        crown( 0.0f, 3.7f, 2.5f, 1.45f, 3 );
-        crown( 1.5f, 3.15f, 3.0f, 0.85f, 31 );
-        crown( -1.55f, 3.3f, 2.1f, 0.9f, 57 );
+        crown( 0.0f, 3.25f, 2.5f, 1.4f, 3 );
+        crown( 1.5f, 2.85f, 3.0f, 0.85f, 31 );
+        crown( -1.55f, 2.95f, 2.1f, 0.9f, 57 );
         for ( int i = 0; i < 7; ++i )
         {
             const float a = 0.9f * i + 0.3f, x = 1.7f * cosf( a ), z = 2.6f + 1.5f * sinf( a );

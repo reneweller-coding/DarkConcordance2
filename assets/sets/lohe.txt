@@ -144,7 +144,7 @@ role lo_schleuse station 30 500
   fill lo_f_suits lo_f_cans
   centre lo_c_suits lo_c_cans
 role lo_wasser station 30 500
-  light soft 5.0
+  light soft 6.6
   camera 1.15
   use lo_tap 1 at 0.5 0.28
   or lo_tap_wall
@@ -219,7 +219,7 @@ role lo_riss sulphur 30 600
   use lo_e_picks 3
   centre lo_c_lumps lo_c_picks
 role lo_retorten furnace 30 500
-  light amber 3.6
+  light amber 3.9
   camera 1.15
   use lo_retorts 1 at 0.5 0.28
   or lo_retorts_wall
@@ -246,7 +246,7 @@ role lo_dosis furnace 16 300
   fill lo_f_valve lo_f_bars
   centre lo_c_valve lo_c_bars
 role lo_linie clinic 30 500
-  light cold 1.2
+  light cold 2.0
   camera 1.15
   use lo_line 1 at 0.5 0.28
   or lo_line_wall
@@ -255,7 +255,7 @@ role lo_linie clinic 30 500
   fill lo_f_lamp lo_f_trolley
   centre lo_c_lamp lo_c_trolley
 role lo_klinik clinic 30 600
-  light cold 0.9
+  light cold 1.7
   camera 1.2
   use lo_arms 1 at 0.5 0.28
   or lo_arms_wall
@@ -264,7 +264,7 @@ role lo_klinik clinic 30 600
   fill lo_f_trolley lo_f_lamp
   centre lo_c_trolley lo_c_lamp
 role lo_kapseln clinic 30 500
-  light cold 1.2
+  light cold 2.0
   camera 1.15
   use lo_capsules 1 at 0.5 0.28
   or lo_capsules_wall
@@ -273,7 +273,7 @@ role lo_kapseln clinic 30 500
   fill lo_f_lamp lo_f_trolley
   centre lo_c_lamp lo_c_trolley
 role lo_razzia furnace 100 700
-  light white 6.0
+  light white 6.8
   camera 1.3
   use lo_raid 1 at 0.5 0.33
   or lo_raid_wall

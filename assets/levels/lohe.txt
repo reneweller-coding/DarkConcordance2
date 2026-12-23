@@ -8,15 +8,16 @@
 
 floortex  station treadplate
 floortex  works sundlino
-floortex  sulphur sulphur
+floortex  sulphur sulphurcrust
 floortex  furnace foundryplate
-floortex  clinic composite
+floortex  clinic frontierdeck
 hallfloor furnace treadplate
-walltex  station minerplate
+walltex  station lohewall
 walltex  works stationpanel
 walltex  furnace heavyplate
-walltex  clinic labwhite
-neutral  labwhite composite sundlino stationpanel foundryplate heavyplate treadplate
+walltex  clinic warshipwhite
+walltex  sulphur lohewall
+neutral  sulphurcrust lohewall frontierdeck warshipwhite sundlino stationpanel foundryplate heavyplate treadplate
 bare     clinic station works
 sets     lohe
 camera   0.85
@@ -29,7 +30,7 @@ gravity  5.5
 sky      skylohe
 fog      0.002 0.008 0.5 0.9
 fogcolor 0.008 0.006 0.002
-ambient  0.17 0.16 0.14 0.09 0.085 0.07
+ambient  0.21 0.20 0.18 0.10 0.095 0.08
 walls    3.2
 lava     1
 sleds    3

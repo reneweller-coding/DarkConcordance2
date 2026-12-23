@@ -162,8 +162,8 @@ bool Level::PieceFrame::lohe( const std::string &name, unsigned v )
         for ( int i = 0; i < 9; ++i )
             can( -2.9f + i * 0.5f, 3.2f + 0.08f * ( i % 2 ), i % 3 == 0 ? Blue : ( i % 3 == 1 ? Ochre : Cream ) );
         stripes( 1.5f, 3.1f, 0.012f, 2.75f, 0.12f, Sulphur, Night );
-        light( -1.0f, 3.1f, 2.4f, "soft", 6.5f, 6.5f );
-        light( 0.0f, 3.4f, 5.0f, "soft", 4.0f, 7.0f );
+        light( -1.0f, 3.1f, 2.4f, "soft", 7.0f, 6.5f );
+        light( 0.0f, 3.4f, 5.0f, "soft", 5.2f, 8.0f );
         light( 2.3f, 1.6f, 2.6f, "teal", 3.4f, 3.6f );
         for ( float x = -3.0f; x <= 1.0f; x += 1.3f ) block( x, 1.0f, 1.05f );
         block( 3.35f, 1.0f, 0.6f );

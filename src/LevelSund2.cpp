@@ -565,19 +565,19 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
         // light across the way, the militia's barriers and searchlights, the racks of what was taken off.
         for ( float s : { -1.0f, 1.0f } )
         {
-            soft( enamel, Slate, place( s * 3.0f, 2.0f, 1.7f ), 0.55f, 2.0f, 0.75f, 0.22f );
+            soft( enamel, Slate, place( s * 3.0f, 1.3f, 1.7f ), 0.55f, 1.3f, 0.75f, 0.22f );
             soft( enamel, Signal, place( s * 3.0f, 0.45f, 1.7f ), 0.62f, 0.45f, 0.82f, 0.1f );
-            for ( int i = 0; i < 7; ++i ) glow( s * 2.4f, 1.0f + i * 0.42f, 2.1f, { 0.03f, 0.05f, 0.3f }, Alarm );
+            for ( int i = 0; i < 5; ++i ) glow( s * 2.4f, 0.9f + i * 0.38f, 2.1f, { 0.03f, 0.05f, 0.3f }, Alarm );
             block( s * 3.0f, 1.7f, 0.85f );
         }
-        hoop( enamel, Slate, 0.0f, 3.9f, 1.7f, 3.0f, 0.0f, PI, 0.5f );
-        hoop( metal, Night, 0.0f, 3.9f, 2.22f, 3.0f, 0.0f, PI, 0.16f );
+        hoop( enamel, Slate, 0.0f, 2.5f, 1.7f, 3.0f, 0.0f, PI, 0.5f );
+        hoop( metal, Night, 0.0f, 2.5f, 2.22f, 3.0f, 0.0f, PI, 0.16f );
         for ( int i = 1; i < 16; ++i )
         {
             const float a = PI * i / 16.0f;
-            glow( 2.52f * cosf( a ), 3.9f + 2.52f * sinf( a ), 2.15f, { 0.09f, 0.09f, 0.09f }, i % 2 ? Alarm : Cable );
+            glow( 2.52f * cosf( a ), 2.5f + 2.52f * sinf( a ), 2.15f, { 0.09f, 0.09f, 0.09f }, i % 2 ? Alarm : Cable );
         }
-        for ( float y : { 1.2f, 2.3f, 3.4f } ) glow( 0.0f, y, 1.7f, { 2.4f, 0.012f, 0.012f }, Alarm );
+        for ( float y : { 0.9f, 1.7f, 2.5f } ) glow( 0.0f, y, 1.7f, { 2.4f, 0.012f, 0.012f }, Alarm );
         for ( float s : { -1.0f, 1.0f } )
         {
             for ( int k = 0; k < 2; ++k )
