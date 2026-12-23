@@ -47,13 +47,13 @@ gensection 1  sec.lt_fuss lamp soft 0.8
 genroom  turmfuss service m
 genroom  kabelkeller shaft m @b  : windenraum service s
 gensection 2  sec.lt_daten gravity 7.5 lamp cold 0.8
-genroom  rechnertuerme server s  : kuehlraum server s
+genroom  rechnertuerme server m  : kuehlraum server s
 genroom  lotsenplatz server m @e  + kernlager server s
 gensection 3  sec.lt_schaechte gravity 5.0 lamp amber 0.8
 genroom  spinnenschacht shaft m @d  : spleisserei shaft s
 genroom  waermetausch exchanger m  + sendeantrieb exchanger s
 gensection 4  sec.lt_leitung lamp white 0.8
-genroom  streifenraum bridge s @c  : nachtwache bridge s
+genroom  streifenraum bridge m @c  : nachtwache bridge s
 genroom  turmkanzel bridge b @g
 gentheme      server service shaft exchanger bridge
 genstarttheme service

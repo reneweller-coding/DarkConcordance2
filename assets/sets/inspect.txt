@@ -39,7 +39,7 @@ set ps_cooling wall 9 2
   decal coolant_1 -1.8 1.9 1.4
 set ps_cooling_free free 9 2
   piece ps_cooling 0 -0.8
-set ps_calibration wall 6 3
+set ps_calibration wall 5 2
   piece ps_calibration 0 0
   lamp white 0 2.9 3.0 3.5 8
 set ps_notebooks wall 8 3
@@ -52,8 +52,8 @@ set ps_great_wall wall 12 4
   piece ps_great 0 0
 
 # Where a floor stays bare.
-set ps_c_bench middle 4 2
-  piece ps_calibration 0 -0.95
+set ps_c_bench middle 3 2
+  piece ps_calibration 0 -0.75
 
 # The waiting hall.
 set ps_f_bollards wall 2 1

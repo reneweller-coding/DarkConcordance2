@@ -525,7 +525,6 @@ bool Level::PieceFrame::inspect( const std::string &name, unsigned v )
         return false;
     if ( name == "ps_chamber" ) grow( from, 1.35f );
     if ( name == "ps_malin" ) grow( from, 1.35f );
-    if ( name == "ps_calibration" ) grow( from, 1.25f );
     return true;
 }
 
