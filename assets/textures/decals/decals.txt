@@ -284,6 +284,7 @@ decal sign_eichwerkstatt floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_malinkammer floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_notizwand floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_grossekammer floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal display_br_debt floor 1.00 0.446 1.60 0.25 1.1 a 0.60 0.60 0.60
 decal display_hl_siel floor 1.00 0.375 1.60 0.25 1.2 a 0.60 0.60 0.60
 decal sign_hl_boje floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_hl_wrack floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
@@ -329,3 +330,16 @@ decal sign_tm_messraum floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tm_modell floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tm_saat floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tm_relais floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_floss floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_fracht floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_huette floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_feuer floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_trocken floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_harpune floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_flensdeck floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_oel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_herde floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_kalb floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_schuld floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_presse floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_br_liegeplatz floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
