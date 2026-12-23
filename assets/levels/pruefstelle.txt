@@ -58,10 +58,13 @@ gentheme      hall clinic server
 genstarttheme hall
 genarenatheme clinic
 genarena      taxator
-genpack       ETT     2
-genpack       $$T     1.4
-genpack       %T      1.2
+genpack       ETT     1.2
+genpack       $$T     1
+genpack       %T      0.8
 genpack       ^^^     1
+natives       driver pledged medic
+genpack       12222   1
+genpack       ET3     0.8
 gendensity    1.20
 genelite      0.35
 genthing      arch 0.4 door
@@ -104,3 +107,5 @@ l19_pa | a | alarm
 h_arch | archnear
 h_stim | hurt
 h_champion | champion
+h_driver    | driver
+h_medic     | medic

@@ -882,8 +882,11 @@ void Game::spawnNatives()
         int which = n.m_which - 1;
         if ( which < 0 || which >= (int)m_level.m_nativeNames.size() ) continue;
         int family = familyNamed( m_level.m_nativeNames[which] );
-        if ( family < 0 ) continue;
-        spawnNative( family, m_level.centre( n.m_row, n.m_col ), nativeTier() );
+        const Vector3 at = m_level.centre( n.m_row, n.m_col );
+        if ( family >= 0 )
+            spawnNative( family, at, nativeTier() );
+        else if ( !newNative( m_level.m_nativeNames[which], at ) )
+            continue;
         auto elite = m_level.m_elites.find( n.m_row * 1000 + n.m_col );
         if ( elite != m_level.m_elites.end() ) makeElite( m_foes.back(), elite->second );
     }
@@ -937,7 +940,7 @@ void Game::hunt( const std::string &kinds )
         if ( b > a ) list.push_back( kinds.substr( a, b - a ) );
     }
     m_untouchable = true;
-    m_intro = 0.0f;
+    m_intro = m_titleTimer = 0.0f;
     for ( size_t i = 0; i < list.size(); ++i )
     {
         std::string name = list[i];
@@ -958,6 +961,7 @@ void Game::hunt( const std::string &kinds )
                 made = true;
             }
         if ( !made && familyNamed( name ) >= 0 ) spawnNative( familyNamed( name ), at, tier ), made = true;
+        if ( !made ) made = newNative( name, at );
         FoeE kind;
         int  variant;
         if ( !made && foeVariantNamed( name, kind, variant ) )
@@ -987,10 +991,13 @@ void Game::hunt( const std::string &kinds )
         m_foes.back().m_timer = 0.0f;
         if ( slain ) hurtFoe( m_foes.back(), 1e5f, { ( t - 0.5f ) * 0.8f, 0.0f, -1.0f } );
     }
+    stockLoaders();
+    if ( !m_breakables.empty() ) buildBreakMeshes();
 }
 
 int Game::foeRole( const Foe &f ) const
 {
+    if ( newcomer( f ) ) return 0;   // their own ways (GameFoes4.cpp)
     switch ( f.m_kind )
     {
     case FoeE::LOUSE:
@@ -1059,6 +1066,7 @@ int Game::resist( const Foe &f, DamageE kind ) const
         break;
     default: r[3] = -25; break;   // acid eats a suit
     }
+    if ( newcomer( f ) ) newResist( f, r );
     if ( hasGift( f, FIERY ) ) r[1] = 100;
     if ( hasGift( f, SHOCKING ) ) r[2] = 100;
     if ( hasGift( f, ICY ) ) r[1] = std::min( r[1], -25 );

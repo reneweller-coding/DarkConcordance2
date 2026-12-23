@@ -66,11 +66,12 @@ genoutdoor    crystalwood dusk
 genstarttheme works
 genarenatheme crystalwood
 genarena      column
-natives       prism crystal
-genpack       ETT     1.8
+natives       prism crystal medic
+genpack       ETT     1.1
 genpack       ^^^     1.5
 genpack       $T      1
 genpack       12      1.5
+genpack       ET3     0.9
 gendensity    1.07
 genelite      0.30
 gennote       note.l7_survey note.l7_seed
@@ -114,3 +115,4 @@ h_jump | b
 h_crystal | crystalring
 h_stim | hurt
 h_champion | champion
+h_medic     | medic

@@ -60,10 +60,13 @@ gentheme      hall station bar
 genstarttheme hall
 genarenatheme hall
 genarena      guardian
-genpack       ^^^     2
-genpack       ETT     1.6
+genpack       ^^^     1.2
+genpack       ETT     1.1
 genpack       $$T     1.2
 genpack       ***     1
+natives       tether sealer
+genpack       11      0.9
+genpack       2T      0.6
 gendensity    1.20
 genelite      0.35
 gennote       note.l21_seats note.l21_drum
@@ -101,3 +104,5 @@ l21_lotse2 | bossdead | lotse
 h_crowd | a
 h_stim | hurt
 h_champion | champion
+h_tether    | tether
+h_sealer    | sealer

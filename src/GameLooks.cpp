@@ -46,6 +46,7 @@ const char *Game::lookKind( const Foe &f )
 
 Figure &Game::foeFigure( const Foe &f )
 {
+    if ( newcomer( f ) ) return newFigure( f );
     Figure &plain = plainFigure( f );
     if ( f.m_kind == FoeE::TAXATOR )
     {

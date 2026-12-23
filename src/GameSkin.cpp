@@ -694,6 +694,12 @@ void Game::poseSkin( Person &q, std::vector<Drawable> &out )
 
 void Game::figureLineup( int page )
 {
+    if ( page == 40 )
+    {
+        m_intro = m_titleTimer = 0.0f;
+        newcomerSheet();
+        return;
+    }
     if ( page >= 10 )
     {
         looksSheet( page - 10 );

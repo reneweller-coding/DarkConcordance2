@@ -390,6 +390,7 @@ void Game::poseVariants( std::vector<Drawable> &out )
 
 const char *Game::foeNoun( const Foe &f ) const
 {
+    if ( newcomer( f ) ) return newNoun( f );
     // Part 2's foot soldiers first (their variant numbers follow part 1's).
     if ( f.m_kind == FoeE::GUNNER && f.m_variant >= v2::Netter && f.m_variant <= v2::Firebrand )
         return f.m_variant == v2::Netter      ? "foe.netter"

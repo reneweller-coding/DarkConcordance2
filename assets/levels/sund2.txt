@@ -74,10 +74,12 @@ genstarttheme street
 genarenatheme street
 genarena      guardian
 genguard      %$T
-genpack       ETTT    2
+genpack       ETTT    1.2
 genpack       $$TT    1.5
 genpack       %TT     1.2
 genpack       EEE     1
+natives       medic
+genpack       ETT1    0.9
 gendensity    1.20
 genelite      0.35
 genthing      arch 0.5 door
@@ -111,3 +113,4 @@ h_crowd | a
 h_arch | archnear
 h_stim | hurt
 h_champion | champion
+h_medic     | medic

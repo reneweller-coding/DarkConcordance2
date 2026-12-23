@@ -699,7 +699,7 @@ void Game::poseFoes( std::vector<Drawable> &out )
     };
     for ( const Foe &f : m_foes )
     {
-        if ( !f.m_alive || f.m_hidden ) continue;
+        if ( !f.m_alive || f.m_hidden || newcomer( f ) ) continue;
         Matrix turn = MatrixRotateY( f.m_yaw );
         if ( f.m_kind == FoeE::DRONE )
         {

@@ -74,11 +74,12 @@ genarenatheme deck
 genarena      bell
 genvoid       1
 genhover      {  0.8
-natives       skyray phantom
+natives       skyray phantom tether
 genpack       ETT     1.6
 genpack       %T      1
-genpack       ^^^     1.4
+genpack       ^^^     0.8
 genpack       12      1.4
+genpack       33      1
 genthing      winch 0.6 main
 gendensity    1.07
 genelite      0.30
@@ -129,3 +130,4 @@ h_raft | raftnear
 h_winch | winchnear
 h_stim | hurt
 h_champion | champion
+h_tether    | tether

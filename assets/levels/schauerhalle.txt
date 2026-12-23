@@ -63,11 +63,13 @@ gentheme      hall station works bar
 genstarttheme hall
 genarenatheme bar
 genarena      taxator
-genpack       ETT     2.5
+genpack       ETT     1.9
 genpack       $E      1.5
 genpack       $$T     1
-genpack       %T      0.8
+genpack       %T      0.5
 genpack       EEE     1
+natives       loader
+genpack       1E      1.4
 gendensity    0.9
 genelite      0.22
 gennote       note.l3_flyer note.l3_banner
@@ -98,3 +100,4 @@ h_crowd    | a
 h_stim     | hurt
 h_champion | champion
 h_lift     | bossdead
+h_loader    | loader

@@ -74,11 +74,13 @@ genarena      guardian
 genguard      %$
 genvoid       1
 genoxygen     0.8
-natives       puffball vine
-genpack       ETT     2
-genpack       $$T     1.3
+natives       puffball vine lampeater medic
+genpack       ETT     1.2
+genpack       $$T     0.9
 genpack       %T      1
 genpack       11      1
+genpack       3       0.8
+genpack       ET4     0.8
 gendensity    1.15
 genelite      0.35
 gennote       note.l16_names note.l16_charter
@@ -116,3 +118,5 @@ l16_lotse2 | bossdead | lotse
 h_air | a
 h_stim | hurt
 h_champion | champion
+h_lampeater | lampeater
+h_medic     | medic

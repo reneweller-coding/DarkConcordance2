@@ -68,11 +68,13 @@ genshape      aurora
 genstarttheme station
 genarenatheme server
 genarena      taxator
-natives       wisp shade
-genpack       ETT     2
-genpack       ^^^     1.4
+natives       wisp shade lampeater
+genpack       ETT     1.6
+genpack       ^^^     1
 genpack       $T      1.2
-genpack       12      1.2
+genpack       12      0.9
+genpack       3       1
+genpack       32      0.6
 gendensity    1.15
 genelite      0.35
 gennote       note.l15_files note.l15_order
@@ -117,3 +119,4 @@ l15_lotse2 | bossdead | lotse
 h_storm | a
 h_stim | hurt
 h_champion | champion
+h_lampeater | lampeater

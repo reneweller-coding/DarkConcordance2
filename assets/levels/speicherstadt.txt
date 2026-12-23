@@ -68,10 +68,14 @@ genarena      taxator
 genvoid       1
 genfeature    ]  0.3
 genthing      crane 0.3 main
-genpack       ***?    2
-genpack       ^^^     1.6
-genpack       ETT     1.5
-genpack       %T      0.8
+genpack       ***?    1.5
+genpack       ^^^     1.1
+genpack       ETT     1
+genpack       %T      0.5
+natives       driver pledged loader medic
+genpack       12222   1.2
+genpack       3T      0.9
+genpack       ET4     0.7
 gendensity    0.9
 genelite      0.22
 gennote       note.l2_letter note.l2_manifest
@@ -102,3 +106,6 @@ h_crane    | cranenear
 h_stim     | hurt
 h_champion | champion
 h_lift     | bossdead
+h_driver    | driver
+h_loader    | loader
+h_medic     | medic
