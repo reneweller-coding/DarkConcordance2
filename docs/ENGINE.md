@@ -1429,6 +1429,20 @@ What is there to rebuild them with:
   the bits of `Gfx::OffE`), `--level FILE --hero ...` straight into a place, `--ready` (gear and skills of
   `--herolevel`), `tools/look_sheet.py`.
 
+**Own figures for the foes** (23.12.2026). A figure can wear gear of its own (`FigureGear` in `Figure.h`): rigid pieces fixed to a bone, and drapes (coats,
+aprons, capes) skinned to hips, chest, thighs and shins, so that they swing with the stride and go down with the fall.
+`FigureKinds.h/.cpp` builds it with a `GearKit` (pieces of one bone and one stuff become one mesh, so there is no draw
+call per button) and chooses the look by faction and kind: `FigureHanse.cpp` holds the factions' foot soldiers,
+`FigureBosses.cpp` the bosses' frames (chosen by the text key of the boss's title, faction "boss"). The clothes go over
+a dressed body; a boss's frame has none and draws no plates. `GameLooks.cpp` gives every foe the figure of its faction
+and kind (three variants by its id, meshes shared and built on first use); where there is none, the plain figure stays.
+A look changes nothing in the rules: size, weapon reach and hit circle are those of the plain figure. The gear's lamps
+die with their bearer. `SpaceOpera --level ../../tools/figures_kinds.txt --figures 10+k` shows sheet k: a column per
+kind, rows standing, walking, striking or shooting, lying (`--camrise 3` for the view from the front).
+
+The gear's meshes are entered in the place's `Ledger` (pieces by `MeshBuilder::build`, drapes after their upload) and
+freed through it, so that a place's end does not free them a second time.
+
 **Memory across places** (23.12.2026). raylib's meshes and textures belong to nobody, and until now a place's walls, pieces,
 figures, sky and pictures all stayed when one left it: about 0.6 GB a place, 8.5 GB after ten. `src/Ledger.h` keeps the
 book: `Game::loadSurfaces` opens it, `MeshBuilder::build` enters every mesh, `ownTexture()` a place's textures, and

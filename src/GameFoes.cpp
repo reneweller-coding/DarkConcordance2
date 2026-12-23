@@ -138,7 +138,7 @@ float Game::foeTall( const Foe &f ) const
     return 1.85f * ( f.m_kind == FoeE::HEAVY ? HeavyScale : ( f.m_kind == FoeE::TAXATOR ? TaxatorScale : 1.0f ) );
 }
 
-Figure &Game::foeFigure( const Foe &f )
+Figure &Game::plainFigure( const Foe &f )
 {
     switch ( f.m_kind )
     {

@@ -1203,6 +1203,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     lap( "foes" );
     loadSkins( gfx );
     bodyFigures();
+    buildLooks();
     lap( "skins" );
     loadShip( gfx, assets );
     loadHub( gfx, assets );
@@ -1425,6 +1426,7 @@ std::vector<std::string> Game::takeStings()
 
 void Game::shutdown()
 {
+    dropLooks();
     // The figures' feet asked this game for the floor (render sets it): the next place's first updates must not.
     Figure::ground( nullptr );
     m_audio.shutdown();

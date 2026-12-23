@@ -60,6 +60,7 @@ bool Game::foeVariantNamed( const std::string &name, FoeE &kind, int &variant )
 void Game::buildFoes3()
 {
     // The new kinds in the place's colours: each carries its own tool.
+    dropLooks();
     int armour = factionArmour( m_level.m_faction );
     if ( armour < 0 ) armour = S_SECURITY;
     Vector4 visor = factionVisor( m_level.m_faction );
