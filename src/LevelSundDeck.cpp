@@ -90,7 +90,7 @@ void Level::PieceFrame::sundFront( int d, int wr, int wc, float hi )
     f.box( metal, Brass, f.place( 0.0f, hi + step + 0.03f, -0.08f ), 1.0f, 0.035f, 0.14f );
     f.box( enamel, deep, f.place( 0.0f, hi - 0.1f, 0.05f ), 1.0f, 0.09f, 0.05f );
     f.box( metal, Brass, f.place( 0.0f, hi - 0.21f, 0.06f ), 1.0f, 0.018f, 0.04f );
-    for ( float x = -0.875f; x < 1.0f; x += 0.25f )
+    for ( float x = -0.75f; x < 1.0f; x += 0.5f )
         f.box( metal, Brass, f.place( x, hi - 0.1f, 0.11f ), 0.02f, 0.02f, 0.012f );
     // The kick strip: enamel worn off to the steel.
     f.box( metal, Bare, f.place( 0.0f, 0.14f, 0.035f ), 1.0f, 0.13f, 0.03f );
@@ -99,6 +99,15 @@ void Level::PieceFrame::sundFront( int d, int wr, int wc, float hi )
         f.box( enamel, deep, f.place( ( d == 1 || d == 2 ) ? 0.93f : -0.93f, hi * 0.5f, 0.07f ), 0.07f, hi * 0.5f,
                0.07f );
 
+    // A ring of tube facing out, coarse: a street shows hundreds of them, and their triangles count in every shadow.
+    auto loop = [&]( MeshBuilder &b, Color k, float x, float y, float z, float rad, float thick )
+    {
+        std::vector<Vector3> path;
+        for ( int i = 0; i <= 12; ++i )
+            path.push_back( f.spot( x + rad * cosf( i * PI / 6.0f ), y + rad * sinf( i * PI / 6.0f ), z ) );
+        b.m_color = f.tone( b, k );
+        b.tube( path, std::vector<float>( path.size(), thick ), 4 );
+    };
     // A port window: a brass frame with its bolts round a pane, lit or dark.
     auto port = [&]( float x, float y, float rad, unsigned seed )
     {
@@ -106,13 +115,13 @@ void Level::PieceFrame::sundFront( int d, int wr, int wc, float hi )
                                  { 1.5f, 1.1f, 0.65f, 0.0f },
                                  { 0.45f, 0.85f, 1.3f, 0.0f },
                                  { 0.05f, 0.07f, 0.09f, 0.0f } };
-        f.drum( enamel, deep, x, y, 0.02f, rad + 0.14f, 0.05f );
+        f.drum( enamel, deep, x, y, 0.02f, rad + 0.14f, 0.05f, 0.0f, 12 );
         f.glow( x, y, 0.075f, { rad * 0.82f, rad * 0.52f, 0.008f }, lit[seed % 4] );
         f.glow( x, y, 0.073f, { rad * 0.52f, rad * 0.82f, 0.008f }, lit[seed % 4] );
-        f.hoop( metal, Brass, x, y, 0.09f, rad + 0.03f, 0.0f, 2.0f * PI, 0.05f );
-        for ( int i = 0; i < 8; ++i )
+        loop( metal, Brass, x, y, 0.09f, rad + 0.03f, 0.055f );
+        for ( int i = 0; i < 4; ++i )
         {
-            const float a = ( i + 0.5f ) * PI / 4.0f;
+            const float a = ( i + 0.5f ) * PI / 2.0f;
             f.box( metal, Brass, f.place( x + ( rad + 0.11f ) * cosf( a ), y + ( rad + 0.11f ) * sinf( a ), 0.085f ),
                    0.022f, 0.022f, 0.015f );
         }
@@ -150,7 +159,7 @@ void Level::PieceFrame::sundFront( int d, int wr, int wc, float hi )
     }
     else if ( top == 2 )
     {
-        f.soft( metal, Brass, f.place( 0.0f, up, 0.04f ), 0.74f, 0.33f, 0.035f, 0.1f );
+        f.soft( metal, Brass, f.place( 0.0f, up, 0.04f ), 0.74f, 0.33f, 0.035f, 0.075f );
         for ( int i = -1; i <= 1; ++i )
             f.glow( i * 0.44f, up, 0.082f, { 0.18f, 0.24f, 0.006f },
                     ( h >> ( 7 + i ) ) % 3 ? Vector4{ 1.6f, 1.05f, 0.5f, 0.0f }
@@ -166,9 +175,13 @@ void Level::PieceFrame::sundFront( int d, int wr, int wc, float hi )
     {
         // A hatch with a handwheel, its brass frame, a canvas hood over some, the berth's number beside it.
         const float x = ( h >> 12 ) % 2 ? -0.28f : 0.28f;
-        f.soft( metal, Brass, f.place( x, 0.98f, 0.03f ), 0.52f, 0.96f, 0.035f, 0.2f );
-        f.soft( enamel, deep, f.place( x, 0.98f, 0.06f ), 0.44f, 0.88f, 0.03f, 0.18f );
-        f.wheel( ( h >> 13 ) % 2 ? Signal : Cream, x, 0.98f, 0.17f, 0.2f );
+        f.soft( metal, Brass, f.place( x, 0.98f, 0.03f ), 0.52f, 0.96f, 0.035f, 0.075f );
+        f.soft( enamel, deep, f.place( x, 0.98f, 0.06f ), 0.44f, 0.88f, 0.03f, 0.07f );
+        const Color wheel = ( h >> 13 ) % 2 ? Signal : Cream;
+        loop( enamel, wheel, x, 0.98f, 0.17f, 0.2f, 0.022f );
+        for ( int i = 0; i < 3; ++i )
+            f.box( enamel, wheel, f.by( f.place( x, 0.98f, 0.17f ), 0.0f, 0.0f, 0.0f, i * PI / 3.0f ), 0.195f, 0.012f,
+                   0.012f );
         for ( float y : { 0.45f, 1.5f } ) f.box( metal, Bare, f.place( x - 0.42f, y, 0.1f ), 0.07f, 0.05f, 0.02f );
         f.box( metal, Dark, f.place( x, 2.02f, 0.1f ), 0.14f, 0.05f, 0.08f );
         f.glow( x, 1.96f, 0.13f, { 0.09f, 0.012f, 0.05f }, { 7.0f, 4.2f, 1.6f, 0.0f } );
@@ -208,8 +221,8 @@ void Level::PieceFrame::sundFront( int d, int wr, int wc, float hi )
     default:
     {
         // The house's mark in relief: a brass ring round its sign, a plate with the berth under it.
-        f.drum( enamel, deep, 0.0f, 1.3f, 0.02f, 0.46f, 0.05f );
-        f.hoop( metal, Brass, 0.0f, 1.3f, 0.09f, 0.42f, 0.0f, 2.0f * PI, 0.045f );
+        f.drum( enamel, deep, 0.0f, 1.3f, 0.02f, 0.46f, 0.05f, 0.0f, 14 );
+        loop( metal, Brass, 0.0f, 1.3f, 0.09f, 0.42f, 0.045f );
         const int sign = houseOf( wr, wc );
         if ( sign == 0 )
             for ( int i = 0; i < 4; ++i )
@@ -232,7 +245,7 @@ void Level::PieceFrame::sundFront( int d, int wr, int wc, float hi )
         }
         else
         {
-            f.hoop( metal, Brass, 0.0f, 1.3f, 0.1f, 0.2f, 0.0f, 2.0f * PI, 0.035f );
+            loop( metal, Brass, 0.0f, 1.3f, 0.1f, 0.2f, 0.035f );
             f.drum( metal, Brass, 0.0f, 1.3f, 0.08f, 0.07f, 0.05f );
         }
         number( -0.17f, 0.62f, 10 + ( h >> 16 ) % 89, 2 );
