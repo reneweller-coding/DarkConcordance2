@@ -649,6 +649,7 @@ public:
     std::vector<RoleRect>        m_roles;            ///< its rooms and corridors by what they are for (a plan's)
     std::vector<Bulkhead>        m_bulkheads;        ///< the doors between its sections
     unsigned long long           m_bare = 0;         ///< themes whose walls run no pipes here ("bare gangway clinic")
+    std::string                  m_cover;              ///< what its blocks are ("cover rock"; "": after the room's kind)
     std::string                  m_setFamily;        ///< whose roles furnish it ("sets ship"; "": any)
     bool                         m_signed = false;   ///< signs before its doors say what lies behind them
     const std::vector<DecalDef> *m_displayDefs = nullptr;   ///< the decals there are, while the sets are placed
@@ -818,6 +819,14 @@ private:
         std::vector<GlowBox> &m_glows;
     };
 
+    /**
+     * @brief Builds a block one takes cover behind in a place built to a plan (LevelCover.cpp).
+     * @param[in] r0,c0  its first cell
+     * @param[in] r1,c1  its last cell
+     * @param[in] kit    where it goes
+     * @return false if the place keeps the heat exchangers
+     */
+    bool cover( int r0, int c0, int r1, int c1, DressKit &kit );
     /** @brief The builders a garden adds to (LevelGarden.cpp). */
     struct GardenKit
     {

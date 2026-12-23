@@ -1334,6 +1334,11 @@ What is there to rebuild them with:
   terminal, observation desk, question archive on rollers), the machinery (switch-off lever, server cooling,
   calibration), Malin's chamber (her glass chamber, the notebook wall); the last hall (class `b`) is the great chamber
   ([src/LevelInspect.cpp](src/LevelInspect.cpp), `assets/sets/inspect.txt`).
+- **Cover of its own.** What one takes cover behind in a place built to a plan (the map's `F` blocks) is after its
+  room's theme (`src/LevelCover.cpp`: containers, tanks, pumps, cabinets, racks, slabs, boulders, podiums, partitions,
+  planters, cells, monoliths, lashed cargo) instead of the heat exchangers in every boss's hall. The footprint and the
+  height stay, the floor goes on under it. `cover <kind>` sets one kind for a place, `cover exchanger` keeps the old
+  ones; drawn places keep theirs.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.
