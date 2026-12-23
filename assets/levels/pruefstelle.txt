@@ -7,7 +7,7 @@
 #   auf dem Weg, g der Gang zur Halle.
 
 walltex  hall inspection
-floortex hall inspectionfloor
+floortex hall rubbermat
 walltex  clinic inspection
 floortex clinic composite
 walltex  server stationpanel
@@ -15,6 +15,7 @@ floortex server rubbermat
 bare     hall clinic server
 sets     inspect
 camera   0.85
+ownsigns
 foevariant pulser 0.3
 name     l19.name
 act      act.4

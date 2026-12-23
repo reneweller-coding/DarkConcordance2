@@ -10,11 +10,13 @@ walltex  hall hanseplate
 floortex hall hansestud
 walltex  station hanseplate
 floortex station rubbermat
-walltex  bar founderbrass
+walltex  bar vaultwall
+walllean vaultwall E6D6B0 0.7 1.0
 floortex bar hansekerb
 bare     hall station bar
 sets     hanse
 camera   0.85
+ownsigns
 foevariant cloak 0.25
 name     l21.name
 bossname l21.boss

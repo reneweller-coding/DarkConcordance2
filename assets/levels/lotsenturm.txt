@@ -40,6 +40,7 @@ floortex exchanger treadplate
 bare     bridge service server shaft exchanger
 sets     pilot
 camera   0.85
+ownsigns
 bossmusic boss_h
 
 genmix        0.5 0.15

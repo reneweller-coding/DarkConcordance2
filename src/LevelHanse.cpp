@@ -252,21 +252,20 @@ bool Level::PieceFrame::hanse( const std::string &name, unsigned v )
     else if ( name == "sg_shields" )
     {
         // The fourteen ports in enamel on their brass shields, two rows of seven, a lamp over each pair.
-        box( enamel, JadeDark, place( 0.0f, 1.6f, 0.05f ), 5.4f, 1.6f, 0.05f );
-        for ( float y : { 0.08f, 3.14f } ) box( metal, Brass, place( 0.0f, y, 0.12f ), 5.4f, 0.05f, 0.03f );
+        box( enamel, JadeDark, place( 0.0f, 1.45f, 0.0f ), 5.2f, 1.45f, 0.06f );
+        for ( float y : { 0.04f, 2.9f } ) box( metal, Brass, place( 0.0f, y, 0.08f ), 5.2f, 0.045f, 0.03f );
         for ( int i = 0; i < 14; ++i )
         {
-            const float x = -4.56f + ( i % 7 ) * 1.52f, y = i < 7 ? 2.25f : 0.92f;
-            drum( metal, Brass, x, y, 0.13f, 0.62f, 0.07f, 0.0f, 32 );
-            portFlag( i, x, y, 0.2f, 0.36f, 0.36f );
-            hoop( metal, Brass, x, y, 0.22f, 0.54f, 0.0f, 2.0f * PI, 0.03f );
-            box( enamel, Cream, place( x, y - 0.66f, 0.15f ), 0.22f, 0.055f, 0.012f );
+            const float x = -4.26f + ( i % 7 ) * 1.42f, y = i < 7 ? 2.18f : 0.84f;
+            drum( metal, Brass, x, y, 0.09f, 0.64f, 0.07f, 0.0f, 32 );
+            portFlag( i, x, y, 0.16f, 0.4f, 0.4f );
+            hoop( metal, Brass, x, y, 0.18f, 0.575f, 0.0f, 2.0f * PI, 0.035f );
         }
-        for ( float x : { -3.8f, -1.3f, 1.3f, 3.8f } )
+        for ( float x : { -3.6f, -1.2f, 1.2f, 3.6f } )
         {
-            pipe( metal, Brass, { { x, 3.25f, 0.1f }, { x, 3.35f, 0.6f } }, 0.025f );
-            glow( x, 3.3f, 0.6f, { 0.22f, 0.04f, 0.05f }, Lamp );
-            light( x, 2.8f, 1.2f, "soft", 2.2f, 3.6f );
+            pipe( metal, Brass, { { x, 2.95f, 0.05f }, { x, 3.1f, 0.6f } }, 0.025f );
+            glow( x, 3.05f, 0.6f, { 0.22f, 0.04f, 0.05f }, Lamp );
+            light( x, 2.4f, 1.4f, "soft", 2.6f, 3.6f );
         }
         for ( int i = 0; i < 4; ++i ) barrier( -5.0f + i * 2.5f + 0.2f, 1.0f, -5.0f + ( i + 1 ) * 2.5f - 0.2f, 1.0f );
         for ( int i = 0; i < 13; ++i ) block( -5.1f + i * 0.85f, 0.3f, 0.45f );
@@ -556,6 +555,21 @@ bool Level::PieceFrame::hanse( const std::string &name, unsigned v )
         }
         block( -0.5f, 0.45f, 0.5f );
         block( 0.5f, 0.45f, 0.5f );
+    }
+    else if ( name == "sg_panels" )
+    {
+        // Panelling of the house: cream above, wine red below, brass strips between the fields.
+        for ( int i = 0; i < 4; ++i )
+        {
+            const float x = -1.35f + i * 0.9f;
+            soft( enamel, Port, place( x, 0.62f, 0.07f ), 0.43f, 0.6f, 0.035f, 0.012f );
+            soft( enamel, Cream, place( x, 1.92f, 0.07f ), 0.43f, 0.66f, 0.035f, 0.012f );
+            soft( enamel, Port, place( x, 1.92f, 0.11f ), 0.27f, 0.46f, 0.008f, 0.006f );
+        }
+        for ( float y : { 0.04f, 1.24f, 2.62f } ) box( metal, Brass, place( 0.0f, y, 0.13f ), 1.82f, 0.035f, 0.012f );
+        for ( int i = 0; i <= 4; ++i )
+            box( metal, Brass, place( -1.8f + i * 0.9f, 1.32f, 0.12f ), 0.022f, 1.3f, 0.012f );
+        block( 0.0f, 0.08f, 0.1f );
     }
     else if ( name == "sg_post" )
     {

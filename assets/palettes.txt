@@ -7,7 +7,7 @@
 # sund           8C5546 3E6F7A F5C86A FFF0D4 1E2733 | Backstein und Hafenblau
 lotsenturm     2E4A52 A9B7B4 F5B83D DDEBF0 0A171B | Petrol, Signalgelb
 # speicherstadt  5A6672 2F6F73 E8702A F0F4FA 0C1118 | Containerbezirk, Grau und Türkis
-schauerhalle   7A6A58 3D6A4C B04048 FFDCA8 241A14 | Rumpfpanzer, Gewerkschaftsrot, Kerzen
+schauerhalle   5C646A 3D6A4C B04048 FFDCA8 241A14 | Rumpfpanzer, Gewerkschaftsrot, Kerzen
 # spiegelfeld    8E98A4 2A3346 FFD24A FFFFFF 05070D | gleißende Spiegel
 # archiv         2B3F5C 9DB4C8 F7F0DA BFD8F5 080F1B | Winterblau
 # annabrock      2F5A5C B08A58 F2B84A FFDCA0 0C1718 | grüner Kutter, Holz

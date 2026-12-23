@@ -758,6 +758,7 @@ void Level::ceilingLamps()
 
 void Level::roomSigns( const std::vector<DecalDef> &defs )
 {
+    std::set<const RoleRect *> signedRooms;
     // A corridor joins two rooms: in each of them, before its mouth, what the other is for.
     for ( const RoleRect &way : m_roles )
     {
@@ -797,7 +798,9 @@ void Level::roomSigns( const std::vector<DecalDef> &defs )
                                                                             ( b.m_row + 0.5f ) * CellSize } ) < 3.4f;
                 if ( numbered && in < 2.0f ) continue;
                 const size_t before = m_decals.size();
-                floorDecal( defs, "sign_" + ends[1 - i].first->m_role, p, 1.45f, 0.0f );
+                // (A place with its own signs marks every room once, with what it is itself.)
+                if ( m_ownSigns && !signedRooms.insert( &here ).second ) break;
+                floorDecal( defs, "sign_" + ( m_ownSigns ? here.m_role : ends[1 - i].first->m_role ), p, 1.45f, 0.0f );
                 m_signed = m_signed || m_decals.size() > before;
                 break;
             }

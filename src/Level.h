@@ -703,6 +703,16 @@ public:
     std::vector<Thing> m_things;                  ///< things by name ("thing r c name")
     std::vector<std::pair<std::string, std::string>> m_wallTex, m_floorTex;   ///< a theme's own surfaces here
     std::vector<std::pair<std::string, std::string>> m_hallTex;   ///< a theme's own halls' floor here ("hallfloor")
+    /** @brief A surface of this place painted its own colour ("walllean texture RRGGBB share gain"). */
+    struct WallLean
+    {
+        std::string m_texture;        ///< the surface's texture
+        Vector3     m_colour = {};    ///< linear
+        float       m_share = 0.8f;   ///< how far the albedo leans to it
+        float       m_gain = 1.0f;    ///< how much lighter than by its own drawing
+    };
+    std::vector<WallLean> m_wallLean;            ///< see WallLean
+    bool                  m_ownSigns = false;    ///< each room is marked once, with its own sign ("ownsigns")
     std::map<std::string, std::string> m_keys;   ///< the later places' settings by key (see GameAct34.cpp)
     /**
      * @param[in] key   a setting of the later places

@@ -25,8 +25,8 @@ set sg_cells wall 7 3
   lamp soft 0 2.9 3.0 4 8
 set sg_shields free 11 2
   piece sg_shields 0 -0.6
-set sg_shields_wall wall 11 2
-  piece sg_shields 0 0
+set sg_shields_wall free 11 2
+  piece sg_shields 0 -0.6
 set sg_ship middle 8 2
   piece sg_ship 0.00 0.00
 set sg_bar free 10 4
@@ -69,6 +69,9 @@ set sg_f_casks wall 2 1
   piece sg_casks 0 0
 set sg_f_shelf wall 2 1
   piece shelf 0 0.1 0 9
+# The tavern's and the kitchen's walls.
+set sg_f_panels wall 4 0.4
+  piece sg_panels 0 0
 # The masters.
 set sg_f_board wall 2 0.6
   piece board 0 0
@@ -121,7 +124,7 @@ role dolmetschzellen station 20 300
 role schildgang hall 40 500
   light soft 0.7
   camera 1.15
-  use sg_shields 1 at 0.5 0.15
+  use sg_shields 1 at 0.5 0.38
   or sg_shields_wall
   use sg_f_seat 3
   use sg_f_lockers 2
@@ -138,12 +141,14 @@ role wirtschaft bar 40 500
   camera 1.1
   use sg_bar 1 at 0.5 0.15
   or sg_bar_wall
+  use sg_f_panels 4
   use sg_f_casks 3
   use sg_f_shelf 2
   fill sg_f_casks sg_f_shelf
 role kueche bar 16 200
   light soft 1.1
   use sg_range 1 at 0.5 0
+  use sg_f_panels 3
   use sg_f_casks 2
   use sg_f_shelf 2
   fill sg_f_shelf sg_f_casks

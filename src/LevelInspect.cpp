@@ -93,6 +93,15 @@ bool Level::PieceFrame::inspect( const std::string &name, unsigned v )
         box( enamel, Cream, place( x + 0.21f, y - 0.02f, z + 0.27f, 0.0f ), 0.07f, 0.055f, 0.005f );
     };
 
+    // The guide line on the deck: from where one comes in to where one is served.
+    auto guide = [&]( float x, float z0, float z1, Color k )
+    {
+        box( enamel, k, place( x, 0.006f, ( z0 + z1 ) * 0.5f ), 0.09f, 0.005f, ( z1 - z0 ) * 0.5f );
+        for ( float z = z0 + 0.6f; z < z1; z += 1.1f )
+            for ( float s : { -1.0f, 1.0f } )
+                box( enamel, k, place( x + s * 0.17f, 0.007f, z, s * 0.8f ), 0.04f, 0.005f, 0.2f );
+    };
+
     m_painted = true;
     const Mark from = mark();
     if ( name == "ps_windows" )
@@ -130,6 +139,7 @@ bool Level::PieceFrame::inspect( const std::string &name, unsigned v )
         }
         const char *colour[] = { "red", "amber", "green", "cold", "violet", "teal", "fire" };
         for ( int i = 0; i < 7; ++i ) light( -4.38f + i * 1.46f, 1.6f, 1.5f, colour[( i + v ) % 7], 2.0f, 3.2f );
+        guide( 0.0f, 0.7f, 7.0f, Color{ 40, 130, 220, 255 } );
         show( "ps_motto", place( 0.0f, 0.32f, 0.505f ), 0.0f, 2.4f, 0.2f, 0.004f, false );
         for ( int i = 0; i < 12; ++i ) block( -4.8f + i * 0.87f, 0.25f, 0.45f );
     }
@@ -148,6 +158,7 @@ bool Level::PieceFrame::inspect( const std::string &name, unsigned v )
                     device( i + row * 2 + (int)( rnd( i * 7 + row ) * 3.0f ), -3.35f + i * 0.74f, 0.57f, z - 0.05f );
             for ( int i = 0; i < 9; ++i ) block( -3.4f + i * 0.85f, z, 0.45f );
         }
+        guide( 0.0f, 1.3f, 5.5f, Signal );
         for ( float x : { -3.95f, 3.95f } ) cyl( metal, Steel, x, 0.0f, -0.8f, 0.05f, 2.6f, 10 );
         rod( metal, Steel, 0.0f, 2.6f, -0.8f, 0.04f, 7.9f, 10 );
         soft( enamel, Night, place( 0.0f, 2.3f, -0.8f ), 1.3f, 0.42f, 0.09f, 0.03f );
@@ -173,6 +184,7 @@ bool Level::PieceFrame::inspect( const std::string &name, unsigned v )
         box( enamel, Night, place( -0.5f, 2.5f, 1.0f ), 0.6f, 0.2f, 0.05f );
         glow( -0.72f, 2.5f, 1.06f, { 0.08f, 0.08f, 0.008f }, Go );
         glow( -0.28f, 2.5f, 1.06f, { 0.08f, 0.08f, 0.008f }, Stop );
+        guide( -0.5f, 1.6f, 6.5f, Color{ 40, 130, 220, 255 } );
         // The trolley.
         soft( metal, Steel, place( 3.3f, 0.45f, 1.8f ), 0.5f, 0.03f, 0.4f, 0.015f );
         for ( float x : { 2.9f, 3.7f } )

@@ -390,7 +390,11 @@ void Game::themeSurfaces( LevelSurfaces &ls )
     variants( S_FLOOR, "floor" );
     variants( S_HULL, "wall" );
     std::map<std::string, int> owned = m_ownSurfaces;
-    for ( const auto &o : owned ) variants( o.second, o.first );
+    // (A painted surface ("walllean") stays one plate: its variants would not carry the paint.)
+    for ( const auto &o : owned )
+        if ( std::none_of( m_level.m_wallLean.begin(), m_level.m_wallLean.end(),
+                           [&]( const Level::WallLean &w ) { return w.m_texture == o.first; } ) )
+            variants( o.second, o.first );
     // Out in the open the ground and the rock are laid as one surface with two of its variants blended in by the
     // shader (Gfx's splat): no patches with hard edges, no tiles repeating.
     m_splatOf.clear();
@@ -577,6 +581,15 @@ void Game::leanSurfaces()
     static const char *const second[] = { "woodboards", "carpet", "plaster", "rubbermat" };
     for ( const char *name : second )
         if ( m_ownSurfaces.count( name ) ) lean( m_ownSurfaces[name], 1, 0.5f );
+    // A place's own paint on a surface of its own ("walllean"): enamel over plates.
+    for ( const Level::WallLean &w : m_level.m_wallLean )
+    {
+        auto known = m_ownSurfaces.find( w.m_texture );
+        if ( known == m_ownSurfaces.end() ) continue;
+        const Vector3 c = w.m_colour;
+        const float   y = fmaxf( 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z, 1e-4f ) / w.m_gain;
+        m_surfaces[known->second].m_lean = { c.x / y, c.y / y, c.z / y, w.m_share };
+    }
 }
 
 void Game::loadDecalDefs()
