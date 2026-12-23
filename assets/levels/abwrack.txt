@@ -7,8 +7,14 @@
 #   auf dem Weg, g der Gang zur Halle.
 
 walltex  container hulkwall
-walltex  hold scrapplate
-floortex  yard scrapplate
+walltex  hold stationpanel
+floortex hold rubbermat
+floortex  yard heavyplate
+floortex container heavyplate
+bare     container hold yard
+sets     abwrack
+camera   0.85
+ownsigns
 foevariant harpooner 0.25
 name     l17.name
 act      act.3
@@ -17,6 +23,7 @@ gravity  2.2
 space    1
 vacuum   1
 sky      skyabwrack
+star     3000 -7000 -10000 2400
 fog      0.0015 0.006 0.4 0.8
 fogcolor 0.002 0.002 0.003
 ambient  0.05 0.055 0.065 0.025 0.03 0.035
@@ -37,9 +44,22 @@ ambience transport
 music    abwrack
 bossmusic boss_mob
 
-genrooms      18
-genside       5
-gensize       10 16 9 14
+genmix        0.5 0.15
+gensection 1  sec.aw_schlepper lamp amber 0.9
+genroom  aw_winde yard m @b
+genroom  aw_lager yard m @d
+gensection 2  sec.aw_gasse lamp amber 0.9
+genroom  aw_rumpf yard m @c
+genroom  aw_brenner yard m  : aw_presse container s
+gensection 3  sec.aw_friedhof lamp cold 0.8
+genroom  aw_spinnen yard m @e
+genroom  aw_bruecke yard m  : aw_marken hold s
+gensection 4  sec.aw_kahn gravity 3.0 lamp cold 0.9
+genroom  aw_zelle hold s @g
+genroom  aw_messe hold s
+genroom  aw_verhoer hold s
+genroom  aw_thron hold b
+genshape      yard container
 gentheme      container hold yard container
 genoutdoor    container yard
 genstarttheme hold

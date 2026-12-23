@@ -72,6 +72,13 @@ public:
      */
     bool gruender( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of the breakers' field are known by (LevelAbwrack.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool abwrack( const std::string &name, unsigned v );
+    /**
      * @brief What the ark's rooms are known by (LevelArk.cpp).
      * @param[in] name  which
      * @param[in] v     its variant
