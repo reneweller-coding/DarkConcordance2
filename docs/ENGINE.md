@@ -1396,6 +1396,27 @@ What is there to rebuild them with:
   landmarks in src/LevelAbwrack.cpp (stern winch, looters' camp, opened hull, plasma cutter, scrap press, dead spiders,
   torn-off bridge, audit tags, cell cage, guard mess, interrogation chair, the chief's seat), own fillers and signs. The
   yard floor is heavyplate: scrapplate read as planks, deckrust as brick.
+- **Hallig to a room plan (23.12.2026).** Ebbhafen at low water is built to a plan: the flat (stranded tide buoy, wreck
+  in the silt, plankton pool in a creek and in a hollow), the stilt feet (tower foot with tide marks, ferry basket, a
+  store), the sluices (great sluice gate with its screw, pump hall, eel ladder), the dock (mud boat on the slip, net
+  loft) and SIEL's control wall with its water gauges before the arena. Pieces in `src/LevelHallig.cpp`, sets in
+  `assets/sets/hallig.txt`, screens and floor signs in `tools/make_screens_worlds.py`. The flat's floor and walls are
+  `mudflat` (the wet sand read as planks, the hull plate as ice). Camera 0.85, `ownsigns`.
+- **Hallig by night to a room plan (23.12.2026).** The same coast and the same pieces in the power cut: black water, red
+  emergency lamps, green plankton light, and five new things: the jammed gate, the plankton stairwell, the rescue drones'
+  landing mat, the hand pump and the water-filled hose barrier (`assets/sets/hallig2.txt`, pieces in
+  `src/LevelHallig.cpp`). Lamp gain 1.2 and a raised ambient, so that no room's middle falls under a median of about 30.
+- **Tamar to a room plan (23.12.2026).** The settlers' yard (greenhouse, water pump, dome), the crystal forest (crystal
+  gate, fallen column, hot mineral pools, singing stand), the mine (crystal saw, survey tripods, ore sledge, shelter),
+  the survey (model of the mine in light, seed grown through the console) and the arena. The second sun is faked: blue
+  shadows laid on the ground and an orange and a blue lamp at each landmark, as the engine casts one shadow only. Sun and
+  ambient were turned down against a washed-out floor. Pieces in `src/LevelTamar.cpp`, sets in `assets/sets/tamar.txt`.
+- **Brise to a room plan (23.12.2026).** The landing raft (drums, canvas, wind sock mast) and bale store with its
+  derrick, the village (hut under a bladder, cooking place, drying frames), the catch deck (harpoon winch, flensing
+  table, oil vats), the herd (a drifter moored at the raft's edge, a calf in a net) and the firm's office (debt board,
+  oil press) before the berth. Rafts and decks have no walls, so their fillers stand at the drop (`edge` sets). Large
+  free-standing pieces on the decks sealed the way for the autopilot twice; they are drawn smaller now and placed with a
+  walkable ring where they fit. Pieces in `src/LevelBrise.cpp`, sets in `assets/sets/brise.txt`.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.
@@ -1407,6 +1428,27 @@ What is there to rebuild them with:
 - **Tools**: `--tour "a.txt@x,z:t,p,z%5"` (a place seen as `--photo` does, seed 5), `--tour "a.txt#mask"` (without
   the bits of `Gfx::OffE`), `--level FILE --hero ...` straight into a place, `--ready` (gear and skills of
   `--herolevel`), `tools/look_sheet.py`.
+
+**Own figures for the foes** (23.12.2026). A figure can wear gear of its own (`FigureGear` in `Figure.h`): rigid pieces fixed to a bone, and drapes (coats,
+aprons, capes) skinned to hips, chest, thighs and shins, so that they swing with the stride and go down with the fall.
+`FigureKinds.h/.cpp` builds it with a `GearKit` (pieces of one bone and one stuff become one mesh, so there is no draw
+call per button) and chooses the look by faction and kind: `FigureHanse.cpp` holds the factions' foot soldiers,
+`FigureBosses.cpp` the bosses' frames (chosen by the text key of the boss's title, faction "boss"). The clothes go over
+a dressed body; a boss's frame has none and draws no plates. `GameLooks.cpp` gives every foe the figure of its faction
+and kind (three variants by its id, meshes shared and built on first use); where there is none, the plain figure stays.
+A look changes nothing in the rules: size, weapon reach and hit circle are those of the plain figure. The gear's lamps
+die with their bearer. `SpaceOpera --level ../../tools/figures_kinds.txt --figures 10+k` shows sheet k: a column per
+kind, rows standing, walking, striking or shooting, lying (`--camrise 3` for the view from the front).
+
+The gear's meshes are entered in the place's `Ledger` (pieces by `MeshBuilder::build`, drapes after their upload) and
+freed through it, so that a place's end does not free them a second time.
+
+**Memory across places** (23.12.2026). raylib's meshes and textures belong to nobody, and until now a place's walls, pieces,
+figures, sky and pictures all stayed when one left it: about 0.6 GB a place, 8.5 GB after ten. `src/Ledger.h` keeps the
+book: `Game::loadSurfaces` opens it, `MeshBuilder::build` enters every mesh, `ownTexture()` a place's textures, and
+`Game::shutdown` clears it. The shared textures stay as before (`freeUnusedTextures`), the character models are read
+once for the whole run (`Skin.cpp`, `model()`). Ten places now stay between 2 and 2.6 GB and each loads 0.7 s sooner. New code
+that uploads something for one place enters it there; what is replaced earlier goes through `Ledger::free`.
 
 ## Blood, bodies and cries
 
