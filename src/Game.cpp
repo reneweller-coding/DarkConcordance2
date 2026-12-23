@@ -1423,6 +1423,7 @@ std::vector<std::string> Game::takeStings()
 
 void Game::shutdown()
 {
+    dropLooks();
     // The figures' feet asked this game for the floor (render sets it): the next place's first updates must not.
     Figure::ground( nullptr );
     m_audio.shutdown();

@@ -693,6 +693,11 @@ void Game::poseSkin( Person &q, std::vector<Drawable> &out )
 
 void Game::figureLineup( int page )
 {
+    if ( page >= 10 )
+    {
+        looksSheet( page - 10 );
+        return;
+    }
     // A row in front of the hero, facing the camera.
     std::vector<std::pair<Figure *, FigurePose>> row;
     auto                                         add = [&]( Figure &f, auto set )
