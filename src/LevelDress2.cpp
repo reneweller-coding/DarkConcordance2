@@ -48,9 +48,13 @@ void Level::counter2( ThemeE t, int r, int c, Vector3 mid, DressKit &kit )
     {
     case ThemeE::KONTOR:
         // A market counter: planks on trestles, crates of goods, an awning's pole.
-        kit.m_crate.m_color = { 150, 104, 66, 255 };
-        kit.m_crate.box( place( { mid.x, 0.82f, mid.z } ), { 0.92f, 0.05f, 0.5f } );
-        kit.m_crate.box( place( { mid.x, 0.4f, mid.z } ), { 0.85f, 0.38f, 0.42f } );
+        {
+            // (A station's counter is plate, not planks.)
+            MeshBuilder &stand = m_enamelled ? kit.m_metal : kit.m_crate;
+            stand.m_color = m_enamelled ? Color{ 120, 128, 126, 255 } : Color{ 150, 104, 66, 255 };
+            stand.box( place( { mid.x, 0.82f, mid.z } ), { 0.92f, 0.05f, 0.5f } );
+            stand.box( place( { mid.x, 0.4f, mid.z } ), { 0.85f, 0.38f, 0.42f } );
+        }
         for ( int i = 0; i < 3; ++i )
         {
             kit.m_cloth.m_color = HansePaint[( h >> ( i * 3 ) ) % 5];
@@ -331,7 +335,8 @@ void Level::wallProp2( ThemeE t, int r, int c, Vector3 at, Vector3 n, float turn
             kit.m_rust.m_color = { 104, 76, 56, 255 };
             kit.m_rust.cylinder( place( { at.x, 0.5f, at.z } ), 0.07f, 1.4f, 8 );
             if ( m_gardenKit )
-                plant( PlantE::BUSH, { at.x, 1.55f, at.z }, 0.95f, h, *m_gardenKit );   // a crown of the gardens' leaves
+                plant( PlantE::BUSH, { at.x, 1.55f, at.z }, 0.95f, h,
+                       *m_gardenKit );   // a crown of the gardens' leaves
             else
             {
                 kit.m_cloth.m_color = h % 4 ? Color{ 74, 132, 64, 255 } : Color{ 196, 120, 140, 255 };   // in bloom
@@ -373,10 +378,12 @@ void Level::wallProp2( ThemeE t, int r, int c, Vector3 at, Vector3 n, float turn
             {
                 float   a = turn + i * 2.1f;
                 Vector3 b = { at.x + cosf( a ) * 0.32f, 0.0f, at.z + sinf( a ) * 0.32f };
-                kit.m_crate.m_color = { 132, 92, 60, 255 };
-                kit.m_crate.lathe(
-                    place( b ), { { 0.0f, 0.0f }, { 0.26f, 0.0f }, { 0.3f, 0.42f }, { 0.26f, 0.84f }, { 0.0f, 0.84f } },
-                    14 );
+                // (A station's barrels are enamelled drums.)
+                MeshBuilder &cask = m_enamelled ? kit.m_metal : kit.m_crate;
+                cask.m_color = m_enamelled ? HansePaint[( h >> ( 3 + i ) ) % 5] : Color{ 132, 92, 60, 255 };
+                cask.lathe( place( b ),
+                            { { 0.0f, 0.0f }, { 0.26f, 0.0f }, { 0.3f, 0.42f }, { 0.26f, 0.84f }, { 0.0f, 0.84f } },
+                            14 );
                 kit.m_metal.m_color = { 70, 70, 74, 255 };
                 kit.m_metal.lathe( place( { b.x, 0.2f, b.z } ), { { 0.285f, 0.0f }, { 0.285f, 0.04f } }, 14 );
             }

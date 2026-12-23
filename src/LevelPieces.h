@@ -176,6 +176,20 @@ public:
      * @return false if there is no such piece
      */
     bool inspect( const std::string &name, unsigned v );
+    /**
+     * @brief A house front of Sund on one cell's wall face (LevelSundDeck.cpp): the frame's place is the face's foot.
+     * @param[in] d      which side of the open cell before it (0 north, 1 east, 2 south, 3 west)
+     * @param[in] wr,wc  the wall cell: whose house it is
+     * @param[in] hi     the wall's height above the deck
+     */
+    void sundFront( int d, int wr, int wc, float hi );
+    /**
+     * @brief What is laid into or stands on Sund's decks (LevelSundDeck.cpp): "star", "sectors", "rails", "runner",
+     *        "pipes", "tub", "growlamp", "wood".
+     * @param[in] kind  which
+     * @param[in] size  its radius or length (m), where it has one
+     */
+    void sundInlay( const std::string &kind, float size );
 
 private:
     static constexpr Vector3 U = { 0.0f, 1.0f, 0.0f };

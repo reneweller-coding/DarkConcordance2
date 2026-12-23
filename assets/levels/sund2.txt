@@ -32,8 +32,13 @@ ambience street
 music    sund2
 bunting  1
 ringstyle city
-walltex  street kontor
-floortex street harbourstone
+walltex  street sundplate
+walltex  kontor sundplate
+walltex  bar sundpad
+floortex street sunddeck
+floortex kontor sunddeck
+floortex bar sundpanel
+enamelled
 bossmusic boss_mob
 
 genrooms      17
