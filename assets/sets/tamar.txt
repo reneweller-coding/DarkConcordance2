@@ -82,7 +82,7 @@ role tm_tor crystalwood 30 500
   light amber 0.6
   camera 1.15
   use tm_gate 1 at 0.5 0.4
-  use tm_f_shards 4
+  use tm_f_shards 7
   fill tm_f_shards
 role tm_saeule crystalwood 30 500
   light cold 0.6
@@ -92,7 +92,7 @@ role tm_saeule crystalwood 30 500
 role tm_quelle dusk 30 500
   light teal 0.7
   use tm_pool 1 at 0.5 0.4
-  use tm_f_shards 3
+  use tm_f_shards 6
   fill tm_f_shards
 role tm_klang crystalwood 16 300
   light cold 0.6
@@ -108,14 +108,14 @@ role tm_saege works 30 500
 role tm_stative dusk 30 500
   light teal 0.6
   use tm_tripods 1 at 0.5 0.45
-  use tm_f_orebin 1
-  use tm_f_drills 1
+  use tm_f_orebin 4
+  use tm_f_drills 4
   fill tm_f_drills tm_f_orebin
 role tm_schlitten dusk 30 500
   centre tm_c_case
   light amber 0.8
   use tm_sledge 1 at 0.5 0.4
-  use tm_f_orebin 5
+  use tm_f_orebin 8
   fill tm_f_orebin tm_f_drills
 role tm_rast works 16 300
   light soft 1.0

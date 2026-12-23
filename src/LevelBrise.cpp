@@ -509,6 +509,8 @@ bool Level::PieceFrame::brise( const std::string &name, unsigned v )
         lantern( -2.2f, 2.6f, 0.45f, 4.0f );
         light( -0.8f, 2.6f, 1.6f, "amber", 3.6f, 4.5f );
         light( 3.0f, 2.2f, 1.2f, "white", 2.0f, 3.5f );
+        light( -3.4f, 3.0f, 2.4f, "soft", 3.6f, 6.0f );
+        light( 3.4f, 3.0f, 2.6f, "amber", 3.6f, 6.0f );
         block( -0.8f, 0.0f, 1.25f );
     }
     else if ( name == "br_mooring" )
