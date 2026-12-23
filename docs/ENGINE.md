@@ -1375,6 +1375,23 @@ What is there to rebuild them with:
   about 49-127. bereit4 normal 7/8 and schwer 9: finished, 0 deaths. Unsure: the laboratory floor and walls are one dark
   grey, the white of the lab is mostly light strips and machines; the outdoor crust is very busy and the small floor
   pieces are hard to see on it; no visible tail or blinding sun from the camera's height.
+- **speicherstadt:** the warehouse district of the Sund is built to the plan in PLACES23 2A: lock counting house, container canyons, crane
+  way, customs and cold store, knot of the net, end of the rail. Twelve landmarks in src/LevelSpeicher.cpp (tally
+  counter, harness racks, container canyon, spilt container, watchman's cabin, crane trolley, hoist winch, customs cage,
+  reefer wall, weighing frame, relay nest, buffers), own fillers and floor signs, a small red star (no more giant sun).
+- **spiegelfeld:** the mirror field is built to the plan: maintenance landing, spanning field, steering stand, drives, platform. Thirteen
+  landmarks in src/LevelSpiegel.cpp (suit lock, mirror skiff, guy winch, sail corner with ring, foil store, steering
+  gear, sun sensor, burning spot, gyros, gas jets, suits, mirror panes, lens), own fillers and signs, and a black
+  starfield drawn in code (assets/textures/skyspiegel.png, tools/make_screens_yards.py) with a small hard sun.
+- **gruenderflotte:** the founders' fleet is built to the plan: rope bridge head, hull gardens, the common cause, the exhibition, the charter
+  chamber, the guard hall. Fourteen landmarks in src/LevelGruender.cpp (visitors' bell, wreath stand, moss hatch,
+  glasshouse, beehives, water tank, sleeper berths, old galley, first wheel, fleet model, log readers, charter case, fuel
+  cart, guard), own fillers and signs, warmer ambient light; the gangway floor is now hansestud (the old one read as
+  tiles).
+- **abwrack:** the breakers' field is built to the plan: tug deck, breaking lane, machine graveyard, prison barge, last hall. Twelve
+  landmarks in src/LevelAbwrack.cpp (stern winch, looters' camp, opened hull, plasma cutter, scrap press, dead spiders,
+  torn-off bridge, audit tags, cell cage, guard mess, interrogation chair, the chief's seat), own fillers and signs. The
+  yard floor is heavyplate: scrapplate read as planks, deckrust as brick.
 - **What a station is made of** (ships and stations, after C. J. Cherryh): deck plates, tread plate, gratings, rubber
   matting, polymer panels, bolted furniture, stencils, light strips; no wood, carpet, marble, brick, plaster, sandbags,
   gold or candles. Set `walltex`, `floortex` and `bare` for each theme of a planned place.

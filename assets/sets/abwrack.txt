@@ -1,0 +1,256 @@
+# The rooms of the breakers' field (abwrack): the tug's deck, the breaking lane, the machine graveyard, the prison
+# barge; the looter king's seat in the last hall. Format: LevelSets.cpp, loadSets. Pieces: src/LevelAbwrack.cpp.
+# Each section has fillers of its own.
+
+# What each room is known by from its door.
+set aw_winch free 9 3
+  spread
+  piece aw_winch 0 0.2
+  decal oil_1 -0.4 1.9 2.0
+set aw_winch_tight free 3.8 2
+  spread
+  piece aw_winch 0 0.2
+  decal oil_1 -0.4 1.9 2.0
+set aw_camp free 9 3
+  spread
+  piece aw_camp 0 0
+  decal litter_2 1.6 2.1 1.6
+set aw_camp_tight free 3.8 2
+  spread
+  piece aw_camp 0 0
+  decal litter_2 1.6 2.1 1.6
+set aw_hull free 9 3
+  spread
+  piece aw_hull 0 0
+  decal oil_2 -1.4 2.0 2.0
+set aw_hull_tight free 3.8 2
+  spread
+  piece aw_hull 0 0
+  decal oil_2 -1.4 2.0 2.0
+set aw_cutter free 9 3
+  spread
+  piece aw_cutter 0 0
+  decal scorch_1 0.4 1.8 2.4
+set aw_cutter_tight free 3.8 2
+  spread
+  piece aw_cutter 0 0
+  decal scorch_1 0.4 1.8 2.4
+set aw_press free 7 3
+  spread
+  piece aw_press 0 0
+  decal ruststain_2 1.6 1.9 1.8
+set aw_press_tight free 3.8 2
+  spread
+  piece aw_press 0 0
+  decal ruststain_2 1.6 1.9 1.8
+set aw_spiders free 9 3
+  spread
+  piece aw_spiders 0 0
+set aw_spiders_tight free 3.8 2
+  spread
+  piece aw_spiders 0 0
+set aw_bridge free 9 3
+  spread
+  piece aw_bridge 0 -0.3
+set aw_bridge_tight free 3.8 2
+  spread
+  piece aw_bridge 0 -0.3
+set aw_tags wall 7 3
+  spread
+  piece aw_tags 0 0
+set aw_tags_tight free 3.8 2
+  spread
+  piece aw_tags 0 -1.3
+set aw_cage wall 7 3
+  spread
+  piece aw_cage 0 2.3
+set aw_cage_tight free 3.8 2
+  spread
+  piece aw_cage 0 0.2
+set aw_mess free 7 3
+  spread
+  piece aw_mess 0 0.1
+set aw_mess_tight free 3.8 2
+  spread
+  piece aw_mess 0 0.1
+set aw_chair free 7 3
+  spread
+  piece aw_chair 0 0.3
+set aw_chair_tight free 3.8 2
+  spread
+  piece aw_chair 0 0.3
+set aw_throne free 11 3
+  spread
+  piece aw_throne 0 0
+set aw_throne_tight free 3.8 2
+  spread
+  piece aw_throne 0 0
+
+# The tug's deck: the looters.
+set aw_f_fire wall 1.6 1
+  piece aw_fire 0 0
+set aw_f_scrap wall 2.2 1.4
+  piece aw_scrap 0 0
+set aw_f_crates wall 2 1
+  piece crates 0 0.1
+# The breaking lane: cutting gas and cut-offs.
+set aw_f_gas wall 1.8 1
+  piece aw_gas 0 0
+set aw_f_cut wall 2.2 1.4
+  piece aw_scrap 0 0 0 3
+# The graveyard.
+set aw_f_husk wall 2 1.6
+  piece aw_husk 0 0
+set aw_f_junk wall 2 1.4
+  piece junk 0 0
+# The barge.
+set aw_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+set aw_f_bench wall 2 1
+  piece bench 0 0.05
+
+# What stands out in the middle of a room that would be bare.
+set aw_c_0 free 4 3.8
+  spread
+  piece aw_scrap -0.5 -1.3
+  piece aw_fire 1.0 0.9
+set aw_c_1 free 4 3.8
+  spread
+  piece aw_husk -0.4 -1.2
+  piece aw_gas 1.1 0.7
+set aw_c_2 free 4 3.8
+  spread
+  piece aw_gas -0.8 -1.1
+  piece aw_scrap 0.6 0.5
+
+role aw_winde yard 30 500
+  light amber 2.0
+  camera 1.1
+  use aw_winch 1 at 0.5 0.35
+  or aw_winch_tight
+  use aw_f_scrap 2
+  use aw_f_crates 2
+  fill aw_f_scrap aw_f_crates
+  use aw_c_0 1
+  use aw_c_1 1
+  centre aw_c_2 aw_c_0
+role aw_lager yard 30 500
+  light fire 1.5
+  camera 1.1
+  use aw_camp 1 at 0.5 0.35
+  or aw_camp_tight
+  use aw_f_fire 1
+  use aw_f_crates 2
+  fill aw_f_crates aw_f_scrap
+  use aw_c_1 1
+  use aw_c_2 1
+  centre aw_c_0 aw_c_1
+role aw_rumpf yard 30 500
+  light amber 1.8
+  camera 1.2
+  use aw_hull 1 at 0.5 0.35
+  or aw_hull_tight
+  use aw_f_gas 2
+  use aw_f_cut 2
+  fill aw_f_cut aw_f_gas
+  use aw_c_2 1
+  use aw_c_0 1
+  centre aw_c_1 aw_c_2
+role aw_brenner yard 30 500
+  light cold 1.5
+  camera 1.15
+  use aw_cutter 1 at 0.5 0.35
+  or aw_cutter_tight
+  use aw_f_gas 2
+  use aw_f_cut 2
+  fill aw_f_gas
+  use aw_c_0 1
+  use aw_c_1 1
+  use aw_c_2 1
+  use aw_c_0 1
+  centre aw_c_2 aw_c_0
+role aw_presse container 16 400
+  light amber 2.1
+  use aw_press 1 at 0.5 0.35
+  or aw_press_tight
+  use aw_f_cut 2
+  fill aw_f_cut
+  use aw_c_1 1
+  use aw_c_2 1
+  use aw_c_2 1
+  use aw_c_0 1
+  centre aw_c_0 aw_c_1
+role aw_spinnen yard 30 500
+  light cold 1.7
+  camera 1.2
+  use aw_spiders 1 at 0.5 0.45
+  or aw_spiders_tight
+  use aw_f_husk 2
+  use aw_f_junk 1
+  fill aw_f_husk
+  use aw_c_2 1
+  use aw_c_0 1
+  centre aw_c_1 aw_c_2
+role aw_bruecke yard 30 500
+  light cold 1.7
+  camera 1.15
+  use aw_bridge 1 at 0.5 0.3
+  or aw_bridge_tight
+  use aw_f_junk 2
+  use aw_f_husk 1
+  fill aw_f_junk
+  use aw_c_0 1
+  use aw_c_1 1
+  use aw_c_2 1
+  use aw_c_0 1
+  centre aw_c_2 aw_c_0
+role aw_marken hold 16 400
+  light soft 2.4
+  use aw_tags 1 at 0.5 0
+  or aw_tags_tight
+  use aw_f_lockers 1
+  fill aw_f_lockers
+  use aw_c_1 1
+  use aw_c_2 1
+  centre aw_c_0 aw_c_1
+role aw_zelle hold 16 400
+  light cold 2.4
+  use aw_cage 1 at 0.5 0
+  or aw_cage_tight
+  use aw_f_bench 1
+  fill aw_f_bench
+  use aw_c_2 1
+  use aw_c_0 1
+  centre aw_c_1 aw_c_2
+role aw_messe hold 16 400
+  light soft 2.4
+  use aw_mess 1 at 0.5 0.3
+  or aw_mess_tight
+  use aw_f_lockers 2
+  use aw_f_bench 1
+  fill aw_f_lockers
+  use aw_c_0 1
+  use aw_c_1 1
+  centre aw_c_2 aw_c_0
+role aw_verhoer hold 16 400
+  light cold 2.2
+  use aw_chair 1 at 0.5 0.35
+  or aw_chair_tight
+  use aw_f_lockers 1
+  use aw_f_bench 1
+  fill aw_f_bench aw_f_lockers
+  use aw_c_1 1
+  use aw_c_2 1
+  use aw_c_2 1
+  use aw_c_0 1
+  centre aw_c_0 aw_c_1
+role aw_thron hold 60 600
+  light amber 2.2
+  camera 1.3
+  use aw_throne 1 at 0.5 0.3
+  or aw_throne_tight
+  use aw_f_scrap 3
+  use aw_f_fire 2
+  fill aw_f_scrap aw_f_crates
+role gang_abwrack container,hold,yard 6 80 corridor
+  fill aw_f_scrap aw_f_gas

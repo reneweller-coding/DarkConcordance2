@@ -6,8 +6,16 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  gangway ropeplank
+floortex gangway vaultfloor
 walltex  gangway founderbrass
+walltex  service vaultwall
+floortex service vaultwall
+walltex  bridge founderbrass
+floortex bridge vaultfloor
+bare     hull hullgarden gangway service bridge
+sets     gruender
+camera   0.85
+ownsigns
 foevariant roper 0.3
 name     l16.name
 bossname l16.boss
@@ -16,11 +24,11 @@ intro    l16.intro
 gravity  3.5
 space    1
 sky      skyfounders
+star     6500 -9000 -15000 1100
 fog      0.001 0.004 0.4 0.7
 fogcolor 0.003 0.004 0.004
-ambient  0.1 0.11 0.1 0.05 0.055 0.05
+ambient  0.22 0.24 0.19 0.11 0.12 0.095
 walls    3.2
-star     2800 -5600 -8800 3000
 sundir   -0.3 -0.8 0.5
 suncolor 2.4 2.2 1.9
 faction  founders
@@ -30,14 +38,33 @@ next     annabrock.txt
 gate     bossdead
 ambience ring
 music    gruenderflotte
+# Over the palette's moss green: the museum's floor stays a warm light grey, the living quarters stay cream.
+walllean vaultfloor c8beae 0.9 0.8
+walllean vaultwall e6d3ac 0.9 0.8
 walltex  hull gardenhull
 floortex hull gardenhull
 garden   decks
 bossmusic boss_machine
 
-genrooms      18
-genside       5
-gensize       10 16 9 14
+genmix        0.5 0.15
+gensection 1  sec.gf_bruecke lamp soft 0.9
+genroom  gf_anleger gangway m
+genroom  gf_kraenze gangway s @b
+gensection 2  sec.gf_gaerten lamp soft 1.0
+genroom  gf_moos hullgarden m @c
+genroom  gf_glas hullgarden m  : gf_zisterne hull s
+genroom  gf_imker hull m
+gensection 3  sec.gf_sache lamp amber 0.9
+genroom  gf_kojen service s @e
+genroom  gf_kombuese service s
+genroom  gf_steuer gangway m @d
+gensection 4  sec.gf_schau lamp white 0.8
+genroom  gf_flotte bridge m  : gf_logbuch bridge s
+gensection 5  sec.gf_brief lamp soft 0.8
+genroom  gf_urkunde bridge s @g
+genroom  gf_brand gangway s
+genroom  gf_wachhalle bridge b
+genshape      hull hullgarden
 gentheme      hullgarden hull gangway hullgarden
 genoutdoor    hullgarden hull
 genstarttheme gangway

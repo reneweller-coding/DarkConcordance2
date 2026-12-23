@@ -20,10 +20,10 @@ vacuum   1
 pulses   11
 fog      0.001 0.004 0.4 0.7
 fogcolor 0.004 0.0038 0.0034
-ambient  0.1 0.095 0.085 0.05 0.05 0.05
+ambient  0.11 0.12 0.15 0.05 0.055 0.075
 walls    3.2
-sky      skysund
-star     1500 -4200 -7000 4600
+sky      skyspiegel
+star     -7000 -9000 -14000 450
 sundir   -0.2 -0.9 0.35
 suncolor 3.0 2.8 2.4
 faction  collegium
@@ -35,12 +35,31 @@ ambience suit
 music    spiegelfeld
 floortex hull mirrorfoil
 floortex yard mirrorfoil
-walltex  service hanseplate
+walltex  service hullplate
+floortex service rubbermat
+bare     hull yard service
+sets     spiegel
+camera   0.85
+ownsigns
 bossmusic boss_machine
 
-genrooms      11
-genside       3
-gensize       10 16 9 14
+genmix        0.5 0.15
+gensection 1  sec.sf_anleger lamp white 0.9
+genroom  sf_schleuse service s
+genroom  sf_boot hull m @b  : sf_dienst service s
+gensection 2  sec.sf_spann lamp cold 0.9
+genroom  sf_winde yard m
+genroom  sf_zipfel hull m @c
+genroom  sf_folien service s  : sf_ersatz service s
+gensection 3  sec.sf_lenk lamp amber 0.9
+genroom  sf_lenkung yard m @e
+genroom  sf_sonne yard m
+genroom  sf_brand hull m @d
+gensection 4  sec.sf_antrieb lamp cold 1.0
+genroom  sf_kreisel yard m
+genroom  sf_duese hull m @g
+genroom  sf_plattform hull b
+genshape      hull yard
 gentheme      hull yard hull service
 genoutdoor    hull yard
 genstarttheme service
