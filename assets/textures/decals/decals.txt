@@ -417,6 +417,11 @@ decal display_tk_rows floor 1.00 0.825 1.60 0.25 0.6 a 0.60 0.60 0.60
 decal display_tk_reset floor 1.00 0.597 1.60 0.25 0.9 a 0.60 0.60 0.60
 decal display_tk_plot floor 1.00 0.567 1.60 0.25 0.8 a 0.60 0.60 0.60
 decal display_tk_boats floor 1.00 0.175 1.60 0.25 0.8 a 0.60 0.60 0.60
+decal display_tl_harbour floor 1.00 0.296 1.60 0.25 0.9 a 0.60 0.60 0.60
+decal display_tl_order floor 1.00 0.680 1.60 0.25 0.9 a 0.60 0.60 0.60
+decal display_tl_request floor 1.00 1.053 1.60 0.25 0.4 a 0.60 0.60 0.60
+decal display_tl_exam floor 1.00 0.587 1.60 0.25 0.9 a 0.60 0.60 0.60
+decal display_tl_small floor 1.00 0.450 1.60 0.25 0.8 a 0.60 0.60 0.60
 decal sign_gs_empfang floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_steg floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_spiel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
@@ -463,3 +468,13 @@ decal sign_tk_anzug floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tk_abschrift floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tk_boote floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tk_hangar floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_kern floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_leitung floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_spinnen floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_platz floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_fenster floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_hof floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_schacht floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_ablage floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_pruefung floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tl_stand floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60

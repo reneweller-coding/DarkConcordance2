@@ -93,6 +93,13 @@ public:
      */
     bool taleKasimir( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of the night of the harbour festival are known by (LevelTaleLotse.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool taleLotse( const std::string &name, unsigned v );
+    /**
      * @brief What the rooms of the founders' fleet are known by (LevelGruender.cpp).
      * @param[in] name  which
      * @param[in] v     its variant
