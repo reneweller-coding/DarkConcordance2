@@ -10,6 +10,12 @@ walltex  ice cometice
 walltex  clinic labwhite
 walltex  works cometcrust
 floortex  ice cometcrust
+floortex  clinic composite
+floortex  works stationpanel
+bare     clinic works
+sets     saat
+camera   0.85
+ownsigns
 foevariant holder 0.3
 name     l12.name
 bossname l12.boss
@@ -40,12 +46,26 @@ ambience ice
 music    saatstelle
 bossmusic boss_machine
 
-genrooms      18
-genside       5
-gensize       10 16 9 14
-gentheme      ice works clinic ice
-genwild       ice
+genmix        0.5 0.15
+gensection 1  sec.ss_bergwerk lamp amber 0.9
+genroom  ss_bohrer ice m @b
+genroom  ss_foerder works m
+gensection 2  sec.ss_labor lamp white 0.9
+genroom  ss_wiegen clinic m @c
+genroom  ss_werkbank clinic m  : ss_rechner clinic s
+genroom  ss_karussell clinic m
+gensection 3  sec.ss_weck lamp teal 0.8
+genroom  ss_bett clinic m @d
+genroom  ss_fenster clinic m
+gensection 4  sec.ss_komet gravity 1.2 lamp cold 0.9
+genroom  ss_schuessel ice m @e
+genroom  ss_fontaene ice m
+gensection 5  sec.ss_lind lamp soft 0.9
+genroom  ss_buero clinic m
+genroom  ss_halle clinic b @g
+gentheme      ice works clinic
 genoutdoor    ice
+genshape      ice
 genstarttheme works
 genarenatheme clinic
 genarena      platform
