@@ -235,6 +235,10 @@ bool Game::autoWork( GameInput &in )
         {
             Vector3 p = Vector3Lerp( m_pos, u.m_pos, t / d );
             floor = fabsf( groundAt( { p.x, m_pos.y + 0.5f, p.z } ) - m_pos.y ) < 0.6f;
+            // (Nothing standing in the way either, but for what it is fixed to: it ran against two centrifuges for good.)
+            for ( const Prop &q : m_level.m_props )
+                floor = floor && ( Vector2Distance( { q.m_pos.x, q.m_pos.z }, { p.x, p.z } ) > q.m_radius + 0.3f ||
+                                   Vector2Distance( { q.m_pos.x, q.m_pos.z }, { u.m_at.x, u.m_at.z } ) < 0.6f );
         }
         if ( floor ) bestDist = d, best = (int)i;
     }
