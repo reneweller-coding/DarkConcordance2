@@ -1,0 +1,202 @@
+# The dockers' hall (schauerhalle), built of a founders' ship's hull armour: the forecourt with the strike kitchen and the
+# banners, the gallery with the pawn and the hooks, the old signal floor, the hall with its benches and the rostrum.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelDockers.cpp. Each section has fillers of its own.
+
+set sh_soup free 11 7
+  piece sh_soup 0.1 -3.3
+  decal spill_2 2.2 1.0 1.4
+set sh_soup_wall wall 8 3
+  piece sh_soup 0.1 0
+set sh_banner free 12 4
+  piece sh_banner 0 -0.9
+set sh_banner_wall wall 11 3
+  piece sh_banner 0 0.3
+set sh_bread wall 5 2
+  piece sh_bread 0 0
+  lamp soft 0 2.9 3.0 4 8
+set sh_pawn free 8 3
+  piece sh_pawn 0 -1.2
+set sh_pawn_wall wall 8 3
+  piece sh_pawn 0 0
+set sh_hooks free 10 3
+  piece sh_hooks 0 -1.3
+set sh_hooks_free wall 10 1
+  piece sh_hooks 0 0
+set sh_fund wall 5 3
+  piece sh_fund 0 0
+  lamp soft 0 2.9 3.2 4 8
+set sh_levers free 9 3
+  piece sh_levers 0 -1.3
+  decal oil_1 -2.6 0.9 1.2
+set sh_levers_wall free 8 3
+  piece sh_levers 0 -1.2
+set sh_batteries wall 5 2
+  piece sh_batteries 0 0
+  decal coolant_2 1.6 1.4 1.2
+  lamp white 0 2.9 3.2 4 8
+set sh_benches middle 10 7
+  piece sh_benches 0 0
+set sh_benches_narrow free 9 6
+  piece sh_benches 0 0
+set sh_rostrum free 23 3
+  piece sh_rostrum 0 -1.3
+set sh_rostrum_wall free 12 3
+  piece sh_rostrum 0 -1.3 0 1
+set sh_flagstore wall 5 2
+  piece sh_flagstore 0 0
+  lamp soft 0 2.9 3.0 4 8
+set sh_envoy free 6 6
+  piece sh_envoy 0 0
+set sh_bell free 14 4
+  piece sh_bell 0 -1.7
+set sh_bell_wall wall 14 4
+  piece sh_bell 0 0
+
+# Where a floor stays bare.
+set sh_c_cargo middle 2 2
+  piece sh_cargo 0 -0.55
+set sh_c_kettles middle 2 2
+  piece sh_kettles 0 -0.42
+set sh_c_placards middle 2 2
+  piece sh_placards 0 -0.4
+  piece sh_placards 0 0.4 180
+
+# The patches on the old armour.
+set sh_f_patch wall 3 0.4
+  piece sh_patch 0 0
+
+# The forecourt: urns and placards.
+set sh_f_kettles wall 2 1
+  piece sh_kettles 0 0
+set sh_f_placards wall 2 1
+  piece sh_placards 0 0
+# The gallery: lockers and benches along the walls.
+set sh_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+set sh_f_shelf wall 2 1
+  piece shelf 0 0.1 0 7
+set sh_f_cargo wall 2.2 1.2
+  piece sh_cargo 0 0
+# The signal floor.
+set sh_f_lamps wall 2 1
+  piece sh_lampspares 0 0
+set sh_f_power wall 2.4 1.4
+  piece generator 0 0.1
+  lamp amber 0.3 2.2 1.0 1.8 3.6
+set sh_f_work wall 2.4 1.4
+  piece workbench 0 0.1
+# The hall.
+set sh_f_bench wall 2 1
+  piece bench 0 0.05
+set sh_f_board wall 2 0.6
+  piece board 0 0
+set sh_g_rail wall 2 0.4
+  piece handrail 0 0
+
+role suppenplatz hall 40 400
+  light soft 1.3
+  camera 1.1
+  use sh_soup 1 at 0.5 0.15
+  or sh_soup_wall
+  use sh_f_kettles 2
+  use sh_f_placards 1
+  use sh_f_patch 2
+  fill sh_f_kettles sh_f_cargo
+  centre cabintable
+role transparente hall 40 400
+  light soft 1.2
+  camera 1.1
+  use sh_banner 1 at 0.5 0.4
+  or sh_banner_wall
+  use sh_f_placards 3
+  use sh_f_kettles 2
+  use sh_f_patch 2
+  fill sh_f_placards sh_f_bench
+  centre sh_c_placards
+role brotlager hall 16 200
+  light soft 1.1
+  use sh_bread 1 at 0.5 0
+  use sh_f_cargo 3
+  use sh_f_patch 2
+  fill sh_f_cargo sh_f_shelf
+  centre sh_c_cargo
+role pfandleihe station 26 300
+  light soft 1.1
+  use sh_pawn 1 at 0.5 0.15
+  or sh_pawn_wall
+  use sh_f_lockers 3
+  use sh_f_bench 2
+  use sh_f_patch 2
+  fill sh_f_shelf sh_f_lockers
+  centre sh_c_cargo
+role hakenwand station 26 300
+  light soft 0.9
+  camera 1.1
+  use sh_hooks 1 at 0.5 0.3
+  or sh_hooks_free
+  use sh_f_bench 4
+  use sh_f_lockers 2
+  fill sh_f_bench sh_f_lockers sh_g_rail
+  centre sh_c_cargo
+role streikkasse station 16 200
+  light soft 1.1
+  use sh_fund 1 at 0.5 0
+  use sh_f_shelf 2
+  use sh_f_patch 2
+  fill sh_f_shelf sh_g_rail
+role signalboden works 26 300
+  light soft 0.8
+  camera 1.1
+  use sh_levers 1 at 0.5 0.2
+  or sh_levers_wall
+  use sh_f_lamps 2
+  use sh_f_power 1
+  use sh_f_work 1
+  use sh_f_patch 2
+  fill sh_f_lamps sh_f_work sh_g_rail
+role batterieraum works 16 200
+  light cold 1.0
+  use sh_batteries 1 at 0.5 0
+  use sh_f_power 3
+  fill sh_f_power sh_f_lamps
+role bankreihen bar 60 500
+  light soft 1.2
+  camera 1.2
+  use sh_benches 1 at 0.5 0.5
+  or sh_benches_narrow
+  use sh_f_board 2 at 0.5 0
+  use sh_f_bench 2
+  use sh_f_patch 3
+  fill sh_f_board sh_g_rail
+role fahnenkammer bar 16 200
+  light soft 1.1
+  use sh_flagstore 1 at 0.5 0
+  use sh_f_board 2
+  use sh_f_cargo 2
+  use sh_f_patch 2
+  fill sh_g_rail sh_f_board
+role rednerbuehne bar 40 400
+  light soft 1.2
+  camera 1.2
+  use sh_rostrum 1 at 0.5 0.45
+  or sh_rostrum_wall
+  use sh_f_placards 3
+  use sh_f_bench 3
+  use sh_f_patch 3
+  fill sh_f_bench sh_f_board
+  centre sh_c_placards
+role gesandter bar 16 200
+  light white 0.9
+  use sh_envoy 1 at 0.5 0.4
+  use sh_f_board 1
+  fill sh_g_rail
+role glockenhalle bar 100 700
+  light soft 1.2
+  camera 1.3
+  use sh_bell 1 at 0.5 0.05
+  or sh_bell_wall
+  use sh_f_placards 2
+  use sh_f_patch 3
+  fill sh_g_rail sh_f_placards
+role gang_schauerhalle hall,station,works,bar 6 80 corridor
+  fill sh_g_rail sh_f_placards sh_g_rail sh_f_cargo

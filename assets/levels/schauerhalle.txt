@@ -8,8 +8,17 @@
 #   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
 #   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
 
-floortex  hall dockplank
-walltex  hall hansebrick
+walltex  hall hulkwall
+floortex hall treadplate
+walltex  station hulkwall
+floortex station hansestud
+walltex  works hulkwall
+floortex works catwalk
+walltex  bar hulkwall
+floortex bar hansekerb
+bare     hall station works bar
+sets     dockers
+camera   0.85
 foevariant netter 0.2
 name     l3.name
 act      act.1
@@ -17,8 +26,8 @@ intro    l3.intro
 gravity  9.0
 fog      0.0015 0.006 0.5 0.9
 fogcolor 0.006 0.005 0.004
-ambient  0.072 0.065 0.058 0.039 0.036 0.033
-lampgain 1.4 0.8
+ambient  0.24 0.2 0.16 0.14 0.115 0.095
+lampgain 2.4 1.0
 walls    3.2
 faction  security
 crowd    40
@@ -31,17 +40,24 @@ gate     bossdead
 ambience hearing
 music    schauerhalle
 bunting  1
-walltex  street kontor
-floortex street harbourstone
-hallfloor street portsetts
 bossmusic boss_mob
 
-genrooms      10
-genside       3
-gensize       11 17 10 15
-gentheme      hall kontor hall works
-genstarttheme street
-genarenatheme hall
+genmix        0.5 0.15
+gensection 1  sec.sh_vorplatz lamp soft 0.9
+genroom  suppenplatz hall m
+genroom  transparente hall m @b  : brotlager hall s
+gensection 2  sec.sh_umgang lamp soft 0.7
+genroom  pfandleihe station m  : streikkasse station s
+genroom  hakenwand station m
+gensection 3  sec.sh_signal lamp amber 0.8
+genroom  signalboden works m @d  : batterieraum works s
+gensection 4  sec.sh_buehne lamp white 0.8
+genroom  bankreihen bar l @c  : fahnenkammer bar s
+genroom  rednerbuehne bar l @e  + gesandter bar s
+genroom  glockenhalle bar b @g
+gentheme      hall station works bar
+genstarttheme hall
+genarenatheme bar
 genarena      taxator
 genpack       ETT     2.5
 genpack       $E      1.5

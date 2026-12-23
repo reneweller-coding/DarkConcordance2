@@ -155,6 +155,13 @@ public:
      * @return false if there is no such piece
      */
     bool pilot( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of the dockers' hall are known by (LevelDockers.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool dockers( const std::string &name, unsigned v );
 
 private:
     static constexpr Vector3 U = { 0.0f, 1.0f, 0.0f };
@@ -358,6 +365,13 @@ private:
         }
     }
     static std::string board( unsigned n ) { return "b" + std::to_string( 1 + n % 5 ); }
+    /**
+     * @brief The flag of one of the Hanse's fourteen ports on its rod, hung against the wall (LevelDockers.cpp).
+     * @param[in] port   which (0 to 13)
+     * @param[in] x,y,z  its middle
+     * @param[in] hw,hh  half its width and height
+     */
+    void portFlag( int port, float x, float y, float z, float hw, float hh );
     /** @brief A couch one is strapped into, looking towards -z (LevelShip.cpp). */
     void seat( float x, float y, float z, float spin, float k );
     /** @brief A lattice girder from a to c: four chords `half` off its middle line, struts and diagonals (LevelOpen.cpp). */
