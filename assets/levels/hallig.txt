@@ -13,7 +13,7 @@ walltex  mudflat mudflat
 floortex  sluice treadplate
 walltex  sluice stiltsteel
 sky      skyhallig
-foevariant netter 0.15
+foevariant netter 0.08
 foevariant firebrand 0.25
 film     act2_start
 name     l6.name
@@ -76,10 +76,10 @@ natives       crab mudworm
 genpack       ETT     2
 genpack       $T      1.2
 genpack       %T      0.8
-genpack       12      1.5
+genpack       12      1
 genpack       11      1
-gendensity    1.05
-genelite      0.26
+gendensity    0.75
+genelite      0.18
 gennote       note.l6_council note.l6_fisher
 
 [npcs]
