@@ -422,6 +422,8 @@ decal display_tl_order floor 1.00 0.680 1.60 0.25 0.9 a 0.60 0.60 0.60
 decal display_tl_request floor 1.00 1.053 1.60 0.25 0.4 a 0.60 0.60 0.60
 decal display_tl_exam floor 1.00 0.587 1.60 0.25 0.9 a 0.60 0.60 0.60
 decal display_tl_small floor 1.00 0.450 1.60 0.25 0.8 a 0.60 0.60 0.60
+decal display_tm_note floor 1.00 0.739 1.60 0.25 0.1 a 0.60 0.60 0.60
+decal display_tm_plan floor 1.00 0.429 1.60 0.25 1.0 a 0.60 0.60 0.60
 decal sign_gs_empfang floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_steg floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_gs_spiel floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
@@ -478,3 +480,12 @@ decal sign_tl_schacht floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tl_ablage floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tl_pruefung floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
 decal sign_tl_stand floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_landung floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_feld floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_tomaten floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_schuppen floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_bruch floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_nest floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_wasser floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_leitung floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60
+decal sign_tm_rechner floor 1.00 1.000 1.60 0.70 0.0 a 0.60 0.60 0.60

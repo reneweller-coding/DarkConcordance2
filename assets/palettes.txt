@@ -35,3 +35,4 @@ schuetting     726460 2F6E58 E8BE5A FFD49A 201410 | altes Holz, Billardgrün
 tale_hedda     3A3E44 8C5A32 FFB040 D8E2F0 08090C | Nachtschicht unterm Kran
 tale_kasimir   3A4450 8A96A0 FF4A30 E4ECF4 0A0D12 | Streifenschiff, Gefechtsrot
 tale_lotse     6E3844 2F5A50 F5B24A FFE2C4 140E18 | Hafenfest auf Sund
+tale_malin     8A4F7A D98F4A 62E0D0 FFC48A 2A1C3C | Gewächshäuser zwischen Kristall

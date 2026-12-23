@@ -100,6 +100,13 @@ public:
      */
     bool taleLotse( const std::string &name, unsigned v );
     /**
+     * @brief What the rooms of Malin's third examination are known by (LevelTaleMalin.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool taleMalin( const std::string &name, unsigned v );
+    /**
      * @brief What the rooms of the founders' fleet are known by (LevelGruender.cpp).
      * @param[in] name  which
      * @param[in] v     its variant
