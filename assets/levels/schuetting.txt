@@ -6,8 +6,15 @@
 #   Rezept (siehe tools/maps/act1.py und docs/ENGINE.md). Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge
 #   auf dem Weg, g der Gang zur Halle.
 
-floortex  hall dockplank
-walltex  hall hansebrick
+walltex  hall hanseplate
+floortex hall hansestud
+walltex  station hanseplate
+floortex station rubbermat
+walltex  bar founderbrass
+floortex bar hansekerb
+bare     hall station bar
+sets     hanse
+camera   0.85
 foevariant cloak 0.25
 name     l21.name
 bossname l21.boss
@@ -16,8 +23,8 @@ intro    l21.intro
 gravity  9.0
 fog      0.0015 0.006 0.5 0.9
 fogcolor 0.005 0.0045 0.004
-ambient  0.072 0.065 0.058 0.036 0.033 0.033
-lampgain 1.4 0.8
+ambient  0.29 0.26 0.23 0.17 0.15 0.13
+lampgain 2.3 1.0
 walls    3.2
 faction  collegium
 crowd    30
@@ -28,16 +35,26 @@ gate     bossdead
 ambience hearing
 music    schuetting
 bunting  1
-walltex  street kontor
-floortex street harbourstone
-hallfloor street portsetts
 bossmusic boss_final
 
-genrooms      16
-genside       5
-gensize       11 17 10 15
-gentheme      hall kontor hall bar
-genstarttheme street
+genmix        0.5 0.15
+gensection 1  sec.sg_portal lamp soft 0.9
+genroom  portal hall m @b
+genroom  garderobe hall m
+gensection 2  sec.sg_kontore lamp soft 0.8
+genroom  lotskammer hall m @c
+genroom  kontor station m  : dolmetschzellen station s
+gensection 3  sec.sg_flaggen lamp white 0.8
+genroom  schildgang hall m
+genroom  modellsaal hall m
+gensection 4  sec.sg_wirtschaft lamp soft 1.0
+genroom  wirtschaft bar m @e  : kueche bar s
+gensection 5  sec.sg_saal lamp soft 0.8
+genroom  meisterrunde hall m @d
+genroom  delegation hall m
+genroom  ratssaal hall b @g
+gentheme      hall station bar
+genstarttheme hall
 genarenatheme hall
 genarena      guardian
 genpack       ^^^     2

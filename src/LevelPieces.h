@@ -162,6 +162,13 @@ public:
      * @return false if there is no such piece
      */
     bool dockers( const std::string &name, unsigned v );
+    /**
+     * @brief What the rooms of the Schuetting are known by (LevelHanse.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool hanse( const std::string &name, unsigned v );
 
 private:
     static constexpr Vector3 U = { 0.0f, 1.0f, 0.0f };

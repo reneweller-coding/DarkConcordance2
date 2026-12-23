@@ -1,0 +1,173 @@
+# The Schuetting, the Hanse parliament's house of six hundred years: portal and cloakroom, the lot chamber and the
+# ledgers, the flag gallery and the model, the council's tavern, the masters and the delegation, the council hall.
+# Format: LevelSets.cpp, loadSets. Pieces: src/LevelHanse.cpp. Each section has fillers of its own.
+
+set sg_portal free 11 4
+  piece sg_portal 0 -1.5
+set sg_portal_wall wall 11 4
+  piece sg_portal 0 0
+set sg_cloaks wall 9 3
+  piece sg_cloaks 0 0
+set sg_cloaks_free free 9 3
+  piece sg_cloaks 0 -1.0
+set sg_ledgers wall 8 3
+  piece sg_ledgers 0 0
+set sg_ledgers_free free 9 3
+  piece sg_ledgers 0 -1.0
+set sg_drum free 9 6
+  piece sg_drum 0.00 -2.25
+set sg_drum_wall wall 9 6
+  piece sg_drum 0.00 0.00
+set sg_cells_free free 7 4
+  piece sg_cells 0 -1.0
+set sg_cells wall 7 3
+  piece sg_cells 0 0
+  lamp soft 0 2.9 3.0 4 8
+set sg_shields free 11 2
+  piece sg_shields 0 -0.6
+set sg_shields_wall wall 11 2
+  piece sg_shields 0 0
+set sg_ship middle 8 2
+  piece sg_ship 0.00 0.00
+set sg_bar free 10 4
+  piece sg_bar 0 -1.5
+set sg_bar_wall wall 10 4
+  piece sg_bar 0 0
+set sg_range wall 6 2
+  piece sg_range 0 0
+  lamp soft 0 2.9 3.0 4 8
+set sg_table middle 7 7
+  piece sg_table 0 0
+set sg_table_free free 6 6
+  piece sg_table 0 0
+set sg_lounge middle 7 7
+  piece sg_lounge 0 0
+set sg_lounge_free free 6 6
+  piece sg_lounge 0 0
+set sg_chairs free 12 5
+  piece sg_chairs 0 -2.1
+set sg_chairs_wall wall 12 5
+  piece sg_chairs 0 0
+
+# The portal: what those who come carry.
+set sg_f_bags wall 2 1
+  piece sg_umbrellas 0 0
+set sg_f_bench wall 2 1
+  piece sg_bench 0 0
+# The lot chamber and the ledgers.
+set sg_f_post wall 2 1
+  piece sg_post 0 0
+set sg_f_desk wall 2.4 1.8
+  piece desk 0 0
+# The gallery.
+set sg_f_seat wall 2 1
+  piece sg_bench 0 0
+set sg_f_lockers wall 2.2 1
+  piece lockers 0 0.1
+# The tavern.
+set sg_f_casks wall 2 1
+  piece sg_casks 0 0
+set sg_f_shelf wall 2 1
+  piece shelf 0 0.1 0 9
+# The masters.
+set sg_f_board wall 2 0.6
+  piece board 0 0
+set sg_g_rail wall 2 0.4
+  piece handrail 0 0
+set sg_c_bench middle 2 2
+  piece sg_bench 0 -0.4
+  piece sg_bench 0 0.4 180
+
+role portal hall 40 500
+  light soft 0.9
+  camera 1.2
+  use sg_portal 1 at 0.5 0.15
+  or sg_portal_wall
+  use sg_f_bags 2
+  use sg_f_bench 2
+  fill sg_f_bench sg_f_bags
+role garderobe hall 26 300
+  light soft 0.8
+  camera 1.1
+  use sg_cloaks 1 at 0.5 0
+  or sg_cloaks_free
+  use sg_f_bags 2
+  use sg_f_bench 2
+  fill sg_f_bench sg_f_bags sg_g_rail
+  centre sg_c_bench
+role lotskammer hall 40 500
+  light soft 0.7
+  camera 1.1
+  use sg_drum 1 at 0.5 0.15
+  or sg_drum_wall
+  use sg_f_post 2
+  use sg_f_desk 2
+  fill sg_f_post sg_f_desk sg_g_rail
+role kontor station 26 300
+  light green 0.9
+  use sg_ledgers_free 1 at 0.5 0.3
+  or sg_ledgers
+  use sg_f_desk 4
+  use sg_f_post 4
+  centre sg_c_bench
+  fill sg_f_post sg_f_desk
+role dolmetschzellen station 20 300
+  light cold 1.0
+  use sg_cells_free 1 at 0.5 0.35
+  or sg_cells
+  use sg_f_desk 1
+  use sg_f_post 1
+  fill sg_g_rail sg_f_post
+role schildgang hall 40 500
+  light soft 0.7
+  camera 1.15
+  use sg_shields 1 at 0.5 0.15
+  or sg_shields_wall
+  use sg_f_seat 3
+  use sg_f_lockers 2
+  fill sg_f_seat sg_g_rail
+  centre sg_c_bench
+role modellsaal hall 26 300
+  light soft 0.7
+  use sg_ship 1 at 0.5 0.45
+  use sg_f_seat 3
+  use sg_f_lockers 2
+  fill sg_f_lockers sg_f_seat sg_g_rail
+role wirtschaft bar 40 500
+  light soft 0.9
+  camera 1.1
+  use sg_bar 1 at 0.5 0.15
+  or sg_bar_wall
+  use sg_f_casks 3
+  use sg_f_shelf 2
+  fill sg_f_casks sg_f_shelf
+role kueche bar 16 200
+  light soft 1.1
+  use sg_range 1 at 0.5 0
+  use sg_f_casks 2
+  use sg_f_shelf 2
+  fill sg_f_shelf sg_f_casks
+role meisterrunde hall 40 500
+  light soft 0.5
+  camera 1.15
+  use sg_table 1 at 0.5 0.45
+  or sg_table_free
+  use sg_f_board 3 at 0.5 0
+  use sg_f_bench 2
+  fill sg_f_board sg_g_rail
+role delegation hall 40 500
+  light white 0.45
+  camera 1.15
+  use sg_lounge 1 at 0.5 0.45
+  or sg_lounge_free
+  use sg_f_board 2 at 0.5 0
+  fill sg_g_rail
+role ratssaal hall 100 700
+  light soft 0.8
+  camera 1.3
+  use sg_chairs 1 at 0.5 0.1
+  or sg_chairs_wall
+  use sg_f_bench 2
+  fill sg_g_rail sg_f_bench
+role gang_schuetting hall,station,bar 6 80 corridor
+  fill sg_g_rail sg_f_bags sg_g_rail sg_f_post
