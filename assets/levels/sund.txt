@@ -84,6 +84,9 @@ zone 15 32 19 34 works
 zone 15 43 18 46 street
 zone 15 6 19 9 street
 zone 15 19 19 21 park
+fixed    8 5 0 hz_stamm
+fixed    7 10 40 hz_stamm
+fixed    21 6 0 hz_stop
 roomrole 3 3 9 12 1 hz_schicht
 roomrole 6 13 6 14 1 -
 roomrole 4 15 7 18 1 hz_nische

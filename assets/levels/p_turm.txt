@@ -31,6 +31,7 @@ film     prolog2
 walltex  bridge hanseplate
 floortex bridge hansefloor
 walltex  server hanseplate
+floortex server rubbermat
 autotalk lotse lotse2
 sets     pilot
 tightrooms 1

@@ -3,7 +3,7 @@
  * @brief   What this part's places between the missions and its three beginnings are known by (sets/hubs2.txt): the
  *          bridge, the mess and the galley of the Anna Brock, the ring line's halt and the test office's front at Sund,
  *          the speaker's table and the wall of evidence of the Hansetag, the bunks and the piano of the Gesine Hartmann,
- *          the arm of clamp nine.
+ *          the arm of clamp nine; the pub's cask tables and the round bench under the ring line's hoop at Sund.
  * @details Built with a piece's frame (LevelPieces.h), in the colours of Sund's houses (LevelSundKit.h). What the old ship
  *          Unzu, the bar of the Seam's people and Kiri's workshop have been known by since part 1 is in LevelHub.cpp.
  * @author  Rene Weller
@@ -425,6 +425,66 @@ bool Level::PieceFrame::hubs2( const std::string &name, unsigned v )
         light( 0.0f, 4.3f, -2.4f, "fire", 3.0f, 6.0f, 0.5f );
         light( 0.0f, 2.6f, 1.6f, "key", 3.4f, 5.6f );
         block( 0.0f, 0.0f, 1.4f );
+    }
+    else if ( name == "hz_stamm" )
+    {
+        // A table of the pub: the lid of a cask on the cask, four stools round it, mugs, a hand of cards somebody has just
+        // put down, a lamp under a sheet-metal hat.
+        lathe( enamel, Copper, 0.0f, 0.0f, 0.0f, { { 0.34f, 0.0f }, { 0.42f, 0.22f }, { 0.44f, 0.42f }, { 0.41f, 0.62f }, { 0.34f, 0.84f }, { 0.0f, 0.84f } }, 26 );
+        for ( float y : { 0.14f, 0.7f } ) arc( metal, Slate, 0.0f, y, 0.0f, y < 0.4f ? 0.4f : 0.395f, 0.0f, 2.0f * PI, 0.022f );
+        cyl( enamel, Wine, 0.0f, 0.84f, 0.0f, 0.78f, 0.05f, 34 );
+        arc( metal, Brass, 0.0f, 0.865f, 0.0f, 0.78f, 0.0f, 2.0f * PI, 0.024f );
+        for ( int i = 0; i < 4; ++i )
+        {
+            const float a = i * PI * 0.5f + 0.45f + 0.3f * rnd( i + v ), d = 1.22f + 0.12f * rnd( i + v + 9 ), x = d * cosf( a ), z = d * sinf( a );
+            cyl( cloth, i % 2 ? Jade : Signal, x, 0.6f, z, 0.2f, 0.07f, 20 );
+            cyl( metal, Slate, x, 0.05f, z, 0.032f, 0.56f, 10 );
+            cyl( metal, Slate, x, 0.0f, z, 0.2f, 0.035f, 18 );
+            arc( metal, Brass, x, 0.26f, z, 0.15f, 0.0f, 2.0f * PI, 0.014f );
+            block( x, z, 0.2f );
+            const float mx = 0.52f * cosf( a + 0.25f ), mz = 0.52f * sinf( a + 0.25f );
+            lathe( enamel, Mugs[( i + v ) % 6], mx, 0.89f, mz, { { 0.0f, 0.0f }, { 0.05f, 0.0f }, { 0.055f, 0.13f }, { 0.046f, 0.13f }, { 0.042f, 0.03f }, { 0.0f, 0.03f } }, 16 );
+            for ( int k = 0; k < 3; ++k )
+                box( cloth, k == 1 ? Crimson : Cream, place( 0.36f * cosf( a - 0.35f ) + 0.05f * k, 0.893f + 0.002f * k, 0.36f * sinf( a - 0.35f ), a + 0.25f * k ), 0.035f, 0.001f, 0.05f );
+        }
+        pipe( metal, Rubber, { { 0.0f, 3.1f, 0.0f }, { 0.0f, 2.2f, 0.0f } }, 0.012f );
+        lathe( metal, JadeDark, 0.0f, 2.02f, 0.0f, { { 0.36f, 0.0f }, { 0.37f, 0.015f }, { 0.12f, 0.17f }, { 0.05f, 0.24f } }, 26 );
+        glow( 0.0f, 2.01f, 0.0f, { 0.12f, 0.02f, 0.12f }, Lamp );
+        light( 0.0f, 1.8f, 0.0f, "soft", 3.0f, 3.8f );
+        block( 0.0f, 0.0f, 0.62f );
+    }
+    else if ( name == "hz_stop" )
+    {
+        // Where one waits for the ring line: a round bench about a post, over it the ring itself as a hoop with its fourteen
+        // halts, this one lit; what people have put down beside the bench.
+        lathe( enamel, JadeDark, 0.0f, 0.0f, 0.0f, { { 0.62f, 0.0f }, { 0.62f, 0.08f }, { 0.5f, 0.12f }, { 0.46f, 0.36f }, { 0.0f, 0.36f } }, 34 );
+        for ( int i = 0; i < 18; ++i )
+        {
+            const float a = i * PI / 9;
+            soft( enamel, Wine, place( 0.98f * cosf( a ), 0.45f, 0.98f * sinf( a ), -a ), 0.28f, 0.025f, 0.155f, 0.018f );
+            if ( i % 3 == 0 ) pipe( metal, Brass, { { 0.55f * cosf( a ), 0.1f, 0.55f * sinf( a ) }, { 1.1f * cosf( a ), 0.08f, 1.1f * sinf( a ) }, { 1.14f * cosf( a ), 0.42f, 1.14f * sinf( a ) } }, 0.024f );
+        }
+        arc( metal, Brass, 0.0f, 0.44f, 0.0f, 1.26f, 0.0f, 2.0f * PI, 0.02f );
+        lathe( enamel, Jade, 0.0f, 0.36f, 0.0f, { { 0.3f, 0.0f }, { 0.13f, 0.2f }, { 0.1f, 1.0f }, { 0.09f, 2.2f }, { 0.16f, 2.34f }, { 0.0f, 2.42f } }, 24 );
+        for ( float y : { 0.75f, 1.6f } ) arc( metal, Brass, 0.0f, y, 0.0f, 0.13f, 0.0f, 2.0f * PI, 0.02f );
+        // The hoop, a little tilted, so that one reads it from below.
+        auto halt = [&]( float a ) { return Vector3{ 0.95f * cosf( a ), 2.32f - 0.22f * sinf( a ), 0.9f * sinf( a ) }; };
+        std::vector<Vector3> round;
+        for ( int i = 0; i <= 42; ++i ) round.push_back( halt( i * PI / 21 ) );
+        pipe( metal, Brass, round, 0.034f );
+        for ( int i = 0; i < 4; ++i ) pipe( metal, Slate, { { 0.0f, 2.55f, 0.0f }, halt( i * PI * 0.5f + 0.2f ) }, 0.012f );
+        for ( int i = 0; i < 14; ++i )
+        {
+            const Vector3 p = halt( i * PI / 7 );
+            ball( enamel, Cream, p.x, p.y, p.z, { 0.06f, 0.06f, 0.06f } );
+            glow( p.x, p.y + 0.05f, p.z, i == 3 ? Vector3{ 0.06f, 0.03f, 0.06f } : Vector3{ 0.02f, 0.02f, 0.02f }, i == 3 ? Ember : Vector4{ 1.6f, 1.3f, 0.7f, 0.0f } );
+        }
+        soft( enamel, Canvas, place( 1.6f, 0.22f, 0.5f, 0.5f ), 0.3f, 0.2f, 0.12f, 0.04f );
+        arc( metal, Rubber, 1.6f, 0.43f, 0.5f, 0.07f, 0.0f, 2.0f * PI, 0.012f );
+        soft( enamel, Blue, place( 1.45f, 0.13f, -0.55f, -0.3f ), 0.24f, 0.12f, 0.17f, 0.05f );
+        light( 0.0f, 2.1f, 0.7f, "soft", 3.0f, 4.4f );
+        block( 0.0f, 0.0f, 1.2f );
+        block( 1.6f, 0.5f, 0.24f );
     }
     else if ( name == "hz_scope" )
     {

@@ -548,16 +548,18 @@ bool Level::PieceFrame::dockers( const std::string &name, unsigned v )
     }
     else if ( name == "sh_envoy" )
     {
+        const Color Porcelain = { 142, 147, 152, 255 };   // (under its own lamp White had no edge left)
         // The envoy's place, brought along: a white chair without a seam on a white round, soft light, a rope before it.
-        cyl( enamel, White, 0.0f, 0.0f, 0.0f, 1.55f, 0.07f, 48 );
+        cyl( enamel, Slate, 0.0f, 0.0f, 0.0f, 1.55f, 0.07f, 48 );
+        arc( metal, Brass, 0.0f, 0.07f, 0.0f, 1.5f, 0.0f, 2.0f * PI, 0.02f );
         glow( 0.0f, 0.02f, 0.0f, { 1.1f, 0.012f, 1.1f }, Vector4{ 0.5f, 0.55f, 0.65f, 0.0f } );
         lathe(
-            enamel, White, 0.0f, 0.07f, -0.25f,
+            enamel, Porcelain, 0.0f, 0.07f, -0.25f,
             { { 0.55f, 0.0f }, { 0.28f, 0.14f }, { 0.22f, 0.34f }, { 0.6f, 0.52f }, { 0.55f, 0.58f }, { 0.0f, 0.55f } },
             32 );
-        soft( enamel, White, place( 0.0f, 1.3f, -0.66f, 0.0f, -0.18f ), 0.5f, 0.78f, 0.09f, 0.09f );
+        soft( enamel, Porcelain, place( 0.0f, 1.3f, -0.66f, 0.0f, -0.18f ), 0.5f, 0.78f, 0.09f, 0.09f );
         for ( float s : { -1.0f, 1.0f } )
-            soft( enamel, White, place( s * 0.62f, 0.85f, -0.25f ), 0.09f, 0.09f, 0.45f, 0.08f );
+            soft( enamel, Porcelain, place( s * 0.62f, 0.85f, -0.25f ), 0.09f, 0.09f, 0.45f, 0.08f );
         column( 0.0f, 2.95f, -0.25f, 0.22f, 0.02f, Pure );
         for ( int i = 0; i < 6; ++i )
         {
@@ -575,7 +577,7 @@ bool Level::PieceFrame::dockers( const std::string &name, unsigned v )
             }
             block( x, z, 0.15f );
         }
-        light( 0.0f, 2.6f, 0.2f, "white", 3.0f, 4.6f );
+        light( 0.0f, 2.6f, 0.2f, "white", 1.7f, 4.6f );
         block( 0.0f, -0.35f, 0.75f );
     }
     else if ( name == "sh_bell" )
