@@ -1236,7 +1236,20 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     // The opening card; a hub shows it on the first visits only (until its "back" event has happened).
     bool returning = m_level.m_peaceful && !m_level.m_back.empty() && m_progress.m_flags.count( m_level.m_back );
     if ( !m_level.m_intro.empty() && !returning ) m_intro = IntroTime;
-    if ( m_progress.m_hasSpot && m_progress.m_level == m_levelFile )
+    // A spot no capsule of this layout stands at: the save is from before the place was rebuilt (2.0.0). The place starts
+    // over then; what the hero carries and has done elsewhere stays.
+    bool known = false;
+    for ( const Capsule &c : m_capsules )
+    {
+        float   ground = groundAt( c.m_front );
+        bool    front = ground > -100.0f && ground < 100.0f;
+        Vector3 from = front ? c.m_front : c.m_pos;
+        Vector3 spot = m_progress.m_spot;
+        if ( Vector2Distance( { from.x, from.z }, { spot.x, spot.z } ) < ( front ? 0.1f : 6.0f ) ) known = true;
+    }
+    if ( m_progress.m_hasSpot && m_progress.m_level == m_levelFile && !known )
+        TraceLog( LOG_WARNING, "SPOT: %s was rebuilt since the save, it starts over", m_levelFile.c_str() );
+    if ( m_progress.m_hasSpot && m_progress.m_level == m_levelFile && known )
     {
         // Saved at a capsule: the hero in front of it, what had happened has happened (no opening card again).
         m_pos = m_respawn = m_progress.m_spot;
