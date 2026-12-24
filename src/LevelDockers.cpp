@@ -548,7 +548,7 @@ bool Level::PieceFrame::dockers( const std::string &name, unsigned v )
     }
     else if ( name == "sh_envoy" )
     {
-        const Color Porcelain = { 142, 147, 152, 255 };   // (under its own lamp White had no edge left)
+        const Color Porcelain = { 88, 94, 102, 255 };   // (under its own lamp White had no edge left)
         // The envoy's place, brought along: a white chair without a seam on a white round, soft light, a rope before it.
         cyl( enamel, Slate, 0.0f, 0.0f, 0.0f, 1.55f, 0.07f, 48 );
         arc( metal, Brass, 0.0f, 0.07f, 0.0f, 1.5f, 0.0f, 2.0f * PI, 0.02f );
@@ -577,7 +577,7 @@ bool Level::PieceFrame::dockers( const std::string &name, unsigned v )
             }
             block( x, z, 0.15f );
         }
-        light( 0.0f, 2.6f, 0.2f, "white", 1.7f, 4.6f );
+        light( 0.0f, 2.6f, 0.2f, "white", 1.1f, 4.6f );
         block( 0.0f, -0.35f, 0.75f );
     }
     else if ( name == "sh_bell" )

@@ -292,6 +292,8 @@ void Game::themeSurfaces( LevelSurfaces &ls )
             // Speicherstadt's cargo bays.)
             if ( floor == "hansefloor" && ( t == (int)ThemeE::CARGO || t == (int)ThemeE::HULL ) )
                 names[2] = "rubbermat";
+            // (Nor on a bridge: a freighter's is small enough to count as a cabin.)
+            if ( floor == "hansefloor" && t == (int)ThemeE::BRIDGE ) names[2] = "composite";
             // (Small furnished rooms, LevelSets.cpp: no gratings in them, the halls' floor instead.)
             if ( m_level.m_sets && names[2] && std::string( names[2] ) == "catwalk" ) names[2] = names[0];
             for ( int i = 0; i < 3; ++i ) ls.m_kindFloor[t][i] = own2( names[i] );
@@ -4585,8 +4587,9 @@ void Game::update( float dt, const GameInput &inRaw )
     m_cam.target = Vector3Add( m_camTarget, shake );
     // Kept clear of what stands in the way, as Dark Alliance's engine does: where the line from the hero to the camera
     // passes through a wall, a rock or a crown, the camera rises towards looking straight down -- quickly up, slowly
-    // back -- and keeps its distance. Only where even that does not help (under a crown) the cut-away round the hero
-    // opens, softly; elsewhere nothing of the world is cut.
+    // back -- and keeps its distance, until the hero is seen from the hips up. Where even that does not help (under a
+    // crown, close behind the wall in front) or as long as it is not there yet, the cut-away round the hero opens,
+    // softly; elsewhere nothing of the world is cut.
     const float zoom = m_zoom * m_level.m_near * m_camPull;
     float       horizontal = 8.1f * zoom, vertical = m_camRise * zoom;
     float       dist = sqrtf( horizontal * horizontal + vertical * vertical ), usual = atan2f( vertical, horizontal );
@@ -4595,26 +4598,27 @@ void Game::update( float dt, const GameInput &inRaw )
         return Vector3Add( at, { sinf( m_camYaw ) * dist * cosf( pitch ), dist * sinf( pitch ),
                                  cosf( m_camYaw ) * dist * cosf( pitch ) } );
     };
-    auto blocked = [&]( float pitch )
+    auto blocked = [&]( float pitch, float height )
     {
         Vector3 cam = eye( m_camTarget, pitch );
-        bool    hidden = m_level.sightBlocked( Vector3Add( m_pos, { 0.0f, 1.2f, 0.0f } ), cam );
+        bool    hidden = m_level.sightBlocked( Vector3Add( m_pos, { 0.0f, height, 0.0f } ), cam );
         if ( m_partner && !m_dead )
             hidden = hidden || m_level.sightBlocked( Vector3Add( partnerPos(), { 0.0f, 1.2f, 0.0f } ), cam );
         return hidden;
     };
     const float Steepest = 74.0f * DEG2RAD;
-    float       lift = Steepest - usual, cut = 1.0f;
+    float       lift = Steepest - usual;
     for ( int k = 0; k <= 4; ++k )
     {
         float pitch = usual + ( Steepest - usual ) * k / 4.0f;
-        if ( !blocked( pitch ) )
+        if ( !blocked( pitch, 0.55f ) )
         {
-            lift = pitch - usual, cut = 0.0f;
+            lift = pitch - usual;
             break;
         }
     }
     m_camLift += ( lift - m_camLift ) * fminf( 1.0f, dt * ( lift > m_camLift ? 5.0f : 1.2f ) );
+    const float cut = blocked( usual + m_camLift, 0.95f ) ? 1.0f : 0.0f;
     m_cutFade += ( cut - m_cutFade ) * fminf( 1.0f, dt * ( cut > m_cutFade ? 6.0f : 3.0f ) );
     m_cam.position = eye( m_cam.target, usual + m_camLift );
     // A dodge tilts the picture towards where it pushes.

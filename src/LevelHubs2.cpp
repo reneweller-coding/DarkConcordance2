@@ -432,7 +432,7 @@ bool Level::PieceFrame::hubs2( const std::string &name, unsigned v )
         // put down, a lamp under a sheet-metal hat.
         lathe( enamel, Copper, 0.0f, 0.0f, 0.0f, { { 0.34f, 0.0f }, { 0.42f, 0.22f }, { 0.44f, 0.42f }, { 0.41f, 0.62f }, { 0.34f, 0.84f }, { 0.0f, 0.84f } }, 26 );
         for ( float y : { 0.14f, 0.7f } ) arc( metal, Slate, 0.0f, y, 0.0f, y < 0.4f ? 0.4f : 0.395f, 0.0f, 2.0f * PI, 0.022f );
-        cyl( enamel, Wine, 0.0f, 0.84f, 0.0f, 0.78f, 0.05f, 34 );
+        cyl( enamel, { 70, 26, 28, 255 }, 0.0f, 0.84f, 0.0f, 0.78f, 0.05f, 34 );
         arc( metal, Brass, 0.0f, 0.865f, 0.0f, 0.78f, 0.0f, 2.0f * PI, 0.024f );
         for ( int i = 0; i < 4; ++i )
         {
@@ -450,7 +450,7 @@ bool Level::PieceFrame::hubs2( const std::string &name, unsigned v )
         pipe( metal, Rubber, { { 0.0f, 3.1f, 0.0f }, { 0.0f, 2.2f, 0.0f } }, 0.012f );
         lathe( metal, JadeDark, 0.0f, 2.02f, 0.0f, { { 0.36f, 0.0f }, { 0.37f, 0.015f }, { 0.12f, 0.17f }, { 0.05f, 0.24f } }, 26 );
         glow( 0.0f, 2.01f, 0.0f, { 0.12f, 0.02f, 0.12f }, Lamp );
-        light( 0.0f, 1.8f, 0.0f, "soft", 3.0f, 3.8f );
+        light( 0.0f, 1.8f, 0.0f, "soft", 1.8f, 3.8f );
         block( 0.0f, 0.0f, 0.62f );
     }
     else if ( name == "hz_stop" )

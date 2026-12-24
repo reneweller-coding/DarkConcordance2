@@ -1525,7 +1525,11 @@ build them with:
   worn to the metal, scuffs, dust from the boots up; the heroes' plates as dark as in their portraits.
 - **Tools**: `--tour "a.txt@x,z:t,p,z%5"` (a place seen as `--photo` does, seed 5), `--tour "a.txt#mask"` (without
   the bits of `Gfx::OffE`), `--level FILE --hero ...` straight into a place, `--ready` (gear and skills of
-  `--herolevel`), `tools/look_sheet.py`.
+  `--herolevel`), `tools/look_sheet.py` (`--rooms N`, or `--spots "61,21;39,23"`: the hero at these places, in metres).
+
+**The view of the hero** (24.12.2026): the camera rises before a wall until the hero is seen from the hips up; as long as
+it is not there yet, or close behind the wall in front, the cut-away round them opens. Under the windows in a ring's
+floor there is no land (`Gfx::ring`'s holes, `Game::m_ringHoles`): down is outside.
 
 **Own figures for the foes** (23.12.2026). A figure can wear gear of its own (`FigureGear` in `Figure.h`): rigid pieces fixed to a bone, and drapes (coats,
 aprons, capes) skinned to hips, chest, thighs and shins, so that they swing with the stride and go down with the fall.
