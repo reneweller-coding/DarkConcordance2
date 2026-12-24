@@ -8,7 +8,7 @@
 #   gennote (siehe docs/ENGINE.md). Zeichen: E Schlagstock  T Karabiner  $ Schildwache  % Schwerer  ^ Drohne
 #   * Sägebot  ? Zünder. Auslöser der Zeilen: a Start, b erster Gang, c / e / d Gänge auf dem Weg, g der Gang zur Halle.
 
-foevariant cloak 0.5
+foevariant cloak 0.25
 name     l1.name
 act      act.1
 intro    l1.intro
@@ -63,15 +63,18 @@ genstarttheme service
 genarenatheme server
 genarena      guardian
 genguard      T
-# Wartungsautomaten (Drohnen, Sägebots) und Tarnagenten. Gast: ein Bergungstrupp.
+# Wartungsautomaten: Sägebots und Gespanne an den Antennen. Gast: ein Bergungstrupp. Kaum Tarnagenten: Wer hier etwas
+# verstecken will, tut es im Funk.
 natives       tether
-genpack       ^^^     1.6
-genpack       ***     2
-genpack       ^**     1.3
-genpack       EET     2
-genpack       ETT     1
-genpack       $T      0.7
-genpack       11      1.2
+genpack       ***     2.8
+genpack       ****    1.2
+genpack       ^**     1.4
+genpack       ^^^     0.8
+genpack       EET     0.9
+genpack       ETT     0.8
+genpack       $T      0.5
+genpack       11      2
+genpack       11*     0.9
 gendensity    0.9
 genelite      0.2
 genthing      evidence 0.55 main
