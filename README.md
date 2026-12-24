@@ -22,13 +22,13 @@ on the way. You need not know the first part.
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. English and German: menus, subtitles
 and voices.
 
-![Kasimir under a red giant, where the crane rails run to the middle](docs/screenshots/en/fight.jpg)
+![The Mirror Field: sails that burn, and guards with mirrors](docs/screenshots/en/mirror_field.jpg)
 
 ## Download
 
-**[DarkConcordance2-1.2.1-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.2.1/DarkConcordance2-1.2.1-windows-x64.zip)**
+**[DarkConcordance2-2.0.0-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.0/DarkConcordance2-2.0.0-windows-x64.zip)**
 (about 1.7 GB) for Windows 10 and 11: unpack it anywhere and start `DarkConcordance2.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.2.1/DarkConcordance2-1.2.1-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.0/DarkConcordance2-2.0.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `DarkConcordance2` to Steam as a
 non-Steam game). Both carry the manual (English and German PDF), the player's readme, the credits and the licence.
 The same packages are on **[itch.io](https://reneweller-coding.itch.io/dark-concordance-2)**.
@@ -50,8 +50,14 @@ with at most 40 frames a second. The program is not code-signed: Windows' SmartS
 |:---:|:---:|
 | ![Sund, the free port in the ring](docs/screenshots/en/hub.jpg) | ![Who are you?](docs/screenshots/en/choose.jpg) |
 | Sund, the free port in the ring | Three heroes to choose from |
-| ![Tiedemann](docs/screenshots/en/talk.jpg) | ![A fight in a hall](docs/screenshots/en/hud.jpg) |
-| A conversation in Sund | Hedda in a fight |
+| ![The Pilot Tower](docs/screenshots/en/pilot_tower.jpg) | ![The Dockers' Hall](docs/screenshots/en/dockers.jpg) |
+| The Pilot Tower: the port's ships on one table | The Dockers' Hall: Hedda at the strike fund |
+| ![Brise, the World of Drifters](docs/screenshots/en/brise.jpg) | ![Lohe, the Sulphur Moon](docs/screenshots/en/lohe.jpg) |
+| Brise, the World of Drifters: a spotter has marked Malin | Lohe, the Sulphur Moon: a fight in the canteen |
+| ![The Seed Site](docs/screenshots/en/seed_site.jpg) | ![The Founders' Fleet](docs/screenshots/en/founders.jpg) |
+| The Seed Site: Malin among the agents | The Founders' Fleet: homes under glass |
+| ![Tiedemann](docs/screenshots/en/talk.jpg) | ![Crane No. 4](docs/screenshots/en/fight.jpg) |
+| A conversation in Sund | The Speicherstadt: Kasimir and Crane No. 4 |
 | ![The Depths](docs/screenshots/en/depths.jpg) | ![The inventory](docs/screenshots/en/inventory.jpg) |
 | Malin in the Depths | The inventory |
 
@@ -62,9 +68,11 @@ with at most 40 frames a second. The program is not code-signed: Windows' SmartS
   harpoons, jamming nets and two mended measuring drones).
 - **A prologue from three sides, four acts, four tales and four endings;** stations between the missions with people
   to talk to, traders, a workshop and jobs.
-- **Places put together anew** on most visits, each with its own wonder and danger: a tide two kilometres high,
-  sulphur volcanoes under heat domes, aurorae, mirrors that burn a housing quarter, a town of ice blocks in a gas
-  giant's rings.
+- **Places put together anew** on most visits, each built to a plan of its own, with its own wonder and danger: a tide
+  two kilometres high, sulphur volcanoes under heat domes, aurorae, mirrors that burn a housing quarter, a town of ice
+  blocks in a gas giant's rings.
+- **Enemies that work together:** field surgeons bring the fallen back, spotters mark you for the others, sealers foam
+  up the way, lamp eaters drink the light. People bleed and cry out when they are hit; the game is meant for adults.
 - **After the credits:** the Depths, New Game+ and Nightmare.
 - **Two players on one screen** (a second gamepad), **one life** (hardcore) and a **daily challenge**.
 - Four save slots, a photo mode, rebindable controls; made for the gamepad and the Steam Deck. A finished first part
@@ -101,7 +109,10 @@ music and voices were made with. DARK CONCORDANCE II is free software under the 
 - Production plan, places, mechanics, state: [docs/PLAN.md](docs/PLAN.md)
 - The engine (part 1's README: every level key, every system): [docs/ENGINE.md](docs/ENGINE.md)
 
-## State: 1.2.1 (24.12.2026)
+## State: 2.0.0 (24.12.2026)
+
+2.0.0: every place built to a plan of its own, smaller rooms, twelve new kinds of foe, each place its own foes, figures of
+their own for the sides, blood and cries, new motion for every figure (docs/ENGINE.md, "The look work of part 1" on).
 
 1.2.1: faults fixed - shots at arm's length hit, lifts past molten metal no longer pull the hero back, a swarm's last
 drone cannot hold a place up, large pieces shut no way, the hero is seen behind the wall in front, a place frees its
