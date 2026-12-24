@@ -1,9 +1,13 @@
 # Hub von Akt II und III: die Anna Brock, ein alter Küstenfrachter der Gewerkschaft, benannt nach Heddas Großmutter.
 # Die Brücke (LOTSE fliegt und folgt der Absenderkennung), die zu kleine Messe, die Kombüse, in der Hedda kocht, die
 # Werkstatt (Kiri ist mitgekommen), der Laderaum mit der Schleuse zu den Schauplätzen, der Händler am Funk. Kein Kampf.
-# Die Karte schreibt tools/maps/annabrock.py.
+#
 #
 #   #  Schott   .  Deck   +  Konsolen, Kombüse   _  Fenster im Boden   O  Schleuse   A  Licht   R  Notlicht   V  Dampf
+#
+# Nach Plan umgebaut (24.12.2026, Teil 1: work/klein/hub2.py): ein Küstenfrachter mit einem Mittelgang. Vorn die kleine
+# Brücke, daneben die Messe mit der Kombüse und der Funkraum; hinten Kojen, Werkstatt, Laderaum mit Schleuse, Maschine.
+# Räume und Stücke: sets/hubs2.txt, src/LevelHubs2.cpp.
 
 musicafter act2done annabrock2
 name      ab.name
@@ -26,7 +30,6 @@ floortex  bridge hansefloor
 walltex   bar sundpad
 floortex  bar sundlino
 enamelled
-inlay     wood 31 20.05
 menutitle nav.title
 back      done.hallig
 autotalk  lotse
@@ -43,48 +46,86 @@ exit      skerra.txt job15
 exit      gruenderflotte.txt job16
 exit      abwrack.txt job17a
 exit      muehle2.txt job17c
-zone      2 15 9 28 bridge
-zone      10 11 16 33 bar
-zone      17 6 22 16 works
-zone      0 0 25 43 cargo
-route     13 21  8 21  5 21  13 21  19 11  20 30  21 37
+sets      hubs2
+tightrooms 1
+camera    0.88
+walltex   gangway hanseplate
+floortex  gangway hansefloor
+walltex   station hanseplate
+floortex  station hansefloor
+walltex   works hanseplate
+floortex  works treadplate
+zone 2 15 9 24 bridge
+zone 3 8 9 14 bar
+zone 3 2 8 7 bar
+zone 4 26 9 32 station
+zone 13 3 18 9 station
+zone 13 10 19 17 works
+zone 14 19 22 27 cargo
+zone 13 29 19 35 works
+zone 8 19 10 21 gangway
+zone 9 4 12 35 gangway
+zone 8 10 10 12 gangway
+zone 5 6 7 9 bar
+zone 8 28 10 30 gangway
+zone 11 5 14 7 gangway
+zone 11 12 14 14 gangway
+zone 11 22 15 24 cargo
+zone 11 31 14 33 gangway
+roomrole 3 16 8 23 1 ab_bruecke
+roomrole 9 20 9 20 1 -
+roomrole 10 5 11 34 1 -
+roomrole 4 9 8 13 1 ab_messe
+roomrole 9 11 9 11 1 -
+roomrole 4 3 7 6 1 ab_kombuese
+roomrole 6 7 6 8 1 -
+roomrole 5 27 8 31 1 ab_funk
+roomrole 9 29 9 29 1 -
+roomrole 14 4 17 8 1 ab_kojen
+roomrole 12 6 13 6 1 -
+roomrole 14 11 18 16 1 ab_werkstatt
+roomrole 12 13 13 13 1 -
+roomrole 15 20 21 26 1 ab_laderaum
+roomrole 12 23 14 23 1 -
+roomrole 14 30 18 34 1 ab_maschine
+roomrole 12 32 13 32 1 -
+route     11 20  8 20  6 20  8 20  11 20  11 13  16 13  11 13  11 23  19 23
 
 [map]
-############################################
-############################################
-###############.++++++++++++.###############
-###############A.............###############
-###############...________...###############
-###############...________...###############
-###############..............###############
-###############.............A###############
-#####################..#####################
-#####################..#####################
-###########A..................++++##########
-###########.....................V.##########
-###########.......................##########
-###########..........P............##########
-###########.......................##########
-###########.......................##########
-###########A.....................A##########
-######A................................A####
-######..................................####
-######...........#########..............####
-######...........#########..............####
-######..V........#########...........O..####
-######..........A#########R.............####
-############################################
-############################################
-############################################
+########################################
+########################################
+########################################
+################A......A################
+###A...##A....##........################
+###....##.....##........###A....########
+###...........##........###.....########
+###....##.....##..____..###.....########
+#########....A##A......A###....A########
+###########/########/########/##########
+#####A.........A..................A#####
+#####.............V.P.....A........#####
+######.######.#########.########.#######
+######/######/#########/########/#######
+####A....##A....A######.######A....#####
+####.....##......###A.....A###.....#####
+####.....##......###.......###.....#####
+####....A##......###.......###.....#####
+###########A.....###.......###....A#####
+####################....O..#############
+####################.......#############
+####################A.....R#############
+########################################
+########################################
+########################################
 
 [npcs]
 # Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...  (das letzte zutreffende zählt)
 lotse   | 6 22  | spider   | ab1  | job6:ab3 done.hallig:ab10 job7:ab12 done.tamar:ab20 job8:ab22 done.brise:ab30 job9:ab32 done.lohe:ab40 job10:ab42 done.geschenk:ab50 job11:ab52 done.kehr:ab60 job12:ab62 act2done:ab70 job13:ab72 done.hallig2:ab80 job14:ab82 done.brandt:ab90 job15:ab92 done.skerra:ab100 job16:ab102 done.gruenderflotte:ab110 job17a:ab112 job17c:ab112
-kiri2   | 20 11 | kiri     | kb1
-funk    | 17 30 | terminal | fu1
-hedda   | 11 29 | hedda    | ah1
-kasimir | 14 15 | kasimir  | ak1
-malin   | 13 26 | malin    | am1
+kiri2   | 17 15 | kiri     | kb1
+funk    | 5 28  | terminal | fu1
+hedda   | 6 5   | hedda    | ah1
+kasimir | 8 9   | kasimir  | ak1
+malin   | 5 13  | malin    | am1
 
 [talk]
 # Knoten | Sprecher | Ereignis | Antwort>Knoten ...

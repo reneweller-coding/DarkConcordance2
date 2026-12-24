@@ -66,12 +66,18 @@ genoutdoor    crystalwood dusk
 genstarttheme works
 genarenatheme crystalwood
 genarena      column
-natives       prism crystal medic
-genpack       ETT     1.1
-genpack       ^^^     1.5
-genpack       $T      1
-genpack       12      1.5
-genpack       ET3     0.9
+# Kristallwächter und Prismenfalter. Gast: Bergungsagenten mit einem Zielweiser. Keine Drohnen.
+natives       prism crystal medic spotter
+genpack       11      2
+genpack       111     1
+genpack       22      2.4
+genpack       222     1.2
+genpack       12      1.8
+genpack       112     1
+genpack       ETT     1.4
+genpack       ET3     0.8
+genpack       $T      0.6
+genpack       4TT     1
 gendensity    1.07
 genelite      0.30
 gennote       note.l7_survey note.l7_seed
@@ -116,3 +122,4 @@ h_crystal | crystalring
 h_stim | hurt
 h_champion | champion
 h_medic     | medic
+h_spotter   | spotter

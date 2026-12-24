@@ -613,6 +613,21 @@ shows only its collar. `--lineup` with `--shot` lines ten of them up round the h
 people; hits, a heavy blow and the roll), best in `--level ../../tools/figures.txt` (`figures_hub.txt`: helmets
 off).
 
+**What a body carries on by itself** (24.12.2026, `FigureMotion`, the same in all three parts): `Figure::step` keeps for each
+figure how ready it is, how it leans, turns, leaps and lands and where its head looks, so no pose switches hard any more.
+- *Ready and at ease.* `FigurePose::m_alert`: with nobody to shoot at the rifle hangs across the body, two seconds after the
+  last shot; it comes up in a quarter of a second and goes down slowly. Foes who know of nobody stand and walk the same way.
+- *Turning.* Who turns on the spot takes small steps (`m_step`) instead of sliding round; in a run the body leans into the
+  curve, forward when it starts and back when it stops. Machines and beasts lean too (`FigureMotion::follow`).
+- *Leaping and landing.* The leap's pose fades in and out; the knees give by how far one fell (`m_dip`).
+- *Hits and falls.* The chest gives way from where the hit came (`m_hitFrom`); who dies is thrown on their back, sits down
+  and sinks over, or falls to their knees and on their face, hit from behind (`FallE`). Whom a medic brings back gets up.
+- *Blows.* A foe's blows alternate (forehand, backhand, overhead; `m_blows`).
+- *People.* Heads turn: to the hero who comes near, to whoever speaks in a circle, else about. In a circle one speaks and
+  the others listen and nod; alone people shift their weight, one in five strollers carries something, some stop for a call,
+  and who repairs things kneels at the job until someone comes.
+`--figures 50` with `--shot` is the film strip of all this, each pose held still.
+
 ## Look test (`--lookdev`)
 
 The first room: an observation deck with a glass floor over a gas giant and a nebula, sun shafts, a monolith.
@@ -1530,9 +1545,19 @@ book: `Game::loadSurfaces` opens it, `MeshBuilder::build` enters every mesh, `ow
 once for the whole run (`Skin.cpp`, `model()`). Ten places now stay between 2 and 2.6 GB and each loads 0.7 s sooner. New code
 that uploads something for one place enters it there; what is replaced earlier goes through `Ledger::free`.
 
+## The places between, to a plan (24.12.2026)
+
+The places without fighting, drawn by hand until now, have rooms with a purpose as the others do: the prologue's three
+(p_turm, p_klammer, p_frachter), the free port Sund, the *Anna Brock* and the Hansetag. Each room is a `roomrole` of
+`assets/sets/hubs2.txt` with one large thing that says what it is for and a light of its own; the pieces are built in
+`src/LevelHubs2.cpp` (`LevelPieces`). `fixed r c yaw name` in a level file sets one large piece down at a cell itself,
+over glass or a shaft too (the clamp at berth nine, the balance, the pillar of light). The maps, zones and roles come
+from part 1's `work/klein/hub2.py`.
+
 ## The newcomers
 
-Kinds of foe that act on the room and on each other instead of only coming nearer (GameFoes4.cpp, their figures in
+Kinds of foe that act on the room and on each other instead of only coming nearer (GameFoes4.cpp and, since 24.12.2026,
+GameFoes5.cpp with the last five of the table, which `Game::later( f )` tells; their figures in
 FigureNew.cpp; both files are the same in all three parts). A level names them on its `natives` line, together with the
 creature families, and its packs place them by that line's digits: `natives driver pledged medic`, `genpack 12222 2.2`.
 Each is a variant from `Game::NewFirst` (20) on of a kind that moves as it does, so physics, figures, blood and rewards are
@@ -1547,19 +1572,32 @@ that kind's; `Game::newcomer( f )` tells them. They replace a share of a place's
 | `lampeater` | Drinks the level's lights (2.3 s each, up to five): the light goes dark (`m_lampDrain`), it gets 20 % more health and brighter. Near the hero it swells for 0.95 s and lets go of one lamp's worth. | A hit while it drinks tears it off and the lamp comes back; so do all of them when it dies. |
 | `tether` | Two drones hold the hero between them and draw an arc across (10 damage, once a second at most). | One shot down, no arc; the other reels low over the floor for 4 s, then it is an ordinary drone. |
 | `echo` | Walks the hero's trail again five seconds later (`m_traces`, twenty samples a second), fires where the hero fired, strikes where they struck. | Its shots and blows hurt the other foes. Shock (-50). |
+| `spotter` | Holds a rangefinder; after 1.1 s with the hero in sight a red mark lies on them. While it does, every other shooter leads the hero's way and scatters by 70 % less (`Game::leadOn`, `m_marked`). Hardly shoots. | Out of sight or a hit: the mark is gone. The mast's red lamp stands higher than any crate. |
+| `domer` | Plants a post: a dome of 3.4 m stops the hero's shots from outside for 15 s (`m_domes`, `domeOnRay`). | The hero walks in; or shoots it down (1.7 times the setter's health), which stuns everyone under it for 1.3 s. |
+| `rigger` | Carries two light turrets on the back and puts them up (0.28 of a turret's health, half its experience). | A hit while they build sets them back; with the rigger dead the turrets go out. |
+| `magnet` | A walking scrap sorter: slugs meant for anyone within 4.4 m bend to it (`magnetFor`); it pulls the hero near and slams. | The slugs do hurt it. Beams, blows, heat and acid go past it; shock silences the coils. |
+| `ladle` | Tips, lights the way on the floor, then drives straight through the place the hero stood in and leaves glowing slag. Runs over its own as well. | Step aside; then it stands still. |
 
 The first one met of each fires its name as an event (`h_medic | medic` in the level's hints). `--hunt driver,pledged,medic`
 sets them on an untouchable hero, `--figures 40` stands them all in a row; the autopilot's report counts what they did
-(`new=thrown:3,onfoes:1,foam:14,lamps:5,arc:2,echo:0,freed:4,raised:2`).
+(`new=thrown:3,onfoes:1,foam:14,lamps:5,arc:2,echo:0,freed:4,raised:2`, `later=marked:2,drawn:31,domes:1,turrets:2,slag:9`).
+`--figures 41` shows the last five at work.
 
 Found by their first runs (23.12.2026): a swarm's last unit caught behind a wall kept the place from ever ending, so once
 the carriers are down a unit out of sight for eight seconds falls; hints longer than half the screen now break into lines;
 and the autopilot's way weighs what stands about (a prop's cell 40 steps, a centrifuge's pull or a mover's track 15)
 instead of ignoring all of it as soon as one place on the way is narrow.
 
-Where in part 2: driver speicherstadt, pruefstelle; medic speicherstadt, hallig, kehr, tamar, gruenderflotte, pruefstelle,
-sund2; loader schauerhalle, speicherstadt, abwrack, muehle2; sealer abwrack, schuetting; lamp eater skerra, gruenderflotte;
-tether lotsenturm, brise, schuetting. The echo is part 3's.
+Where in part 2: driver pruefstelle, speicherstadt; medic gruenderflotte, hallig, kehr, pruefstelle, speicherstadt,
+sund2, tamar; loader abwrack, muehle2, schauerhalle, speicherstadt; sealer abwrack, schuetting; lampeater
+gruenderflotte, skerra; tether brise, lotsenturm, schuetting; spotter archiv2, brise, tamar; domer brandt, kehr,
+pruefstelle; rigger gruenderflotte, skerra, sund2; magnet abwrack, geschenk, saatstelle, speicherstadt; ladle lohe,
+muehle2.
+
+**Each place's own people** (24.12.2026, `work/klein/gegner_alle.py`, the first act `gegner_a1.py`): a place has two main groups
+(about three quarters of its foes), one guest (about a tenth), and what does not belong there is gone: no drones where
+nobody pays for guards, no saw bots on a sail thinner than a hair, no igniters beside a computer. The comment above each
+level's `genpack` lines says who they are and why.
 
 ## Blood, bodies and cries
 

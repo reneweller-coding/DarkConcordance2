@@ -21,8 +21,8 @@ walllean composite 8A4636 0.6 0.9
 sets     archive2
 camera   0.85
 ownsigns
-foevariant holder 0.25
-foevariant mirrorshield 0.4
+foevariant holder 0.45
+foevariant mirrorshield 0.6
 name     l20.name
 act      act.4
 intro    l20.intro
@@ -67,10 +67,15 @@ gentheme      vault coldstore cryo service
 genstarttheme service
 genarenatheme vault
 genarena      taxator
-genpack       ETT     2
-genpack       ^^^     1.5
-genpack       $T      1.3
-genpack       %^      1
+# Ein Bergungstrupp und Haltedrohnen. Gast: Schilde mit Spiegel.
+natives       spotter
+genpack       ETT     2.2
+genpack       EET     1
+genpack       %T      0.6
+genpack       ^^^     1.9
+genpack       ^^T     1
+genpack       $T      1.2
+genpack       1TT     1.4
 genthing      charge 0.7 main
 gendensity    1.20
 genelite      0.35
@@ -114,3 +119,4 @@ h_warmth | a
 h_charges | b
 h_stim | hurt
 h_champion | champion
+h_spotter   | spotter

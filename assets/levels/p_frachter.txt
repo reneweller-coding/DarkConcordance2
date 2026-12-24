@@ -3,11 +3,15 @@
 # Mannschaftsgang, die Maschinensektion: Die Schadenskontrolle hat Schott vier versiegelt, dahinter brennt es, und elf
 # Leute sind eingeschlossen. Die Ladeautomaten im Notbetrieb stehen im Weg. Kasimir schießt die Notentriegelung auf;
 # dann fängt die Klammer das Schiff. Danach: die Wahl der Figur, dann Sund.
-# Die Karte schreibt tools/maps/p_frachter.py.
+#
 #
 #   #  Wand, Container   .  Boden   /  Tür   F  Wärmetauscher   V  Dampf   Q  lose Fracht
 #   P  Start   N  Passagiere   *  Ladeautomat   ^  Löschdrohne   C  Rettungskapsel   H  Stim   &  Spind   !  Terminal
 #   A  Arbeitslicht   R  Notlicht   a-d  Auslöser der Zeilen
+#
+# Nach Plan umgebaut (24.12.2026, Teil 1: work/klein/hub2.py): das Zwischendeck mit den Kojen der Auswanderer, der
+# Mannschaftsgang mit dem Zahlmeister und der Fracht (dem Klavier), der Maschinenraum, dahinter Schott vier.
+# Räume und Stücke: sets/hubs2.txt, src/LevelHubs2.cpp.
 
 name     pf.name
 act      act.0
@@ -23,55 +27,78 @@ sky      nebula
 ambience ship
 music    prolog_frachter
 walltex  cargo containers
-zone     18 3 28 20 cargo
-zone     6 6 10 30 gangway
-zone     3 35 15 47 exchanger
-zone     17 37 24 46 cargo
-zone     0 0 31 49 gangway
-lock     16 42 override
-note     6 29 note.pf_manifest
-elite    13 46
 autotalk notsteuerung bootsfrau
-route    24 9  17 11  8 11  8 20  8 31  8 34  6 41  4 44  15 42  20 42
+sets     hubs2
+tightrooms 1
+camera   0.92
+section  1 sec.pf_1 gravity 6.5 lamp soft 1.0
+section  2 sec.pf_2 gravity 6.5 lamp white 1.0
+section  3 sec.pf_3 gravity 6.5 lamp fire 1.0
+section  4 sec.pf_4 gravity 6.5 lamp fire 1.0
+zone 18 2 27 14 cargo
+zone 4 3 10 11 cargo
+zone 5 14 10 20 gangway
+zone 4 31 15 42 exchanger
+zone 17 32 24 41 cargo
+zone 13 7 19 9 gangway
+zone 11 4 14 29 gangway
+zone 9 6 12 8 gangway
+zone 9 16 12 18 gangway
+zone 11 28 13 32 gangway
+zone 14 37 18 39 gangway
+roomrole 19 3 26 13 1 hz_zwischendeck
+roomrole 14 8 18 8 1 -
+roomrole 12 5 13 28 2 -
+roomrole 5 4 9 10 2 hz_fracht
+roomrole 10 7 11 7 2 -
+roomrole 6 15 9 19 2 hz_zahlmeister
+roomrole 10 17 11 17 2 -
+roomrole 12 29 12 31 2 -
+roomrole 5 32 14 41 3 hz_maschinenraum
+roomrole 15 38 17 38 3 -
+roomrole 18 33 23 40 4 hz_schottvier
+lock     16 38 override
+note     8 18 note.pf_manifest
+elite    12 39
+route    24 9  20 8  13 8  13 17  12 28  12 33  9 36  13 38  20 38
 
 [map]
-##################################################
-##################################################
-##################################################
-###################################A............##
-###################################.^.........^.##
-###################################.............##
-######A......................!.####...FF...F....##
-######........*.........^......####.............##
-######..............Q........../cc.......V......##
-######...H......*..........*...####.............##
-######&.......................A####...FF...F....##
-###########.#######################.............##
-###########.#######################......V......##
-###########.#######################..*........*.##
-###########.#######################.............##
-###########b#######################C...........R##
-###########b##############################/#######
-###########/#########################R...ddd...###
-###A................A################..........###
-###.NN....Q......N...################........N.###
-###...###....###.....################.N........###
-###...###....###.....################.N........###
-###...............N..################..........###
-###.N....a...........################...N....N.###
-###.....aPa.Q........################.........R###
-###......a...####....#############################
-###..........####....#############################
-###...N....Q......N..#############################
-###R...........H....A#############################
-##################################################
-##################################################
-##################################################
+##############################################
+##############################################
+##############################################
+##############################################
+##############################################
+####A.....A#####################.........A####
+####.......####A....############..FF...FF.####
+####.......####.....############.^......*.####
+####.......####...!.############..........####
+####.H...&.####.....############..........####
+#######.#########.##############.........^####
+#######/#########/##############....V.....####
+#####A.....*..A..*..Q.*...*..c/c.......*..####
+#####.......Q...........A^V..###..*.......####
+########b#######################C........R####
+########.#############################.#######
+########/#############################/#######
+########.#############################.#######
+########.########################A....d.R#####
+###A......N..A###################....d.d.#####
+###..N........###################.N......#####
+###.......Q.N.###################........#####
+###...........###################..N...N.#####
+###.N....a....###################........#####
+###..Q..aPa...################################
+###..N...a..N.################################
+###R.......H.A################################
+##############################################
+##############################################
+##############################################
+##############################################
 
 [npcs]
 # Name | Zeile Spalte | Aussehen | erster Knoten | Ereignis:Knoten ...
-notsteuerung | 4 44  | terminal | pf1 | override:pf4
-bootsfrau    | 22 42 | docker2  | pf10
+notsteuerung | 8 37  | terminal | pf1 | override:pf4
+bootsfrau    | 21 37 | docker2  | pf10
 
 [talk]
 # Knoten | Sprecher | Ereignis | Antwort>Knoten ...

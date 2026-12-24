@@ -16,7 +16,7 @@ bare     hall clinic server
 sets     inspect
 camera   0.85
 ownsigns
-foevariant pulser 0.3
+foevariant pulser 0.4
 name     l19.name
 act      act.4
 intro    l19.intro
@@ -58,13 +58,15 @@ gentheme      hall clinic server
 genstarttheme hall
 genarenatheme clinic
 genarena      taxator
-genpack       ETT     1.2
-genpack       $$T     1
+# Prüfwächter mit Schild und Abschaltschützen unter Kuppeln. Keine Drohnen: Hier darf keine Maschine wach sein.
+natives       driver pledged medic domer
+genpack       $TT     1.9
+genpack       $$T     1.5
+genpack       ETT     1.5
 genpack       %T      0.8
-genpack       ^^^     1
-natives       driver pledged medic
 genpack       12222   1
 genpack       ET3     0.8
+genpack       4TT     1.7
 gendensity    1.20
 genelite      0.35
 genthing      arch 0.4 door
@@ -109,3 +111,4 @@ h_stim | hurt
 h_champion | champion
 h_driver    | driver
 h_medic     | medic
+h_domer     | domer

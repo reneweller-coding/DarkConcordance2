@@ -16,7 +16,7 @@ bare     hull hullgarden gangway service bridge
 sets     gruender
 camera   0.85
 ownsigns
-foevariant roper 0.3
+foevariant roper 0.45
 name     l16.name
 bossname l16.boss
 act      act.3
@@ -74,13 +74,17 @@ genarena      guardian
 genguard      %$
 genvoid       1
 genoxygen     0.8
-natives       puffball vine lampeater medic
-genpack       ETT     1.2
-genpack       $$T     0.9
+# Die Gründergarde, viele am Seil. Gast: Boviste im Garten.
+natives       puffball vine lampeater medic rigger
+genpack       ETT     1.8
+genpack       EET     1.7
+genpack       $$T     1.2
 genpack       %T      1
-genpack       11      1
+genpack       11      0.6
+genpack       2       0.4
 genpack       3       0.8
-genpack       ET4     0.8
+genpack       ET4     0.9
+genpack       5TT     1.4
 gendensity    1.15
 genelite      0.35
 gennote       note.l16_names note.l16_charter
@@ -120,3 +124,4 @@ h_stim | hurt
 h_champion | champion
 h_lampeater | lampeater
 h_medic     | medic
+h_rigger    | rigger

@@ -13,7 +13,7 @@ walltex  raft bladder
 floortex  service rubbermat
 walltex  service harvestplate
 sky      skybrise
-foevariant harpooner 0.3
+foevariant harpooner 0.5
 name     l8.name
 bossname l8.boss
 act      act.2
@@ -74,12 +74,18 @@ genarenatheme deck
 genarena      bell
 genvoid       1
 genhover      {  0.8
-natives       skyray phantom tether
-genpack       ETT     1.6
-genpack       %T      1
-genpack       ^^^     0.8
-genpack       12      1.4
-genpack       33      1
+# Harpuniere und Ernteleute. Gast: Himmelsrochen. Wachdrohnen nur als Gespann.
+natives       skyray phantom tether spotter
+genpack       ETT     2.4
+genpack       EET     1.6
+genpack       TT      1
+genpack       $T      1
+genpack       %T      0.9
+genpack       1       0.8
+genpack       11      0.7
+genpack       12      0.5
+genpack       33      0.9
+genpack       4TT     1
 genthing      winch 0.6 main
 gendensity    1.07
 genelite      0.30
@@ -131,3 +137,4 @@ h_winch | winchnear
 h_stim | hurt
 h_champion | champion
 h_tether    | tether
+h_spotter   | spotter

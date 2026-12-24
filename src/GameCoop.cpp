@@ -80,6 +80,7 @@ namespace spaceopera
     X( m_dash )                                                                                                        \
     X( m_dashLen )                                                                                                     \
     X( m_dodgeCool )                                                                                                   \
+    X( m_alertT )                                                                                                      \
     X( m_knockT )                                                                                                      \
     X( m_dashDir )                                                                                                     \
     X( m_dashHit )                                                                                                     \

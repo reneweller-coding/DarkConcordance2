@@ -68,14 +68,18 @@ genarena      taxator
 genvoid       1
 genfeature    ]  0.3
 genthing      crane 0.3 main
-genpack       ***?    1.5
-genpack       ^^^     1.1
-genpack       ETT     1
+# Sägebots und Zünder zwischen den Containern, Bergungsagenten. Gast: Seilspringer am Kran. Keine Drohnen.
+natives       driver pledged loader medic magnet
+genpack       ***?    2.2
+genpack       ***     1
+genpack       ETT     1.7
+genpack       $T      0.8
 genpack       %T      0.5
-natives       driver pledged loader medic
 genpack       12222   1.2
-genpack       3T      0.9
-genpack       ET4     0.7
+genpack       3T      1.2
+genpack       ET4     0.8
+genpack       5TT     1.3
+genpack       5**     0.6
 gendensity    0.9
 genelite      0.22
 gennote       note.l2_letter note.l2_manifest
@@ -109,3 +113,4 @@ h_lift     | bossdead
 h_driver    | driver
 h_loader    | loader
 h_medic     | medic
+h_magnet    | magnet

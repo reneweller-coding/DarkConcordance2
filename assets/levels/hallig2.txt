@@ -14,7 +14,7 @@ floortex  sluice treadplate
 walltex  sluice stiltsteel
 floortex  service rubbermat
 walltex  service hanseplate
-foevariant firebrand 0.3
+foevariant firebrand 0.45
 film     act3_start
 name     l13.name
 act      act.3
@@ -69,11 +69,17 @@ genstarttheme service
 genarenatheme sluice
 genarena      taxator
 genwater      0.6
+# Wattwürmer und Kabelaale: Die Flut hat die Hallig übernommen. Gast: Brandstifter.
 natives       mudworm eel
-genpack       ETT     2
-genpack       $T      1.3
-genpack       %T      1
-genpack       12      1.3
+genpack       1       1
+genpack       11      1.5
+genpack       22      1.8
+genpack       222     0.9
+genpack       12      1.8
+genpack       ETT     1.6
+genpack       EET     0.8
+genpack       $T      0.6
+genpack       %T      0.4
 gendensity    1.20
 genelite      0.27
 gennote       note.l13_tower note.l13_shoe

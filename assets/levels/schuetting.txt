@@ -17,7 +17,7 @@ bare     hall station bar
 sets     hanse
 camera   0.85
 ownsigns
-foevariant cloak 0.25
+foevariant cloak 0.5
 name     l21.name
 bossname l21.boss
 act      act.4
@@ -60,11 +60,14 @@ gentheme      hall station bar
 genstarttheme hall
 genarenatheme hall
 genarena      guardian
-genpack       ^^^     1.2
-genpack       ETT     1.1
-genpack       $$T     1.2
-genpack       ***     1
+# Getarnte Maschinen (Sägebots, Drohnen) und Tarnagenten zwischen den Gästen des Hansetags.
 natives       tether sealer
+genpack       ***     1.8
+genpack       ^^^     1.4
+genpack       *^^     0.9
+genpack       EET     1.9
+genpack       ETT     1
+genpack       $$T     0.8
 genpack       11      0.9
 genpack       2T      0.6
 gendensity    1.20

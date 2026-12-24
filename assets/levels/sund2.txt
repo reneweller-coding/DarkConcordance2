@@ -7,8 +7,8 @@
 #   auf dem Weg, g der Gang zur Halle.
 
 sky      skysund
-foevariant pulser 0.15
-foevariant netter 0.2
+foevariant pulser 0.3
+foevariant netter 0.3
 film     act4_start
 name     l18.name
 bossname l18.boss
@@ -74,12 +74,15 @@ genstarttheme street
 genarenatheme street
 genarena      guardian
 genguard      %$T
-genpack       ETTT    1.2
-genpack       $$TT    1.5
-genpack       %TT     1.2
-genpack       EEE     1
-natives       medic
+# Miliz mit Schild und Netz, Abschaltschützen; an den Sperren stehen Geschütze.
+natives       medic rigger
+genpack       ETTT    1.5
+genpack       $$TT    1.9
+genpack       $TT     1.2
+genpack       %TT     0.9
+genpack       EEE     0.7
 genpack       ETT1    0.9
+genpack       2TT     1.6
 gendensity    1.20
 genelite      0.35
 genthing      arch 0.5 door
@@ -114,3 +117,4 @@ h_arch | archnear
 h_stim | hurt
 h_champion | champion
 h_medic     | medic
+h_rigger    | rigger

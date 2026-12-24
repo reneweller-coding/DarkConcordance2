@@ -2278,6 +2278,200 @@ def lines():
     return out
 
 
+def glyphs():
+    """Figures shared by the signs of the places between the missions: name -> what draws it."""
+    def bar( d, *p, w=26, k=255 ):
+        d.line( p, fill=k, width=w, joint="curve" )
+
+    def disc( d, x, y, r, k=255 ):
+        d.ellipse( ( x - r, y - r, x + r, y + r ), fill=k )
+
+    def glass( d ):
+        d.polygon( [( 150, 120 ), ( 330, 120 ), ( 306, 400 ), ( 174, 400 )], fill=255 )
+        d.arc( ( 290, 170, 410, 320 ), 270, 90, fill=255, width=28 )
+        d.polygon( [( 178, 150 ), ( 302, 150 ), ( 298, 200 ), ( 182, 200 )], fill=0 )
+
+    def table( d ):
+        d.ellipse( ( 150, 170, 362, 270 ), fill=255 )
+        bar( d, ( 256, 250 ), ( 256, 390 ) )
+        d.arc( ( 80, 130, 432, 420 ), 150, 210, fill=255, width=30 )
+        d.arc( ( 80, 130, 432, 420 ), 330, 30, fill=255, width=30 )
+
+    def keg( d ):
+        d.rounded_rectangle( ( 150, 100, 362, 412 ), 60, fill=255 )
+        for y in ( 180, 320 ):
+            d.rectangle( ( 140, y, 372, y + 22 ), fill=0 )
+
+    def flame( d ):
+        d.polygon( [( 256, 80 ), ( 350, 250 ), ( 330, 370 ), ( 256, 420 ), ( 182, 370 ), ( 162, 250 ), ( 214, 210 )], fill=255 )
+        d.polygon( [( 256, 260 ), ( 296, 340 ), ( 256, 390 ), ( 216, 340 )], fill=0 )
+
+    def lift( d ):
+        d.rectangle( ( 130, 90, 382, 420 ), outline=255, width=26 )
+        d.polygon( [( 256, 130 ), ( 326, 230 ), ( 186, 230 )], fill=255 )
+        d.polygon( [( 256, 380 ), ( 326, 280 ), ( 186, 280 )], fill=255 )
+
+    def bed( d ):
+        bar( d, ( 90, 160 ), ( 90, 390 ) )
+        bar( d, ( 90, 320 ), ( 422, 320 ), ( 422, 390 ) )
+        disc( d, 156, 254, 38 )
+        d.rounded_rectangle( ( 206, 220, 422, 300 ), 30, fill=255 )
+
+    def cross( d ):
+        d.rectangle( ( 206, 96, 306, 416 ), fill=255 )
+        d.rectangle( ( 96, 206, 416, 306 ), fill=255 )
+
+    def wrench( d ):
+        bar( d, ( 170, 350 ), ( 330, 190 ), w=54 )
+        disc( d, 350, 170, 76 )
+        d.polygon( [( 350, 170 ), ( 440, 80 ), ( 440, 170 )], fill=0 )
+        disc( d, 158, 362, 46 )
+
+    def star( d ):
+        for r in ( 150, 96 ):
+            d.ellipse( ( 256 - r, 256 - r, 256 + r, 256 + r ), outline=255, width=16 )
+        disc( d, 256, 256, 44 )
+        disc( d, 256 + 106, 256 - 106, 28 )
+        disc( d, 256 - 96, 256, 20 )
+
+    def probe( d ):
+        d.arc( ( 130, 40, 382, 240 ), 20, 160, fill=255, width=30 )
+        bar( d, ( 256, 220 ), ( 256, 130 ), w=14 )
+        d.rectangle( ( 186, 240, 326, 360 ), fill=255 )
+        for x in ( 150, 362 ):
+            bar( d, ( ( x + 256 ) // 2, 350 ), ( x, 430 ), w=18 )
+
+    def radio( d ):
+        disc( d, 256, 300, 34 )
+        bar( d, ( 256, 300 ), ( 256, 430 ) )
+        for r in ( 90, 150 ):
+            d.arc( ( 256 - r, 300 - r, 256 + r, 300 + r ), 205, 335, fill=255, width=24 )
+
+    def bowl( d ):
+        d.arc( ( 110, 150, 402, 420 ), 0, 180, fill=255, width=34 )
+        bar( d, ( 100, 285 ), ( 412, 285 ) )
+        for x in ( 200, 256, 312 ):
+            bar( d, ( x, 240 ), ( x + 14, 180 ), ( x, 120 ), w=16 )
+
+    def crate( d ):
+        d.rectangle( ( 106, 146, 406, 406 ), outline=255, width=28 )
+        bar( d, ( 106, 146 ), ( 406, 406 ), w=24 )
+        bar( d, ( 406, 146 ), ( 106, 406 ), w=24 )
+
+    def leaf( d ):
+        d.pieslice( ( 130, 90, 480, 440 ), 180, 270, fill=255 )
+        d.pieslice( ( -44, -84, 306, 266 ), 0, 90, fill=255 )
+        bar( d, ( 150, 440 ), ( 256, 200 ), w=20, k=255 )
+
+    def mirror( d ):
+        d.rounded_rectangle( ( 160, 80, 352, 430 ), 90, outline=255, width=26 )
+        bar( d, ( 210, 250 ), ( 290, 160 ), w=16 )
+        bar( d, ( 220, 320 ), ( 310, 220 ), w=16 )
+
+    def house( d ):
+        d.polygon( [( 256, 90 ), ( 430, 240 ), ( 82, 240 )], fill=255 )
+        d.rectangle( ( 130, 240, 382, 410 ), fill=255 )
+        d.rectangle( ( 222, 300, 290, 410 ), fill=0 )
+
+    def parcel( d ):
+        d.rounded_rectangle( ( 106, 156, 406, 396 ), 20, fill=255 )
+        d.rectangle( ( 240, 156, 272, 396 ), fill=0 )
+        d.rectangle( ( 106, 230, 406, 256 ), fill=0 )
+        d.arc( ( 180, 90, 256, 170 ), 90, 360, fill=255, width=20 )
+        d.arc( ( 256, 90, 332, 170 ), 180, 90, fill=255, width=20 )
+
+    def tram( d ):
+        d.rounded_rectangle( ( 130, 110, 382, 370 ), 50, fill=255 )
+        d.rectangle( ( 166, 160, 346, 260 ), fill=0 )
+        for x in ( 190, 322 ):
+            disc( d, x, 315, 20, 0 )
+        bar( d, ( 100, 420 ), ( 412, 420 ), w=20 )
+
+    def people( d ):
+        for x, y, r in ( ( 170, 190, 44 ), ( 342, 190, 44 ), ( 256, 150, 52 ) ):
+            disc( d, x, y, r )
+            d.pieslice( ( x - r * 1.7, y + r * 1.2, x + r * 1.7, y + r * 5.2 ), 180, 360, fill=255 )
+
+    def scroll( d ):
+        d.rectangle( ( 140, 90, 372, 420 ), fill=255 )
+        for y in range( 140, 380, 48 ):
+            d.rectangle( ( 176, y, 336 - ( y // 48 % 3 ) * 30, y + 18 ), fill=0 )
+
+    def scales( d ):
+        bar( d, ( 256, 90 ), ( 256, 400 ) )
+        bar( d, ( 110, 160 ), ( 402, 160 ), w=22 )
+        for x in ( 130, 382 ):
+            d.pieslice( ( x - 72, 220, x + 72, 364 ), 0, 180, fill=255 )
+            bar( d, ( x, 160 ), ( x - 60, 290 ), w=8 )
+            bar( d, ( x, 160 ), ( x + 60, 290 ), w=8 )
+        bar( d, ( 170, 410 ), ( 342, 410 ) )
+
+    def clamp( d ):
+        d.arc( ( 90, 90, 422, 422 ), 130, 50, fill=255, width=46 )
+        for x in ( 150, 362 ):
+            d.rectangle( ( x - 40, 350, x + 40, 400 ), fill=255 )
+
+    def tower( d ):
+        d.polygon( [( 206, 420 ), ( 306, 420 ), ( 284, 190 ), ( 228, 190 )], fill=255 )
+        d.rounded_rectangle( ( 150, 110, 362, 190 ), 24, fill=255 )
+        bar( d, ( 256, 110 ), ( 256, 70 ), w=12 )
+
+    def rack( d ):
+        for y in ( 110, 210, 310 ):
+            d.rectangle( ( 130, y, 382, y + 76 ), fill=255 )
+            for x in ( 170, 216 ):
+                disc( d, x, y + 38, 14, 0 )
+
+    def suit( d ):
+        disc( d, 256, 190, 100 )
+        d.rounded_rectangle( ( 186, 150, 326, 230 ), 36, fill=0 )
+        d.pieslice( ( 116, 290, 396, 560 ), 180, 360, fill=255 )
+
+    def fire( d ):
+        d.rounded_rectangle( ( 176, 170, 306, 420 ), 40, fill=255 )
+        d.rectangle( ( 216, 120, 266, 170 ), fill=255 )
+        bar( d, ( 266, 140 ), ( 380, 110 ), w=20 )
+        bar( d, ( 380, 90 ), ( 380, 180 ), w=12 )
+
+    return dict( ( n, f ) for n, f in locals().items() if callable( f ) and n not in ( "bar", "disc" ) )
+
+
+def hub_signs():
+    """What the rooms of the places between the missions are for."""
+    draw = glyphs()
+    cream, blue, amber, cold, green = ( 236, 226, 200 ), ( 150, 198, 226 ), ( 240, 180, 90 ), ( 176, 226, 236 ), ( 160, 210, 150 )
+    for role, glyph, k in HUB_ROOMS:
+        sign( role, draw[glyph], locals()[k] )
+
+
+HUB_ROOMS = (
+    ( "ab_bruecke", "star", "blue" ),
+    ( "ab_messe", "table", "amber" ),
+    ( "ab_kombuese", "bowl", "amber" ),
+    ( "ab_kojen", "bed", "cream" ),
+    ( "ab_funk", "radio", "amber" ),
+    ( "ab_werkstatt", "wrench", "amber" ),
+    ( "ab_maschine", "flame", "amber" ),
+    ( "ab_laderaum", "crate", "cream" ),
+    ( "hz_schicht", "glass", "amber" ),
+    ( "hz_nische", "table", "amber" ),
+    ( "hz_platz", "scroll", "blue" ),
+    ( "hz_hafenstrasse", "people", "cream" ),
+    ( "hz_werkstatt", "wrench", "amber" ),
+    ( "hz_garten", "leaf", "green" ),
+    ( "hz_promenade", "star", "blue" ),
+    ( "hz_ringbahn", "tram", "blue" ),
+    ( "hz_saal", "scales", "amber" ),
+    ( "hz_vorhalle", "people", "cream" ),
+    ( "hz_zwischendeck", "bed", "cream" ),
+    ( "hz_fracht", "crate", "cream" ),
+    ( "hz_zahlmeister", "scroll", "blue" ),
+    ( "hz_maschinenraum", "flame", "amber" ),
+    ( "hz_schottvier", "fire", "amber" ),
+    ( "hz_klammerdeck", "clamp", "amber" ),
+)
+
+
 def main():
     main_nav()
     main_ship()
@@ -2295,6 +2489,7 @@ def main():
     inner_signs()
     open_places()
     open_signs()
+    hub_signs()
     path = os.path.join( DECALS, "decals.txt" )
     with open( path, encoding="utf-8" ) as f:
         old = [l for l in f.read().splitlines() if not l.startswith( ( "decal display_", "decal sign_" ) )]

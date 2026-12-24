@@ -69,13 +69,19 @@ genarena      taxator
 genvoid       1
 genoxygen     0.6
 genthing      crane 0.5 main
-natives       glitch spider sealer loader
-genpack       ETT     1.2
+# Plünderer und die Spinnen aus wachen Wracks. Gast: Harpuniere.
+natives       glitch spider sealer loader magnet
+genpack       ETT     1.7
+genpack       EET     1.1
 genpack       %T      0.7
-genpack       ***?    0.9
-genpack       12      1.2
+genpack       ***?    0.7
+genpack       22      1.8
+genpack       222     1
+genpack       2TT     0.9
+genpack       12      0.6
 genpack       3T      1
-genpack       4T      0.8
+genpack       4T      0.9
+genpack       5TT     1.4
 gendensity    1.20
 genelite      0.35
 gennote       note.l17_cold note.l17_list
@@ -117,3 +123,4 @@ h_stim | hurt
 h_champion | champion
 h_sealer    | sealer
 h_loader    | loader
+h_magnet    | magnet

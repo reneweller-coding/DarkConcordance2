@@ -2,9 +2,13 @@
 # aus, die Akten aus Skerra und Brandt werden gezeigt, der Freibrief wird verlesen; Gewaltlos Bis Zum Schluss erfährt vor
 # dem ganzen Saal, dass die Ersuchen bestellt waren (Szene 7); LOTSE hält sein Schutzersuchen; Heddas Stimme kommt
 # zuletzt. Daraus das Ende (1 Beitritt, 2 Mauer, 3 Freibrief, 4 Schutzfall) und die Epilogkarten.
-# Die Karte schreibt tools/maps/act4.py.
+#
 #
 #   #  Wand   .  Boden   +  der Tisch der Sprecherin   N  die 101 auf ihren Holzstühlen   P  Start   A  Licht
+#
+# Nach Plan umgebaut (24.12.2026, Teil 1: work/klein/hub2.py): erst die Vorhalle mit der Garderobe, dann durch die Doppeltür
+# der größte Saal von Sund: vorn die Leinwände für die Beweise und die Flaggen der vierzehn Häfen, davor der Tisch der
+# Sprecherin, dann die Reihen der 101. Räume und Stücke: sets/hubs2.txt, src/LevelHubs2.cpp.
 
 name     l22.name
 act      act.4
@@ -22,46 +26,61 @@ music    hansetag
 walltex   hall hanseplate
 floortex  hall sunddark
 enamelled
-inlay     sectors 40 26 15
-zone     0 0 25 39 hall
 autotalk rohwedder
-route    22 20  6 20
+sets     hubs2
+tightrooms 1
+camera   1.0
+fixed    6 19 0 hz_speaker
+inlay    sectors 40 24 7
+zone 3 5 20 34 hall
+zone 21 12 27 27 hall
+zone 19 18 22 21 hall
+roomrole 4 6 19 33 1 hz_saal
+roomrole 20 19 21 20 1 -
+roomrole 22 13 26 26 1 hz_vorhalle
+route    25 19  19 19  10 19
 
 [map]
 ########################################
 ########################################
-###A................................A###
-###..................................###
-###...........++++++++++++...........###
-###..................................###
-###..................................###
-###..................................###
-###.................A................###
-###...N.N.N.N.N.N......N.N.N.N.N.N...###
-###..................................###
-###...N.N.N.N.N.N......N.N.N.N.N.N...###
-###..................................###
-###...N.N.N.N.N.N......N.N.N.N.N.N...###
-###.................A................###
-###...N.N.N.N.N.N......N.N.N.N.N.N...###
-###..................................###
-###...N.N.N.N.N.N......N.N.N.N.N.N...###
-###..................................###
-###...N.N.N.N.N.N......N.N.N.N.N.N...###
-###..................................###
-###..................................###
-###.................P................###
-###A................................A###
+########################################
+########################################
+######A..........................A######
+######............................######
+######............................######
+######............................######
+######............................######
+######............................######
+######A..........................A######
+######..N.N.N.N.N.....N.N.N.N.N...######
+######............................######
+######..N.N.N.N.N.....N.N.N.N.N...######
+######.............A..............######
+######A.N.N.N.N.N.....N.N.N.N.N..A######
+######............................######
+######..N.N.N.N.N.....N.N.N.N.N...######
+######............................######
+######A.....JJ.............JJ....A######
+###################..###################
+###################//###################
+#############A............A#############
+#############..............#############
+#############..JJ......J...#############
+#############......P....J..#############
+#############A............A#############
+########################################
+########################################
+########################################
 ########################################
 ########################################
 
 [npcs]
 # Name | Zeile Spalte | Aussehen | erster Knoten
-rohwedder | 5 20 | rohwedder | ht1
-gewaltlos | 6 30 | gesandter | gw1
-tiedemann | 7 10 | tiedemann | td1
-lind      | 7 13 | lind      | ld1
-lotse     | 6 34 | spider    | lt1
+rohwedder | 8 20  | rohwedder | ht1
+gewaltlos | 8 27  | gesandter | gw1
+tiedemann | 8 11  | tiedemann | td1
+lind      | 8 13  | lind      | ld1
+lotse     | 7 30  | spider    | lt1
 
 [talk]
 # Knoten | Sprecher | Ereignis | Antwort>Knoten ...

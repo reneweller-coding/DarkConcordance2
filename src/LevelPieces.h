@@ -106,6 +106,22 @@ public:
      * @return false if there is no such piece
      */
     bool taleMalin( const std::string &name, unsigned v );
+
+    /**
+     * @brief What the places between the missions have been known by since part 1 (LevelHub.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool hub( const std::string &name, unsigned v );
+
+    /**
+     * @brief What this part's places without a fight are known by (LevelHubs2.cpp).
+     * @param[in] name  which
+     * @param[in] v     its variant
+     * @return false if there is no such piece
+     */
+    bool hubs2( const std::string &name, unsigned v );
     /**
      * @brief What the rooms of the founders' fleet are known by (LevelGruender.cpp).
      * @param[in] name  which

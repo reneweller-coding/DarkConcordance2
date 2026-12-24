@@ -39,7 +39,8 @@ const char *const Foes[] = { "foe.louse",  "foe.welder",    "foe.baton",     "fo
                              "foe.hive",   "foe.holder",    "foe.cloak",     "foe.mirrorshield", "foe.netter",
                              "foe.pulser", "foe.harpooner", "foe.firebrand", "foe.roper",
                              "foe.driver", "foe.pledged", "foe.medic", "foe.loader", "foe.sealer",
-                             "foe.lampeater", "foe.tether" };
+                             "foe.lampeater", "foe.tether", "foe.spotter", "foe.domer", "foe.rigger", "foe.magnet",
+                             "foe.ladle" };
 const char *const Bosses[] = { "l1.boss",  "l2.boss",  "l3.boss",  "l4.boss",  "l5.boss",   "l6.boss",
                                "l7.boss",  "l8.boss",  "l9.boss",  "l10.boss", "l11.boss",  "l12.boss",
                                "l13.boss", "l14.boss", "l15.boss", "l16.boss", "l17.boss",  "l17c.boss",

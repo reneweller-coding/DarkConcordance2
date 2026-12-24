@@ -609,7 +609,7 @@ void Game::poseFoes3( std::vector<Drawable> &out )
         d.m_mesh = m_holderClaws;
         d.m_surface = S_METAL;
         d.m_transform =
-            MatrixMultiply( MatrixMultiply( MatrixScale( 1.3f * close, 1.3f, 1.3f * close ), MatrixRotateY( f.m_yaw ) ),
+            MatrixMultiply( MatrixMultiply( MatrixScale( 1.3f * close, 1.3f, 1.3f * close ), stance( f ) ),
                             MatrixTranslate( f.m_pos.x, f.m_pos.y, f.m_pos.z ) );
         out.push_back( d );
     }

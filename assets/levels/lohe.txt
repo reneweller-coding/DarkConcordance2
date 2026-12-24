@@ -22,7 +22,7 @@ bare     clinic station works
 sets     lohe
 camera   0.85
 ownsigns
-foevariant pulser 0.2
+foevariant pulser 0.5
 name     l9.name
 act      act.2
 intro    l9.intro
@@ -73,11 +73,19 @@ genstarttheme works
 genarenatheme furnace
 genarena      taxator
 genvoid       1
-natives       brimstone magma
-genpack       ETT     2
-genpack       $T      1.3
-genpack       %T      1
-genpack       12      1.4
+# Schwefelkröten und Magmakriecher, dazwischen die Gießwagen der Hütte. Gast: Abschaltschützen.
+natives       brimstone magma ladle
+genpack       1       1
+genpack       11      1.8
+genpack       22      2.2
+genpack       222     1
+genpack       12      1.6
+genpack       122     0.8
+genpack       ETT     1.5
+genpack       TT      0.8
+genpack       $T      0.6
+genpack       3       1
+genpack       3TT     0.8
 gendensity    1.05
 genelite      0.30
 gennote       note.l9_doctor note.l9_dose
@@ -119,3 +127,4 @@ h_dose | a
 h_sled | slednear
 h_stim | hurt
 h_champion | champion
+h_ladle     | ladle

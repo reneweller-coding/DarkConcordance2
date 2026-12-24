@@ -700,6 +700,12 @@ bool Level::loadText( const std::string &text )
                 else if ( what == "lamp" )
                     kv >> sec.m_lamp >> sec.m_gain;
         }
+        else if ( key == "fixed" )
+        {
+            Fixed f;
+            kv >> f.m_row >> f.m_col >> f.m_yaw >> f.m_name;
+            m_fixed.push_back( f );
+        }
         else if ( key == "tightrooms" )
         {
             int on = 0;
