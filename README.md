@@ -26,9 +26,9 @@ and voices.
 
 ## Download
 
-**[DarkConcordance2-1.2.0-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.2.0/DarkConcordance2-1.2.0-windows-x64.zip)**
+**[DarkConcordance2-1.2.1-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.2.1/DarkConcordance2-1.2.1-windows-x64.zip)**
 (about 1.7 GB) for Windows 10 and 11: unpack it anywhere and start `DarkConcordance2.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.2.0/DarkConcordance2-1.2.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v1.2.1/DarkConcordance2-1.2.1-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `DarkConcordance2` to Steam as a
 non-Steam game). Both carry the manual (English and German PDF), the player's readme, the credits and the licence.
 The same packages are on **[itch.io](https://reneweller-coding.itch.io/dark-concordance-2)**.
@@ -101,7 +101,11 @@ music and voices were made with. DARK CONCORDANCE II is free software under the 
 - Production plan, places, mechanics, state: [docs/PLAN.md](docs/PLAN.md)
 - The engine (part 1's README: every level key, every system): [docs/ENGINE.md](docs/ENGINE.md)
 
-## State: 1.2.0 (13.11.2026)
+## State: 1.2.1 (24.12.2026)
+
+1.2.1: faults fixed - shots at arm's length hit, lifts past molten metal no longer pull the hero back, a swarm's last
+drone cannot hold a place up, large pieces shut no way, the hero is seen behind the wall in front, a place frees its
+memory when one leaves it, long hints break into lines.
 
 1.2.0: part 1's graphics round - a lighter renderer (lights per surface, depth pre-pass, half-resolution haze, cached
 sun shadows, FXAA, dynamic resolution), sloped rock with scree, wind, leaf crowns, ponds and shallow water, lamps that
