@@ -4600,8 +4600,9 @@ void Game::update( float dt, const GameInput &inRaw )
     };
     auto blocked = [&]( float pitch, float height )
     {
-        Vector3 cam = eye( m_camTarget, pitch );
-        bool    hidden = m_level.sightBlocked( Vector3Add( m_pos, { 0.0f, height, 0.0f } ), cam );
+        // (A little nearer to the camera than the hero stands: pipes and ribs reach so far out of a wall.)
+        Vector3 cam = eye( m_camTarget, pitch ), off = { sinf( m_camYaw ) * 0.4f, height, cosf( m_camYaw ) * 0.4f };
+        bool    hidden = m_level.sightBlocked( Vector3Add( m_pos, off ), cam );
         if ( m_partner && !m_dead )
             hidden = hidden || m_level.sightBlocked( Vector3Add( partnerPos(), { 0.0f, 1.2f, 0.0f } ), cam );
         return hidden;

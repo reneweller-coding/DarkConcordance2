@@ -10,7 +10,7 @@
 #
 # Nach Plan umgebaut (24.12.2026, Teil 1: work/klein/hub2.py): die Hütte der Schauerleute, die Gasse der Containerstapel, die
 # Plattform über der Bucht mit dem Arm der Klammer, der Hebelstand. Räume aus sets/dockers.txt, speicher.txt, hubs2.txt;
-# die Klammer: hz_clamp (src/LevelHubs2.cpp).
+# die Klammer: hz_clamp (src/LevelHubs2.cpp). Der Durchgang zur Plattform liegt neben dem Containerstapel der Gasse, nicht dahinter.
 
 name     pk.name
 act      act.0
@@ -47,17 +47,17 @@ zone 16 12 27 24 container
 zone 5 12 15 37 hull
 zone 7 39 16 48 service
 zone 22 9 24 13 service
-zone 14 16 17 19 cargo
+zone 14 20 17 23 cargo
 zone 10 36 12 40 hull
 roomrole 20 3 26 9 1 hakenwand
 roomrole 23 10 23 12 1 -
 roomrole 17 13 26 23 2 sp_gasse
-roomrole 15 17 16 18 2 -
+roomrole 15 21 16 22 2 -
 roomrole 6 13 14 36 3 hz_klammerdeck
 roomrole 11 37 11 39 3 -
 roomrole 8 40 15 47 4 signalboden
 elite    12 44
-route    23 6  23 12  23 16  18 18  14 18  12 26  11 36  11 41  10 43
+route    23 6  23 12  23 16  18 21  14 21  12 26  11 36  11 41  10 43
 
 [map]
 ####################################################
@@ -73,10 +73,10 @@ route    23 6  23 12  23 16  18 18  14 18  12 26  11 36  11 41  10 43
 #############............^...........###d.......####
 #############........................./..d.*....####
 #############...^....................###d...*...####
-#############.....c..**........^..S..###........####
-#############A...c......A...........A###........####
-#################..#####################A......A####
-#################..#################################
+#############........**........^..S..###........####
+#############A.......cc.A...........A###........####
+#####################..#################A......A####
+#####################..#############################
 #############A.........A############################
 #############.N.........############################
 #############..^......S.############################
