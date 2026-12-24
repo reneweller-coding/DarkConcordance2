@@ -27,7 +27,7 @@ and voices.
 ## Download
 
 **[DarkConcordance2-2.0.0-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.0/DarkConcordance2-2.0.0-windows-x64.zip)**
-(about 1.7 GB) for Windows 10 and 11: unpack it anywhere and start `DarkConcordance2.exe`, nothing to install. The
+(about 2 GB) for Windows 10 and 11: unpack it anywhere and start `DarkConcordance2.exe`, nothing to install. The
 **[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.0/DarkConcordance2-2.0.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `DarkConcordance2` to Steam as a
 non-Steam game). Both carry the manual (English and German PDF), the player's readme, the credits and the licence.
