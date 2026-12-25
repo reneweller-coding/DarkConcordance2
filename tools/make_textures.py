@@ -208,7 +208,7 @@ TEXTURES = {
            'The black sky of an icy moon filling the whole frame: a huge ringed gas giant in pale blue and cream, stars, frost glittering on a white plain far below, cinematic, photorealistic, no text',
            0.0, 0.0, 0.0),
     "skysund": ("picture", "16:9",
-           'Deep space filling the whole frame: a great harbour ring station far below, thousands of ship lights on lanes round it, a warm yellow star, a teal and gold nebula, stars, cinematic, photorealistic, no text',
+           'Deep space filling the whole frame from edge to edge, black vacuum with sharp stars and faint dust also along the whole bottom of the picture: a colossal wheel shaped space station of dark steel with thousands of tiny warm windows floats free in the vacuum, slightly tilted, seen whole from far away in the middle of the picture, starry black space visible between its spokes and underneath it, long curved queues of blunt boxy cargo starships made of containers and fuel tanks with small navigation lights and blue engine glow drift towards it from all sides, a warm yellow star, a teal and gold nebula far behind, hard sunlight, crisp and clear without haze, cinematic, photorealistic, no text',
            0.0, 0.0, 0.0),
     "wetsand": ("tile", "1:1",
            'Seamless tileable texture, top-down orthographic view of wet sand of a tidal flat, ripples, shallow puddles reflecting, small shells and worm holes, '
