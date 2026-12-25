@@ -650,7 +650,7 @@ bool Level::PieceFrame::hallig( const std::string &name, unsigned v )
         soft( cloth, Canvas, place( -1.4f, 1.42f, 0.5f, 0.3f ), 0.2f, 0.16f, 0.14f, 0.08f );
         soft( cloth, Brick, place( 0.1f, 2.12f, 1.1f, -0.4f ), 0.18f, 0.12f, 0.2f, 0.08f );
         soft( enamel, Ochre, place( 1.5f, 0.12f, 2.3f, 0.5f ), 0.16f, 0.07f, 0.09f, 0.05f );   // a child's shoe
-        someone( cloth, Ochre, Color{ 196, 154, 122, 255 }, 3.1f, 2.72f, 0.9f, 0.2f, false );
+        someone( Ochre, 3.1f, 2.72f, 0.9f, 0.2f, false );
         light( -1.8f, 0.6f, 1.7f, "teal", 5.5f, 5.0f );
         light( 0.8f, 1.2f, 2.0f, "teal", 3.5f, 4.5f );
         for ( float x : { -2.8f, -1.4f, 0.0f, 1.4f, 2.8f, 4.0f } ) block( x, 0.85f, 0.8f );
@@ -692,9 +692,9 @@ bool Level::PieceFrame::hallig( const std::string &name, unsigned v )
         column( 2.1f, 1.3f, -1.5f, 0.05f, 1.25f, { 0.8f, 2.4f, 5.0f, 0.0f } );
         // The cradle with a blanket and someone on it.
         soft( enamel, Color{ 232, 132, 40, 255 }, place( 0.9f, 0.2f, 1.4f, 0.4f ), 0.9f, 0.1f, 0.4f, 0.08f );
-        soft( cloth, Silver, place( 0.95f, 0.4f, 1.38f, 0.4f ), 0.6f, 0.13f, 0.28f, 0.12f );
-        ball( cloth, Color{ 190, 150, 120, 255 }, 0.3f, 0.45f, 1.65f, { 0.14f, 0.14f, 0.14f }, 0.0f, 8 );
-        someone( cloth, Color{ 232, 132, 40, 255 }, Color{ 196, 154, 122, 255 }, 2.0f, 0.0f, 1.5f, -2.0f, false );
+        extra( Extra::PoseE::LIE, Deep, place( 0.9f, 0.42f, 1.4f, 0.4f - PI * 0.5f ) );
+        soft( cloth, Silver, place( 1.22f, 0.42f, 1.27f, 0.4f ), 0.55f, 0.14f, 0.33f, 0.12f );
+        someone( Color{ 232, 132, 40, 255 }, 2.0f, 0.0f, 1.5f, -2.0f, false );
         light( 0.0f, 2.4f, 0.6f, "white", 4.4f, 5.5f );
         light( 2.1f, 1.0f, -1.5f, "cold", 3.4f, 3.5f );
         block( -0.6f, 0.1f, 1.2f );
@@ -718,8 +718,7 @@ bool Level::PieceFrame::hallig( const std::string &name, unsigned v )
             const float y = s < 0.0f ? 2.45f : 1.7f;
             pipe( metal, Silver, { { s * 2.7f, y, -0.9f }, { s * 2.7f, y, 0.9f } }, 0.055f );
             for ( float z : { -0.75f, 0.75f } )
-                someone( cloth, z < 0.0f ? Deep : Color{ 120, 90, 50, 255 }, Color{ 196, 154, 122, 255 }, s * 3.15f,
-                         0.0f, z, s < 0.0f ? 1.57f : -1.57f, false );
+                someone( z < 0.0f ? Deep : Color{ 120, 90, 50, 255 }, s * 3.15f, 0.0f, z, s < 0.0f ? 1.57f : -1.57f, false );
             block( s * 3.1f, 0.0f, 0.7f );
         }
         pipe( enamel, Black,

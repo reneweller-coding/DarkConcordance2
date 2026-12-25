@@ -89,7 +89,7 @@ role portal hall 40 500
   use sg_f_bags 2
   use sg_f_bench 2
   fill sg_f_bench sg_f_bags
-role garderobe hall 26 300
+role garderobe hall 26 300 closed
   light soft 0.8
   camera 1.1
   use sg_cloaks 1 at 0.5 0
@@ -98,7 +98,7 @@ role garderobe hall 26 300
   use sg_f_bench 2
   fill sg_f_bench sg_f_bags sg_g_rail
   centre sg_c_bench
-role lotskammer hall 40 500
+role lotskammer hall 40 500 closed
   light soft 0.7
   camera 1.1
   use sg_drum 1 at 0.5 0.15
@@ -106,18 +106,18 @@ role lotskammer hall 40 500
   use sg_f_post 2
   use sg_f_desk 2
   fill sg_f_post sg_f_desk sg_g_rail
-role kontor station 26 300
+role kontor station 26 300 closed
   light green 0.9
-  use sg_ledgers_free 1 at 0.5 0.3
-  or sg_ledgers
+  use sg_ledgers 1 at 0.5 0
+  or sg_ledgers_free
   use sg_f_desk 4
   use sg_f_post 4
   centre sg_c_bench
   fill sg_f_post sg_f_desk
-role dolmetschzellen station 20 300
+role dolmetschzellen station 20 300 closed
   light cold 1.0
-  use sg_cells_free 1 at 0.5 0.35
-  or sg_cells
+  use sg_cells 1 at 0.5 0
+  or sg_cells_free
   use sg_f_desk 1
   use sg_f_post 1
   fill sg_g_rail sg_f_post
@@ -136,23 +136,23 @@ role modellsaal hall 26 300
   use sg_f_seat 3
   use sg_f_lockers 2
   fill sg_f_lockers sg_f_seat sg_g_rail
-role wirtschaft bar 40 500
+role wirtschaft bar 40 500 closed
   light soft 0.9
   camera 1.1
-  use sg_bar 1 at 0.5 0.15
-  or sg_bar_wall
+  use sg_bar_wall 1 at 0.5 0
+  or sg_bar
   use sg_f_panels 4
   use sg_f_casks 3
   use sg_f_shelf 2
   fill sg_f_casks sg_f_shelf
-role kueche bar 16 200
+role kueche bar 16 200 closed
   light soft 1.1
   use sg_range 1 at 0.5 0
   use sg_f_panels 3
   use sg_f_casks 2
   use sg_f_shelf 2
   fill sg_f_shelf sg_f_casks
-role meisterrunde hall 40 500
+role meisterrunde hall 40 500 closed
   light soft 0.5
   camera 1.15
   use sg_table 1 at 0.5 0.45
@@ -160,7 +160,7 @@ role meisterrunde hall 40 500
   use sg_f_board 3 at 0.5 0
   use sg_f_bench 2
   fill sg_f_board sg_g_rail
-role delegation hall 40 500
+role delegation hall 40 500 closed
   light white 0.45
   camera 1.15
   use sg_lounge 1 at 0.5 0.45
@@ -176,3 +176,20 @@ role ratssaal hall 100 700
   fill sg_g_rail sg_f_bench
 role gang_schuetting hall,station,bar 6 80 corridor
   fill sg_g_rail sg_f_bags sg_g_rail sg_f_post
+role sg_gang station,hall 6 200
+  light soft 0.85
+  use co_office 3
+  use sg_f_panels 1
+  use sg_f_post 1
+  fill sg_f_panels sg_f_bench co_office_dark sg_f_bags
+role sg_keller bar 6 200
+  light amber 0.7
+  use sg_f_casks 2
+  use sg_f_panels 1
+  fill sg_f_casks sg_f_shelf sg_f_panels sg_f_bench
+role sg_vorsaal hall 6 200
+  light key 0.8
+  use co_office 2
+  use sg_f_panels 2
+  use sg_f_seat 2
+  fill sg_f_seat sg_f_panels co_office sg_f_board

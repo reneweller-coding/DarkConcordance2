@@ -238,7 +238,7 @@ bool Level::PieceFrame::brandt( const std::string &name, unsigned v )
             glow( x, 1.0f, -0.55f, { 0.02f, 0.08f, 0.08f }, Gas );
         }
         // The wax driver in the front window.
-        someone( cloth, Color{ 52, 62, 92, 255 }, Color{ 214, 184, 156, 255 }, 3.6f, 1.2f, 0.45f, 0.0f );
+        someone( Color{ 52, 62, 92, 255 }, 3.6f, 1.2f, 0.45f, 0.0f );
         box( enamel, Char, place( 0.0f, 2.95f, 0.94f ), 0.8f, 0.2f, 0.04f );
         show( "display_bt_tram", place( 0.0f, 2.95f, 0.99f ), 0.0f, 0.74f, 0.17f, 0.012f, false );
         pipe( metal, Iron6, { { 0.0f, 3.0f, 0.0f }, { 0.5f, 3.6f, 0.0f }, { 0.1f, 4.1f, 0.0f } }, 0.03f );
@@ -274,10 +274,10 @@ bool Level::PieceFrame::brandt( const std::string &name, unsigned v )
         cyl( enamel, Oak, 0.0f, 0.52f, -0.25f, 0.06f, 0.55f, 10 );
         cyl( enamel, Cream, 0.0f, 1.07f, -0.25f, 0.55f, 0.04f, 24 );
         ball( enamel, Color{ 190, 80, 50, 255 }, 0.0f, 1.2f, -0.25f, { 0.2f, 0.09f, 0.16f } );
-        someone( cloth, Color{ 60, 90, 130, 255 }, Color{ 226, 196, 160, 255 }, -0.85f, 0.85f, -0.25f, 1.2f, true );
-        someone( cloth, Color{ 150, 60, 90, 255 }, Color{ 226, 196, 160, 255 }, 0.85f, 0.85f, -0.25f, -1.2f, true );
-        someone( cloth, Color{ 70, 110, 70, 255 }, Color{ 226, 196, 160, 255 }, -2.2f, 0.52f, -0.15f, 0.2f );
-        someone( cloth, Color{ 130, 100, 60, 255 }, Color{ 226, 196, 160, 255 }, 2.0f, 0.52f, -0.3f, -0.1f );
+        someone( Color{ 60, 90, 130, 255 }, -0.85f, 0.85f, -0.25f, 1.2f, true );
+        someone( Color{ 150, 60, 90, 255 }, 0.85f, 0.85f, -0.25f, -1.2f, true );
+        someone( Color{ 70, 110, 70, 255 }, -2.2f, 0.52f, -0.15f, 0.2f );
+        someone( Color{ 130, 100, 60, 255 }, 2.0f, 0.52f, -0.3f, -0.1f );
         hoop( metal, Brass, 2.55f, 0.95f, -0.05f, 0.34f, 0.0f, 2.0f * PI, 0.03f );
         for ( float x : { -2.1f, 0.0f, 2.1f } )
         {

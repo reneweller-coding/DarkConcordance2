@@ -56,14 +56,11 @@ genroom  gf_moos hullgarden m @c
 genroom  gf_glas hullgarden m  : gf_zisterne hull s
 genroom  gf_imker hull m
 gensection 3  sec.gf_sache lamp amber 0.9
-genroom  gf_kojen service s 12x10+ @e
-genroom  gf_kombuese service s 12x10+
-genroom  gf_steuer gangway m 14x8+ @d
+genroom  gf_gang gangway g @e : gf_kojen service s 12x10+ : gf_kombuese service s 12x10+
 gensection 4  sec.gf_schau lamp white 0.8
-genroom  gf_flotte bridge m 14x8+  : gf_logbuch bridge s 12x8+
+genroom  gf_flotte bridge m 14x8+ @d : gf_steuer gangway m 14x8+ : gf_logbuch bridge s 12x8+
 gensection 5  sec.gf_brief lamp soft 0.8
-genroom  gf_urkunde bridge s 12x8+ @g
-genroom  gf_brand gangway s 12x10+
+genroom  gf_brand gangway s 12x10+ @g : gf_urkunde bridge s 12x8+
 genroom  gf_wachhalle bridge b
 genshape      hull hullgarden
 gentheme      hullgarden hull gangway hullgarden

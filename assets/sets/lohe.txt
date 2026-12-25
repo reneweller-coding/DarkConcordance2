@@ -152,11 +152,11 @@ role lo_wasser station 30 500
   use lo_f_suits 2
   fill lo_f_cans lo_f_suits
   centre lo_c_cans lo_c_suits
-role lo_lager works 30 500
+role lo_lager works 30 500 closed
   light soft 2.4
   camera 1.15
-  use lo_dorm 1 at 0.5 0.28
-  or lo_dorm_wall
+  use lo_dorm_wall 1 at 0.5 0
+  or lo_dorm
   use lo_f_bedside 3
   use lo_f_wash 2
   fill lo_f_bedside lo_f_wash
@@ -170,7 +170,7 @@ role lo_kantine works 30 500
   use lo_f_bedside 2
   fill lo_f_wash lo_f_bedside
   centre lo_c_wash lo_c_bedside
-role lo_arzt works 16 300
+role lo_arzt works 16 300 closed
   light soft 2.6
   camera 1.05
   use lo_doctor 1 at 0.5 0.28
@@ -236,7 +236,7 @@ role lo_giess furnace 30 500
   use lo_f_bars 2
   fill lo_f_valve lo_f_bars
   centre lo_c_valve lo_c_bars
-role lo_dosis furnace 16 300
+role lo_dosis furnace 16 300 closed
   light key 2.4
   camera 1.05
   use lo_dose 1 at 0.5 0.28
@@ -254,7 +254,7 @@ role lo_linie clinic 30 500
   use lo_f_trolley 2
   fill lo_f_lamp lo_f_trolley
   centre lo_c_lamp lo_c_trolley
-role lo_klinik clinic 30 600
+role lo_klinik clinic 30 600 closed
   light cold 1.7
   camera 1.2
   use lo_arms 1 at 0.5 0.28
@@ -286,3 +286,10 @@ role gang_lohe_white clinic 6 80 corridor
   fill lo_f_lamp
 role gang_lohe_field sulphur 6 80 corridor
   fill lo_f_lumps
+role lo_gang works 6 200
+  light amber 0.65
+  use co_door_shoes 1
+  use co_door 2
+  use lo_f_wash 1
+  use lo_f_board 1
+  fill co_bench lo_f_suits co_door lo_f_cans

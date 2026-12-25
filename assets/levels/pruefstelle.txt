@@ -46,13 +46,11 @@ gensection 1  sec.ps_halle lamp white 0.9
 genroom  wartehalle hall m
 genroom  wartenummern hall m @b  : annahme hall s 12x8+
 gensection 2  sec.ps_kammern lamp white 0.8
-genroom  pruefkammer clinic m @c  : beobachtung clinic s
-genroom  fragenarchiv clinic m
+genroom  ps_gang clinic g @c : pruefkammer clinic m : beobachtung clinic s + fragenarchiv clinic m
 gensection 3  sec.ps_technik lamp cold 0.8
-genroom  abschaltraum server m 12x8+ @d  : kuehlung server s 12x6+
-genroom  eichwerkstatt server s 10x8+
+genroom  eichwerkstatt server m 12x8+ @d : abschaltraum server m 12x8+ : kuehlung server s 12x6+
 gensection 4  sec.ps_malin lamp soft 0.8
-genroom  malinkammer clinic m @e  : notizwand clinic s 12x8+
+genroom  ps_gang clinic g @e : malinkammer clinic m : notizwand clinic s 12x8+
 genroom  grossekammer clinic b @g
 gentheme      hall clinic server
 genstarttheme hall

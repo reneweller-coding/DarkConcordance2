@@ -59,8 +59,7 @@ genroom  mu_baum park l
 genroom  mu_leinen park m
 genroom  mu_brand park m @e
 gensection 3  sec.mu_werk lamp soft 0.9
-genroom  mu_weberei works m 14x8+
-genroom  mu_schule works m 14x10+
+genroom  mu_weberei works m 14x8+ : mu_schule works m 14x10+
 gensection 4  sec.mu_sonne lamp amber 0.9
 genroom  mu_sonne furnace d @d
 genroom  mu_leiter furnace m 12x8+

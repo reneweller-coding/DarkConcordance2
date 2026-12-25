@@ -135,7 +135,7 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
             if ( i % 2 == 0 )
             {
                 const float ox = x * 1.19f, oz = 1.2f + ( z - 1.2f ) * 1.22f;
-                someone( cloth, i % 4 ? Teal : Indigo, Skin, ox, 0.48f, oz, spin, true );
+                someone( i % 4 ? Teal : Indigo, ox, 0.48f, oz, spin, true );
                 cyl( metal, Soot, ox, 0.0f, oz, 0.2f, 0.48f, 12 );
             }
             block( x, z, 0.55f );
@@ -217,7 +217,7 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
                   0.04f );
             box( metal, Soot, place( x, 0.2f, z, atan2f( x, z - 2.6f ) ), 0.34f, 0.2f, 0.08f );
         }
-        someone( cloth, Madder, Skin, -2.95f, 0.52f, 2.6f, -PI * 0.5f, true );
+        someone( Madder, -2.95f, 0.52f, 2.6f, -PI * 0.5f, true );
         light( 0.0f, 2.2f, 5.2f, "soft", 4.6f, 5.0f );
         light( -3.0f, 3.2f, 2.2f, "key", 3.2f, 4.6f );
         light( 3.0f, 3.2f, 2.2f, "key", 3.2f, 4.6f );
@@ -255,7 +255,7 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
                       3.9f + 0.4f * ( rnd( i + 50 ) - 0.5f ), { 0.11f, 0.08f, 0.11f }, 0.3f, 6 );
             block( x, 3.9f, 0.65f );
         }
-        someone( cloth, Saffron, Skin, 0.0f, 0.0f, 3.8f, PI * 0.5f );
+        someone( Saffron, 0.0f, 0.0f, 3.8f, PI * 0.5f );
         light( 0.0f, 3.4f, 2.0f, "white", 4.6f, 5.6f );
         light( -3.2f, 2.8f, 3.6f, "key", 3.0f, 4.6f );
         light( 3.2f, 2.8f, 3.6f, "key", 3.0f, 4.6f );
@@ -330,7 +330,7 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
             const float x = -4.45f + ( i % 2 ) * 0.42f, z = 2.7f + ( i / 2 ) * 0.2f;
             cyl( enamel, Thread[i % 5], x, i % 4 < 2 ? 0.0f : 0.34f, z, 0.17f, 0.32f, 14 );
         }
-        someone( cloth, Teal, Skin, 1.6f, 0.0f, 3.35f, PI );
+        someone( Teal, 1.6f, 0.0f, 3.35f, PI );
         light( 0.0f, 3.4f, 2.8f, "soft", 5.4f, 5.6f );
         light( -3.0f, 2.2f, 2.8f, "amber", 3.2f, 3.8f );
         light( 3.0f, 2.2f, 2.8f, "amber", 3.2f, 3.8f );
@@ -353,7 +353,7 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
         glow( 0.4f, 2.62f, 2.6f, { 0.45f, 0.012f, 0.45f }, Warm );
         soft( metal, Soot, place( -0.6f, 1.7f, 0.35f ), 2.5f, 1.05f, 0.09f, 0.05f );
         show( "mu_lesson", place( -0.6f, 1.7f, 0.35f ), 0.0f, 2.35f, 0.92f, 0.1f, false );
-        someone( cloth, Indigo, Skin, 2.5f, 0.0f, 0.85f, 0.0f );
+        someone( Indigo, 2.5f, 0.0f, 0.85f, 0.0f );
         for ( int r = 0; r < 3; ++r )
         {
             const float z = 1.9f + r * 1.05f;
@@ -371,8 +371,8 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
                     box( enamel, Linen, place( x - 0.55f + i * 1.1f, 0.74f, z, 0.2f * ( i - r % 2 ) ), 0.2f, 0.012f,
                          0.15f );
                     if ( ( r + i + (int)( x > 0 ) ) % 3 != 0 )
-                        someone( cloth, ( r + i ) % 2 ? Madder : Saffron, Skin, x - 0.55f + i * 1.1f, 0.42f, z + 0.46f,
-                                 PI, true );
+                        extra( Extra::PoseE::SIT, ( r + i ) % 2 ? Madder : Saffron,
+                               place( x - 0.55f + i * 1.1f, 0.38f, z + 0.46f, PI ), 0.7f );
                 }
                 block( x - 0.7f, z + 0.2f, 0.6f );
                 block( x + 0.7f, z + 0.2f, 0.6f );
@@ -521,7 +521,7 @@ bool Level::PieceFrame::mill2( const std::string &name, unsigned v )
         // The ladder.
         for ( float x : { 3.0f, 3.55f } ) pipe( metal, Silver, { { x, 0.0f, 2.2f }, { x, 2.9f, 1.4f } }, 0.045f );
         for ( int i = 1; i < 9; ++i ) rod( metal, Silver, 3.27f, i * 0.32f, 2.2f - i * 0.088f, 0.028f, 0.55f, 6 );
-        someone( cloth, Indigo, Skin, 1.2f, 2.61f, 1.1f, PI );
+        someone( Indigo, 1.2f, 2.61f, 1.1f, PI );
         for ( int i = 0; i < 14; ++i )
             glow( 1.2f + 0.7f * ( rnd( i ) - 0.5f ), 3.4f + 0.5f * ( rnd( i + 7 ) - 0.6f ), 0.5f + 0.5f * rnd( i + 9 ),
                   { 0.025f, 0.025f, 0.025f }, Sun );

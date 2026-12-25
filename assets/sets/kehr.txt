@@ -184,26 +184,26 @@ role kr_schmelze ice 16 400
   use kr_e_stall 4
   use kr_e_drift 4
   centre kr_c_drift
-role kr_schlafsaal station 30 500
+role kr_schlafsaal station 30 500 closed
   light soft 2.6
   camera 1.15
-  use kr_bunks_free 1 at 0.5 0.3
-  or kr_bunks
+  use kr_bunks 1 at 0.5 0
+  or kr_bunks_free
   use kr_f_locker 6
   use kr_f_dummy 3
   fill kr_f_locker
   centre kr_c_dummy
-role kr_karten station 16 300
+role kr_karten station 16 300 closed
   light teal 2.6
   use kr_maptable_free 1 at 0.5 0.3
   or kr_maptable
   use kr_f_locker 2
   fill kr_f_locker
-role kr_ziel station 30 500
+role kr_ziel station 30 500 closed
   light white 2.6
   camera 1.1
-  use kr_target_free 1 at 0.5 0.3
-  or kr_target
+  use kr_target 1 at 0.5 0
+  or kr_target_free
   use kr_f_dummy 4
   fill kr_f_dummy
   centre kr_c_dummy
@@ -236,7 +236,7 @@ role kr_saege ice 16 400
   use kr_e_sled 4
   use kr_e_drift 4
   centre kr_c_drift
-role kr_tee station 16 300
+role kr_tee station 16 300 closed
   light soft 2.6
   use kr_teatable_free 1 at 0.5 0.3
   or kr_teatable
@@ -252,3 +252,9 @@ role kr_platz ice 100 700
   fill kr_f_drift
 role gang_kehr ice,snow,station 6 80 corridor
   fill kr_f_drift kr_f_bollard
+role kr_flur station 6 200
+  light cold 0.7
+  use co_door 3
+  use kr_f_board 1
+  use kr_f_locker 1
+  fill kr_f_locker co_door kr_f_board co_bench

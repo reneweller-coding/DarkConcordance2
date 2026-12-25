@@ -121,17 +121,17 @@ role ab_messe bar 12 80
   use hzmess 1 at 0.5 0.5
   use s_board 1
   fill s_shelf s_bench
-role ab_kombuese bar 12 60
+role ab_kombuese bar 12 60 closed
   light soft 0.9
   use hzgalley 1 at 0.5 0
   use s_cold 1
   fill s_shelf s_cold
-role ab_kojen station 12 60
+role ab_kojen station 12 60 closed
   light soft 0.8
   use hzhammocks 1 at 0.5 0
   use s_desk 1
   fill s_lockers s_shelf
-role ab_funk station 9 60
+role ab_funk station 9 60 closed
   light amber 0.6
   use hbradio 1 at 0.6 0
   fill s_shelf s_lockers
@@ -165,7 +165,7 @@ role hz_schicht bar 30 200
   use hbstill 1 at 0.92 0
   use sg_table_free 1 at 0.4 0.75
   fill sg_f_bench sg_f_casks
-role hz_nische bar 12 60
+role hz_nische bar 12 60 closed
   light soft 0.5
   use hbbooth 1 at 0.5 0
   fill sg_f_casks sg_g_rail
@@ -176,7 +176,7 @@ role hz_platz street 60 400
 role hz_hafenstrasse street 60 600
   camera 1.15
   fill sg_f_bench sg_f_bags sg_f_casks
-role hz_werkstatt works 20 120
+role hz_werkstatt works 20 120 closed
   light amber 0.7
   use hbhoist 1 at 0.45 0.4
   use s_lathe 1
@@ -224,7 +224,7 @@ role hz_fracht cargo 20 200
   use hzpiano 1 at 0.5 0.45
   use s_can 1
   fill s_can s_rail
-role hz_zahlmeister gangway 12 80
+role hz_zahlmeister gangway 12 80 closed
   light soft 0.8
   use s_desk 1 at 0.5 0
   use s_shelf 1

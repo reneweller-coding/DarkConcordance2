@@ -112,7 +112,7 @@ role hl_faehre works 16 300
   use hl_f_drums 1
   use hl_f_coils 1
   fill hl_f_rail hl_f_coils
-role hl_lager works 16 300
+role hl_lager works 16 300 closed
   light amber 1.0
   use hl_f_drums 2
   use hl_f_coils 2

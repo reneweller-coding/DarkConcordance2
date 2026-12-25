@@ -179,6 +179,8 @@ PEOPLE = {
                         "shoes02"], tint={"monk": (1.4, 1.35, 1.15)}),
     "merle": person(0.0, 0.47, "young_caucasian_female", "long01", ["male_casualsuit05", "shoes01"],
                     tint={"casualsuit": (0.45, 0.62, 0.4), "hair": (1.6, 1.45, 1.2)}),
+    "lind": person(0.0, 0.69, "middleage_caucasian_female", "bob02", ["male_elegantsuit01", "shoes04"], weight=0.35,
+                   height=0.6, race=(0.05, 0.1, 0.85), tint={"elegantsuit": (1.45, 1.45, 1.4), "hair": (0.22, 0.21, 0.24)}),
     "docker1": person(1.0, 0.6, "middleage_african_male", "short04", ["male_worksuit01", "shoes06"], muscle=0.8,
                       tint={"worksuit": (0.85, 0.45, 0.15)}),
     "docker2": person(0.0, 0.55, "young_asian_female", "ponytail01", ["male_worksuit01", "shoes06"], muscle=0.7,

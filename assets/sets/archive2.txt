@@ -52,7 +52,7 @@ role ax_schleuse service 40 500
   use ax_puddle 2
   fill ar_f_runners
   centre ax_c_puddle
-role ax_waerter service 16 300
+role ax_waerter service 16 300 closed
   light soft 1.8
   use ax_barricade 1 at 0.5 0.3
   or ax_barricade_free
@@ -68,10 +68,10 @@ role ax_kuehlbad cryo 30 500
   use ar_f_dewar 2
   fill ar_f_dewar
   centre ax_c_puddle
-role ax_zuender cryo 16 300
+role ax_zuender cryo 16 300 closed
   light red 1.8
-  use ax_fuses_free 1 at 0.5 0.3
-  or ax_fuses
+  use ax_fuses 1 at 0.5 0
+  or ax_fuses_free
   use ar_f_blanks 2
   use ax_puddle 2
   fill ar_f_blanks
@@ -134,10 +134,10 @@ role ax_verdichter coldstore 30 500
   use ar_f_spares 2
   fill ar_f_spares ar_f_ice
   centre ax_c_puddle
-role ax_helium coldstore 16 300
+role ax_helium coldstore 16 300 closed
   light white 0.8
-  use ar_helium_free 1 at 0.5 0.3
-  or ar_helium
+  use ar_helium 1 at 0.5 0
+  or ar_helium_free
   use ax_puddle 2
   use ar_f_ice 3
   use ar_f_spares 4

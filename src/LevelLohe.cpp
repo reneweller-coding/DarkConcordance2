@@ -187,8 +187,8 @@ bool Level::PieceFrame::lohe( const std::string &name, unsigned v )
             soft( cloth, i % 2 ? Moss : Wool, place( x, 0.64f, 1.88f, 0.05f * ( i - 1 ) ), 0.54f, 0.08f, 0.62f, 0.06f );
             if ( i == 0 || i == 2 )
             {
-                soft( cloth, i ? Moss : Wool, place( x, 0.78f, 1.6f ), 0.3f, 0.13f, 0.8f, 0.13f );
-                ball( enamel, { 214, 176, 130, 255 }, x, 0.88f, 0.7f, { 0.2f, 0.17f, 0.2f } );
+                extra( Extra::PoseE::LIE, White, place( x, 0.74f, 1.42f, PI ) );
+                soft( cloth, i ? Moss : Wool, place( x, 0.76f, 1.8f ), 0.38f, 0.15f, 0.6f, 0.13f );
             }
             drip( x + 0.78f, 0.75f, x + 0.3f, 0.72f, 1.3f );
             soft( enamel, Night, place( x, 1.75f, 0.33f ), 0.4f, 0.28f, 0.06f, 0.04f );
@@ -239,7 +239,7 @@ bool Level::PieceFrame::lohe( const std::string &name, unsigned v )
             for ( int i = 0; i < 5; ++i )
                 cyl( enamel, Cream, x - 1.1f + i * 0.52f, 0.84f, 2.65f + ( i % 2 ? 0.22f : -0.2f ), 0.13f, 0.09f, 10 );
             cyl( enamel, Blue, x + 0.2f, 0.84f, 2.65f, 0.11f, 0.34f, 12 );
-            someone( cloth, x < 0 ? Moss : Wool, { 214, 176, 130, 255 }, x - 0.55f, 0.5f, 3.45f, PI, true );
+            someone( x < 0 ? Moss : Wool, x - 0.55f, 0.5f, 3.45f, PI, true );
             block( x - 0.9f, 2.65f, 0.6f );
             block( x + 0.9f, 2.65f, 0.6f );
         }
@@ -649,7 +649,7 @@ bool Level::PieceFrame::lohe( const std::string &name, unsigned v )
                 pipe( metal, Silver, { { x, 1.7f, z }, { x, 3.35f, z } }, 0.035f );
         for ( float z : { 0.4f, 2.4f } ) rod( metal, Night, 0.25f, 3.38f, z, 0.07f, 3.1f, 10 );
         for ( float x : { -1.25f, 1.75f } ) box( metal, Night, place( x, 3.38f, 1.4f ), 0.07f, 0.07f, 1.0f );
-        someone( cloth, White, { 214, 176, 130, 255 }, 0.3f, 1.73f, 1.5f );
+        someone( White, 0.3f, 1.73f, 1.5f );
         glow( 0.3f, 1.74f, 1.5f, { 0.9f, 0.008f, 0.7f }, { 1.6f, 1.8f, 2.2f, 0.0f } );
         // The seized boxes and the floodlight mast.
         for ( int i = 0; i < 7; ++i )

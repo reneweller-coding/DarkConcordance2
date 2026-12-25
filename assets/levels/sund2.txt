@@ -59,8 +59,7 @@ genroom  s2_hell street l
 genroom  s2_dunkel kontor m 14x8+ @c
 genroom  s2_suppe street l @e
 gensection 3  sec.s2_kneipe lamp soft 0.9
-genroom  s2_lazarett bar l
-genroom  s2_schlange bar m 14x8+ @d
+genroom  s2_schlange bar m 14x8+ @d : s2_lazarett bar l
 gensection 4  sec.s2_losamt lamp amber 0.9
 genroom  s2_los kontor m 12x10+
 genroom  s2_wahl kontor m 14x8+

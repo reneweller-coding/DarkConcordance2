@@ -233,11 +233,11 @@ bool Level::PieceFrame::taleLotse( const std::string &name, unsigned v )
                  -1.3f + i * 0.19f, 1.19f, 0.1f - 0.2f * ( i % 2 ), 0.06f, 0.2f, 10 );
         for ( int i = 0; i < 6; ++i )
             ball( enamel, Cream, -0.6f + ( i % 3 ) * 0.2f, 1.25f, -0.55f + ( i / 3 ) * 0.18f, { 0.09f, 0.07f, 0.09f } );
-        someone( cloth, Jade, Color{ 210, 170, 140, 255 }, -1.7f, 0.0f, -1.0f, 0.0f );
+        someone( Jade, -1.7f, 0.0f, -1.0f, 0.0f );
         // The stand with the player.
         cyl( enamel, JadeDark, 2.8f, 0.0f, 0.0f, 1.45f, 0.3f, 28 );
         arc( metal, Brass, 2.8f, 0.31f, 0.0f, 1.4f, 0.0f, 2.0f * PI, 0.035f );
-        someone( cloth, Crimson, Color{ 210, 170, 140, 255 }, 2.8f, 0.3f, -0.1f, 0.0f );
+        someone( Crimson, 2.8f, 0.3f, -0.1f, 0.0f );
         for ( int i = 0; i < 6; ++i )
             box( enamel, i % 2 ? Night : Wine, place( 2.62f + i * 0.072f, 1.2f, 0.18f ), 0.035f, 0.2f, 0.16f );
         for ( float x : { -4.6f, 0.9f, 4.7f } )

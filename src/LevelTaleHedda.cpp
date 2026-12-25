@@ -229,7 +229,7 @@ bool Level::PieceFrame::taleHedda( const std::string &name, unsigned v )
         wheelAt( -3.65f, -0.95f, 0.45f );
         wheelAt( -2.0f, 0.95f, 0.55f );
         wheelAt( -2.0f, -0.95f, 0.55f );
-        someone( cloth, Orange7, Color{ 200, 158, 128, 255 }, -2.35f, 1.55f, 0.15f, -PI * 0.5f, true );
+        someone( Orange7, -2.35f, 1.55f, 0.15f, -PI * 0.5f, true );
         for ( int t = 0; t < 2; ++t )
         {
             const float x = 0.6f + t * 2.8f;
@@ -281,7 +281,7 @@ bool Level::PieceFrame::taleHedda( const std::string &name, unsigned v )
             soft( enamel, i % 2 ? Cream : Teal,
                   place( 3.6f + ( i % 2 ) * 0.62f, 0.43f + ( i / 2 ) * 0.4f, 0.55f, ( rnd( i ) - 0.5f ) * 0.4f ), 0.3f,
                   0.19f, 0.34f, 0.03f );
-        someone( cloth, Char, Color{ 190, 150, 120, 255 }, -0.55f, 0.0f, 0.95f, PI );
+        someone( Char, -0.55f, 0.0f, 0.95f, PI );
         cyl( metal, Steel6, -4.6f, 0.0f, 0.8f, 0.035f, 1.6f, 8 );
         soft( metal, Char, place( -4.6f, 1.72f, 0.8f, 0.7f ), 0.22f, 0.15f, 0.12f, 0.04f );
         glow( -4.45f, 1.72f, 0.92f, { 0.12f, 0.09f, 0.05f }, Flood );
@@ -454,8 +454,8 @@ bool Level::PieceFrame::taleHedda( const std::string &name, unsigned v )
             block( x - 0.55f, 0.25f, 0.45f );
             block( x + 0.55f, 0.25f, 0.45f );
         }
-        someone( cloth, Orange7, Color{ 200, 158, 128, 255 }, -2.3f, 0.55f, 0.2f, 0.9f, true );
-        someone( cloth, Teal, Color{ 200, 158, 128, 255 }, 2.2f, 0.55f, 0.2f, -0.9f, true );
+        someone( Orange7, -2.3f, 0.55f, 0.2f, 0.9f, true );
+        someone( Teal, 2.2f, 0.55f, 0.2f, -0.9f, true );
         // The sheet on its stand, the squeeze-box.
         cyl( metal, Steel6, -1.1f, 0.0f, 1.4f, 0.03f, 1.0f, 8 );
         box( enamel, Cream, place( -1.1f, 1.18f, 1.4f, 0.0f, -0.5f ), 0.42f, 0.3f, 0.012f );

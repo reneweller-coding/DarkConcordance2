@@ -204,7 +204,7 @@ role th_gleis container 30 500
   use th_f_coil 2
   fill th_f_coil th_f_cone
   centre th_f_barrels_c th_f_cone_c th_f_coil_c
-role th_lied service 16 400
+role th_lied service 16 400 closed
   light amber 1.92
   camera 1.05
   use th_song 1 at 0.5 0.35

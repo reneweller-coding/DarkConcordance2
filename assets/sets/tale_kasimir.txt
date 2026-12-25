@@ -2,6 +2,8 @@
 # white way aft; the boat in the last hall. Format: LevelSets.cpp, loadSets. Pieces: src/LevelTaleKasimir.cpp.
 
 # What each room is known by from its door.
+set tk_desk_wall wall 9 3
+  piece tk_desk 0 0
 set tk_desk free 9 3
   spread
   piece tk_desk 0 -0.3
@@ -92,10 +94,10 @@ set tk_f_seat_c free 3 3
   spread
   piece tk_seat 0 0
 
-role tk_kabine clinic 30 500
+role tk_kabine clinic 30 500 closed
   light amber 1.2
   camera 1.1
-  use tk_desk 1 at 0.5 0.3
+  use tk_desk_wall 1 at 0.5 0
   or tk_desk_tight
   use tk_f_locker 2
   use tk_f_seat 1
@@ -103,7 +105,7 @@ role tk_kabine clinic 30 500
   use tk_f_locker_c 1
   fill tk_f_locker tk_f_seat
   centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
-role tk_waffen bridge 30 500
+role tk_waffen bridge 30 500 closed
   light red 1.8
   camera 1.1
   use tk_rifle 1 at 0.5 0.3
@@ -114,7 +116,7 @@ role tk_waffen bridge 30 500
   use tk_f_locker_c 1
   fill tk_f_locker tk_f_seat
   centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
-role tk_akte clinic 30 500
+role tk_akte clinic 30 500 closed
   light teal 1.3
   camera 1.1
   use tk_record 1 at 0.5 0.3
@@ -125,7 +127,7 @@ role tk_akte clinic 30 500
   use tk_f_seat_c 1
   fill tk_f_seat tk_f_clean
   centre tk_f_locker_c tk_f_clean_c tk_f_seat_c
-role tk_ruecksetz clinic 30 500
+role tk_ruecksetz clinic 30 500 closed
   light blue 1.3
   camera 1.1
   use tk_reset 1 at 0.5 0.22
@@ -147,7 +149,7 @@ role tk_messe gangway 30 500
   use tk_f_locker_c 1
   fill tk_f_locker tk_f_seat
   centre tk_f_crate_c tk_f_seat_c tk_f_locker_c
-role tk_ausguck bridge 30 500
+role tk_ausguck bridge 30 500 closed
   light blue 1.2
   camera 1.1
   use tk_scope 1 at 0.5 0.3
@@ -169,7 +171,7 @@ role tk_anzug gangway 30 500
   use tk_f_crate_c 1
   fill tk_f_crate tk_f_can
   centre tk_f_clean_c tk_f_can_c tk_f_crate_c
-role tk_abschrift clinic 30 500
+role tk_abschrift clinic 30 500 closed
   light green 1.3
   camera 1.1
   use tk_copy 1 at 0.5 0.3
@@ -202,3 +204,12 @@ role tk_hangar bridge 60 900
   use tk_f_crate_c 1
   fill tk_f_crate tk_f_can
   centre tk_f_clean_c tk_f_can_c tk_f_crate_c
+role tk_gang gangway,bridge 6 200
+  light cold 0.8
+  use co_door 4
+  fill co_rail tk_f_locker co_door co_rail
+role tk_weiss clinic 6 200
+  light white 0.9
+  use co_office 3
+  use tk_f_clean 1
+  fill tk_f_seat co_office_dark co_office tk_f_seat

@@ -169,7 +169,7 @@ role aw_brenner yard 30 500
   use aw_c_2 1
   use aw_c_0 1
   centre aw_c_2 aw_c_0
-role aw_presse container 16 400
+role aw_presse container 16 400 closed
   light amber 2.1
   use aw_press 1 at 0.5 0.35
   or aw_press_tight
@@ -204,7 +204,7 @@ role aw_bruecke yard 30 500
   use aw_c_2 1
   use aw_c_0 1
   centre aw_c_2 aw_c_0
-role aw_marken hold 16 400
+role aw_marken hold 16 400 closed
   light soft 2.4
   use aw_tags 1 at 0.5 0
   or aw_tags_tight
@@ -213,7 +213,7 @@ role aw_marken hold 16 400
   use aw_c_1 1
   use aw_c_2 1
   centre aw_c_0 aw_c_1
-role aw_zelle hold 16 400
+role aw_zelle hold 16 400 closed
   light cold 2.4
   use aw_cage 1 at 0.5 0
   or aw_cage_tight
@@ -222,7 +222,7 @@ role aw_zelle hold 16 400
   use aw_c_2 1
   use aw_c_0 1
   centre aw_c_1 aw_c_2
-role aw_messe hold 16 400
+role aw_messe hold 16 400 closed
   light soft 2.4
   use aw_mess 1 at 0.5 0.3
   or aw_mess_tight
@@ -232,7 +232,7 @@ role aw_messe hold 16 400
   use aw_c_0 1
   use aw_c_1 1
   centre aw_c_2 aw_c_0
-role aw_verhoer hold 16 400
+role aw_verhoer hold 16 400 closed
   light cold 2.2
   use aw_chair 1 at 0.5 0.35
   or aw_chair_tight
@@ -254,3 +254,8 @@ role aw_thron hold 60 600
   fill aw_f_scrap aw_f_crates
 role gang_abwrack container,hold,yard 6 80 corridor
   fill aw_f_scrap aw_f_gas
+role aw_gang hold 6 200
+  light cold 0.6
+  use co_door 2
+  use aw_f_bench 1
+  fill co_rail aw_f_lockers co_rail aw_f_crates

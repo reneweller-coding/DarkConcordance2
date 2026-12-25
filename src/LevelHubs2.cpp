@@ -18,7 +18,6 @@ bool Level::PieceFrame::hubs2( const std::string &name, unsigned v )
 {
     using namespace sund;
     const Color   Mugs[6] = { Wine, Jade, Signal, Blue, Cream, Copper };
-    const Color   Skin[3] = { { 196, 150, 120, 255 }, { 120, 84, 62, 255 }, { 170, 126, 96, 255 } };
     const Vector4 Lamp = { 4.6f, 3.0f, 1.4f, 0.0f }, Pale = { 2.6f, 2.8f, 2.6f, 0.0f }, Ember = { 5.0f, 1.5f, 0.3f, 0.0f };
     MeshBuilder  &metal = m_kit.m_metal, &enamel = m_kit.m_enamel, &cloth = m_kit.m_cloth;
     m_painted = true;
@@ -328,9 +327,8 @@ bool Level::PieceFrame::hubs2( const std::string &name, unsigned v )
             const unsigned who = ( m_seed + i * 5 + v ) % 4;
             if ( who == 0 )
             {
-                soft( cloth, Mugs[( i + v + 2 ) % 6], place( x + 0.2f, y + 0.18f, 0.58f ), 0.6f, 0.12f, 0.2f, 0.1f );
-                ball( enamel, Skin[i % 3], x - 0.6f, y + 0.2f, 0.58f, { 0.11f, 0.11f, 0.11f } );
-                ball( cloth, { 58, 44, 36, 255 }, x - 0.65f, y + 0.22f, 0.57f, { 0.11f, 0.11f, 0.12f } );
+                extra( Extra::PoseE::CURL, Mugs[( i + v + 4 ) % 6], place( x - 0.02f, y + 0.21f, 0.58f, -PI * 0.5f ) );
+                soft( cloth, Mugs[( i + v + 2 ) % 6], place( x + 0.3f, y + 0.2f, 0.58f ), 0.5f, 0.15f, 0.28f, 0.12f );
             }
             else if ( who == 1 )
             {

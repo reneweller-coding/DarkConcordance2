@@ -111,7 +111,7 @@ role turmfuss service 40 400
   use lt_f_lockers 1
   use lt_f_junk 1
   fill lt_f_rail lt_f_lockers
-role windenraum service 20 200
+role windenraum service 20 200 closed
   light amber 1.2
   use lt_winch 1 at 0.5 0
   use lt_f_junk 1
@@ -131,7 +131,7 @@ role rechnertuerme server 30 400
   use lt_f_modules 3
   fill lt_f_rack lt_f_modules
   centre lt_c_rack
-role kuehlraum server 16 200
+role kuehlraum server 16 200 closed
   light teal 1.0
   use lt_coolbath 1 at 0.5 0
   use lt_f_modules 2
@@ -143,7 +143,7 @@ role lotsenplatz server 26 300
   use lt_f_rack 1 at 0 0.7
   use lt_f_rack 1 at 1 0.7
   fill lt_f_rail
-role kernlager server 16 200
+role kernlager server 16 200 closed
   light green 0.8
   use lt_stacks 1 at 0.5 0
   or lt_stacks_mid
@@ -157,10 +157,10 @@ role spinnenschacht shaft 26 300
   use lt_f_valves 2
   use lt_f_gen 1
   fill lt_f_rail lt_f_valves
-role spleisserei shaft 16 200
+role spleisserei shaft 16 200 closed
   light soft 1.6
-  use lt_splice 1 at 0.5 0.25
-  or lt_splice_wall
+  use lt_splice_wall 1 at 0.5 0
+  or lt_splice
   use lt_f_gen 1
   use lt_f_junk 1
   fill lt_f_rail lt_f_valves
@@ -188,7 +188,7 @@ role streifenraum bridge 26 300
   use lt_f_shelf 3
   fill lt_f_desk lt_f_shelf lt_f_bench
   centre lt_f_desk cabintable
-role nachtwache bridge 16 200
+role nachtwache bridge 16 200 closed
   light soft 1.3
   use lt_nightdesk 1 at 0.5 0
   use lt_f_bench 1

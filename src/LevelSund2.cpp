@@ -19,7 +19,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
 {
     if ( name.rfind( "s2_", 0 ) != 0 ) return false;
     using namespace sund;
-    const Color   Skin = { 206, 166, 124, 255 }, Cross = { 70, 150, 100, 255 }, Pale = { 214, 222, 230, 255 };
+    const Color   Cross = { 70, 150, 100, 255 }, Pale = { 214, 222, 230, 255 };
     const Vector4 Lamp = { 4.8f, 2.8f, 0.9f, 0.0f }, Cable = { 3.2f, 4.2f, 5.6f, 0.0f },
                   Alarm = { 5.6f, 0.3f, 0.2f, 0.0f }, Go = { 0.5f, 4.4f, 1.4f, 0.0f },
                   Spark = { 3.0f, 5.0f, 6.5f, 0.0f };
@@ -50,8 +50,8 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
             pipe( metal, Cream, { { x + s, 0.58f, z - 1.15f }, { x + s, 0.58f, z + 1.15f } }, 0.035f );
         for ( float s : { -0.75f, 0.75f } ) box( metal, Night, place( x, 0.26f, z + s ), 0.38f, 0.25f, 0.035f );
         if ( !taken ) return;
-        soft( cloth, blanket, place( x, 0.72f, z + 0.2f ), 0.34f, 0.14f, 0.7f, 0.13f );
-        ball( enamel, Skin, x, 0.76f, z - 0.68f, { 0.19f, 0.16f, 0.19f } );
+        extra( Extra::PoseE::LIE, Slate, place( x, 0.72f, z + 0.06f, PI ) );
+        soft( cloth, blanket, place( x, 0.71f, z + 0.42f ), 0.38f, 0.15f, 0.56f, 0.13f );
     };
     // A drip bag on its pole.
     auto drip = [&]( float x, float z )
@@ -74,7 +74,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
     auto waiting = [&]( float x, float z, int k, float spin )
     {
         const Color Coats[4] = { Slate, Wine, JadeDark, Blue };
-        someone( cloth, Coats[k % 4], Skin, x, 0.0f, z, spin );
+        someone( Coats[k % 4], x, 0.0f, z, spin );
     };
 
     m_painted = true;
@@ -264,7 +264,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
         for ( int i = 0; i < 4; ++i )
         {
             const float a = 0.55f + i * 1.75f, x = 1.0f * cosf( a ), z = 2.6f + 0.85f * sinf( a );
-            someone( cloth, i % 2 ? Blue : Canvas, Skin, x, 0.3f, z, atan2f( -x, 2.6f - z ), true );
+            someone( i % 2 ? Blue : Canvas, x, 0.3f, z, atan2f( -x, 2.6f - z ), true );
             cyl( metal, Night, x, 0.0f, z, 0.22f, 0.3f, 10 );
             block( x, z, 0.35f );
         }
@@ -308,7 +308,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
         glow( -3.4f, 3.55f, 0.85f, { 0.09f, 0.14f, 0.05f }, Cable );
         awning( 0.0f, 3.25f, 1.1f, 2.4f, Signal, Cream );
         for ( float x : { -2.3f, 2.3f } ) pipe( metal, Brass, { { x, 0.9f, 1.0f }, { x, 3.4f, 0.75f } }, 0.05f );
-        someone( cloth, Wine, Skin, 0.0f, 0.0f, 0.45f );
+        someone( Wine, 0.0f, 0.0f, 0.45f );
         for ( int i = 0; i < 6; ++i )
         {
             const float x = 1.2f + i * 0.62f, z = 2.95f + 0.12f * ( i % 2 );
@@ -338,9 +338,9 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
         soft( metal, Cream, place( 0.0f, 1.13f, 1.32f ), 3.85f, 0.05f, 0.48f, 0.02f );
         for ( float x = -3.5f; x <= 3.6f; x += 0.7f )
             box( metal, Brass, place( x, 0.55f, 1.72f ), 0.03f, 0.5f, 0.012f );
-        soft( cloth, Blue, place( -1.0f, 1.32f, 1.32f ), 0.85f, 0.13f, 0.3f, 0.12f );
-        ball( enamel, Skin, -2.0f, 1.35f, 1.32f, { 0.19f, 0.16f, 0.19f } );
-        someone( cloth, White, Skin, -0.8f, 0.0f, 0.85f );
+        extra( Extra::PoseE::LIE, Canvas, place( -1.3f, 1.3f, 1.32f, -PI * 0.5f ) );
+        soft( cloth, Blue, place( -0.92f, 1.29f, 1.32f ), 0.56f, 0.14f, 0.34f, 0.12f );
+        someone( White, -0.8f, 0.0f, 0.85f );
         drip( -2.3f, 1.35f );
         // The cross.
         soft( enamel, White, place( 2.0f, 2.95f, 0.6f ), 0.62f, 0.55f, 0.07f, 0.05f );
@@ -356,7 +356,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
             block( x, 2.9f, 0.55f );
             block( x, 4.0f, 0.55f );
         }
-        someone( cloth, White, Skin, 1.95f, 0.0f, 3.3f, -PI * 0.5f );
+        someone( White, 1.95f, 0.0f, 3.3f, -PI * 0.5f );
         for ( float x : { -3.4f, 0.0f, 3.4f } )
         {
             pipe( metal, Brass, { { x, 3.6f, 0.6f }, { x, 3.5f, 2.2f } }, 0.035f );
@@ -387,8 +387,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
                 for ( float s : { -1.25f, 1.25f } ) box( metal, Brass, place( x + s, 0.21f, z ), 0.05f, 0.21f, 0.18f );
                 for ( int i = 0; i < 4; ++i )
                     if ( ( i + r + (int)( x > 0 ) ) % 4 != 3 )
-                        someone( cloth, i % 2 ? Slate : ( r ? Blue : Wine ), Skin, x - 1.1f + i * 0.73f, 0.5f, z, PI,
-                                 true );
+                        someone( i % 2 ? Slate : ( r ? Blue : Wine ), x - 1.1f + i * 0.73f, 0.5f, z, PI, true );
                 block( x - 0.75f, z, 0.6f );
                 block( x + 0.75f, z, 0.6f );
             }
@@ -433,7 +432,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
                   0.95f + 0.45f * rnd( i + 50 ), 2.4f + 1.2f * ( rnd( i + 90 ) - 0.5f ), { 0.13f, 0.13f, 0.13f }, 0.0f,
                   8 );
         wheel( Crimson, 2.55f, 1.75f, 2.4f, 0.45f );
-        someone( cloth, Slate, Skin, 3.0f, 0.0f, 2.6f, -PI * 0.5f );
+        someone( Slate, 3.0f, 0.0f, 2.6f, -PI * 0.5f );
         soft( enamel, Jade, place( -3.3f, 0.55f, 2.8f ), 0.45f, 0.55f, 0.4f, 0.08f );
         crank( -3.3f, 1.1f, 2.8f );
         light( 0.0f, 3.4f, 3.6f, "amber", 5.6f, 5.6f );
@@ -461,7 +460,7 @@ bool Level::PieceFrame::sundTwo( const std::string &name, unsigned v )
             soft( enamel, Slate, place( x + 0.15f, 1.0f, 0.65f ), 0.55f, 0.04f, 0.24f, 0.02f );
             box( enamel, Cream, place( x, 1.06f, 0.7f ), 0.18f, 0.01f, 0.13f );
             crank( x + 0.45f, 1.04f, 0.6f );
-            if ( k == 2 ) someone( cloth, Blue, Skin, x, 0.0f, 1.15f, PI );
+            if ( k == 2 ) someone( Blue, x, 0.0f, 1.15f, PI );
             soft( enamel, Night, place( x, 2.55f, 1.75f ), 0.3f, 0.18f, 0.05f, 0.03f );
             glow( x, 2.55f, 1.82f, { 0.1f, 0.1f, 0.006f }, k == 2 ? Alarm : Go );
             for ( float s : { -0.6f, 0.2f } ) block( x + s, 1.0f, 0.75f );

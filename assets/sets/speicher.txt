@@ -184,7 +184,7 @@ role sp_kippe yard 40 500
   use sp_c_2 1
   use sp_c_0 1
   centre sp_c_2 sp_c_0
-role sp_wache container 16 300
+role sp_wache container 16 300 closed
   light soft 1.8
   use sp_watch 1 at 0.5 0.3
   or sp_watch_tight
@@ -228,7 +228,7 @@ role sp_zoll cargo 24 400
   use sp_c_1 1
   use sp_c_2 1
   centre sp_c_0 sp_c_1
-role sp_kuehl cargo 16 300
+role sp_kuehl cargo 16 300 closed
   light cold 1.8
   use sp_reefer 1 at 0.5 0
   or sp_reefer_tight

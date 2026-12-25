@@ -42,6 +42,9 @@ set gf_tank_tight free 3.8 2
 set gf_berths free 7 3
   spread
   piece gf_berths 0 -1.1
+set gf_berths_wall wall 7 2
+  spread
+  piece gf_berths 0 0
 set gf_berths_tight free 3.8 2
   spread
   piece gf_berths 0 -1.1
@@ -191,7 +194,7 @@ role gf_imker hull 30 500
   use gf_c_1 1
   use gf_c_2 1
   centre gf_c_0 gf_c_1
-role gf_zisterne hull 16 400
+role gf_zisterne hull 16 400 closed
   light cold 2.2
   use gf_tank 1 at 0.5 0.3
   or gf_tank_tight
@@ -200,9 +203,9 @@ role gf_zisterne hull 16 400
   use gf_c_2 1
   use gf_c_0 1
   centre gf_c_1 gf_c_2
-role gf_kojen service 24 400
+role gf_kojen service 24 400 closed
   light amber 1.2
-  use gf_berths 1 at 0.5 0.15
+  use gf_berths_wall 1 at 0.5 0
   or gf_berths_tight
   use gf_f_lockers 2
   use gf_f_bench 1
@@ -210,7 +213,7 @@ role gf_kojen service 24 400
   use gf_c_0 1
   use gf_c_1 1
   centre gf_c_2 gf_c_0
-role gf_kombuese service 24 400
+role gf_kombuese service 24 400 closed
   light amber 1.2
   use gf_galley 1 at 0.5 0
   or gf_galley_tight
@@ -220,7 +223,7 @@ role gf_kombuese service 24 400
   use gf_c_1 1
   use gf_c_2 1
   centre gf_c_0 gf_c_1
-role gf_steuer gangway 24 500
+role gf_steuer gangway 24 500 closed
   light soft 1.2
   camera 1.1
   use gf_helm 1 at 0.5 0.3
@@ -242,7 +245,7 @@ role gf_flotte bridge 30 500
   use gf_c_1 1
   use gf_f_picture 3
   centre gf_c_2 gf_c_0
-role gf_logbuch bridge 16 300
+role gf_logbuch bridge 16 300 closed
   light soft 1.2
   use gf_readers 1 at 0.5 0.15
   or gf_readers_tight
@@ -252,7 +255,7 @@ role gf_logbuch bridge 16 300
   use gf_c_2 1
   use gf_f_picture 3
   centre gf_c_0 gf_c_1
-role gf_urkunde bridge 24 400
+role gf_urkunde bridge 24 400 closed
   light soft 1.2
   use gf_charter 1 at 0.5 0.4
   or gf_charter_tight
@@ -283,3 +286,11 @@ role gf_wachhalle bridge 60 600
   fill gf_f_case gf_f_lamp
 role gang_gruender gangway,hull,hullgarden,service,bridge 6 80 corridor
   fill gf_f_lamp gf_f_beds
+role gf_gang gangway 6 200
+  light amber 0.75
+  use co_door_shoes 1
+  use co_door_child 1
+  use co_door 2
+  use co_door_green 1
+  use gf_f_picture 2
+  fill co_rail gf_f_picture gf_f_lockers co_rail

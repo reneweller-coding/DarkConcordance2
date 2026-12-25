@@ -193,7 +193,7 @@ role gs_markt street 30 500
   use gs_f_fruit_c 1
   fill gs_f_fruit gs_f_pot
   centre gs_f_case_c gs_f_pot_c gs_f_fruit_c
-role gs_kueche street 16 400
+role gs_kueche street 16 400 closed
   light amber 0.6
   camera 1.0
   use gs_kitchen 1 at 0.5 0.3
@@ -204,7 +204,7 @@ role gs_kueche street 16 400
   use gs_f_case_c 1
   fill gs_f_case gs_f_pot
   centre gs_f_seat_c gs_f_pot_c gs_f_case_c
-role gs_wannen clinic 30 500
+role gs_wannen clinic 30 500 closed
   light white 0.6
   camera 1.1
   use gs_tubs 1 at 0.5 0.35
@@ -215,7 +215,7 @@ role gs_wannen clinic 30 500
   use gs_f_towel_c 1
   fill gs_f_towel gs_f_seat
   centre gs_f_pot_c gs_f_seat_c gs_f_towel_c
-role gs_ruhe clinic 16 400
+role gs_ruhe clinic 16 400 closed
   light accent 1.0
   camera 1.0
   use gs_couch 1 at 0.5 0.3
@@ -270,3 +270,9 @@ role gs_halle works 60 900
   use gs_f_valve_c 1
   fill gs_f_valve gs_f_drum
   centre gs_f_valve_c gs_f_drum_c gs_f_valve_c
+role gs_flur clinic 6 200
+  light soft 0.9
+  use co_office 3
+  use gs_f_pot 1
+  use gs_f_seat 1
+  fill gs_f_seat co_office gs_f_pot gs_f_towel

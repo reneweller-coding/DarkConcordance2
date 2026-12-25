@@ -113,7 +113,7 @@ role transparente hall 40 400
   use sh_f_patch 2
   fill sh_f_placards sh_f_bench
   centre sh_c_placards
-role brotlager hall 16 200
+role brotlager hall 16 200 closed
   light soft 1.1
   use sh_bread 1 at 0.5 0
   use sh_f_cargo 3
@@ -138,7 +138,7 @@ role hakenwand station 26 300
   use sh_f_lockers 2
   fill sh_f_bench sh_f_lockers sh_g_rail
   centre sh_c_cargo
-role streikkasse station 16 200
+role streikkasse station 16 200 closed
   light soft 1.1
   use sh_fund 1 at 0.5 0
   use sh_f_shelf 2
@@ -154,7 +154,7 @@ role signalboden works 26 300
   use sh_f_work 1
   use sh_f_patch 2
   fill sh_f_lamps sh_f_work sh_g_rail
-role batterieraum works 16 200
+role batterieraum works 16 200 closed
   light cold 1.0
   use sh_batteries 1 at 0.5 0
   use sh_f_power 3
@@ -168,7 +168,7 @@ role bankreihen bar 60 500
   use sh_f_bench 2
   use sh_f_patch 3
   fill sh_f_board sh_g_rail
-role fahnenkammer bar 16 200
+role fahnenkammer bar 16 200 closed
   light soft 1.1
   use sh_flagstore 1 at 0.5 0
   use sh_f_board 2
@@ -185,7 +185,7 @@ role rednerbuehne bar 40 400
   use sh_f_patch 3
   fill sh_f_bench sh_f_board
   centre sh_c_placards
-role gesandter bar 16 200
+role gesandter bar 16 200 closed
   light white 0.9
   use sh_envoy 1 at 0.5 0.4
   use sh_f_board 1

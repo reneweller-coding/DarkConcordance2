@@ -222,7 +222,7 @@ role bt_wand clinic 30 500
   use bt_f_case_c 1
   fill bt_f_case bt_f_bench
   centre bt_f_case_c bt_f_bench_c bt_f_case_c
-role bt_lesen clinic 16 400
+role bt_lesen clinic 16 400 closed
   light fire 0.45
   camera 1.05
   use bt_reading 1 at 0.5 0.35

@@ -344,7 +344,7 @@ bool Level::PieceFrame::brise( const std::string &name, unsigned v )
             cyl( metal, Signal, -4.1f + i * 1.02f, 1.9f, -1.2f, 0.025f, 0.85f, 6 );
             if ( i % 2 == 0 ) cyl( metal, Iron, -4.1f + i * 1.02f, 0.0f, -0.85f, 0.06f, 1.9f, 8 );
         }
-        someone( cloth, Harvest, Warm, -1.3f, 1.93f, -0.85f, 0.3f, false );
+        someone( Harvest, -1.3f, 1.93f, -0.85f, 0.3f, false );
         pipe( metal, Steel, { { -1.2f, 3.0f, -0.8f }, { -2.3f, 2.5f, 0.3f }, { -2.6f, 1.6f, 0.7f } }, 0.035f );
         spill( 1.3f, 2.3f, 1.6f, 0.5f, Oil, 200 );
         cyl( metal, Iron, 4.4f, 0.0f, -0.6f, 0.07f, 3.0f, 8 );
@@ -466,7 +466,7 @@ bool Level::PieceFrame::brise( const std::string &name, unsigned v )
         soft( metal, Gold, place( -0.6f, 1.13f, 1.04f ), 3.1f, 0.035f, 0.36f, 0.015f );
         for ( int i = 0; i < 9; ++i ) cyl( metal, Gold, -1.6f + i * 0.25f, 1.15f, 1.05f, 0.018f, 0.85f, 6 );
         rod( metal, Gold, -0.6f, 2.0f, 1.05f, 0.04f, 2.1f, 8 );
-        someone( cloth, Deep, Warm, -0.6f, 0.0f, 0.55f, 0.0f, false );
+        someone( Deep, -0.6f, 0.0f, 0.55f, 0.0f, false );
         soft( enamel, Rust4, place( 1.5f, 1.32f, 1.0f ), 0.3f, 0.16f, 0.22f, 0.05f );
         for ( float x : { -3.2f, -1.0f, 1.2f } )
         {

@@ -47,17 +47,15 @@ ambience vault
 music    archiv
 bossmusic boss_kin
 
-genrooms      12
+genrooms      9
 genwealth     2
 genside       4
 gensize       10 16 9 14
 genmix        0.5 0.15
 gensection 1  sec.ar_schleuse lamp soft 0.9
-genroom  ar_schleuse service m 12x8+
-genroom  ar_waerter service s 12x8+
+genroom  ar_schleuse service m 12x8+ : ar_waerter service s 12x8+
 gensection 2  sec.ar_aufnahme lamp teal 0.8
-genroom  ar_kuehlbad cryo m 12x10+ @c  : ar_register cryo s 12x6+
-genroom  ar_gravur cryo s 10x8+
+genroom  ar_kuehlbad cryo m 12x10+ @c : ar_register cryo s 12x6+ : ar_gravur cryo s 10x8+
 gensection 3  sec.ar_regale gravity 5.0 lamp amber 0.9
 genroom  ar_schlucht vault m 14x10+ @b
 genroom  ar_leiter vault m 12x10+
@@ -66,8 +64,7 @@ gensection 4  sec.ar_stille gravity 5.0 lamp soft 0.6
 genroom  ar_alte vault m 14x8+ @e
 genroom  ar_lotse vault s 10x8+
 gensection 5  sec.ar_kaelte lamp cold 0.8
-genroom  ar_verdichter coldstore m 14x8+ @d  : ar_abwehr coldstore s 12x8+
-genroom  ar_helium coldstore s 12x6+
+genroom  ar_verdichter coldstore m 14x8+ @d : ar_abwehr coldstore s 12x8+ : ar_helium coldstore s 12x6+
 genroom  ar_gedenk vault b @g
 gentheme      vault coldstore cryo service
 genstarttheme service

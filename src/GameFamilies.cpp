@@ -1320,7 +1320,6 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
             f.m_state = FoeStateE::WINDUP;
             f.m_timer = f.m_family == PRISM ? PrismAim : 0.55f;
             f.m_rush = chest;   // a glass moth's line (its light shows it)
-            m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.5f );
         }
         break;
     }
@@ -1494,7 +1493,6 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
                 f.m_state = FoeStateE::WINDUP;
                 f.m_timer = 0.75f;
                 f.m_rush = dir;
-                m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.8f );
             }
             break;
         case FoeStateE::WINDUP:
@@ -1778,7 +1776,6 @@ void Game::updateCreature( Foe &f, float dt, Vector3 dir, float dist, Vector3 pa
                 f.m_state = FoeStateE::WINDUP;
                 f.m_timer = 0.9f;
                 f.m_rush = m_pos;   // where it dives
-                m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.6f );
             }
             break;
         }
@@ -2326,7 +2323,10 @@ void Game::updateGifts( Foe &f, int index, float dt, float dist, Vector3 dir )
                 m_summons.push_back( o );
                 sparks( Vector3Add( at, { 0.0f, 0.6f, 0.0f } ), { 0.0f, 1.0f, 0.0f }, 14, { 255, 90, 220, 255 }, 3.0f );
             }
-            m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.9f );
+            if ( human( f ) )
+                callOut( f, CallE::WEAK );   // it calls for the others
+            else
+                beast( f, BeastE::WAKE );
         }
         f.m_giftT = 9.0f;
         return;

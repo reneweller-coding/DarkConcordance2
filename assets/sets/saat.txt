@@ -97,19 +97,19 @@ role ss_foerder works 30 500
   use ss_f_cans 3
   fill ss_f_cans
   centre ss_c_cans
-role ss_wiegen clinic 30 500
+role ss_wiegen clinic 30 500 closed
   light white 1.6
   camera 1.2
-  use ss_cradles_free 1 at 0.5 0.3
-  or ss_cradles
+  use ss_cradles 1 at 0.5 0
+  or ss_cradles_free
   use ss_f_dewar 3
   use ss_f_fridge 2
   fill ss_f_dewar ss_f_fridge
   centre ss_c_dewar
-role ss_werkbank clinic 16 300
+role ss_werkbank clinic 16 300 closed
   light white 1.6
-  use ss_bench_free 1 at 0.5 0.3
-  or ss_bench
+  use ss_bench 1 at 0.5 0
+  or ss_bench_free
   use ss_f_fridge 2
   use ss_f_dewar 2
   use ss_f_stool 1
@@ -120,7 +120,7 @@ role ss_karussell clinic 16 300
   or ss_carousel_wall
   use ss_f_dewar 2
   fill ss_f_shelf
-role ss_bett clinic 30 500
+role ss_bett clinic 30 500 closed
   light white 1.6
   camera 1.2
   use ss_bed_free 1 at 0.5 0.3
@@ -152,16 +152,16 @@ role ss_fontaene ice 16 400
   use ss_f_beacon 2
   fill ss_f_beacon
   centre ss_c_rock
-role ss_buero clinic 16 300
+role ss_buero clinic 16 300 closed
   light soft 1.6
-  use ss_plans_free 1 at 0.5 0.3
-  or ss_plans
+  use ss_plans 1 at 0.5 0
+  or ss_plans_free
   use ss_f_files 3
   fill ss_f_files
-role ss_rechner clinic 16 300
+role ss_rechner clinic 16 300 closed
   light green 1.6
-  use ss_computer_free 1 at 0.5 0.3
-  or ss_computer
+  use ss_computer 1 at 0.5 0
+  or ss_computer_free
   use ss_f_files 1
   use ss_f_shelf 2
   fill ss_f_shelf
@@ -175,3 +175,13 @@ role ss_halle clinic 100 700
   fill ss_f_shelf
 role gang_saat ice,works,clinic 6 80 corridor
   fill ss_f_shelf ss_f_beacon
+role ss_gang clinic 6 200
+  light white 0.7
+  use co_office 2
+  use co_office_dark 2
+  fill ss_f_dewar co_office ss_f_cylinders co_office_dark
+role ss_flur clinic 6 200
+  light soft 0.7
+  use co_office 3
+  use ss_f_files 1
+  fill ss_f_files co_office_dark ss_f_shelf co_plant

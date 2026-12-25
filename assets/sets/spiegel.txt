@@ -139,7 +139,7 @@ role sf_schleuse service 24 400
   use sf_c_0 1
   use sf_c_1 1
   centre sf_c_2 sf_c_0
-role sf_dienst service 16 300
+role sf_dienst service 16 300 closed
   light soft 1.7
   use sf_suits 1 at 0.5 0
   or sf_suits_tight
@@ -184,7 +184,7 @@ role sf_zipfel hull 30 500
   use sf_c_1 1
   use sf_c_2 1
   centre sf_c_0 sf_c_1
-role sf_folien service 24 400
+role sf_folien service 24 400 closed
   light white 1.7
   use sf_foil 1 at 0.5 0
   or sf_foil_tight
@@ -195,7 +195,7 @@ role sf_folien service 24 400
   use sf_c_2 1
   use sf_c_0 1
   centre sf_c_1 sf_c_2
-role sf_ersatz service 16 300
+role sf_ersatz service 16 300 closed
   light white 1.5
   use sf_panes 1 at 0.5 0.3
   or sf_panes_tight

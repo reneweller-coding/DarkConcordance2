@@ -161,7 +161,7 @@ role sk_zaun aurora 30 600
   use sk_e_marker 3
   use sk_e_cable 3
   centre sk_c_marker sk_c_cable
-role sk_kiste station 16 300
+role sk_kiste station 16 300 closed
   light soft 5.0
   camera 1.05
   use sk_box 1 at 0.5 0.28
@@ -192,11 +192,11 @@ role sk_horcher station 30 500
   use sk_f_stool 2
   fill sk_f_reels sk_f_stool
   centre sk_c_reels sk_c_stool
-role sk_baender station 30 500
+role sk_baender station 30 500 closed
   light amber 4.0
   camera 1.15
-  use sk_tapes 1 at 0.5 0.28
-  or sk_tapes_wall
+  use sk_tapes_wall 1 at 0.5 0
+  or sk_tapes
   use sk_f_stool 3
   use sk_f_reels 2
   fill sk_f_stool sk_f_reels
@@ -210,7 +210,7 @@ role sk_akten server 30 500
   use sk_f_stool 2
   fill sk_f_files sk_f_stool
   centre sk_c_files sk_c_stool
-role sk_ofen server 30 500
+role sk_ofen server 30 500 closed
   light fire 1.6
   camera 1.15
   use sk_burner 1 at 0.5 0.28
@@ -219,11 +219,11 @@ role sk_ofen server 30 500
   use sk_f_reels 2
   fill sk_f_files sk_f_reels
   centre sk_c_files sk_c_reels
-role sk_zimmer station 30 500
+role sk_zimmer station 30 500 closed
   light soft 3.0
   camera 1.15
-  use sk_varn 1 at 0.5 0.28
-  or sk_varn_wall
+  use sk_varn_wall 1 at 0.5 0
+  or sk_varn
   use sk_f_files 3
   use sk_f_stool 2
   fill sk_f_files sk_f_stool
@@ -240,3 +240,8 @@ role gang_sk station,server 6 80 corridor
   fill sk_f_files sk_f_reels
 role gang_sk_aussen aurora 6 80 corridor
   fill sk_f_marker
+role sk_flur station 6 200
+  light cold 0.65
+  use co_door 3
+  use sk_f_board 1
+  fill co_rail sk_f_files co_door sk_f_cable

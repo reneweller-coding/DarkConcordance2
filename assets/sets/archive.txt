@@ -97,10 +97,10 @@ role ar_schleuse service 40 500
   use ar_f_runners 2
   fill ar_f_runners ar_f_suit
   centre ar_c_suit
-role ar_waerter service 16 300
+role ar_waerter service 16 300 closed
   light soft 2.0
-  use ar_keeper_free 1 at 0.5 0.3
-  or ar_keeper
+  use ar_keeper 1 at 0.5 0
+  or ar_keeper_free
   use ar_f_runners 1
   use ar_f_suit 1
   fill ar_f_runners
@@ -113,13 +113,13 @@ role ar_kuehlbad cryo 30 500
   use ar_f_blanks 1
   fill ar_f_dewar
   centre ar_c_dewar
-role ar_register cryo 16 200
+role ar_register cryo 16 200 closed
   light teal 1.4
-  use ar_register_free 1 at 0.5 0.3
-  or ar_register
+  use ar_register 1 at 0.5 0
+  or ar_register_free
   use ar_f_blanks 2
   fill ar_f_blanks
-role ar_gravur cryo 16 300
+role ar_gravur cryo 16 300 closed
   light white 0.6
   use ar_engraver_free 1 at 0.5 0.3
   or ar_engraver
@@ -177,16 +177,16 @@ role ar_verdichter coldstore 30 500
   use ar_f_spares 2
   fill ar_f_ice ar_f_spares
   centre ar_c_ice
-role ar_abwehr coldstore 16 200
+role ar_abwehr coldstore 16 200 closed
   light red 1.6
-  use ar_defence_free 1 at 0.5 0.3
-  or ar_defence
+  use ar_defence 1 at 0.5 0
+  or ar_defence_free
   use ar_f_spares 2
   fill ar_f_spares
-role ar_helium coldstore 16 300
+role ar_helium coldstore 16 300 closed
   light cold 0.8
-  use ar_helium_free 1 at 0.5 0.3
-  or ar_helium
+  use ar_helium 1 at 0.5 0
+  or ar_helium_free
   use ar_f_ice 3
   use ar_f_spares 2
   fill ar_f_ice

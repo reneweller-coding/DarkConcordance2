@@ -1232,6 +1232,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     lap( "places" );
     // Everyone a skinned figure, a whole person where one is made (Ilka too).
     for ( size_t i = 0; i < m_people.size(); ++i ) dressPerson( m_people[i], (unsigned)( i * 7919u + 13u ) );
+    castExtras();
     lap( "people" );
     // The opening card; a hub shows it on the first visits only (until its "back" event has happened).
     bool returning = m_level.m_peaceful && !m_level.m_back.empty() && m_progress.m_flags.count( m_level.m_back );
@@ -1274,6 +1275,7 @@ bool Game::load( Gfx &gfx, const std::string &assets, const std::string &level, 
     lap( "font" );
     renderBoard();
     m_audio.init( sound, m_level.m_ambience, assets );
+    loadFoeVoices();
     putHero( m_pos.x, m_pos.z, 0.0f );
     if ( s_gaitTest )
         for ( float speed : { 1.4f, 3.0f, 5.0f } )
@@ -1933,6 +1935,7 @@ void Game::killFoe( Foe &f, bool drops )
         return;
     }
     f.m_alive = false;
+    beast( f, BeastE::DEATH );
     ++m_kills;
     countKill( f );
     // Experience for every kill; now and then an item; a champion always leaves one, a better one.
@@ -2045,7 +2048,7 @@ void Game::hurtFoe( Foe &f, float amount, Vector3 dir, DamageE kind )
     f.m_flash = 1.0f;
     if ( !held ) wound( f, amount, dir );
     if ( amount > f.m_hpMax * 0.25f ) f.m_knock = 1.0f;   // a heavy blow throws a man back
-    if ( !f.m_awake && !human( f ) ) m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.6f );
+    if ( f.m_hp > 0.0f ) beast( f, f.m_awake ? BeastE::PAIN : BeastE::WAKE, amount / fmaxf( 1.0f, f.m_hpMax ) );
     f.m_awake = true;
     // Low gravity: a hit lifts a louse off its feet.
     float push = f.m_kind == FoeE::LOUSE ? 1.8f : ( human( f ) ? 0.8f : 0.5f );
@@ -2915,7 +2918,7 @@ void Game::updateFoes( float dt )
         {
             f.m_awake = true;
             if ( f.m_elite == 1 ) fire( "champion" );
-            if ( !man ) m_audio.play( SfxE::CHITTER, f.m_pos, m_camTarget, 0.7f );
+            beast( f, BeastE::WAKE );
             for ( Foe &o : m_foes )
                 if ( o.m_alive && !o.m_hidden && Vector3Distance( o.m_pos, f.m_pos ) < 7.0f ) o.m_awake = true;
         }
@@ -3425,7 +3428,7 @@ void Game::updatePress( float dt )
             FoeE kind = ( open && m_spawns % 3 == 0 ) ? FoeE::WELDER : FoeE::LOUSE;
             spawnFoe( kind, { o.x + ( m_spawnHatch ? 4.6f : -4.6f ), 0.0f, o.z + 1.3f }, true );
             m_foes.back().m_yaw = 0.0f;
-            m_audio.play( SfxE::CHITTER, m_foes.back().m_pos, m_camTarget, 0.8f );
+            beast( m_foes.back(), BeastE::WAKE );
         }
         m_spawnHatch = -1;
         m_spawnTimer = open ? 5.0f : 6.5f;
@@ -4467,6 +4470,7 @@ void Game::update( float dt, const GameInput &inRaw )
     updateBoreHoles();
     updateRopers();
     updateFoes( dt * m_foeTempo );
+    updateCalls( dt );
     updateAnomalies( dt );
     updateHazards( dt );
     updateAilments( dt );
@@ -4507,6 +4511,7 @@ void Game::update( float dt, const GameInput &inRaw )
     }
     updateRefugees( dt );
     updateSkins( dt );
+    updateExtras( dt );
     if ( m_partnerXp > 0 )
     {
         int xp = m_partnerXp;
@@ -5107,6 +5112,7 @@ void Game::render( Gfx &gfx, const RenderTexture2D *out )
     for ( auto &[figure, pose] : m_lined ) figure->pose( pose, { -1.0f, 0.0f, 0.0f, 0.0f }, m_dynamic );
     poseCrew( m_dynamic );
     poseShip( m_dynamic );
+    poseExtras( m_dynamic );
     poseHub( m_dynamic );
     poseUsables( m_dynamic );
     poseLoot( m_dynamic );

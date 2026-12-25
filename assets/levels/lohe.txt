@@ -52,8 +52,8 @@ gensection 1  sec.lo_schleuse lamp soft 0.9
 genroom  lo_schleuse station m 14x10+
 genroom  lo_wasser station m 14x8+ @b
 gensection 2  sec.lo_siedlung lamp soft 0.9
-genroom  lo_lager works m 14x8+ @c
-genroom  lo_kantine works m 12x8+  : lo_arzt works s 12x8+ @e
+genroom  lo_gang works g @c : lo_lager works m 14x8+ : lo_arzt works s 12x8+ @e
+genroom  lo_kantine works m 12x8+
 gensection 3  sec.lo_feld lamp key 0.8
 genroom  lo_schlot sulphur l
 genroom  lo_schlitten sulphur m
@@ -62,8 +62,7 @@ gensection 4  sec.lo_ofen lamp fire 0.9
 genroom  lo_retorten furnace m 14x8+
 genroom  lo_giess furnace l  : lo_dosis furnace s 10x8+
 gensection 5  sec.lo_station lamp white 1.0
-genroom  lo_linie clinic m 14x8+ @d
-genroom  lo_klinik clinic l
+genroom  lo_linie clinic m 14x8+ @d : lo_klinik clinic l
 genroom  lo_kapseln clinic m 14x8+
 genroom  lo_razzia furnace b @g
 gentheme      sulphur furnace sulphur works

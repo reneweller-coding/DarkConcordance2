@@ -338,7 +338,7 @@ bool Level::PieceFrame::skerra( const std::string &name, unsigned v )
         for ( float x : { -1.55f, 1.55f } )
         {
             cyl( metal, Night, x, 0.0f, 2.45f, 0.24f, 0.45f, 12 );
-            someone( cloth, x < 0 ? Olive : Slate, { 206, 170, 130, 255 }, x, 0.46f, 2.45f, PI, true );
+            someone( x < 0 ? Olive : Slate, x, 0.46f, 2.45f, PI, true );
             headset( x, 1.32f, 2.45f );
             block( x, 2.45f, 0.4f );
         }

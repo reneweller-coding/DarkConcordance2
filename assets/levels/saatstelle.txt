@@ -52,17 +52,15 @@ gensection 1  sec.ss_bergwerk lamp amber 0.9
 genroom  ss_bohrer ice m @b
 genroom  ss_foerder works m 12x10+
 gensection 2  sec.ss_labor lamp white 0.9
-genroom  ss_wiegen clinic m @c
-genroom  ss_werkbank clinic m  : ss_rechner clinic s
+genroom  ss_gang clinic g @c : ss_wiegen clinic m : ss_werkbank clinic m : ss_rechner clinic s
 genroom  ss_karussell clinic m
 gensection 3  sec.ss_weck lamp teal 0.8
-genroom  ss_bett clinic m @d
-genroom  ss_fenster clinic m
+genroom  ss_fenster clinic m @d : ss_bett clinic m
 gensection 4  sec.ss_komet gravity 1.2 lamp cold 0.9
 genroom  ss_schuessel ice m @e
 genroom  ss_fontaene ice m
 gensection 5  sec.ss_lind lamp soft 0.9
-genroom  ss_buero clinic m
+genroom  ss_flur clinic g : ss_buero clinic m
 genroom  ss_halle clinic b @g
 gentheme      ice works clinic
 genoutdoor    ice

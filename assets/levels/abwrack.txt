@@ -56,9 +56,7 @@ gensection 3  sec.aw_friedhof lamp cold 0.8
 genroom  aw_spinnen yard m @e
 genroom  aw_bruecke yard m  : aw_marken hold s 10x8+
 gensection 4  sec.aw_kahn gravity 3.0 lamp cold 0.9
-genroom  aw_zelle hold s 12x10+ @g
-genroom  aw_messe hold s 12x8+
-genroom  aw_verhoer hold s 12x8+
+genroom  aw_gang hold g @g + aw_zelle hold s 12x10+ : aw_messe hold s 12x8+ + aw_verhoer hold s 12x8+
 genroom  aw_thron hold b
 genshape      yard container
 gentheme      container hold yard container

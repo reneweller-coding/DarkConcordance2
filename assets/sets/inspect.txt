@@ -97,14 +97,14 @@ role wartenummern hall 40 500
   use ps_f_tags 3
   use ps_f_bollards 2
   fill ps_f_tags ps_f_bollards
-role annahme hall 26 300
+role annahme hall 26 300 closed
   light white 0.6
   use ps_intake 1 at 0.5 0.2
   or ps_intake_wall
   use ps_f_tags 2
   use ps_f_bench 2
   fill ps_f_tags ps_f_bench ps_g_rail
-role pruefkammer clinic 26 400
+role pruefkammer clinic 26 400 closed
   light white 0.45
   camera 1.05
   use ps_chamber 1 at 0.5 0.4
@@ -113,27 +113,27 @@ role pruefkammer clinic 26 400
   use ps_f_desk 1
   fill ps_f_bench ps_g_rail
   centre ps_c_bollards
-role beobachtung clinic 20 300
+role beobachtung clinic 20 300 closed
   light cold 0.6
   use ps_observer 1 at 0.5 0
   or ps_observer_free
   use ps_f_desk 2
   fill ps_f_desk ps_g_rail
-role fragenarchiv clinic 20 300
+role fragenarchiv clinic 20 300 closed
   light white 0.55
-  use ps_archive_free 1 at 0.5 0.3
-  or ps_archive
+  use ps_archive 1 at 0.5 0
+  or ps_archive_free
   use ps_f_desk 4
   use ps_f_bench 3
   fill ps_f_bench ps_g_rail
-role abschaltraum server 26 400
+role abschaltraum server 26 400 closed
   light amber 0.8
   use ps_lever 1 at 0.5 0.2
   or ps_lever_wall
   use ps_f_coolant 2
   use ps_f_rack 2
   fill ps_f_rack ps_g_rail
-role kuehlung server 20 300
+role kuehlung server 20 300 closed
   light cold 1.2
   use ps_cooling 1 at 0.5 0
   or ps_cooling_free
@@ -147,7 +147,7 @@ role eichwerkstatt server 16 200
   use ps_f_rack 3
   fill ps_g_rail ps_f_coolant
   centre ps_c_bench
-role malinkammer clinic 26 400
+role malinkammer clinic 26 400 closed
   light soft 0.45
   camera 1.05
   use ps_malin 1 at 0.5 0.4
@@ -156,10 +156,10 @@ role malinkammer clinic 26 400
   use ps_f_board 1
   fill ps_f_shelf ps_g_rail
   centre ps_c_bollards
-role notizwand clinic 16 300
+role notizwand clinic 16 300 closed
   light soft 0.55
-  use ps_notebooks_free 1 at 0.5 0.35
-  or ps_notebooks
+  use ps_notebooks 1 at 0.5 0
+  or ps_notebooks_free
   use ps_f_shelf 2
   use ps_f_board 2
   fill ps_f_shelf ps_f_board
@@ -172,3 +172,9 @@ role grossekammer clinic 100 700
   fill ps_g_rail ps_f_bench
 role gang_pruefstelle hall,clinic,server 6 80 corridor
   fill ps_g_rail ps_f_bollards ps_g_rail ps_f_tags
+role ps_gang clinic 6 200
+  light white 0.65
+  use co_office 3
+  use co_office_dark 2
+  use ps_f_board 1
+  fill ps_f_bench co_office_dark co_office ps_f_tags

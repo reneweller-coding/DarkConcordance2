@@ -150,11 +150,11 @@ role s2_suppe street 30 600
   use s2_f_lampcrate 2
   fill s2_f_supplies s2_f_lampcrate
   centre s2_c_supplies s2_c_lampcrate
-role s2_lazarett bar 30 600
+role s2_lazarett bar 30 600 closed
   light soft 3.0
   camera 1.15
-  use s2_fieldward 1 at 0.5 0.28
-  or s2_fieldward_wall
+  use s2_fieldward_wall 1 at 0.5 0
+  or s2_fieldward
   use s2_f_stretcher 3
   use s2_f_supplies 2
   fill s2_f_stretcher s2_f_supplies

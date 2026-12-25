@@ -181,7 +181,7 @@ role mu_weberei works 30 500
   use mu_f_crates 2
   fill mu_f_spools mu_f_crates
   centre mu_c_spools mu_c_crates
-role mu_schule works 30 500
+role mu_schule works 30 500 closed
   light soft 2.4
   camera 1.15
   use mu_school 1 at 0.5 0.28
