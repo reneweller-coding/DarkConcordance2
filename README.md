@@ -26,9 +26,9 @@ and voices.
 
 ## Download
 
-**[DarkConcordance2-2.0.0-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.0/DarkConcordance2-2.0.0-windows-x64.zip)**
+**[DarkConcordance2-2.0.1-windows-x64.zip](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.1/DarkConcordance2-2.0.1-windows-x64.zip)**
 (about 2 GB) for Windows 10 and 11: unpack it anywhere and start `DarkConcordance2.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.0/DarkConcordance2-2.0.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/DarkConcordance2/releases/download/v2.0.1/DarkConcordance2-2.0.1-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `DarkConcordance2` to Steam as a
 non-Steam game). Both carry the manual (English and German PDF), the player's readme, the credits and the licence.
 The same packages are on **[itch.io](https://reneweller-coding.itch.io/dark-concordance-2)**.
@@ -109,7 +109,10 @@ music and voices were made with. DARK CONCORDANCE II is free software under the 
 - Production plan, places, mechanics, state: [docs/PLAN.md](docs/PLAN.md)
 - The engine (part 1's README: every level key, every system): [docs/ENGINE.md](docs/ENGINE.md)
 
-## State: 2.0.0 (24.12.2026)
+## State: 2.0.1 (25.12.2026)
+
+2.0.1: every kind of enemy has a voice of its own and its own words or sounds, enemies call to each other now and then,
+homes and offices lie off a corridor instead of being the way through, berths built into the walls.
 
 2.0.0: every place built to a plan of its own, smaller rooms, twelve new kinds of foe, each place its own foes, figures of
 their own for the sides, blood and cries, new motion for every figure (docs/ENGINE.md, "The look work of part 1" on).
